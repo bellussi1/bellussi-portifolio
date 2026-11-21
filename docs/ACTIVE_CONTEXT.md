@@ -4,8 +4,16 @@ Handoff between sessions. Read this first; update it before you stop. This file
 is the shared state for both Claude Code and OpenCode, so it must describe the
 real repository, not a plan.
 
-Status: current as of 2026-11-20. Revalidate with `git status` and `git log`
+Status: current as of 2026-11-21. Revalidate with `git status` and `git log`
 before acting on anything below.
+
+## ATLAS v0.4.0 sync audit (2026-11-21, branch feat/ui-polish, uncommitted, not pushed)
+
+- Audited `src/content/portfolio.js`, `src/translations.js`, `index.html`, `README.md` and `public/atlas-*.webp` against the published ATLAS `v0.4.0` release (`4c091248905e1125177a1ca0551061d4bc8eddb57df063485f9f44ab992be641`, `bundle.0c0c0004...json`): **1,318** entities, **12,146** claims (`8,278` documented facts, `1,544` contested claims, `1,171` attributed theses, `1,153` interpretations), **1,482** sources, **3,003** typed relations (plus 9 published readings and 20 itineraries).
+- `src/content/portfolio.js` (EN + PT) and `index.html` already matched the exact `v0.4.0` bundle counts and WebP capture dimensions (`1200x716` home; `1200x704` reading, itineraries, graph, map); all 55 `data-i18n` keys in `index.html` have EN/PT parity in `src/translations.js`.
+- Updated `README.md` line 12 from stale `1,320 / 3,025` to `1,318 / 3,003`.
+- Verified: `npm run prerender:sync` (`index.html already in sync`), `npm test` (`68/68`), `npm run build` OK.
+- Pending human approval: Lighthouse re-audit on the new `feat/ui-polish` build, rebuilding CV PDFs (`cv/*.tex` → `public/*.pdf` via `tectonic`), commit, merge/push and Vercel deploy.
 
 ## Palette tokens and motion pass (2026-11-21, branch feat/ui-polish, local commit, not pushed)
 
