@@ -5,4 +5,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://bellussi.vercel.app/sitemap.xml
+Sitemap: https://bellussi.dev/sitemap.xml

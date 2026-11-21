@@ -33,7 +33,7 @@ test("publishes complete canonical and social metadata", () => {
   assert.match(getMeta("name", "robots") ?? "", /index,\s*follow/);
   assert.match(
     html,
-    /<link rel="canonical" href="https:\/\/bellussi\.vercel\.app\/"\s*\/?>/,
+    /<link rel="canonical" href="https:\/\/bellussi\.dev\/"\s*\/?>/,
   );
 
   for (const property of [
@@ -53,7 +53,7 @@ test("publishes complete canonical and social metadata", () => {
   }
 
   assert.equal(getMeta("property", "og:type"), "website");
-  assert.equal(getMeta("property", "og:url"), "https://bellussi.vercel.app/");
+  assert.equal(getMeta("property", "og:url"), "https://bellussi.dev/");
   assert.equal(getMeta("property", "og:image:width"), "1200");
   assert.equal(getMeta("property", "og:image:height"), "630");
   assert.equal(getMeta("name", "twitter:card"), "summary_large_image");
@@ -61,7 +61,7 @@ test("publishes complete canonical and social metadata", () => {
   assert.ok(getMeta("name", "twitter:description"));
   assert.equal(
     getMeta("name", "twitter:image"),
-    "https://bellussi.vercel.app/og-image.png",
+    "https://bellussi.dev/og-image.png",
   );
   assert.ok(getMeta("name", "twitter:image:alt"));
 });
@@ -83,7 +83,7 @@ test("provides factual profile structured data connected to public profiles", ()
   assert.match(person.jobTitle, /Software Engineer/);
   assert.ok(person.sameAs.includes("https://github.com/bellussi1"));
   assert.ok(person.sameAs.includes("https://www.linkedin.com/in/enzo-bellussi/"));
-  assert.equal(website.url, "https://bellussi.vercel.app/");
+  assert.equal(website.url, "https://bellussi.dev/");
 });
 
 test("publishes an accessible 1200 by 630 PNG social image", async () => {
@@ -103,7 +103,7 @@ test("allows public crawlers and advertises the single-page sitemap", async () =
   assert.match(robots, /User-agent:\s*OAI-SearchBot[\s\S]*?Allow:\s*\//i);
   assert.match(robots, /User-agent:\s*\*/i);
   assert.match(robots, /Allow:\s*\//i);
-  assert.match(robots, /Sitemap:\s*https:\/\/bellussi\.vercel\.app\/sitemap\.xml/i);
-  assert.match(sitemap, /<loc>https:\/\/bellussi\.vercel\.app\/<\/loc>/);
+  assert.match(robots, /Sitemap:\s*https:\/\/bellussi\.dev\/sitemap\.xml/i);
+  assert.match(sitemap, /<loc>https:\/\/bellussi\.dev\/<\/loc>/);
   assert.doesNotMatch(sitemap, /#contact/);
 });

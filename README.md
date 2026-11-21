@@ -2,7 +2,7 @@
 
 Personal site of **Enzo Bellussi**, a software engineer based in São Paulo, Brazil. An editorial, English-first portfolio with a full Portuguese version, product case studies and ATS-oriented resumes.
 
-**Live:** [bellussi.vercel.app](https://bellussi.vercel.app) · **LinkedIn:** [in/enzo-bellussi](https://www.linkedin.com/in/enzo-bellussi/) · **GitHub:** [bellussi1](https://github.com/bellussi1)
+**Live:** [bellussi.dev](https://bellussi.dev) · **LinkedIn:** [in/enzo-bellussi](https://www.linkedin.com/in/enzo-bellussi/) · **GitHub:** [bellussi1](https://github.com/bellussi1)
 
 ![Portfolio preview](public/og-image.png)
 
@@ -108,8 +108,8 @@ The project is connected to Vercel.
 
 Portfólio profissional de **Enzo Bellussi**, engenheiro de software em São Paulo. O inglês é o idioma padrão, com versão completa em português, estudos de caso de produtos, experiência e currículos para download.
 
-- **No ar:** [bellussi.vercel.app](https://bellussi.vercel.app)
-- **Projeto principal:** [ATLAS](https://atlas-bellussi.pages.dev) — enciclopédia visual com grafo de conhecimento e fontes em cada afirmação.
+- **No ar:** [bellussi.dev](https://bellussi.dev)
+- **Projeto principal:** [ATLAS](https://atlas.bellussi.dev) — enciclopédia visual com grafo de conhecimento e fontes em cada afirmação.
 - **Ferramentas e projetos open source:** Deploy Preflight, Local Webhook Recorder, Compose Doctor, Scriptorium, Dalibre Plugins (Hardcover, ISBN Brasil, Open Library) e contribuições ao Dalibre.
 - **Currículos:** `public/curriculo-en.pdf` e `public/curriculo-pt.pdf`; fontes em `cv/`.
 - **Lighthouse:** 100 em performance, acessibilidade, boas práticas e SEO no mobile e no desktop.

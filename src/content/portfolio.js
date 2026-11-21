@@ -89,7 +89,7 @@ export const portfolioContent = {
     category: "OPEN KNOWLEDGE · KNOWLEDGE GRAPH",
     technologies: ["Angular 21", "TypeScript", "Zod", "Cloudflare R2", "Playwright", "axe"],
     links: [
-      { type: "live", href: "https://atlas-bellussi.pages.dev" },
+      { type: "live", href: "https://atlas.bellussi.dev" },
       { type: "repository", href: "https://github.com/bellussi1/ATLAS" },
     ],
     images: {
@@ -100,17 +100,17 @@ export const portfolioContent = {
       map: { src: "/atlas-map.webp", width: 1200, height: 704 },
     },
     tour: [
-      { key: "home", href: "https://atlas-bellussi.pages.dev" },
-      { key: "reading", href: "https://atlas-bellussi.pages.dev/leitura/marxismo" },
-      { key: "itineraries", href: "https://atlas-bellussi.pages.dev/itinerarios" },
-      { key: "graph", href: "https://atlas-bellussi.pages.dev/grafos" },
-      { key: "map", href: "https://atlas-bellussi.pages.dev/mapa" },
+      { key: "home", href: "https://atlas.bellussi.dev" },
+      { key: "reading", href: "https://atlas.bellussi.dev/leitura/marxismo" },
+      { key: "itineraries", href: "https://atlas.bellussi.dev/itinerarios" },
+      { key: "graph", href: "https://atlas.bellussi.dev/grafos" },
+      { key: "map", href: "https://atlas.bellussi.dev/mapa" },
     ],
     metrics: [
-      { href: "https://atlas-bellussi.pages.dev/acervo/entidades", value: { en: "1,318", pt: "1.318" }, label: { en: "entities in one typed graph", pt: "entidades em um grafo tipado" } },
-      { href: "https://atlas-bellussi.pages.dev/leitura/marxismo", value: { en: "12,146", pt: "12.146" }, label: { en: "claims, each with a citation", pt: "afirmações, todas com citação" } },
-      { href: "https://atlas-bellussi.pages.dev/acervo/fontes", value: { en: "1,482", pt: "1.482" }, label: { en: "sources", pt: "fontes" } },
-      { href: "https://atlas-bellussi.pages.dev/grafos", value: { en: "3,003", pt: "3.003" }, label: { en: "typed relations", pt: "relações tipadas" } },
+      { href: "https://atlas.bellussi.dev/acervo/entidades", value: { en: "1,318", pt: "1.318" }, label: { en: "entities in one typed graph", pt: "entidades em um grafo tipado" } },
+      { href: "https://atlas.bellussi.dev/leitura/marxismo", value: { en: "12,146", pt: "12.146" }, label: { en: "claims, each with a citation", pt: "afirmações, todas com citação" } },
+      { href: "https://atlas.bellussi.dev/acervo/fontes", value: { en: "1,482", pt: "1.482" }, label: { en: "sources", pt: "fontes" } },
+      { href: "https://atlas.bellussi.dev/grafos", value: { en: "3,003", pt: "3.003" }, label: { en: "typed relations", pt: "relações tipadas" } },
     ],
     pt: {
       headline: "História como uma rede navegável, com a fonte ao lado de cada afirmação.",
