@@ -14,7 +14,7 @@ showcase, not a product. The ATLAS case study is the flagship.
 - Plain HTML, CSS and modern JavaScript. **No UI framework.**
 - Vite 8 for dev and build; Node.js 24 and the committed lockfile.
 - `lenis` is the only runtime dependency, used for smooth scrolling.
-- Hosting on Vercel. The production URL is https://bellussi.vercel.app.
+- Hosting on Vercel. The production URL is https://bellussi.dev.
 
 ## Design direction
 

@@ -2,14 +2,14 @@
 
 Personal site of **Enzo Bellussi**, a software engineer based in São Paulo, Brazil. An editorial, English-first portfolio with a full Portuguese version, product case studies and ATS-oriented resumes.
 
-**Live:** [bellussi.vercel.app](https://bellussi.vercel.app) · **LinkedIn:** [in/enzo-bellussi](https://www.linkedin.com/in/enzo-bellussi/) · **GitHub:** [bellussi1](https://github.com/bellussi1)
+**Live:** [bellussi.dev](https://bellussi.dev) · **LinkedIn:** [in/enzo-bellussi](https://www.linkedin.com/in/enzo-bellussi/) · **GitHub:** [bellussi1](https://github.com/bellussi1)
 
 ![Portfolio preview](public/og-image.png)
 
 ## What is here
 
 - **Editorial V2 design** — Zilla Slab typography, a technical index grid, inline rules and a dark/light theme.
-- **ATLAS case study** — the flagship, first section after the hero: an open-source encyclopedia on a typed knowledge graph (1,320 entities, 12,146 claims with citations, 1,482 sources, 3,025 typed relations), told as problem, epistemic model, architecture, AI guardrails, quality and limits.
+- **ATLAS case study** — the flagship, first section after the hero: an open-source encyclopedia on a typed knowledge graph (v0.5.0: 1,318 entities, 12,146 claims with citations, 1,482 sources, 3,003 typed relations, 21 itineraries), told as problem, epistemic model, architecture, AI guardrails, quality and limits.
 - **Other work** — a compact ledger: KOReader Ecosystem, Black Market, Deploy Preflight, Compose Doctor, Local Webhook Recorder, Dalibre, Dalibre Plugins and Scriptorium.
 - **Experience and approach** — enterprise work at MarketData and Banco do Brasil, plus the engineering principles behind the interface.
 - **Bilingual** — English is the default; Portuguese is available through the language switch and `?lang=pt`.
@@ -108,8 +108,8 @@ The project is connected to Vercel.
 
 Portfólio profissional de **Enzo Bellussi**, engenheiro de software em São Paulo. O inglês é o idioma padrão, com versão completa em português, estudos de caso de produtos, experiência e currículos para download.
 
-- **No ar:** [bellussi.vercel.app](https://bellussi.vercel.app)
-- **Projeto principal:** [ATLAS](https://atlas-bellussi.pages.dev) — enciclopédia visual com grafo de conhecimento e fontes em cada afirmação.
+- **No ar:** [bellussi.dev](https://bellussi.dev)
+- **Projeto principal:** [ATLAS](https://atlas.bellussi.dev) — enciclopédia visual com grafo de conhecimento e fontes em cada afirmação.
 - **Ferramentas e projetos open source:** Deploy Preflight, Local Webhook Recorder, Compose Doctor, Scriptorium, Dalibre Plugins (Hardcover, ISBN Brasil, Open Library) e contribuições ao Dalibre.
 - **Currículos:** `public/curriculo-en.pdf` e `public/curriculo-pt.pdf`; fontes em `cv/`.
 - **Lighthouse:** 100 em performance, acessibilidade, boas práticas e SEO no mobile e no desktop.
