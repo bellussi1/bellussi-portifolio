@@ -116,14 +116,14 @@ export const portfolioContent = {
       headline: "História como uma rede navegável, com a fonte ao lado de cada afirmação.",
       description:
         "Enciclopédia visual e interativa de história, política, economia e sociedade. Pessoas, obras, conceitos e acontecimentos formam um único grafo tipado, reaproveitado por todas as telas: leituras longas, verbetes permanentes, linhas do tempo e redes.",
-      metricsNote: "Contagem do release v0.4.0 publicado em 21/11/2026.",
+      metricsNote: "Contagem do release v0.5.0 publicado em 21/11/2026.",
       metricsLabel: "ATLAS em números",
       tourLabel: "Quatro telas do mesmo grafo",
       tourOpen: "Abrir",
       tour: {
         home: { name: "Início", caption: "Entradas para leituras, grafo, mapa e itinerários, com busca no acervo.", alt: "Captura real da home do ATLAS, com a chamada principal, a busca no acervo e uma composição geométrica." },
         reading: { name: "Leituras", caption: "Texto contínuo em capítulos, com retratos, fontes e perguntas para começar.", alt: "Captura real do ATLAS: leitura sobre marxismo, com retratos de Marx e Engels, o Manifesto Comunista e a Comuna de Paris." },
-        itineraries: { name: "Itinerários", caption: "Roteiros em paradas sequenciais que ligam leituras, verbetes e nós do grafo.", alt: "Captura real do ATLAS: página de itinerários, com filtros por tipo e cartões em forma de selo." },
+        itineraries: { name: "Itinerários", caption: "21 roteiros em paradas sequenciais que ligam leituras, verbetes e nós do grafo.", alt: "Captura real do ATLAS: página de itinerários, com filtros por tipo e cartões em forma de selo." },
         graph: { name: "Grafo", caption: "A rede inteira, com filtros por tipo de nó, busca e caminhos entre dois verbetes.", alt: "Captura real do ATLAS: grafo do acervo com painel de tipos de nó e sugestões de por onde começar." },
         map: { name: "Mapa", caption: "Países, impérios e cidades num globo, com linha do tempo de 1750 a 2026.", alt: "Captura real do ATLAS: mapa-múndi em globo com conexões históricas e linha do tempo." },
       },
@@ -176,14 +176,14 @@ export const portfolioContent = {
       headline: "History as a navigable network, with the source beside every claim.",
       description:
         "A visual, interactive encyclopedia of history, politics, economics and society. People, works, concepts and events form one typed knowledge graph that every screen reuses: long-form readings, permanent entries, timelines and network views.",
-      metricsNote: "Counted from release v0.4.0 published on 21 Nov 2026.",
+      metricsNote: "Counted from release v0.5.0 published on 21 Nov 2026.",
       metricsLabel: "ATLAS in numbers",
       tourLabel: "Four views of the same graph",
       tourOpen: "Open",
       tour: {
         home: { name: "Home", caption: "Entry points to readings, graph, map and itineraries, with search across the collection.", alt: "Actual screenshot of the ATLAS home page, with the main headline, catalogue search and a geometric visual composition." },
         reading: { name: "Readings", caption: "Continuous text in chapters, with portraits, sources and questions to start from.", alt: "Actual screenshot of ATLAS: the reading on Marxism, with portraits of Marx and Engels, the Communist Manifesto and the Paris Commune." },
-        itineraries: { name: "Itineraries", caption: "Step-by-step routes that link readings, entries and graph nodes.", alt: "Actual screenshot of ATLAS: the itineraries page, with type filters and stamp-style cards." },
+        itineraries: { name: "Itineraries", caption: "21 step-by-step routes that link readings, entries and graph nodes.", alt: "Actual screenshot of ATLAS: the itineraries page, with type filters and stamp-style cards." },
         graph: { name: "Graph", caption: "The whole network, with node-type filters, search and paths between two entries.", alt: "Actual screenshot of ATLAS: the collection graph with a node-type panel and suggested starting points." },
         map: { name: "Map", caption: "Countries, empires and cities on a globe, with a timeline from 1750 to 2026.", alt: "Actual screenshot of ATLAS: a world globe with historical connections and a timeline." },
       },

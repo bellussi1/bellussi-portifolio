@@ -7,6 +7,13 @@ real repository, not a plan.
 Status: current as of 2026-11-21. Revalidate with `git status` and `git log`
 before acting on anything below.
 
+## ATLAS v0.5.0 sync (2026-11-21, branch feat/ui-polish, uncommitted, not pushed)
+
+- Synced `src/content/portfolio.js` (EN + PT), `index.html` (via `prerender:sync`) and `README.md` from ATLAS `v0.4.0` to `v0.5.0` (`master` @ `62da506`, R2 release `11e163090542a635cc30563a90bb1ea3cfbfd4b575705b05deccf611b9d29942`): **1,318** entities, **12,146** cited claims, **1,482** sources, **3,003** typed relations, **21** itineraries (up from 20), plus the new `/changelog` route and 6 wave-2 readings promoted to `com-fontes`.
+- `cv/*.tex` not touched (scope of `growth-curriculo`).
+- Verified: `npm run prerender:sync`, `npm test` (`68/68`), `npm run build` OK.
+- Pending human approval: Lighthouse re-audit on `feat/ui-polish`, commit, merge/push and Vercel deploy.
+
 ## ATLAS v0.4.0 sync audit (2026-11-21, branch feat/ui-polish, uncommitted, not pushed)
 
 - Audited `src/content/portfolio.js`, `src/translations.js`, `index.html`, `README.md` and `public/atlas-*.webp` against the published ATLAS `v0.4.0` release (`4c091248905e1125177a1ca0551061d4bc8eddb57df063485f9f44ab992be641`, `bundle.0c0c0004...json`): **1,318** entities, **12,146** claims (`8,278` documented facts, `1,544` contested claims, `1,171` attributed theses, `1,153` interpretations), **1,482** sources, **3,003** typed relations (plus 9 published readings and 20 itineraries).
