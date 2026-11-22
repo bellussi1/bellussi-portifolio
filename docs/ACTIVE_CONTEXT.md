@@ -95,9 +95,9 @@ pushed, not deployed**.
 
 - https://bellussi.dev serves the V2 editorial site, English by default,
   Portuguese through `?lang=pt`.
-- Lighthouse production audit: 100 in performance, accessibility, best practices
-  and SEO, on mobile and desktop (re-verified on 2026-11-18 against
-  https://bellussi.dev/ with Lighthouse 13.6.0).
+- Lighthouse production audit: desktop @/100/100/100 (Performance, Accessibility,
+  Best Practices, SEO) and mobile 99/100/100/100 (re-verified on 2026-11-22
+  against https://bellussi.dev/ with Lighthouse 13.6.0).
 - Resumes updated to Pleno / B2+, in PT and EN, one page, ATS; PDFs in `cv/`,
   `public/` and `Documents\Curriculos`.
 
