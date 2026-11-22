@@ -4,7 +4,14 @@ Handoff between sessions. Read this first; update it before you stop. This file
 is the shared state for both Claude Code and OpenCode, so it must describe the
 real repository, not a plan.
 
-Status: current as of 2026-11-21. Revalidate with `git status` and `git log`
+Status: current as of 2026-11-22. Revalidate with `git status` and `git log`
+before acting on anything below.
+
+## ATLAS v0.7.0 sync & rebranding captures (2026-11-22, branch main, uncommitted, not pushed)
+
+- Recaptured all 5 live production screens from `https://atlas.bellussi.dev` (`v0.7.0` rebranding) into `public/atlas-{home,reading,itineraries,graph,map}.webp` (`1200x716` home; `1200x704` reading, itineraries, graph, map).
+- Updated `src/content/portfolio.js` (EN + PT) and `README.md` to reference ATLAS `v0.7.0` published on `22/11/2026` (keeping the R2 counts: **1,318** entities, **12,146** cited claims, **1,482** sources, **3,003** typed relations, **21** itineraries).
+- Pending human approval: commit, `git push` and Vercel deploy.
 before acting on anything below.
 
 ## Domain migration (2026-11-21, branch feat/ui-polish, uncommitted, not pushed)
