@@ -7,6 +7,10 @@ real repository, not a plan.
 Status: current as of 2026-11-22. Revalidate with `git status` and `git log`
 before acting on anything below.
 
+## ATLAS v0.8.0 sync (2026-11-22, branch main)
+
+- Synced `src/content/portfolio.js` (EN + PT), `index.html` (via `prerender:sync`) and `README.md` to ATLAS `v0.8.0` (R2 release `d2d32a9b`): **1,318** entities, **12,146** cited claims, **1,482** sources, **3,125** typed relations (up from 3,003), **14** continuous readings, **21** itineraries, **1,413** prerendered routes, **1,078** R2 images, bilingual PT-BR/EN interface and self-contained `readingPackages`.
+
 ## Lighthouse revalidation (2026-11-22, branch main)
 
 - Re-audited `https://bellussi.dev/` with Lighthouse `13.6.0` after domain migration and ATLAS `v0.7.0` captures:

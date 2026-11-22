@@ -110,13 +110,13 @@ export const portfolioContent = {
       { href: "https://atlas.bellussi.dev/acervo/entidades", value: { en: "1,318", pt: "1.318" }, label: { en: "entities in one typed graph", pt: "entidades em um grafo tipado" } },
       { href: "https://atlas.bellussi.dev/leitura/marxismo", value: { en: "12,146", pt: "12.146" }, label: { en: "claims, each with a citation", pt: "afirmações, todas com citação" } },
       { href: "https://atlas.bellussi.dev/acervo/fontes", value: { en: "1,482", pt: "1.482" }, label: { en: "sources", pt: "fontes" } },
-      { href: "https://atlas.bellussi.dev/grafos", value: { en: "3,003", pt: "3.003" }, label: { en: "typed relations", pt: "relações tipadas" } },
+      { href: "https://atlas.bellussi.dev/grafos", value: { en: "3,125", pt: "3.125" }, label: { en: "typed relations", pt: "relações tipadas" } },
     ],
     pt: {
       headline: "História como uma rede navegável, com a fonte ao lado de cada afirmação.",
       description:
         "Enciclopédia visual e interativa de história, política, economia e sociedade. Pessoas, obras, conceitos e acontecimentos formam um único grafo tipado, reaproveitado por todas as telas: leituras longas, verbetes permanentes, linhas do tempo e redes.",
-      metricsNote: "Contagem do release v0.7.0 publicado em 22/11/2026.",
+      metricsNote: "Contagem do release v0.8.0 publicado em 22/11/2026.",
       metricsLabel: "ATLAS em números",
       tourLabel: "Quatro telas do mesmo grafo",
       tourOpen: "Abrir",
@@ -148,7 +148,7 @@ export const portfolioContent = {
         {
           label: "ARQUITETURA",
           title: "Static-first, endereçado por conteúdo.",
-          body: "O conteúdo versionado em JSON é validado e compilado em manifesto, índice de busca, adjacência e layouts, e publicado no Cloudflare R2 como objetos imutáveis nomeados pelo SHA-256. O build Angular 21 baixa o release fixado, confere tamanho e hash e faz prerender de cada rota publicada. Não há API em tempo de leitura.",
+          body: "O conteúdo versionado em JSON é validado e compilado em manifesto, índice de busca, adjacência, layouts e pacotes autocontidos por leitura, e publicado no Cloudflare R2 como objetos imutáveis nomeados pelo SHA-256. O build Angular 21 baixa o release fixado, confere tamanho e hash e faz prerender das 1.413 rotas publicadas. Não há API em tempo de leitura.",
           points: [
             "Zod confere IDs, slugs, referências e licenças antes de compilar",
             "Signals, componentes standalone e TransferState para não baixar duas vezes na hidratação",
@@ -168,7 +168,7 @@ export const portfolioContent = {
         {
           label: "LIMITES",
           title: "O que ainda falta.",
-          body: "Nenhuma afirmação concluiu revisão humana, e o site diz isso. A cobertura varia entre as tradições, e a interface está quase toda em português. Esses limites aparecem no produto, em vez de ficarem escondidos atrás dos números.",
+          body: "Nenhuma afirmação concluiu revisão humana, e o site diz isso. A cobertura varia entre as tradições, e embora a interface já seja bilíngue (PT-BR/EN), o acervo ainda é predominantemente em português. Esses limites aparecem no produto, em vez de ficarem escondidos atrás dos números.",
         },
       ],
     },
@@ -176,7 +176,7 @@ export const portfolioContent = {
       headline: "History as a navigable network, with the source beside every claim.",
       description:
         "A visual, interactive encyclopedia of history, politics, economics and society. People, works, concepts and events form one typed knowledge graph that every screen reuses: long-form readings, permanent entries, timelines and network views.",
-      metricsNote: "Counted from release v0.7.0 published on 22 Nov 2026.",
+      metricsNote: "Counted from release v0.8.0 published on 22 Nov 2026.",
       metricsLabel: "ATLAS in numbers",
       tourLabel: "Four views of the same graph",
       tourOpen: "Open",
@@ -208,7 +208,7 @@ export const portfolioContent = {
         {
           label: "ARCHITECTURE",
           title: "Static-first and content-addressed.",
-          body: "Versioned JSON content is validated, compiled into a manifest, search index, adjacency and layouts, and published to Cloudflare R2 as immutable objects named by their SHA-256. The Angular 21 build fetches the pinned release, checks size and hash, and prerenders every published route. There is no API at reading time.",
+          body: "Versioned JSON content is validated, compiled into a manifest, search index, adjacency, layouts and self-contained reading packages, and published to Cloudflare R2 as immutable objects named by their SHA-256. The Angular 21 build fetches the pinned release, checks size and hash, and prerenders all 1,413 published routes. There is no API at reading time.",
           points: [
             "Zod checks IDs, slugs, references and licenses before anything compiles",
             "Signals, standalone components and TransferState to avoid double downloads during hydration",
@@ -228,7 +228,7 @@ export const portfolioContent = {
         {
           label: "LIMITS",
           title: "What is not done yet.",
-          body: "No claim has completed human review yet, and the site says so. Coverage is uneven across traditions, and the interface is mostly in Portuguese. These limits are shown in the product instead of being hidden behind the numbers.",
+          body: "No claim has completed human review yet, and the site says so. Coverage is uneven across traditions, and while the interface is now bilingual (PT-BR/EN), the underlying collection is still mostly in Portuguese. These limits are shown in the product instead of being hidden behind the numbers.",
         },
       ],
     },
