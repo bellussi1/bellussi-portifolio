@@ -7,7 +7,7 @@ Histórico completo até 22/11/2026 arquivado verbatim em [`archive/ACTIVE_CONTE
 
 - **Site:** `https://bellussi.dev` (V2 editorial, HTML/CSS/JS + Vite 8), inglês como padrão e português em `?lang=pt`.
 - **Lighthouse (`2026-11-22`, v13.6.0):** Desktop `100/100/100/100`; Mobile `99/100/100/100` (`total-blocking-time` 140 ms).
-- **ATLAS sync atual no portfólio/currículo:** `v0.9.0` (`1.318` entidades, `12.146` afirmações, `1.482` fontes, `3.138` relações tipadas, `14` leituras, `21` itinerários, `1.413` rotas prerenderizadas, `1.078` imagens R2, interface PT-BR/EN e `readingPackages`; working tree local, sem commit/push). *(Produção em `https://atlas.bellussi.dev` em `v0.9.0` com `3.138` relações.)*
+- **ATLAS sync atual no portfólio/currículo:** `v0.16.0` (`1.337` entidades, `12.146` afirmações, `1.658` fontes, `3.442` relações tipadas, `14` leituras, `23` itinerários, `1.413` rotas prerenderizadas, `1.078` imagens R2, interface PT-BR/EN e `readingPackages`; working tree local, sem commit/push). *(Produção em `https://atlas.bellussi.dev` em `v0.16.0`.)*
 - **Currículos ATS (1 página exata):** `cv/curriculo-pt.tex` e `cv/curriculo-en.tex` compilados com Tectonic e copiados em `public/curriculo-{pt,en}.pdf` (commit `3df32f4` em `origin/main`).
 - **Repositório irmão:** `C:\Users\Bellussi\Documents\Workspace\Portifolio\github-profile-readme` (`bellussi1/bellussi1`, branch `main`).
 
