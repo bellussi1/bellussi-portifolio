@@ -9,7 +9,7 @@ Personal site of **Enzo Bellussi**, a software engineer based in São Paulo, Bra
 ## What is here
 
 - **Editorial V2 design** — Zilla Slab typography, a technical index grid, inline rules and a dark/light theme.
-- **ATLAS case study** — the flagship, first section after the hero: an open-source encyclopedia on a typed knowledge graph (v0.8.0: 1,318 entities, 12,146 claims with citations, 1,482 sources, 3,125 typed relations, 14 continuous readings, 21 itineraries, bilingual PT-BR/EN interface), told as problem, epistemic model, architecture, AI guardrails, quality and limits.
+- **ATLAS case study** — the flagship, first section after the hero: an open-source encyclopedia on a typed knowledge graph (v0.9.0: 1,318 entities, 12,146 claims with citations, 1,482 sources, 3,138 typed relations, 14 continuous readings, 21 itineraries, bilingual PT-BR/EN interface), told as problem, epistemic model, architecture, AI guardrails, quality and limits.
 - **Other work** — a compact ledger: KOReader Ecosystem, Black Market, Deploy Preflight, Compose Doctor, Local Webhook Recorder, Dalibre, Dalibre Plugins and Scriptorium.
 - **Experience and approach** — enterprise work at MarketData and Banco do Brasil, plus the engineering principles behind the interface.
 - **Bilingual** — English is the default; Portuguese is available through the language switch and `?lang=pt`.

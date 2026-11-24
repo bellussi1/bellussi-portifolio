@@ -110,13 +110,13 @@ export const portfolioContent = {
       { href: "https://atlas.bellussi.dev/acervo/entidades", value: { en: "1,318", pt: "1.318" }, label: { en: "entities in one typed graph", pt: "entidades em um grafo tipado" } },
       { href: "https://atlas.bellussi.dev/leitura/marxismo", value: { en: "12,146", pt: "12.146" }, label: { en: "claims, each with a citation", pt: "afirmações, todas com citação" } },
       { href: "https://atlas.bellussi.dev/acervo/fontes", value: { en: "1,482", pt: "1.482" }, label: { en: "sources", pt: "fontes" } },
-      { href: "https://atlas.bellussi.dev/grafos", value: { en: "3,125", pt: "3.125" }, label: { en: "typed relations", pt: "relações tipadas" } },
+      { href: "https://atlas.bellussi.dev/grafos", value: { en: "3,138", pt: "3.138" }, label: { en: "typed relations", pt: "relações tipadas" } },
     ],
     pt: {
       headline: "História como uma rede navegável, com a fonte ao lado de cada afirmação.",
       description:
         "Enciclopédia visual e interativa de história, política, economia e sociedade. Pessoas, obras, conceitos e acontecimentos formam um único grafo tipado, reaproveitado por todas as telas: leituras longas, verbetes permanentes, linhas do tempo e redes.",
-      metricsNote: "Contagem do release v0.8.0 publicado em 22/11/2026.",
+      metricsNote: "Contagem do release v0.9.0 publicado em 22/11/2026.",
       metricsLabel: "ATLAS em números",
       tourLabel: "Quatro telas do mesmo grafo",
       tourOpen: "Abrir",
@@ -176,7 +176,7 @@ export const portfolioContent = {
       headline: "History as a navigable network, with the source beside every claim.",
       description:
         "A visual, interactive encyclopedia of history, politics, economics and society. People, works, concepts and events form one typed knowledge graph that every screen reuses: long-form readings, permanent entries, timelines and network views.",
-      metricsNote: "Counted from release v0.8.0 published on 22 Nov 2026.",
+      metricsNote: "Counted from release v0.9.0 published on 22 Nov 2026.",
       metricsLabel: "ATLAS in numbers",
       tourLabel: "Four views of the same graph",
       tourOpen: "Open",
