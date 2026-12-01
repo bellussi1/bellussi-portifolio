@@ -1,7 +1,5 @@
-/* Section palettes. The ATLAS band borrows the product's own pigments on paper
-   and "Other work" sits on its navy, so each block reads as its own place.
-   Values are fixed in both themes. Contrast: text on paper 16:1, accent on
-   paper 6.3:1, text on navy 12:1, yellow on navy 8:1. */
+/* Section palettes. #atlas and #work adapt to Light and Dark themes while
+   preserving their editorial character (warm paper/espresso vs slate/midnight indigo). */
 html[data-concept="index"] #atlas,
 html[data-concept="index"] #work {
   background: var(--band-bg);
@@ -10,7 +8,7 @@ html[data-concept="index"] #work {
   color: var(--text);
 }
 
-html[data-concept="index"] #atlas {
+html[data-theme="light"][data-concept="index"] #atlas {
   --band-bg: #fbf8f1;
   --bg: #fbf8f1;
   --surface: #f2ecdf;
@@ -28,7 +26,25 @@ html[data-concept="index"] #atlas {
   --grid-cross: #b81d16;
 }
 
-html[data-concept="index"] #work {
+html[data-theme="dark"][data-concept="index"] #atlas {
+  --band-bg: #171411;
+  --bg: #171411;
+  --surface: #211d18;
+  --raised: #2c2620;
+  --text: #f7f2e7;
+  --muted: #ccc3b2;
+  --accent: #ff8a5b;
+  --line: #453d33;
+  --line-strong: #7a7162;
+  --accent-hover: #f2a98b;
+  --focus: #ff8a5b;
+  --index-black: #f7f2e7;
+  --technical: #8bd8cc;
+  --grid-line: rgb(247 242 231 / 0.06);
+  --grid-cross: #ff8a5b;
+}
+
+html[data-theme="dark"][data-concept="index"] #work {
   --band-bg: #1c2036;
   --bg: #1c2036;
   --surface: #252a46;
@@ -44,6 +60,24 @@ html[data-concept="index"] #work {
   --technical: #8bd8cc;
   --grid-line: rgb(247 242 231 / 0.06);
   --grid-cross: #f3c85c;
+}
+
+html[data-theme="light"][data-concept="index"] #work {
+  --band-bg: #eef1f8;
+  --bg: #eef1f8;
+  --surface: #e4e9f4;
+  --raised: #d8e0ef;
+  --text: #15192b;
+  --muted: #414866;
+  --accent: #27377d;
+  --line: #bfc8de;
+  --line-strong: #6d799e;
+  --accent-hover: #1b275c;
+  --focus: #27377d;
+  --index-black: #15192b;
+  --technical: #1d5a52;
+  --grid-line: rgb(21 25 43 / 0.06);
+  --grid-cross: #27377d;
 }
 
 /* Tighter vertical rhythm for every section. */
