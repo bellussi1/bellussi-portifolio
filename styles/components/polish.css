@@ -429,8 +429,7 @@ html[data-theme="light"][data-concept="index"] .system-window {
   }
 
   html[data-concept="index"] .atlas-chapter[open] {
-    border-left: 2px solid var(--accent);
-    padding-left: 14px;
+    border-left-color: var(--accent);
   }
 
   html[data-concept="index"] .atlas-metrics > div {
@@ -440,4 +439,28 @@ html[data-theme="light"][data-concept="index"] .system-window {
   html[data-concept="index"] .text-link:hover span:last-child {
     transform: translate(3px, -3px);
   }
+}
+
+html[data-theme="dark"][data-concept="index"] #contact .text-link {
+  color: var(--text);
+}
+
+html[data-theme="dark"][data-concept="index"] #contact .text-link:hover {
+  color: var(--accent);
+}
+
+html[data-theme="light"] .tech-tags li[data-tech="Node.js"] {
+  color: #165224;
+  border-color: #2f7d40;
+  background: #e3f2e6;
+}
+
+html[data-concept="index"] .approach-card {
+  display: flex;
+  flex-direction: column;
+}
+
+html[data-concept="index"] .approach-card .card-bottom {
+  margin-top: auto;
+  padding-top: 16px;
 }

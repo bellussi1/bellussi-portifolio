@@ -190,16 +190,20 @@ html[data-concept="index"] .section-heading {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 16px 16px 16px 0;
+  padding: 16px;
+  cursor: pointer;
 }
 
 .atlas-metrics > div + div {
-  padding-left: 16px;
   border-left: 1px solid var(--line);
 }
 
 .atlas-metrics > div:hover {
   background: var(--raised);
+}
+
+.atlas-metrics > div:hover dd a {
+  color: var(--accent);
 }
 
 .atlas-metrics dd {
@@ -245,6 +249,7 @@ html[data-concept="index"] .section-heading {
 
 .atlas-chapter {
   border-bottom: 1px solid var(--line);
+  border-left: 2px solid transparent;
 }
 
 .atlas-chapter summary {
@@ -253,7 +258,7 @@ html[data-concept="index"] .section-heading {
   align-items: baseline;
   gap: 16px;
   min-height: 56px;
-  padding-block: 16px;
+  padding: 16px;
   cursor: pointer;
   list-style: none;
 }
@@ -297,7 +302,7 @@ html[data-concept="index"] .section-heading {
   display: grid;
   grid-template-columns: minmax(120px, 1fr) minmax(0, 3fr);
   gap: 16px;
-  padding-bottom: 20px;
+  padding: 0 16px 20px;
 }
 
 .atlas-chapter-body > * {
@@ -404,8 +409,9 @@ html[data-concept="index"] .section-heading {
   text-transform: uppercase;
 }
 
-.work-tile:nth-child(even) {
+.work-tile:not(.work-tile--featured):nth-child(odd) {
   padding-left: 24px;
+  padding-right: 0;
   border-left: 1px solid var(--line);
 }
 
@@ -492,7 +498,6 @@ html[data-concept="index"] .section-heading {
   }
 
   .atlas-metrics > div:nth-child(3) {
-    padding-left: 0;
     border-left: 0;
   }
 
@@ -558,8 +563,8 @@ html[data-concept="index"] .section-heading {
   }
 
   .work-tile,
-  .work-tile:nth-child(even) {
-    padding-left: 0;
+  .work-tile:not(.work-tile--featured):nth-child(odd) {
+    padding-inline: 0;
     border-left: 0;
   }
 
