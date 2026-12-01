@@ -162,11 +162,11 @@ export const portuguese = {
 
 export const atlasReleaseCopy = {
   en: {
-    metricsNote: "Figures from ATLAS v0.24.0, published on Dec 1, 2026.",
+    metricsNote: "Figures from ATLAS v0.24.0, released on Nov 29, 2026.",
     coverage: "Coverage varies across traditions. The interface supports Portuguese and English and includes a native dark mode. English readings load on demand.",
   },
   pt: {
-    metricsNote: "Dados do ATLAS v0.24.0, publicado em 1º de dezembro de 2026.",
+    metricsNote: "Dados do ATLAS v0.24.0, lançado em 29 de novembro de 2026.",
     coverage: "A cobertura varia entre as tradições. A interface tem português, inglês e modo escuro nativo. As leituras em inglês carregam sob demanda.",
   },
 };
