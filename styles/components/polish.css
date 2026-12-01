@@ -367,3 +367,77 @@ html[data-concept="index"] .navigation {
     transition-duration: var(--dur-slow), var(--dur-slow);
   }
 }
+
+/* ---------- Art Direction: Exuberant Typography & Tactile Polish ---------- */
+
+html[data-concept="index"] #hero-title {
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+html[data-concept="index"] #hero-title em {
+  font-weight: 600;
+  font-style: italic;
+}
+
+html[data-concept="index"] .section-heading h2 {
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+html[data-concept="index"] .atlas-lead-copy h3,
+html[data-concept="index"] .work-tile--featured h3 {
+  font-weight: 700;
+}
+
+html[data-concept="index"] .atlas-lead-copy h4,
+html[data-concept="index"] .work-tile--featured h4 {
+  font-weight: 300;
+}
+
+html[data-concept="index"] .atlas-metrics dd,
+html[data-concept="index"] .work-featured-metrics dd {
+  font-weight: 700;
+}
+
+html[data-concept="index"] .system-window {
+  box-shadow: 0 24px 60px rgb(0 0 0 / 0.28);
+}
+
+html[data-theme="light"][data-concept="index"] .system-window {
+  box-shadow: 0 20px 48px rgb(21 19 16 / 0.14);
+}
+
+@keyframes panel-enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-concept="index"] .atlas-panel:not([hidden]) {
+    animation: panel-enter var(--dur-base) var(--ease-out) both;
+  }
+
+  html[data-concept="index"] .atlas-chapter .details-icon {
+    transition: rotate 0.25s var(--ease-out);
+  }
+
+  html[data-concept="index"] .atlas-chapter[open] {
+    border-left: 2px solid var(--accent);
+    padding-left: 14px;
+  }
+
+  html[data-concept="index"] .atlas-metrics > div {
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+
+  html[data-concept="index"] .text-link:hover span:last-child {
+    transform: translate(3px, -3px);
+  }
+}

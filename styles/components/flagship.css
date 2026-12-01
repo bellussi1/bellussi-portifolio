@@ -29,21 +29,21 @@ html[data-concept="index"] #atlas {
 }
 
 html[data-concept="index"] #work {
-  --band-bg: #262a44;
-  --bg: #262a44;
-  --surface: #2f3354;
-  --raised: #363a5f;
-  --text: #f5f0e4;
-  --muted: #c9c8d6;
-  --accent: #eec35a;
-  --line: #4b5078;
-  --line-strong: #7f86b8;
-  --accent-hover: #f6d68a;
-  --focus: #eec35a;
-  --index-black: #f5f0e4;
-  --technical: #7fbdb5;
-  --grid-line: rgb(245 240 228 / 0.07);
-  --grid-cross: #eec35a;
+  --band-bg: #1c2036;
+  --bg: #1c2036;
+  --surface: #252a46;
+  --raised: #2f3557;
+  --text: #f7f2e7;
+  --muted: #cfd1e2;
+  --accent: #f3c85c;
+  --line: #424870;
+  --line-strong: #7b83b8;
+  --accent-hover: #fae097;
+  --focus: #f3c85c;
+  --index-black: #f7f2e7;
+  --technical: #8bd8cc;
+  --grid-line: rgb(247 242 231 / 0.06);
+  --grid-cross: #f3c85c;
 }
 
 /* Tighter vertical rhythm for every section. */

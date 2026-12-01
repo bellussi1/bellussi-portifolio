@@ -14,30 +14,30 @@
 
 :root {
   /* paper and ink (light theme) */
-  --p-paper-100: #faf6ec;
-  --p-paper-200: #f2ede0;
-  --p-paper-300: #e6dec9;
-  --p-ink-900: #1c1915;
-  --p-ink-700: #4a443a;
+  --p-paper-100: #fcf9f2;
+  --p-paper-200: #f4efe3;
+  --p-paper-300: #e8e0cd;
+  --p-ink-900: #151310;
+  --p-ink-700: #464036;
   --p-sand-300: #b9ae96;
   --p-sand-500: #857a63;
-  --p-clay-600: #b02a1a;
-  --p-clay-800: #713a2c;
-  --p-indigo-600: #3a3f6b;
+  --p-clay-600: #b82518;
+  --p-clay-800: #733426;
+  --p-indigo-600: #2f3564;
 
-  /* warm black and bone (dark theme) */
-  --p-night-950: #14120f;
-  --p-night-900: #1d1a16;
-  --p-night-800: #29241e;
-  --p-bone-50: #f4efe3;
-  --p-bone-200: #c8bfae;
+  /* warm obsidian and bone (dark theme) */
+  --p-night-950: #0f0e0c;
+  --p-night-900: #181613;
+  --p-night-800: #23201b;
+  --p-bone-50: #f7f2e7;
+  --p-bone-200: #ccc3b2;
   --p-umber-700: #4d463b;
-  --p-umber-500: #766d5f;
-  --p-coral-400: #f08a5d;
-  --p-coral-300: #e5a184;
+  --p-umber-500: #7a7162;
+  --p-coral-400: #ff8a5b;
+  --p-coral-300: #f2a98b;
   --p-rust-600: #b83a1d;
   --p-rust-700: #9b533a;
-  --p-teal-300: #8fcfc5;
+  --p-teal-300: #8bd8cc;
 
   --p-cream: #fffaf1;
 }
