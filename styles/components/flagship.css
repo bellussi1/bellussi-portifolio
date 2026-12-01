@@ -374,7 +374,7 @@ html[data-concept="index"] .section-heading {
 
 .work-tile {
   position: relative;
-  padding: 20px 24px 20px 0;
+  padding: 20px 24px;
   border-bottom: 1px solid var(--line);
   transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease);
 }
@@ -444,8 +444,6 @@ html[data-concept="index"] .section-heading {
 }
 
 .work-tile:not(.work-tile--featured):nth-child(odd) {
-  padding-left: 24px;
-  padding-right: 0;
   border-left: 1px solid var(--line);
 }
 
@@ -598,7 +596,7 @@ html[data-concept="index"] .section-heading {
 
   .work-tile,
   .work-tile:not(.work-tile--featured):nth-child(odd) {
-    padding-inline: 0;
+    padding: 20px 16px;
     border-left: 0;
   }
 
