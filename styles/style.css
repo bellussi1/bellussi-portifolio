@@ -166,7 +166,8 @@ ul {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgb(20 20 18 / 0.92);
+  background: var(--bg);
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
   backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--line);
 }

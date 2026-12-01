@@ -309,8 +309,28 @@ function renderOtherWork(language) {
         const copy = project[language];
         const [main, ...rest] = project.links;
         const mainLabel = copy.linkLabels?.[main.type] ?? defaultLinkLabels[language][main.type];
+        const tileClass = project.featured ? "work-tile work-tile--featured reveal" : "work-tile reveal";
+        const metricsHtml = project.metrics?.length
+          ? '<dl class="work-featured-metrics">' +
+            project.metrics
+              .map(
+                (metric) =>
+                  "<div><dd>" +
+                  escapeHtml(metric.value[language]) +
+                  "</dd><dt>" +
+                  escapeHtml(metric.label[language]) +
+                  "</dt></div>",
+              )
+              .join("") +
+            "</dl>"
+          : "";
+        const caseSummaryHtml = copy.caseSummary
+          ? '<p class="work-case-summary">' + escapeHtml(copy.caseSummary) + "</p>"
+          : "";
         return (
-          '<li class="work-tile reveal"><p class="project-category">' +
+          '<li class="' +
+          tileClass +
+          '"><p class="project-category">' +
           escapeHtml(project.category) +
           (copy.status ? '</p><p class="work-status">' + escapeHtml(copy.status) : "") +
           '</p><h3><a class="work-main" href="' +
@@ -324,6 +344,8 @@ function renderOtherWork(language) {
           "</h4><p class=\"work-description\">" +
           escapeHtml(copy.description) +
           "</p>" +
+          caseSummaryHtml +
+          metricsHtml +
           (rest.length
             ? '<div class="project-links">' +
               rest
@@ -334,7 +356,7 @@ function renderOtherWork(language) {
               "</div>"
             : "") +
           '<p class="work-stack">' +
-          escapeHtml(project.technologies.slice(0, 4).join(", ")) +
+          escapeHtml(project.technologies.slice(0, project.featured ? 5 : 4).join(", ")) +
           "</p></li>"
         );
       })

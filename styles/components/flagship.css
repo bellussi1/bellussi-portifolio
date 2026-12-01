@@ -130,6 +130,7 @@ html[data-concept="index"] .section-heading {
   color: var(--muted);
   cursor: pointer;
   font: 600 0.9375rem / 1 var(--font);
+  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease);
 }
 
 .atlas-tab:hover {
@@ -336,6 +337,71 @@ html[data-concept="index"] .section-heading {
   position: relative;
   padding: 20px 24px 20px 0;
   border-bottom: 1px solid var(--line);
+  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.work-tile--featured {
+  grid-column: 1 / -1;
+  padding: 28px;
+  margin-bottom: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+}
+
+.work-tile--featured:nth-child(even) {
+  padding-left: 28px;
+  border-left: 1px solid var(--line-strong);
+}
+
+.work-tile--featured h3 {
+  font-size: clamp(26px, 2.4vw, 34px);
+}
+
+.work-tile--featured .work-description {
+  display: block;
+  overflow: visible;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  max-width: 68ch;
+  color: var(--text);
+}
+
+.work-case-summary {
+  margin-top: 10px;
+  max-width: 68ch;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+}
+
+.work-featured-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin: 20px 0 16px;
+  padding-block: 16px;
+  border-block: 1px solid var(--line);
+}
+
+.work-featured-metrics > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.work-featured-metrics dd {
+  margin: 0;
+  color: var(--accent);
+  font: 500 clamp(24px, 2.2vw, 32px) / 1 var(--display);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.work-featured-metrics dt {
+  color: var(--muted);
+  font: 12px/1.4 ui-monospace, monospace;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .work-tile:nth-child(even) {
@@ -433,6 +499,10 @@ html[data-concept="index"] .section-heading {
   .atlas-metrics > div:nth-child(n + 3) {
     border-top: 1px solid var(--line);
   }
+
+  .work-featured-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 760px) {
@@ -447,11 +517,19 @@ html[data-concept="index"] .section-heading {
   .atlas-tablist {
     flex-wrap: nowrap;
     overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .atlas-tablist::-webkit-scrollbar {
+    display: none;
   }
 
   .atlas-tab {
     flex: none;
     padding-inline: 12px;
+    scroll-snap-align: start;
   }
 
   .atlas-chapter summary,
@@ -485,9 +563,29 @@ html[data-concept="index"] .section-heading {
     border-left: 0;
   }
 
-  .work-description,
-  .work-stack {
-    display: none;
+  .work-tile--featured {
+    padding: 20px 16px;
+  }
+
+  .work-tile--featured:nth-child(even) {
+    padding-left: 16px;
+  }
+
+  .work-description {
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+
+  .work-tile--featured .work-description {
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .atlas-tab,
+  .work-tile {
+    transition: none;
   }
 }
 

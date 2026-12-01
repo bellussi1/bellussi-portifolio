@@ -103,14 +103,14 @@ export const portfolioContent = {
     },
     tour: [
       { key: "home", href: "https://atlas.bellussi.dev" },
-      { key: "reading", href: "https://atlas.bellussi.dev/leitura/marxismo" },
+      { key: "reading", href: "https://atlas.bellussi.dev/leituras" },
       { key: "itineraries", href: "https://atlas.bellussi.dev/itinerarios" },
       { key: "graph", href: "https://atlas.bellussi.dev/grafos" },
       { key: "map", href: "https://atlas.bellussi.dev/mapa" },
     ],
     metrics: [
       { href: "https://atlas.bellussi.dev/acervo/entidades", value: { en: "1,510", pt: "1.510" }, label: { en: "catalogue records", pt: "registros no acervo" } },
-      { href: "https://atlas.bellussi.dev/leitura/marxismo", value: { en: "186", pt: "186" }, label: { en: "continuous readings", pt: "leituras contínuas" } },
+      { href: "https://atlas.bellussi.dev/leituras", value: { en: "186", pt: "186" }, label: { en: "continuous readings", pt: "leituras contínuas" } },
       { href: "https://atlas.bellussi.dev/acervo/fontes", value: { en: "2,016", pt: "2.016" }, label: { en: "sources", pt: "fontes" } },
       { href: "https://atlas.bellussi.dev/grafos", value: { en: "4,339", pt: "4.339" }, label: { en: "typed relations", pt: "relações tipadas" } },
     ],
@@ -124,7 +124,7 @@ export const portfolioContent = {
       tourOpen: "Abrir",
       tour: {
         home: { name: "Início", caption: "Entradas para leituras, grafo, mapa e itinerários, com busca no acervo.", alt: "Captura real da home do ATLAS, com a chamada principal, a busca no acervo e uma composição geométrica." },
-        reading: { name: "Leituras", caption: "2.232 capítulos com retratos, fontes e perguntas para começar.", alt: "Captura real do ATLAS: leitura sobre marxismo, com retratos de Marx e Engels, o Manifesto Comunista e a Comuna de Paris." },
+        reading: { name: "Leituras", caption: "2.232 capítulos com retratos, fontes e perguntas para começar.", alt: "Captura real do ATLAS: índice de leituras contínuas, com trilhas temáticas, filtros e acesso aos capítulos." },
         itineraries: { name: "Itinerários", caption: "110 roteiros em paradas sequenciais que ligam leituras, verbetes e nós do grafo.", alt: "Captura real do ATLAS: página de itinerários, com filtros por tipo e cartões em forma de selo." },
         graph: { name: "Grafo", caption: "1.508 nós e 3.390 ligações, com filtros, busca e caminhos entre verbetes.", alt: "Captura real do ATLAS: grafo do acervo com painel de tipos de nó e sugestões de por onde começar." },
         map: { name: "Mapa", caption: "142 territórios em um globo com linha do tempo.", alt: "Captura real do ATLAS: mapa-múndi em globo com conexões históricas e linha do tempo." },
@@ -178,7 +178,7 @@ export const portfolioContent = {
       tourOpen: "Open",
       tour: {
         home: { name: "Home", caption: "Entry points to readings, graph, map and itineraries, with search across the collection.", alt: "Actual screenshot of the ATLAS home page, with the main headline, catalogue search and a geometric visual composition." },
-        reading: { name: "Readings", caption: "2,232 chapters with portraits, sources and questions to start from.", alt: "Actual screenshot of ATLAS: the reading on Marxism, with portraits of Marx and Engels, the Communist Manifesto and the Paris Commune." },
+        reading: { name: "Readings", caption: "2,232 chapters with portraits, sources and questions to start from.", alt: "Actual screenshot of ATLAS: the continuous readings index, with thematic tracks, filters and chapter entry points." },
         itineraries: { name: "Itineraries", caption: "110 step-by-step routes that link readings, entries and graph nodes.", alt: "Actual screenshot of ATLAS: the itineraries page, with type filters and stamp-style cards." },
         graph: { name: "Graph", caption: "1,508 nodes and 3,390 links, with filters, search and paths between entries.", alt: "Actual screenshot of ATLAS: the collection graph with a node-type panel and suggested starting points." },
         map: { name: "Map", caption: "142 territories on a globe with a timeline.", alt: "Actual screenshot of ATLAS: a world globe with historical connections and a timeline." },
@@ -227,22 +227,33 @@ export const portfolioContent = {
     {
       id: "acervo-usp",
       name: "Acervo USP",
-      category: "WEB · BOOK CATALOGUE",
-      technologies: ["React", "TypeScript", "Vite", "jsPDF"],
+      featured: true,
+      category: "CASE STUDY · PUBLIC PRODUCT",
+      technologies: ["React 19", "TypeScript", "Vite", "jsPDF", "Cloudflare Pages"],
       links: [
         { type: "live", href: "https://acervousp.bellussi.dev" },
         { type: "code", href: "https://github.com/bellussi1/acervo-usp" },
       ],
+      metrics: [
+        { value: { en: "~65,000", pt: "~65 mil" }, label: { en: "visits in 5 days", pt: "visitas em 5 dias" } },
+        { value: { en: "822,000", pt: "822 mil" }, label: { en: "page views", pt: "visualizações de página" } },
+        { value: { en: "37,197", pt: "37.197" }, label: { en: "books · 187 publishers", pt: "livros · 187 editoras" } },
+        { value: { en: "2,309", pt: "2.309" }, label: { en: "PDF lists exported", pt: "listas em PDF" } },
+      ],
       en: {
         headline: "A searchable catalogue for the 28th USP Book Fair.",
         description:
-          "37,197 books from 187 publishers. Cloudflare estimated 65,000 visits and 822,000 page views from Nov 25 to 29, 2026. Readers exported 2,309 PDF lists.",
+          "37,197 books from 187 publishers indexed in one zero-backend web app for the 28th USP Book Fair (Nov 25–29, 2026).",
+        caseSummary:
+          "Fairgoers normally have to open dozens of scattered publisher PDFs to compare editions and plan a budget. Acervo USP unified all lists with instant client-side search, multi-edition price comparison, one-handed mobile Fair Mode, compact LEB128 + Base64URL shareable list links, and on-demand A4 PDF export via jsPDF.",
         linkLabels: { live: "Open the catalogue" },
       },
       pt: {
         headline: "Catálogo pesquisável da 28ª Festa do Livro da USP.",
         description:
-          "37.197 livros de 187 editoras. A Cloudflare estimou 65 mil visitas e 822 mil visualizações de página entre 25 e 29 de novembro de 2026. Leitores exportaram 2.309 listas em PDF.",
+          "37.197 livros de 187 editoras indexados em um app web sem backend para a 28ª Festa do Livro da USP (25–29 nov. 2026).",
+        caseSummary:
+          "Quem vai à feira normalmente precisa abrir dezenas de PDFs de editoras para comparar edições e planejar o orçamento. O Acervo USP unificou as listas com busca instantânea no navegador, comparador de edições, Modo Feira para uso com uma mão no celular, links compartilháveis compactos (LEB128 + Base64URL) e exportação em PDF A4 sob demanda via jsPDF.",
         linkLabels: { live: "Abrir o catálogo" },
       },
     },
