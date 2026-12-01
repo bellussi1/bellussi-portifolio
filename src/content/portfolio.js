@@ -1,3 +1,5 @@
+import { atlasReleaseCopy } from "../translations.js";
+
 // One bilingual source for experience and project facts used by both layouts.
 export const portfolioContent = {
   experiences: [
@@ -107,25 +109,25 @@ export const portfolioContent = {
       { key: "map", href: "https://atlas.bellussi.dev/mapa" },
     ],
     metrics: [
-      { href: "https://atlas.bellussi.dev/acervo/entidades", value: { en: "1,337", pt: "1.337" }, label: { en: "entities in one typed graph", pt: "entidades em um grafo tipado" } },
-      { href: "https://atlas.bellussi.dev/leitura/marxismo", value: { en: "12,146", pt: "12.146" }, label: { en: "claims, each with a citation", pt: "afirmações, todas com citação" } },
-      { href: "https://atlas.bellussi.dev/acervo/fontes", value: { en: "1,658", pt: "1.658" }, label: { en: "sources", pt: "fontes" } },
-      { href: "https://atlas.bellussi.dev/grafos", value: { en: "3,442", pt: "3.442" }, label: { en: "typed relations", pt: "relações tipadas" } },
+      { href: "https://atlas.bellussi.dev/acervo/entidades", value: { en: "1,510", pt: "1.510" }, label: { en: "catalogue records", pt: "registros no acervo" } },
+      { href: "https://atlas.bellussi.dev/leitura/marxismo", value: { en: "186", pt: "186" }, label: { en: "continuous readings", pt: "leituras contínuas" } },
+      { href: "https://atlas.bellussi.dev/acervo/fontes", value: { en: "2,016", pt: "2.016" }, label: { en: "sources", pt: "fontes" } },
+      { href: "https://atlas.bellussi.dev/grafos", value: { en: "4,339", pt: "4.339" }, label: { en: "typed relations", pt: "relações tipadas" } },
     ],
     pt: {
       headline: "História como uma rede navegável, com a fonte ao lado de cada afirmação.",
       description:
         "Enciclopédia visual e interativa de história, política, economia e sociedade. Pessoas, obras, conceitos e acontecimentos formam um único grafo tipado, reaproveitado por todas as telas: leituras longas, verbetes permanentes, linhas do tempo e redes.",
-      metricsNote: "Contagem do release v0.16.0 publicado em 24/11/2026.",
+      metricsNote: atlasReleaseCopy.pt.metricsNote,
       metricsLabel: "ATLAS em números",
-      tourLabel: "Quatro telas do mesmo grafo",
+      tourLabel: "Cinco telas do mesmo grafo",
       tourOpen: "Abrir",
       tour: {
         home: { name: "Início", caption: "Entradas para leituras, grafo, mapa e itinerários, com busca no acervo.", alt: "Captura real da home do ATLAS, com a chamada principal, a busca no acervo e uma composição geométrica." },
-        reading: { name: "Leituras", caption: "Texto contínuo em capítulos, com retratos, fontes e perguntas para começar.", alt: "Captura real do ATLAS: leitura sobre marxismo, com retratos de Marx e Engels, o Manifesto Comunista e a Comuna de Paris." },
-        itineraries: { name: "Itinerários", caption: "23 roteiros em paradas sequenciais que ligam leituras, verbetes e nós do grafo.", alt: "Captura real do ATLAS: página de itinerários, com filtros por tipo e cartões em forma de selo." },
-        graph: { name: "Grafo", caption: "A rede inteira, com filtros por tipo de nó, busca e caminhos entre dois verbetes.", alt: "Captura real do ATLAS: grafo do acervo com painel de tipos de nó e sugestões de por onde começar." },
-        map: { name: "Mapa", caption: "Países, impérios e cidades num globo, com linha do tempo de 1750 a 2026.", alt: "Captura real do ATLAS: mapa-múndi em globo com conexões históricas e linha do tempo." },
+        reading: { name: "Leituras", caption: "2.232 capítulos com retratos, fontes e perguntas para começar.", alt: "Captura real do ATLAS: leitura sobre marxismo, com retratos de Marx e Engels, o Manifesto Comunista e a Comuna de Paris." },
+        itineraries: { name: "Itinerários", caption: "110 roteiros em paradas sequenciais que ligam leituras, verbetes e nós do grafo.", alt: "Captura real do ATLAS: página de itinerários, com filtros por tipo e cartões em forma de selo." },
+        graph: { name: "Grafo", caption: "1.508 nós e 3.390 ligações, com filtros, busca e caminhos entre verbetes.", alt: "Captura real do ATLAS: grafo do acervo com painel de tipos de nó e sugestões de por onde começar." },
+        map: { name: "Mapa", caption: "142 territórios em um globo com linha do tempo.", alt: "Captura real do ATLAS: mapa-múndi em globo com conexões históricas e linha do tempo." },
       },
       linkLabels: { live: "Abrir o ATLAS", repository: "Ver o código" },
       chapters: [
@@ -138,17 +140,11 @@ export const portfolioContent = {
           label: "MODELO EPISTÊMICO",
           title: "Cada afirmação diz que tipo de afirmação é.",
           body: "Afirmações são registros tipados, com citação própria, validados por um schema Zod. Lacunas conhecidas são declaradas no capítulo, em vez de preenchidas com texto genérico.",
-          points: [
-            "8.278 fatos documentados",
-            "1.544 afirmações controversas",
-            "1.171 teses atribuídas",
-            "1.153 interpretações",
-          ],
         },
         {
           label: "ARQUITETURA",
           title: "Static-first, endereçado por conteúdo.",
-          body: "O conteúdo versionado em JSON é validado e compilado em manifesto, índice de busca, adjacência, layouts e pacotes autocontidos por leitura, e publicado no Cloudflare R2 como objetos imutáveis nomeados pelo SHA-256. O build Angular 21 baixa o release fixado, confere tamanho e hash e faz prerender das 1.413 rotas publicadas. Não há API em tempo de leitura.",
+          body: "O conteúdo versionado em JSON é validado e compilado em manifesto, índice de busca, adjacência, layouts e pacotes autocontidos por leitura, e publicado no Cloudflare R2 como objetos imutáveis nomeados pelo SHA-256. O build Angular 21 baixa o release fixado, confere tamanho e hash e pré-renderiza as rotas publicadas. Um CDN próprio entrega os pacotes de leitura sob demanda.",
           points: [
             "Zod confere IDs, slugs, referências e licenças antes de compilar",
             "Signals, componentes standalone e TransferState para não baixar duas vezes na hidratação",
@@ -168,7 +164,7 @@ export const portfolioContent = {
         {
           label: "LIMITES",
           title: "O que ainda falta.",
-          body: "Nenhuma afirmação concluiu revisão humana, e o site diz isso. A cobertura varia entre as tradições, e embora a interface já seja bilíngue (PT-BR/EN), o acervo ainda é predominantemente em português. Esses limites aparecem no produto, em vez de ficarem escondidos atrás dos números.",
+          body: atlasReleaseCopy.pt.coverage,
         },
       ],
     },
@@ -176,16 +172,16 @@ export const portfolioContent = {
       headline: "History as a navigable network, with the source beside every claim.",
       description:
         "A visual, interactive encyclopedia of history, politics, economics and society. People, works, concepts and events form one typed knowledge graph that every screen reuses: long-form readings, permanent entries, timelines and network views.",
-      metricsNote: "Counted from release v0.16.0 published on 24 Nov 2026.",
+      metricsNote: atlasReleaseCopy.en.metricsNote,
       metricsLabel: "ATLAS in numbers",
-      tourLabel: "Four views of the same graph",
+      tourLabel: "Five views of the same graph",
       tourOpen: "Open",
       tour: {
         home: { name: "Home", caption: "Entry points to readings, graph, map and itineraries, with search across the collection.", alt: "Actual screenshot of the ATLAS home page, with the main headline, catalogue search and a geometric visual composition." },
-        reading: { name: "Readings", caption: "Continuous text in chapters, with portraits, sources and questions to start from.", alt: "Actual screenshot of ATLAS: the reading on Marxism, with portraits of Marx and Engels, the Communist Manifesto and the Paris Commune." },
-        itineraries: { name: "Itineraries", caption: "23 step-by-step routes that link readings, entries and graph nodes.", alt: "Actual screenshot of ATLAS: the itineraries page, with type filters and stamp-style cards." },
-        graph: { name: "Graph", caption: "The whole network, with node-type filters, search and paths between two entries.", alt: "Actual screenshot of ATLAS: the collection graph with a node-type panel and suggested starting points." },
-        map: { name: "Map", caption: "Countries, empires and cities on a globe, with a timeline from 1750 to 2026.", alt: "Actual screenshot of ATLAS: a world globe with historical connections and a timeline." },
+        reading: { name: "Readings", caption: "2,232 chapters with portraits, sources and questions to start from.", alt: "Actual screenshot of ATLAS: the reading on Marxism, with portraits of Marx and Engels, the Communist Manifesto and the Paris Commune." },
+        itineraries: { name: "Itineraries", caption: "110 step-by-step routes that link readings, entries and graph nodes.", alt: "Actual screenshot of ATLAS: the itineraries page, with type filters and stamp-style cards." },
+        graph: { name: "Graph", caption: "1,508 nodes and 3,390 links, with filters, search and paths between entries.", alt: "Actual screenshot of ATLAS: the collection graph with a node-type panel and suggested starting points." },
+        map: { name: "Map", caption: "142 territories on a globe with a timeline.", alt: "Actual screenshot of ATLAS: a world globe with historical connections and a timeline." },
       },
       linkLabels: { live: "Open ATLAS", repository: "View the code" },
       chapters: [
@@ -198,17 +194,11 @@ export const portfolioContent = {
           label: "EPISTEMIC MODEL",
           title: "Every claim says what kind of claim it is.",
           body: "Claims are typed records with their own citation, validated by a Zod schema. Known gaps are declared at chapter level instead of being filled with generic text.",
-          points: [
-            "8,278 documented facts",
-            "1,544 contested claims",
-            "1,171 attributed theses",
-            "1,153 interpretations",
-          ],
         },
         {
           label: "ARCHITECTURE",
           title: "Static-first and content-addressed.",
-          body: "Versioned JSON content is validated, compiled into a manifest, search index, adjacency, layouts and self-contained reading packages, and published to Cloudflare R2 as immutable objects named by their SHA-256. The Angular 21 build fetches the pinned release, checks size and hash, and prerenders all 1,413 published routes. There is no API at reading time.",
+          body: "Versioned JSON content is validated, compiled into a manifest, search index, adjacency, layouts and self-contained reading packages, and published to Cloudflare R2 as immutable objects named by their SHA-256. The Angular 21 build fetches the pinned release, checks size and hash, and prerenders the published routes. A dedicated CDN serves reading packages on demand.",
           points: [
             "Zod checks IDs, slugs, references and licenses before anything compiles",
             "Signals, standalone components and TransferState to avoid double downloads during hydration",
@@ -228,12 +218,34 @@ export const portfolioContent = {
         {
           label: "LIMITS",
           title: "What is not done yet.",
-          body: "No claim has completed human review yet, and the site says so. Coverage is uneven across traditions, and while the interface is now bilingual (PT-BR/EN), the underlying collection is still mostly in Portuguese. These limits are shown in the product instead of being hidden behind the numbers.",
+          body: atlasReleaseCopy.en.coverage,
         },
       ],
     },
   },
   otherWork: [
+    {
+      id: "acervo-usp",
+      name: "Acervo USP",
+      category: "WEB · BOOK CATALOGUE",
+      technologies: ["React", "TypeScript", "Vite", "jsPDF"],
+      links: [
+        { type: "live", href: "https://acervousp.bellussi.dev" },
+        { type: "code", href: "https://github.com/bellussi1/acervo-usp" },
+      ],
+      en: {
+        headline: "A searchable catalogue for the 28th USP Book Fair.",
+        description:
+          "37,197 books from 187 publishers. Cloudflare estimated 65,000 visits and 822,000 page views from Nov 25 to 29, 2026. Readers exported 2,309 PDF lists.",
+        linkLabels: { live: "Open the catalogue" },
+      },
+      pt: {
+        headline: "Catálogo pesquisável da 28ª Festa do Livro da USP.",
+        description:
+          "37.197 livros de 187 editoras. A Cloudflare estimou 65 mil visitas e 822 mil visualizações de página entre 25 e 29 de novembro de 2026. Leitores exportaram 2.309 listas em PDF.",
+        linkLabels: { live: "Abrir o catálogo" },
+      },
+    },
     {
       id: "koreader-ecosystem",
       name: "KOReader Ecosystem",

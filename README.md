@@ -9,8 +9,8 @@ Personal site of **Enzo Bellussi**, a software engineer based in São Paulo, Bra
 ## What is here
 
 - **Editorial V2 design** — Zilla Slab typography, a technical index grid, inline rules and a dark/light theme.
-- **ATLAS case study** — the flagship, first section after the hero: an open-source encyclopedia on a typed knowledge graph (v0.16.0: 1,337 entities, 12,146 claims with citations, 1,658 sources, 3,442 typed relations, 14 continuous readings, 23 itineraries, bilingual PT-BR/EN interface), told as problem, epistemic model, architecture, AI guardrails, quality and limits.
-- **Other work** — a compact ledger: KOReader Ecosystem, Black Market, Deploy Preflight, Compose Doctor, Local Webhook Recorder, Dalibre, Dalibre Plugins and Scriptorium.
+- **ATLAS case study** — the flagship, first section after the hero: an open-source encyclopedia on a typed knowledge graph (v0.24.0: 1,510 records, 2,016 sources, 4,339 typed relations, 186 continuous readings and 110 itineraries), told as problem, epistemic model, architecture, AI guardrails, quality and limits.
+- **Other work** — a compact ledger: Acervo USP, KOReader Ecosystem, Black Market, Deploy Preflight, Compose Doctor, Local Webhook Recorder, Dalibre, Dalibre Plugins and Scriptorium.
 - **Experience and approach** — enterprise work at MarketData and Banco do Brasil, plus the engineering principles behind the interface.
 - **Bilingual** — English is the default; Portuguese is available through the language switch and `?lang=pt`.
 - **Resumes** — ATS-oriented LaTeX resumes in English and Portuguese, linked from the hero, contact section and footer.
@@ -86,7 +86,7 @@ test/                         Rendering, SEO, language, theme and content regres
 2. Edit English static copy in `index.html` and the matching Portuguese keys in `src/translations.js`.
 3. Run `npm run prerender:sync` after changing `portfolio.js`. It rewrites the three `data-portfolio-content` containers in `index.html`; `npm test` fails if they drift.
 4. Replace screenshots in `public/`, keeping the paths and alt text in `portfolio.js`.
-5. Update the ATLAS numbers only from the published content release (the ATLAS repo's `content/content-pointer.json`). The epistemic breakdown must add up to the claims total; a test checks it.
+5. Update the ATLAS numbers from the verified production release summary.
 6. Rebuild the resumes from `cv/curriculo-en.tex` and `cv/curriculo-pt.tex`, then copy the PDFs to `public/`.
 7. Run `npm test` and `npm run build`.
 
@@ -110,7 +110,7 @@ Portfólio profissional de **Enzo Bellussi**, engenheiro de software em São Pau
 
 - **No ar:** [bellussi.dev](https://bellussi.dev)
 - **Projeto principal:** [ATLAS](https://atlas.bellussi.dev) — enciclopédia visual com grafo de conhecimento e fontes em cada afirmação.
-- **Ferramentas e projetos open source:** Deploy Preflight, Local Webhook Recorder, Compose Doctor, Scriptorium, Dalibre Plugins (Hardcover, ISBN Brasil, Open Library) e contribuições ao Dalibre.
+- **Ferramentas e projetos open source:** Acervo USP, Deploy Preflight, Local Webhook Recorder, Compose Doctor, Scriptorium, Dalibre Plugins (Hardcover, ISBN Brasil, Open Library) e contribuições ao Dalibre.
 - **Currículos:** `public/curriculo-en.pdf` e `public/curriculo-pt.pdf`; fontes em `cv/`.
 - **Lighthouse:** 100 em performance, acessibilidade, boas práticas e SEO no mobile e no desktop.
 

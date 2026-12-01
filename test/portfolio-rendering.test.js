@@ -52,22 +52,17 @@ test("renders ATLAS alone as the flagship case study", () => {
   }
 });
 
-test("keeps claim classifications consistent with the claims metric", () => {
-  const toNumber = (text) => Number(text.match(/^[\d,]+/)[0].replaceAll(",", ""));
-  const claims = portfolioContent.flagship.metrics.find(({ label }) =>
-    label.en.startsWith("claims"),
-  );
-  const epistemic = portfolioContent.flagship.en.chapters.find(
-    ({ label }) => label === "EPISTEMIC MODEL",
-  );
-  const total = epistemic.points.reduce((sum, point) => sum + toNumber(point), 0);
-  assert.equal(total, toNumber(claims.value.en));
+test("keeps ATLAS metric values consistent across locales", () => {
+  for (const { value } of portfolioContent.flagship.metrics) {
+    assert.equal(value.en.replaceAll(",", ""), value.pt.replaceAll(".", ""));
+  }
 });
 
 test("lists other work as a grid of linked tiles without images", () => {
   assert.deepEqual(
     portfolioContent.otherWork.map(({ id }) => id),
     [
+      "acervo-usp",
       "koreader-ecosystem",
       "black-market",
       "deploy-preflight",
