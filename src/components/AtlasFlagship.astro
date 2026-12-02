@@ -39,10 +39,10 @@ const t = getDict(locale);
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
+                class="link-editorial inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
               >
                 <span>{link.label[locale]}</span>
-                <span aria-hidden="true">↗</span>
+                <span data-arrow="ne" aria-hidden="true">↗</span>
               </a>
             ))
           }
@@ -76,7 +76,7 @@ const t = getDict(locale);
                 aria-selected={idx === 0 ? "true" : "false"}
                 tabindex={idx === 0 ? 0 : -1}
                 data-tab-key={view.key}
-                class="min-h-10 rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors aria-selected:bg-[var(--accent)] aria-selected:font-semibold aria-selected:text-[var(--on-accent)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                class="pill-interactive min-h-10 rounded-full px-3.5 py-1.5 text-xs font-medium aria-selected:bg-[var(--accent)] aria-selected:font-semibold aria-selected:text-[var(--on-accent)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               >
                 {view.name[locale]}
               </button>
@@ -91,7 +91,7 @@ const t = getDict(locale);
               id={`atlas-panel-${view.key}`}
               aria-labelledby={`atlas-tab-${view.key}`}
               hidden={idx !== 0}
-              class="space-y-3"
+              class="tab-panel-enter space-y-3"
             >
               <img
                 src={view.src}

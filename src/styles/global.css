@@ -54,9 +54,16 @@
   --font-editorial: "Zilla Slab", Georgia, serif;
   --font-mono: ui-monospace, "Cascadia Code", "Fira Code", monospace;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 180ms;
+  --dur-mid: 280ms;
+  --dur-reveal: 440ms;
   --vt-x: 50vw;
   --vt-y: 24px;
   --vt-r: 150vmax;
+}
+
+@view-transition {
+  navigation: auto;
 }
 
 html[data-theme="dark"] {
@@ -251,6 +258,7 @@ body {
 
   .spotlight-card:hover {
     border-color: var(--border-strong);
+    transform: translate3d(0, -2px, 0);
   }
 
   .spotlight-card:hover::before {
@@ -258,13 +266,108 @@ body {
   }
 }
 
+/* Tactile GPU-composited interactive primitives */
+.btn-editorial {
+  transition:
+    background-color var(--dur-fast) var(--ease-out-expo),
+    color var(--dur-fast) var(--ease-out-expo),
+    transform var(--dur-fast) var(--ease-out-expo);
+}
+.btn-editorial:hover {
+  transform: translate3d(0, -1px, 0);
+}
+.btn-editorial:active {
+  transform: scale(0.97);
+}
+
+.link-editorial {
+  transition:
+    color var(--dur-fast) var(--ease-out-expo),
+    text-decoration-color var(--dur-fast) var(--ease-out-expo);
+}
+.link-editorial [data-arrow] {
+  display: inline-block;
+  transition: transform var(--dur-fast) var(--ease-out-expo);
+}
+.link-editorial:hover [data-arrow="ne"] {
+  transform: translate3d(2px, -2px, 0);
+}
+.link-editorial:hover [data-arrow="se"] {
+  transform: translate3d(2px, 2px, 0);
+}
+.link-editorial:hover [data-arrow="down"] {
+  transform: translate3d(0, 2px, 0);
+}
+
+.pill-interactive {
+  transition:
+    background-color var(--dur-fast) var(--ease-out-expo),
+    border-color var(--dur-fast) var(--ease-out-expo),
+    color var(--dur-fast) var(--ease-out-expo),
+    transform var(--dur-fast) var(--ease-out-expo);
+}
+.pill-interactive:active {
+  transform: scale(0.97);
+}
+
+.tab-panel-enter {
+  animation: panel-fade-up 260ms var(--ease-out-expo) both;
+}
+@keyframes panel-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Native <details> accordion smooth motion */
+details {
+  interpolate-size: allow-keywords;
+}
+details summary {
+  transition: color var(--dur-fast) var(--ease-out-expo);
+}
+details summary span[aria-hidden="true"] {
+  transition: transform var(--dur-mid) var(--ease-out-expo);
+}
+details::details-content {
+  opacity: 0;
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    opacity var(--dur-mid) var(--ease-out-expo),
+    block-size var(--dur-mid) var(--ease-out-expo),
+    content-visibility var(--dur-mid) allow-discrete;
+}
+details[open]::details-content {
+  opacity: 1;
+  block-size: auto;
+}
+
+/* Mobile drawer entrance/exit */
+[data-mobile-drawer] {
+  opacity: 0;
+  transform: translate3d(0, -10px, 0);
+  transition:
+    opacity var(--dur-mid) var(--ease-out-expo),
+    transform var(--dur-mid) var(--ease-out-expo);
+}
+[data-mobile-drawer][data-open="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
 /* GPU-only entrance choreography */
 [data-reveal] {
   opacity: 0;
-  transform: translate3d(0, 18px, 0);
+  transform: translate3d(0, 12px, 0);
   transition:
-    opacity 640ms var(--ease-out-expo) var(--reveal-delay, 0ms),
-    transform 640ms var(--ease-out-expo) var(--reveal-delay, 0ms);
+    opacity var(--dur-reveal) var(--ease-out-expo) var(--reveal-delay, 0ms),
+    transform var(--dur-reveal) var(--ease-out-expo) var(--reveal-delay, 0ms);
 }
 
 [data-reveal].is-visible {
@@ -279,13 +382,18 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
   ::view-transition-new(root),
   ::view-transition-old(root) {
     animation: none !important;
   }
 
   .scroll-orbit-slow,
-  .scroll-orbit-reverse {
+  .scroll-orbit-reverse,
+  .tab-panel-enter {
     animation: none !important;
     transform: none !important;
   }
@@ -297,7 +405,15 @@ body {
   }
 
   .island-header,
-  .spotlight-card {
+  .spotlight-card,
+  .btn-editorial,
+  .link-editorial,
+  .link-editorial [data-arrow],
+  .pill-interactive,
+  details summary,
+  details summary span[aria-hidden="true"],
+  details::details-content,
+  [data-mobile-drawer] {
     transition: none !important;
   }
 }

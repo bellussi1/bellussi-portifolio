@@ -6,8 +6,8 @@ const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)
 let lenis: Lenis | null = null;
 if (!prefersReducedMotion) {
   lenis = new Lenis({
-    lerp: 0.09,
-    wheelMultiplier: 0.95,
+    lerp: 0.14,
+    wheelMultiplier: 1.05,
     smoothWheel: true,
   });
 
@@ -27,7 +27,7 @@ document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((anchor) =>
     if (!target) return;
     e.preventDefault();
     if (lenis) {
-      lenis.scrollTo(target, { offset: -84 });
+      lenis.scrollTo(target, { offset: -84, duration: 0.7 });
     } else {
       target.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
     }
@@ -90,13 +90,25 @@ const closeBtn = document.querySelector<HTMLButtonElement>("[data-menu-close]");
 
 const setDrawerOpen = (open: boolean) => {
   if (!drawer || !openBtn) return;
-  drawer.hidden = !open;
   openBtn.setAttribute("aria-expanded", String(open));
   document.body.style.overflow = open ? "hidden" : "";
   if (open) {
+    drawer.hidden = false;
+    requestAnimationFrame(() => {
+      drawer.dataset.open = "true";
+    });
     lenis?.stop();
     closeBtn?.focus();
   } else {
+    drawer.dataset.open = "false";
+    const finishClose = () => {
+      drawer.hidden = true;
+    };
+    if (prefersReducedMotion) {
+      finishClose();
+    } else {
+      window.setTimeout(finishClose, 260);
+    }
     lenis?.start();
     openBtn.focus();
   }
@@ -248,7 +260,7 @@ if (prefersReducedMotion) {
         obs.unobserve(entry.target);
       }
     },
-    { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+    { threshold: 0.04, rootMargin: "0px 0px -10px 0px" }
   );
   revealEls.forEach((el) => revealObserver.observe(el));
 }
@@ -261,8 +273,12 @@ copyBtn?.addEventListener("click", async () => {
   if (!email) return;
   try {
     await navigator.clipboard.writeText(email);
+    copyBtn.dataset.copied = "true";
     if (copyStatus && copyBtn.dataset.copiedMsg) {
       copyStatus.textContent = copyBtn.dataset.copiedMsg;
     }
+    window.setTimeout(() => {
+      delete copyBtn.dataset.copied;
+    }, 1800);
   } catch {}
 });

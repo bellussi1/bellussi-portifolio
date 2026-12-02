@@ -39,18 +39,18 @@ const t = getDict(locale);
       <div data-reveal style="--reveal-delay: 180ms" class="mt-8 flex flex-wrap items-center gap-4">
         <a
           href="#atlas"
-          class="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-2.5 text-sm font-semibold text-[var(--on-accent)] transition-colors hover:bg-[var(--accent-hover)]"
+          class="btn-editorial link-editorial inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-2.5 text-sm font-semibold text-[var(--on-accent)] hover:bg-[var(--accent-hover)]"
         >
           <span>{t.hero.cta}</span>
-          <span aria-hidden="true">↘</span>
+          <span data-arrow="se" aria-hidden="true">↘</span>
         </a>
         <a
           href={profile.resumes[locale]}
           download
-          class="inline-flex min-h-11 items-center gap-1.5 px-2 text-sm font-medium text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
+          class="link-editorial inline-flex min-h-11 items-center gap-1.5 px-2 text-sm font-medium text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
         >
           <span>{t.hero.resume}</span>
-          <span aria-hidden="true">↓</span>
+          <span data-arrow="down" aria-hidden="true">↓</span>
         </a>
       </div>
       <div
