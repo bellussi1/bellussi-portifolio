@@ -33,4 +33,4 @@ Histórico completo até 22/11/2026 arquivado verbatim em [`archive/ACTIVE_CONTE
 
 - Build, check e test passaram. Chromium em PT/EN e ambos os temas: oito SVGs inline, zero IDs duplicados, axe sem violações. Conferidos 320 px, título a 200% e ausência de corte no parallax em ultrawide.
 - `npm run test:indexing` valida as duas páginas compiladas antes do deploy. O novo `404.html` desativa o fallback da home em URLs inexistentes. Confirmar o status no domínio após publicar.
-- A galeria entrega WebP de 640, 960 ou 1440 px. O parallax interno da Hero começa no primeiro movimento em navegadores com suporte ao estado de scroll em CSS. Medir Lighthouse em produção após o deploy.
+- WebP em 640/960/1440 px, fontes iniciais em 27 KiB e Tailwind restrito a `src`. O parallax interno começa ao rolar em navegadores compatíveis. Medir Lighthouse em produção após o deploy.
