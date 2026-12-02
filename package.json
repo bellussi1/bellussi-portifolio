@@ -11,7 +11,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check && tsc --noEmit",
-    "test": "astro check"
+    "test": "astro check",
+    "test:indexing": "node --test test/indexing.test.mjs"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.13",

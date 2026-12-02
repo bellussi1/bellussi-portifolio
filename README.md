@@ -16,6 +16,7 @@ npm run dev
 npm run check
 npm test
 npm run build
+npm run test:indexing
 npm run preview
 ```
 
@@ -36,7 +37,7 @@ Astro generates both pages as static HTML. Tailwind CSS v4 and `src/styles/globa
 
 Update both locales when changing copy. ATLAS screenshots are 1440 × 900 WebP captures of the live site in light mode. Open Graph images are 1200 × 630, and the X/Twitter variants are 1200 × 600. Keep the localized image paths and alt text in sync with the layout.
 
-The repository workflow builds `dist/` and publishes it to Cloudflare Pages on pushes to `main`. Local edits for the São Paulo redesign are on `develop`. See [the active handoff](docs/ACTIVE_CONTEXT.md) for captured verification and performance notes.
+The repository workflow builds `dist/` and checks canonicals, language alternates, sitemap, share images and FAQ parity before publishing to Cloudflare Pages on pushes to `main`. Local edits for the São Paulo redesign are on `develop`. See [the active handoff](docs/ACTIVE_CONTEXT.md) for captured verification and performance notes.
 
 ## Português
 
