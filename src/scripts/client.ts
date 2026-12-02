@@ -242,14 +242,23 @@ copyBtn?.addEventListener("click", async () => {
 });
 
 if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  let spotlightFrame = 0;
+  let latestPointer: { card: HTMLElement; x: number; y: number };
   document.addEventListener("pointermove", (event) => {
     const card = event.target instanceof Element
       ? event.target.closest<HTMLElement>(".spotlight-card")
       : null;
     if (!card) return;
 
-    const bounds = card.getBoundingClientRect();
-    card.style.setProperty("--mouse-x", `${event.clientX - bounds.left}px`);
-    card.style.setProperty("--mouse-y", `${event.clientY - bounds.top}px`);
+    latestPointer = { card, x: event.clientX, y: event.clientY };
+    if (spotlightFrame) return;
+
+    spotlightFrame = requestAnimationFrame(() => {
+      spotlightFrame = 0;
+      const { card, x, y } = latestPointer;
+      const bounds = card.getBoundingClientRect();
+      card.style.setProperty("--mouse-x", `${x - bounds.left}px`);
+      card.style.setProperty("--mouse-y", `${y - bounds.top}px`);
+    });
   }, { passive: true });
 }
