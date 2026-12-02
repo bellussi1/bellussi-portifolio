@@ -135,9 +135,27 @@ themeButtons.forEach((button) => {
 });
 
 // 4. Language switcher scrollY persistence + ATLAS tabs + reveal + copy email
-document.querySelectorAll<HTMLAnchorElement>("[data-lang-switch]").forEach((l) =>
-  l.addEventListener("click", () => { try { sessionStorage.setItem("portfolio-scroll-y", String(window.scrollY)); } catch {} })
-);
+const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-lang-switch]")) {
+  let prefetchTimer = 0;
+  let prefetched = false;
+  link.addEventListener("pointerenter", (event) => {
+    if (event.pointerType !== "mouse" || connection?.saveData || prefetched) return;
+    prefetchTimer = window.setTimeout(() => {
+      const hint = document.createElement("link");
+      hint.rel = "prefetch";
+      hint.href = link.href;
+      document.head.append(hint);
+      prefetched = true;
+    }, 80);
+  });
+  link.addEventListener("pointerleave", () => clearTimeout(prefetchTimer));
+  link.addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    try { sessionStorage.setItem("portfolio-scroll-y", String(window.scrollY)); } catch {}
+  });
+}
 
 const tabRoot = document.querySelector<HTMLElement>("[data-atlas-tabs]");
 if (tabRoot) {
