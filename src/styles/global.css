@@ -389,35 +389,15 @@ details[open]::details-content {
   transform: translate3d(0, 0, 0);
 }
 
-/* 3-stage São Paulo duotone parallax */
-.sp-bridge-mid {
-  opacity: 0.85;
-  will-change: transform;
-  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 28%, #000 68%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.55) 28%, #000 68%);
+/* Page-bottom Ponte Estaiada SVG backdrop */
+.page-bottom-art {
+  opacity: 0.68;
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.48) 32%, #000 72%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.48) 32%, #000 72%);
 }
 
-html[data-theme="light"] .sp-bridge-mid {
-  opacity: 0.78;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .sp-bridge-mid {
-      animation: sp-bridge-rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 100%;
-    }
-  }
-}
-
-@keyframes sp-bridge-rise {
-  from {
-    transform: translate3d(0, 72px, 0) scale(1.03);
-  }
-  to {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
+html[data-theme="light"] .page-bottom-art {
+  opacity: 0.54;
 }
 
 .footer-bar {

@@ -2,8 +2,6 @@
 import "../styles/global.css";
 import { getDict, type Locale } from "../i18n";
 import { profile } from "../data/portfolio";
-import SpParallaxLayers from "../components/SpParallaxLayers.astro";
-import SpBottomLandscape from "../components/SpBottomLandscape.astro";
 
 interface Props {
   locale: Locale;
@@ -251,8 +249,17 @@ const jsonLd = {
       <rect width="100%" height="100%" filter="url(#editorial-grain)" />
     </svg>
 
-    <SpParallaxLayers />
-    <SpBottomLandscape />
+    <div class="pointer-events-none absolute inset-x-0 bottom-0 z-0 overflow-hidden" aria-hidden="true">
+      <img
+        src="/footer-sp-bg.svg"
+        alt=""
+        width="1200"
+        height="675"
+        loading="lazy"
+        decoding="async"
+        class="page-bottom-art block h-auto w-full select-none"
+      />
+    </div>
 
     <div class="relative">
       <slot />
