@@ -1,0 +1,31 @@
+# Enzo Bellussi — Software Engineer
+
+> Official portfolio of Enzo Bellussi, a Brazilian front-end and product software engineer based in São Paulo, Brazil.
+
+## Canonical URLs
+- Portuguese (default): https://bellussi.dev/
+- English: https://bellussi.dev/en/
+- Resume (PT-BR PDF): https://bellussi.dev/curriculo-pt.pdf
+- Resume (EN PDF): https://bellussi.dev/curriculo-en.pdf
+
+## Profile
+- Name: Enzo Bellussi
+- Role: Mid-level Software Engineer (Front-end)
+- Location: São Paulo, SP, Brazil
+- Education: B.Sc. in Computer Science, Universidade FAM (2022–2025)
+- Languages: Native Portuguese, English B2+
+- Core Stack: Angular, React, TypeScript, Astro, Tailwind CSS, Node.js, REST APIs
+- Contact: enzobellussi3@gmail.com
+- GitHub: https://github.com/bellussi1
+- LinkedIn: https://www.linkedin.com/in/enzo-bellussi/
+
+## Production Experience
+- **MarketData** (Aug. 2024 – present): Mid-level Front-end Software Engineer. Technical ownership of Dexco and RecargaPay projects using Angular, React, TypeScript, REST APIs, AWS S3, and GitLab CI/CD.
+- **Banco do Brasil** (Oct. 2022 – Aug. 2024): Front-end Software Engineer Intern. Refactored legacy internal portal for the International Business Unit in Vue.js, maintained internal Design System, and integrated Node.js microservices.
+
+## Flagship Case Study
+- **ATLAS** (v0.24.0): Open-source visual encyclopedia built on a typed knowledge graph (1,510 records, 186 readings, 2,232 chapters, 2,016 sources, 4,339 typed relations). Built with Angular 21, TypeScript, Zod, Cloudflare R2, Playwright, and axe. Live at https://atlas.bellussi.dev
+
+## Selected Projects
+- **Acervo USP**: Zero-backend searchable catalogue for the 28th USP Book Fair (37,197 books from 187 publishers, ~65,000 visits in 5 days). Live at https://acervousp.bellussi.dev
+- **KOReader Ecosystem**, **Black Market**, **Deploy Preflight**, **Compose Doctor**, **Local Webhook Recorder**, **Dalibre**, **Dalibre Plugins**, **Scriptorium**.
