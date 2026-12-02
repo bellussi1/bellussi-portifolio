@@ -40,6 +40,7 @@ export interface Dictionary {
     caseStudy: string;
   };
   atlas: {
+    fullImage: string;
     tourOpen: string;
     title: string;
   };

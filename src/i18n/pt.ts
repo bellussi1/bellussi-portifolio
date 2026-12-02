@@ -40,6 +40,7 @@ export const pt: Dictionary = {
     caseStudy: "Conheça o ATLAS",
   },
   atlas: {
+    fullImage: "Ampliar imagem",
     tourOpen: "Abrir no ATLAS:",
     title: "Como construí o ATLAS",
   },

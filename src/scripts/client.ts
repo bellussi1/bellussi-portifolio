@@ -136,6 +136,11 @@ if (tabRoot) {
       panel.setAttribute("aria-hidden", String(!active));
       panel.inert = !active;
 
+      const image = active ? panel.querySelector<HTMLImageElement>("img[data-src]") : null;
+      if (image?.dataset.src) {
+        image.src = image.dataset.src;
+        delete image.dataset.src;
+      }
     });
   };
   tabs.forEach((tab, i) => {
