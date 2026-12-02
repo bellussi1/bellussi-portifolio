@@ -1,4 +1,5 @@
 ---
+import NumericText from "./NumericText.astro";
 import { getDict, type Locale } from "../i18n";
 import { experiences, profile } from "../data/portfolio";
 import sectionCopan from "../assets/svg/section-02-copan.svg?raw";
@@ -33,15 +34,15 @@ const t = getDict(locale);
                   {exp.name}
                 </h3>
                 <p class="font-medium leading-snug text-[var(--text-primary)]">{exp.role[locale]}</p>
-                <p class="font-mono-tech text-xs tabular-nums text-[var(--text-primary)]">{exp.period[locale]}</p>
+                <p class="font-mono-tech text-xs tabular-nums text-[var(--text-primary)]"><NumericText text={exp.period[locale]} /></p>
                 <p class="text-sm text-[var(--text-secondary)]">{exp.context[locale]}</p>
               </header>
 
               <div class="min-w-0 space-y-3 border-t border-[var(--border-hairline)] pt-5 md:border-0 md:pt-0">
                 <h4 class="text-lg leading-snug font-semibold sm:text-xl">{exp.title[locale]}</h4>
-                <p class="max-w-[66ch] text-sm leading-relaxed text-[var(--text-secondary)]">{exp.description[locale]}</p>
+                <p class="max-w-[66ch] text-sm leading-relaxed text-[var(--text-secondary)]"><NumericText text={exp.description[locale]} /></p>
                 <ul class="max-w-[66ch] list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[var(--text-secondary)]">
-                  {exp.bullets[locale].map((bullet) => <li>{bullet}</li>)}
+                  {exp.bullets[locale].map((bullet) => <li><NumericText text={bullet} /></li>)}
                 </ul>
                 <p class="border-t border-[var(--border-hairline)] pt-3 text-xs leading-relaxed text-[var(--text-primary)]">
                   {exp.technologies.join(" · ")}

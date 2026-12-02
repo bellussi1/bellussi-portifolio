@@ -1,4 +1,5 @@
 ---
+import NumericText from "./NumericText.astro";
 import { getDict, type Locale } from "../i18n";
 import { otherWork } from "../data/portfolio";
 import sectionFarol from "../assets/svg/section-03-farol-santander.svg?raw";
@@ -52,12 +53,12 @@ const bentoSpan: Record<string, string> = {
                 </a>
               </h3>
 
-              <p class="text-base font-medium">{item.headline[locale]}</p>
+              <p class="text-base font-medium"><NumericText text={item.headline[locale]} /></p>
               {item.status && <p class="text-xs text-[var(--text-secondary)]">{item.status[locale]}</p>}
-              <p class="text-sm leading-relaxed text-[var(--text-secondary)]">{item.description[locale]}</p>
+              <p class="text-sm leading-relaxed text-[var(--text-secondary)]"><NumericText text={item.description[locale]} /></p>
 
               {item.caseSummary && (
-                <p class="max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)]">{item.caseSummary[locale]}</p>
+                <p class="max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)]"><NumericText text={item.caseSummary[locale]} /></p>
               )}
 
               {item.items && (
@@ -73,7 +74,7 @@ const bentoSpan: Record<string, string> = {
                         <span>{sub.name}</span>
                         <span data-arrow="ne" class="text-xs text-[var(--accent)]" aria-hidden="true">↗</span>
                       </a>
-                      <p class="mt-0.5 text-xs leading-relaxed text-[var(--text-secondary)]">{sub.summary[locale]}</p>
+                      <p class="mt-0.5 text-xs leading-relaxed text-[var(--text-secondary)]"><NumericText text={sub.summary[locale]} /></p>
                     </li>
                   ))}
                 </ul>
@@ -83,8 +84,8 @@ const bentoSpan: Record<string, string> = {
                 <dl class="grid grid-cols-2 gap-4 border-y border-[var(--border-hairline)] py-4 sm:grid-cols-4">
                   {item.metrics.map((m) => (
                     <div class="flex flex-col">
-                      <dt class="order-2 mt-0.5 text-xs text-[var(--text-secondary)]">{m.label[locale]}</dt>
-                      <dd class="order-1 tabular-nums text-2xl font-semibold text-[var(--accent)]">{m.value[locale]}</dd>
+                      <dt class="order-2 mt-0.5 text-xs text-[var(--text-secondary)]"><NumericText text={m.label[locale]} /></dt>
+                      <dd class="numeric-metric order-1">{m.value[locale]}</dd>
                     </div>
                   ))}
                 </dl>
@@ -107,7 +108,7 @@ const bentoSpan: Record<string, string> = {
                   ))}
                 </div>
               )}
-              <p class="font-mono-tech text-[11px] text-[var(--text-secondary)]">{item.technologies.join(", ")}</p>
+              <p class="font-mono-tech text-[11px] text-[var(--text-secondary)]"><NumericText text={item.technologies.join(", ")} /></p>
             </div>
           </li>
         ))

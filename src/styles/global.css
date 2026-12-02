@@ -125,6 +125,32 @@ i {
   letter-spacing: -0.04em;
 }
 
+.numeric-text,
+.numeric-metric {
+  color: var(--numeric-ink, var(--accent));
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+
+.numeric-text {
+  font-size: 1.14em;
+}
+
+.numeric-metric {
+  font-size: clamp(1.5rem, 3.4vw, 3.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+.footer-bar {
+  --numeric-ink: oklch(0.95 0.09 90);
+}
+
+html[data-theme="light"] .footer-bar {
+  --numeric-ink: color-mix(in oklch, var(--accent), var(--text-primary) 25%);
+}
+
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
