@@ -113,14 +113,14 @@ const t = getDict(locale);
       </div>
 
       <div class="mt-5 flex flex-wrap items-center gap-3 border-t border-[var(--border-hairline)] pt-5 text-sm">
-        <a href={`mailto:${profile.email}`} class="font-mono-tech break-all text-[var(--text-primary)] hover:text-[var(--accent)]">
+        <a href={`mailto:${profile.email}`} class="font-mono-tech inline-flex items-center [overflow-wrap:anywhere] pointer-coarse:min-h-[44px] text-[var(--text-primary)] hover:text-[var(--accent)]">
           {profile.email}
         </a>
         <button
           type="button"
           data-copy-email={profile.email}
           data-copied-msg={t.a11y.emailCopied}
-          class="pill-interactive inline-flex min-h-10 items-center gap-1.5 rounded-full border border-[var(--border-hairline)] px-3.5 py-1 text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] data-[copied=true]:border-[var(--technical)] data-[copied=true]:text-[var(--technical)]"
+          class="pill-interactive inline-flex min-h-10 pointer-coarse:min-h-[44px] items-center gap-1.5 rounded-full border border-[var(--border-hairline)] px-3.5 py-1 text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] data-[copied=true]:border-[var(--technical)] data-[copied=true]:text-[var(--technical)]"
         >
           <span>{t.contact.copyEmail}</span>
           <span aria-hidden="true">⧉</span>
@@ -135,16 +135,16 @@ const t = getDict(locale);
     <div class="mx-auto w-full max-w-6xl px-5 sm:px-8">
       <div class="footer-bar grid gap-3 rounded-2xl border border-[var(--border-hairline)] px-5 py-4 text-xs text-[var(--text-primary)] sm:px-6 md:grid-cols-[1fr_auto_1fr] md:items-center">
         <div class="flex items-center justify-between md:contents">
-          <a href="#home" aria-label={t.a11y.brandHome} class="pill-interactive inline-flex min-h-9 items-center rounded-lg md:justify-self-start">
+          <a href="#home" aria-label={t.a11y.brandHome} class="pill-interactive inline-flex min-h-9 pointer-coarse:min-h-[44px] pointer-coarse:min-w-[44px] items-center rounded-lg md:justify-self-start">
             <BrandLogo variant="monogram" />
           </a>
           <p class="tabular-nums md:justify-self-center">© <span class="numeric-text">{profile.year}</span> {profile.name}</p>
         </div>
         <div class="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-[var(--border-hairline)] pt-2.5 md:justify-self-end md:border-0 md:pt-0">
-          <a href={profile.github} target="_blank" rel="noopener noreferrer" class="link-editorial inline-flex min-h-10 items-center gap-1 hover:underline"><span>GitHub</span><span data-arrow="ne" aria-hidden="true">↗</span></a>
-          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" class="link-editorial inline-flex min-h-10 items-center gap-1 hover:underline"><span>LinkedIn</span><span data-arrow="ne" aria-hidden="true">↗</span></a>
-          <a href={profile.resumes.pt} download class="link-editorial inline-flex min-h-10 items-center gap-1 hover:underline"><span>{t.footer.cvPt}</span><span data-arrow="down" aria-hidden="true">↓</span></a>
-          <a href={profile.resumes.en} download class="link-editorial inline-flex min-h-10 items-center gap-1 hover:underline"><span>{t.footer.cvEn}</span><span data-arrow="down" aria-hidden="true">↓</span></a>
+          <a href={profile.github} target="_blank" rel="noopener noreferrer" class="link-editorial inline-flex min-h-10 pointer-coarse:min-h-[44px] items-center gap-1 hover:underline"><span>GitHub</span><span data-arrow="ne" aria-hidden="true">↗</span></a>
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" class="link-editorial inline-flex min-h-10 pointer-coarse:min-h-[44px] items-center gap-1 hover:underline"><span>LinkedIn</span><span data-arrow="ne" aria-hidden="true">↗</span></a>
+          <a href={profile.resumes.pt} download class="link-editorial inline-flex min-h-10 pointer-coarse:min-h-[44px] items-center gap-1 hover:underline"><span>{t.footer.cvPt}</span><span data-arrow="down" aria-hidden="true">↓</span></a>
+          <a href={profile.resumes.en} download class="link-editorial inline-flex min-h-10 pointer-coarse:min-h-[44px] items-center gap-1 hover:underline"><span>{t.footer.cvEn}</span><span data-arrow="down" aria-hidden="true">↓</span></a>
         </div>
       </div>
     </div>

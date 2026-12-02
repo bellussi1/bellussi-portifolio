@@ -75,7 +75,7 @@ const t = getDict(locale);
                 aria-selected={idx === 0 ? "true" : "false"}
                 tabindex={idx === 0 ? 0 : -1}
                 data-tab-key={view.key}
-                class="pill-interactive min-h-10 shrink-0 scroll-mt-24 rounded-full px-3.5 py-1.5 text-xs font-medium aria-selected:bg-[var(--accent)] aria-selected:font-semibold aria-selected:text-[var(--on-accent)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                class="pill-interactive min-h-10 pointer-coarse:min-h-[44px] shrink-0 scroll-mt-24 rounded-full px-3.5 py-1.5 text-xs font-medium aria-selected:bg-[var(--accent)] aria-selected:font-semibold aria-selected:text-[var(--on-accent)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               >
                 {view.name[locale]}
               </button>
@@ -112,7 +112,7 @@ const t = getDict(locale);
                       href={view.src}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="inline-flex min-h-10 items-center font-medium underline underline-offset-4"
+                      class="inline-flex min-h-10 pointer-coarse:min-h-[44px] items-center font-medium underline underline-offset-4"
                     >
                       {t.atlas.fullImage}
                     </a>
@@ -120,7 +120,7 @@ const t = getDict(locale);
                       href={view.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="link-editorial inline-flex min-h-10 items-center gap-1 font-medium text-[var(--accent)] underline underline-offset-4"
+                      class="link-editorial inline-flex min-h-10 pointer-coarse:min-h-[44px] items-center gap-1 font-medium text-[var(--accent)] underline underline-offset-4"
                     >
                       <span>
                         {t.atlas.tourOpen} {view.name[locale]}
@@ -148,7 +148,7 @@ const t = getDict(locale);
                       href={m.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="link-editorial inline-flex items-baseline gap-1.5 underline decoration-[var(--border-hairline)] underline-offset-4 hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
+                      class="link-editorial inline-flex items-baseline pointer-coarse:min-h-[44px] pointer-coarse:items-center gap-1.5 underline decoration-[var(--border-hairline)] underline-offset-4 hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
                     >
                       <span>{m.value[locale]}</span>
                       <span data-arrow="ne" class="text-sm text-[var(--accent)]" aria-hidden="true">↗</span>

@@ -46,7 +46,7 @@ const bentoSpan: Record<string, string> = {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={item.primaryAriaLabel[locale]}
-                  class="link-editorial inline-flex items-baseline gap-1.5 text-[var(--text-primary)] underline decoration-[var(--border-hairline)] underline-offset-4 hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
+                  class="link-editorial inline-flex items-baseline pointer-coarse:min-h-[44px] pointer-coarse:items-center gap-1.5 text-[var(--text-primary)] underline decoration-[var(--border-hairline)] underline-offset-4 hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
                 >
                   <span>{item.name}</span>
                   <span data-arrow="ne" class="text-sm text-[var(--accent)]" aria-hidden="true">↗</span>
@@ -60,12 +60,12 @@ const bentoSpan: Record<string, string> = {
               {item.items && (
                 <ul class="divide-y divide-[var(--border-hairline)] border-t border-[var(--border-hairline)] pt-1">
                   {item.items.map((sub) => (
-                    <li class="py-2.5">
+                    <li class="py-2.5 pointer-coarse:py-1">
                       <a
                         href={sub.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        class="link-editorial inline-flex items-baseline gap-1 text-sm font-semibold text-[var(--text-primary)] underline decoration-[var(--border-hairline)] underline-offset-4 hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
+                        class="link-editorial inline-flex items-baseline pointer-coarse:min-h-[44px] pointer-coarse:items-center gap-1 text-sm font-semibold text-[var(--text-primary)] underline decoration-[var(--border-hairline)] underline-offset-4 hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
                       >
                         <span>{sub.name}</span>
                         <span data-arrow="ne" class="text-xs text-[var(--accent)]" aria-hidden="true">↗</span>
@@ -96,7 +96,7 @@ const bentoSpan: Record<string, string> = {
                       href={l.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="link-editorial inline-flex min-h-9 items-center gap-1 text-xs font-semibold text-[var(--text-primary)] underline underline-offset-4 hover:text-[var(--accent)]"
+                      class="link-editorial inline-flex min-h-9 pointer-coarse:min-h-[44px] pointer-coarse:min-w-[44px] items-center gap-1 text-xs font-semibold text-[var(--text-primary)] underline underline-offset-4 hover:text-[var(--accent)]"
                     >
                       <span>{l.label[locale]}</span>
                       <span data-arrow="ne" aria-hidden="true">↗</span>
