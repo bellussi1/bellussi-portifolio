@@ -40,6 +40,15 @@
   --p-teal-300: #8bd8cc;
 
   --p-cream: #fffaf1;
+
+  --gradient-cedar-smoke: linear-gradient(
+    180deg,
+    #1e1a17 0%,
+    #342f2a 25%,
+    #6b6359 50%,
+    #a89e8e 75%,
+    #cfc8ba 100%
+  );
 }
 
 html[data-theme="light"][data-concept="index"] {

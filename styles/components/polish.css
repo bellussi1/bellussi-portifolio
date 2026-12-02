@@ -472,3 +472,51 @@ html[data-concept="index"] main > section:not(#home) {
   flex-direction: column;
   justify-content: center;
 }
+
+/* ---------- Cedar Smoke Texture Gradient (flow lines, 12px spacing) ---------- */
+
+html[data-theme="dark"][data-concept="index"] .pixel-index-preview {
+  background-image:
+    url("/cedar-flow-lines.svg"),
+    linear-gradient(180deg, #1e1a17 0%, #342f2a 48%, #504840 100%);
+  background-size: 240px 12px, 100% 100%;
+  background-repeat: repeat, no-repeat;
+}
+
+html[data-theme="light"][data-concept="index"] .pixel-index-preview {
+  background-image:
+    url("/cedar-flow-lines.svg"),
+    linear-gradient(180deg, #f4efe3 0%, #e5dfd3 55%, #cfc8ba 100%);
+  background-size: 240px 12px, 100% 100%;
+  background-repeat: repeat, no-repeat;
+}
+
+html[data-concept="index"] #home,
+html[data-concept="index"] #contact {
+  position: relative;
+}
+
+html[data-concept="index"] #home::before,
+html[data-concept="index"] #contact::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: url("/cedar-flow-lines.svg");
+  background-size: 240px 12px;
+  background-repeat: repeat;
+  opacity: 0.25;
+}
+
+html[data-theme="light"][data-concept="index"] #home::before,
+html[data-theme="light"][data-concept="index"] #contact::before {
+  filter: invert(1);
+  opacity: 0.14;
+}
+
+html[data-concept="index"] #home > *,
+html[data-concept="index"] #contact > * {
+  position: relative;
+  z-index: 1;
+}
