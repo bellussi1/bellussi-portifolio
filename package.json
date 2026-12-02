@@ -10,7 +10,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check && tsc --noEmit"
+    "check": "astro check && tsc --noEmit",
+    "test": "astro check && tsc --noEmit"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.13",
