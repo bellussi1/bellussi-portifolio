@@ -46,6 +46,10 @@ const jsonLd = {
       inLanguage: t.meta.langTag,
       isPartOf: { "@id": `${profile.siteUrl}#website` },
       mainEntity: { "@id": `${profile.siteUrl}#person` },
+      mentions: [
+        { "@id": `${profile.siteUrl}#atlas` },
+        { "@id": `${profile.siteUrl}#acervo-usp` },
+      ],
     },
     {
       "@type": "Person",
@@ -53,7 +57,6 @@ const jsonLd = {
       name: profile.name,
       jobTitle: "Software Engineer",
       email: `mailto:${profile.email}`,
-      description: t.meta.description,
       url: profile.siteUrl,
       address: {
         "@type": "PostalAddress",
@@ -80,11 +83,15 @@ const jsonLd = {
       "@type": "SoftwareApplication",
       "@id": `${profile.siteUrl}#atlas`,
       name: "ATLAS",
+      description: flagship.headline[locale],
       applicationCategory: "EducationalApplication",
       operatingSystem: "Web",
-      softwareVersion: "0.24.0",
+      softwareVersion: flagship.version,
       url: "https://atlas.bellussi.dev",
-      codeRepository: "https://github.com/bellussi1/ATLAS",
+      subjectOf: {
+        "@type": "SoftwareSourceCode",
+        codeRepository: "https://github.com/bellussi1/ATLAS",
+      },
       author: { "@id": `${profile.siteUrl}#person` },
     },
     {
@@ -94,12 +101,16 @@ const jsonLd = {
       applicationCategory: "UtilitiesApplication",
       operatingSystem: "Web",
       url: "https://acervousp.bellussi.dev",
-      codeRepository: "https://github.com/bellussi1/acervo-usp",
+      subjectOf: {
+        "@type": "SoftwareSourceCode",
+        codeRepository: "https://github.com/bellussi1/acervo-usp",
+      },
       author: { "@id": `${profile.siteUrl}#person` },
     },
     {
       "@type": "FAQPage",
       "@id": `${canonicalUrl}#atlas-faq`,
+      isPartOf: { "@id": `${canonicalUrl}#profile` },
       inLanguage: t.meta.langTag,
       mainEntity: faqEntities,
     },
@@ -171,7 +182,7 @@ const jsonLd = {
     <link rel="alternate" hreflang="x-default" href={profile.siteUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
     <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll("<", "\\u003c")} />
   </head>
   <body class="relative min-h-screen antialiased selection:bg-[var(--accent)] selection:text-[var(--on-accent)]">
     <a

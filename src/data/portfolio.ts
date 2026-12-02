@@ -84,9 +84,12 @@ export const profile = {
   year: 2026,
 };
 
+const atlasVersion = "0.24.0";
+
 export const flagship = {
   id: "atlas",
   name: "ATLAS",
+  version: atlasVersion,
   category: "OPEN KNOWLEDGE · KNOWLEDGE GRAPH",
   technologies: ["Angular 21", "TypeScript", "Zod", "Cloudflare R2", "Playwright", "axe"],
   links: [
@@ -189,8 +192,8 @@ export const flagship = {
   ] satisfies TourView[],
   metricsLabel: { pt: "ATLAS em números", en: "ATLAS in numbers" },
   metricsNote: {
-    pt: "Dados do ATLAS v0.24.0, lançado em 29 de novembro de 2026.",
-    en: "Figures from ATLAS v0.24.0, released on Nov 29, 2026.",
+    pt: `Dados do ATLAS v${atlasVersion}, lançado em 29 de novembro de 2026.`,
+    en: `Figures from ATLAS v${atlasVersion}, released on Nov 29, 2026.`,
   },
   metrics: [
     { href: "https://atlas.bellussi.dev/acervo/entidades", value: { en: "1,510", pt: "1.510" }, label: { en: "catalogue records", pt: "registros no acervo" } },
