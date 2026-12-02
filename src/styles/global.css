@@ -639,6 +639,10 @@ html[data-reveal-ready] [data-reveal].is-visible {
   opacity: 0.5;
 }
 
+.sp-section__backdrop:not(.sp-hero__backdrop) {
+  content-visibility: auto;
+}
+
 #atlas .sp-section__backdrop {
   --landmark-ratio: (1200 / 460);
 }
@@ -908,6 +912,20 @@ html[data-theme="dark"] .sp-hero__artwork {
     }
     .hero-layer-front {
       --plate-drift: -48px;
+    }
+
+    /* The plate layers are at rest until the first scroll. */
+    @supports (container-type: scroll-state) {
+      html {
+        container-name: portfolio-scroll;
+        container-type: scroll-state;
+      }
+
+      @container portfolio-scroll not scroll-state(scrollable: top) {
+        .sp-hero__artwork :is(.hero-layer-far, .hero-layer-mid, .hero-layer-front) {
+          animation-name: none;
+        }
+      }
     }
   }
 }
