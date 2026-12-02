@@ -4,10 +4,7 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   site: "https://bellussi.dev",
   output: "static",
-  prefetch: {
-    prefetchAll: true,
-    defaultStrategy: "hover",
-  },
+  prefetch: true,
   vite: {
     plugins: [tailwindcss()],
   },
