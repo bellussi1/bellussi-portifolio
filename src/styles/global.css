@@ -832,7 +832,9 @@ html[data-theme="dark"] .sp-hero__artwork {
 
 @media (hover: hover) and (pointer: fine) {
   .sp-hero__sun:hover {
-    box-shadow: 0 0 0 2px var(--bg-surface), 0 0 0 4px var(--accent);
+    box-shadow:
+      0 0 0 2px var(--bg-surface),
+      0 0 0 4px var(--accent);
   }
 }
 
