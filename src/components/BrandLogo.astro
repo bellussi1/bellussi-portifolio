@@ -1,56 +1,51 @@
 ---
-import { profile } from "../data/portfolio";
-
 interface Props {
   showName?: boolean;
   size?: "sm" | "md";
 }
 
 const { showName = true, size = "md" } = Astro.props;
-const markSize = size === "sm" ? "h-6 w-8" : "h-7 w-9";
+const markSize = size === "sm" ? "h-6 w-7" : "h-7 w-8";
 ---
 
 <span class="inline-flex items-center gap-2.5">
-  <!-- Dark Mode Brutalist Mark: Concrete Frame + Cantilevered EB -->
+  <!-- Dark Mode Brutalist B Monolith -->
   <svg
     class:list={[markSize, "shrink-0 [[data-theme='light']_&]:hidden"]}
-    viewBox="0 0 36 28"
+    viewBox="0 0 32 28"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
     aria-hidden="true"
     focusable="false"
   >
-    <rect x="0.75" y="0.75" width="34.5" height="26.5" rx="4" fill="var(--bg-elevated)" stroke="var(--border-strong)" stroke-width="1.2" />
-    <!-- Brutalist E -->
-    <path d="M6 6h10v3.2H9.6v3.2h5.2v3.2H9.6v3.2H16V22H6V6Z" fill="var(--text-primary)" />
-    <!-- Brutalist B (stepped monolithic) -->
-    <path d="M19 6h8.2c2 0 3.3 1.1 3.3 3.1 0 1.4-.7 2.4-1.9 2.9 1.5.5 2.4 1.6 2.4 3.4 0 2.3-1.5 3.6-3.8 3.6H19V6Zm3.5 3v3.3h3.6c.8 0 1.3-.5 1.3-1.6s-.5-1.7-1.3-1.7h-3.6Zm0 6.2v3.6h4c.9 0 1.5-.6 1.5-1.8s-.6-1.8-1.5-1.8h-4Z" fill="var(--text-primary)" />
-    <!-- MASP-inspired terracotta structural beam -->
-    <rect x="6" y="23.2" width="24.5" height="1.8" fill="var(--accent)" />
+    <rect x="0.75" y="0.75" width="30.5" height="26.5" rx="4" fill="var(--bg-elevated)" stroke="var(--border-strong)" stroke-width="1.2" />
+    <!-- Subtle E-pillar + Prominent Brutalist B -->
+    <rect x="5.5" y="5.5" width="2.2" height="15.5" fill="var(--text-secondary)" opacity="0.55" />
+    <path d="M10.5 5.5h10.2c2.5 0 4.1 1.3 4.1 3.5 0 1.6-.9 2.7-2.3 3.3 1.8.6 2.9 1.9 2.9 3.9 0 2.7-1.9 4.3-4.7 4.3H10.5V5.5Zm4.2 3.3v3.8h4.5c1 0 1.6-.6 1.6-1.9s-.6-1.9-1.6-1.9h-4.5Zm0 7v4.1h5c1.1 0 1.8-.7 1.8-2.1s-.7-2-1.8-2h-5Z" fill="var(--text-primary)" />
+    <!-- Terracotta structural beam -->
+    <rect x="5.5" y="22.8" width="20.5" height="2" fill="var(--accent)" />
   </svg>
 
-  <!-- Light Mode Brutalist Mark: Dense Ink Stamp + Negative-Space EB -->
+  <!-- Light Mode Brutalist B Stamp -->
   <svg
     class:list={[markSize, "hidden shrink-0 [[data-theme='light']_&]:block"]}
-    viewBox="0 0 36 28"
+    viewBox="0 0 32 28"
     fill="none"
     xmlns="http://www.w3.org/2000/svg"
     aria-hidden="true"
     focusable="false"
   >
-    <rect x="0.5" y="0.5" width="35" height="27" rx="4" fill="var(--text-primary)" />
-    <!-- Negative-space Brutalist E -->
-    <path d="M6 6h10v3.2H9.6v3.2h5.2v3.2H9.6v3.2H16V22H6V6Z" fill="var(--bg-surface)" />
-    <!-- Negative-space Brutalist B -->
-    <path d="M19 6h8.2c2 0 3.3 1.1 3.3 3.1 0 1.4-.7 2.4-1.9 2.9 1.5.5 2.4 1.6 2.4 3.4 0 2.3-1.5 3.6-3.8 3.6H19V6Zm3.5 3v3.3h3.6c.8 0 1.3-.5 1.3-1.6s-.5-1.7-1.3-1.7h-3.6Zm0 6.2v3.6h4c.9 0 1.5-.6 1.5-1.8s-.6-1.8-1.5-1.8h-4Z" fill="var(--bg-surface)" />
-    <!-- Clay accent structural beam -->
-    <rect x="6" y="23.2" width="24.5" height="1.8" fill="var(--accent)" />
+    <rect x="0.5" y="0.5" width="31" height="27" rx="4" fill="var(--text-primary)" />
+    <rect x="5.5" y="5.5" width="2.2" height="15.5" fill="var(--bg-surface)" opacity="0.45" />
+    <path d="M10.5 5.5h10.2c2.5 0 4.1 1.3 4.1 3.5 0 1.6-.9 2.7-2.3 3.3 1.8.6 2.9 1.9 2.9 3.9 0 2.7-1.9 4.3-4.7 4.3H10.5V5.5Zm4.2 3.3v3.8h4.5c1 0 1.6-.6 1.6-1.9s-.6-1.9-1.6-1.9h-4.5Zm0 7v4.1h5c1.1 0 1.8-.7 1.8-2.1s-.7-2-1.8-2h-5Z" fill="var(--bg-surface)" />
+    <rect x="5.5" y="22.8" width="20.5" height="2" fill="var(--accent)" />
   </svg>
 
   {
     showName && (
-      <span class="hidden text-sm font-semibold tracking-tight text-[var(--text-primary)] sm:inline">
-        {profile.name}
+      <span class="hidden items-baseline gap-1 text-sm sm:inline-flex">
+        <span class="font-normal text-[var(--text-secondary)]">Enzo</span>
+        <span class="font-bold tracking-tight text-[var(--text-primary)]">Bellussi<span class="text-[var(--accent)]">.</span></span>
       </span>
     )
   }
