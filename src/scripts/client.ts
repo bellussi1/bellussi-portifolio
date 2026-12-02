@@ -154,8 +154,10 @@ if (tabRoot) {
 
       const image = active ? panel.querySelector<HTMLImageElement>("img[data-src]") : null;
       if (image?.dataset.src) {
+        if (image.dataset.srcset) image.srcset = image.dataset.srcset;
         image.src = image.dataset.src;
         delete image.dataset.src;
+        delete image.dataset.srcset;
       }
     });
   };

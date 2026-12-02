@@ -10,6 +10,13 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = getDict(locale);
+const tour = flagship.tour.map((view) => {
+  const base = view.src.slice(0, -".webp".length);
+  return {
+    ...view,
+    srcset: `${base}-640.webp 640w, ${base}-960.webp 960w, ${view.src} ${view.width}w`,
+  };
+});
 ---
 
 <section id="atlas" aria-labelledby="atlas-title" class="sp-section">
@@ -66,7 +73,7 @@ const t = getDict(locale);
           class="mb-4 flex flex-wrap gap-1 border-b border-[var(--border-hairline)] pb-3 sm:gap-1.5"
         >
           {
-            flagship.tour.map((view, idx) => (
+            tour.map((view, idx) => (
               <button
                 type="button"
                 role="tab"
@@ -85,7 +92,7 @@ const t = getDict(locale);
 
         <div class="grid">
           {
-            flagship.tour.map((view, idx) => (
+            tour.map((view, idx) => (
               <div
                 role="tabpanel"
                 id={`atlas-panel-${view.key}`}
@@ -97,7 +104,10 @@ const t = getDict(locale);
               >
                 <img
                   src={idx === 0 ? view.src : undefined}
+                  srcset={idx === 0 ? view.srcset : undefined}
                   data-src={idx === 0 ? undefined : view.src}
+                  data-srcset={idx === 0 ? undefined : view.srcset}
+                  sizes="(min-width: 72rem) 66rem, (min-width: 64rem) calc(100vw - 7rem), (min-width: 40rem) calc(100vw - 6.5rem), calc(100vw - 4rem)"
                   alt={view.alt[locale]}
                   width={view.width}
                   height={view.height}
