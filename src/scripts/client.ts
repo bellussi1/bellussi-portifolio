@@ -66,7 +66,13 @@ if (sections.length > 0) {
         if (!entry.isIntersecting) continue;
         const activeId = entry.target.id;
         for (const link of navLinks) {
-          link.dataset.active = link.dataset.navTarget === activeId ? "true" : "false";
+          const isActive = link.dataset.navTarget === activeId;
+          link.dataset.active = isActive ? "true" : "false";
+          if (isActive) {
+            link.setAttribute("aria-current", "location");
+          } else {
+            link.removeAttribute("aria-current");
+          }
         }
       }
     },

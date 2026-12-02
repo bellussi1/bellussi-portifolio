@@ -51,9 +51,10 @@ const t = getDict(locale);
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={item.primaryAriaLabel[locale]}
-                class="text-[var(--text-primary)] underline decoration-[var(--border-hairline)] underline-offset-4 transition-colors hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
+                class="link-editorial inline-flex items-baseline gap-1.5 text-[var(--text-primary)] underline decoration-[var(--border-hairline)] underline-offset-4 hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
               >
-                {item.name} ↗
+                <span>{item.name}</span>
+                <span data-arrow="ne" class="text-sm text-[var(--accent)]" aria-hidden="true">↗</span>
               </a>
             </h3>
 
@@ -84,10 +85,10 @@ const t = getDict(locale);
                     href={l.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="inline-flex min-h-9 items-center gap-1 text-xs font-semibold text-[var(--text-primary)] underline underline-offset-4 hover:text-[var(--accent)]"
+                    class="link-editorial inline-flex min-h-9 items-center gap-1 text-xs font-semibold text-[var(--text-primary)] underline underline-offset-4 hover:text-[var(--accent)]"
                   >
                     <span>{l.label[locale]}</span>
-                    <span aria-hidden="true">↗</span>
+                    <span data-arrow="ne" aria-hidden="true">↗</span>
                   </a>
                 ))}
               </div>

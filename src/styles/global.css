@@ -384,6 +384,14 @@ details[open]::details-content {
   transform: translate3d(0, 0, 0);
 }
 
+/* Explicit pointer affordance for all interactive elements */
+a[href],
+button:not(:disabled),
+summary,
+[role="tab"] {
+  cursor: pointer;
+}
+
 /* Accessible focus ring */
 :is(a, button, summary, [tabindex]):focus-visible {
   outline: 2px solid var(--accent);

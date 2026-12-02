@@ -64,7 +64,7 @@ const t = getDict(locale);
             </ul>
             {exp.details && exp.detailsLabel && (
               <details class="group pt-1">
-                <summary class="inline-flex min-h-10 cursor-pointer list-none items-center gap-2 text-xs font-semibold text-[var(--accent)]">
+                <summary class="inline-flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-full border border-[var(--border-hairline)] px-3 py-1 text-xs font-semibold text-[var(--accent)] transition-colors hover:border-[var(--accent)]">
                   <span>{exp.detailsLabel[locale]}</span>
                   <span class="transition-transform group-open:rotate-45" aria-hidden="true">+</span>
                 </summary>

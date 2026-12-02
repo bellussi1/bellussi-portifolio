@@ -77,10 +77,10 @@ const t = getDict(locale);
         href={profile.linkedin}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent)]"
+        class="link-editorial inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent)]"
       >
         <span>{t.about.linkedinCta}</span>
-        <span aria-hidden="true">↗</span>
+        <span data-arrow="ne" aria-hidden="true">↗</span>
       </a>
     </div>
   </div>
@@ -147,9 +147,9 @@ const t = getDict(locale);
   </a>
   <p class="tabular-nums">© {profile.year} {profile.name}</p>
   <div class="flex flex-wrap items-center gap-4">
-    <a href={profile.github} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--text-primary)]">GitHub ↗</a>
-    <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" class="hover:text-[var(--text-primary)]">LinkedIn ↗</a>
-    <a href={profile.resumes.pt} download class="hover:text-[var(--text-primary)]">{t.footer.cvPt} ↓</a>
-    <a href={profile.resumes.en} download class="hover:text-[var(--text-primary)]">{t.footer.cvEn} ↓</a>
+    <a href={profile.github} target="_blank" rel="noopener noreferrer" class="link-editorial inline-flex min-h-10 items-center gap-1 hover:text-[var(--text-primary)]"><span>GitHub</span><span data-arrow="ne" aria-hidden="true">↗</span></a>
+    <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" class="link-editorial inline-flex min-h-10 items-center gap-1 hover:text-[var(--text-primary)]"><span>LinkedIn</span><span data-arrow="ne" aria-hidden="true">↗</span></a>
+    <a href={profile.resumes.pt} download class="link-editorial inline-flex min-h-10 items-center gap-1 hover:text-[var(--text-primary)]"><span>{t.footer.cvPt}</span><span data-arrow="down" aria-hidden="true">↓</span></a>
+    <a href={profile.resumes.en} download class="link-editorial inline-flex min-h-10 items-center gap-1 hover:text-[var(--text-primary)]"><span>{t.footer.cvEn}</span><span data-arrow="down" aria-hidden="true">↓</span></a>
   </div>
 </footer>
