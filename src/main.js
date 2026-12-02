@@ -30,11 +30,11 @@ import {
 } from "./content/render-portfolio.js";
 
 const root = document.documentElement;
-let language = "en";
+let language = "pt";
 try {
-  language = localStorage.getItem("portfolio-language") === "pt" ? "pt" : "en";
+  language = localStorage.getItem("portfolio-language") === "en" ? "en" : "pt";
 } catch {
-  /* The page starts in English when storage is unavailable. */
+  /* The page starts in Portuguese when storage is unavailable. */
 }
 language = initialLanguage(location.search, language);
 let hasRenderedLanguage = false;
