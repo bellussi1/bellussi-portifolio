@@ -60,7 +60,6 @@ export interface WorkItem {
   status?: LocalizedText;
   headline: LocalizedText;
   description: LocalizedText;
-  caseSummary?: LocalizedText;
   metrics?: MetricItem[];
   items?: WorkSubItem[];
 }
@@ -95,16 +94,16 @@ export const flagship = {
     { href: "https://github.com/bellussi1/ATLAS", label: { pt: "Ver o código", en: "View the code" } },
   ] satisfies LinkItem[],
   headline: {
-    pt: "Uma enciclopédia para explorar as relações entre pessoas, obras e acontecimentos.",
-    en: "An encyclopedia for exploring connections between people, works and events.",
+    pt: "Uma enciclopédia aberta que conecta pessoas, obras e acontecimentos.",
+    en: "An open encyclopedia that connects people, works and events.",
   },
   description: {
-    pt: "Modelei o acervo como um grafo tipado. As mesmas fontes e relações alimentam leituras, verbetes, linhas do tempo e redes.",
-    en: "I modeled the collection as a typed graph. Readings, entries, timelines and network views share the same sources and relationships.",
+    pt: "Modelei o acervo como um grafo de conhecimento. As mesmas fontes e relações aparecem em leituras, verbetes, linhas do tempo e redes interativas.",
+    en: "I modeled the collection as a knowledge graph. Readings, entries, timelines and interactive networks draw on the same sources and relationships.",
   },
   tourLabel: {
-    pt: "Cinco telas do mesmo grafo",
-    en: "Five views of the same graph",
+    pt: "Telas do ATLAS",
+    en: "ATLAS screens",
   },
   tour: [
     {
@@ -115,12 +114,12 @@ export const flagship = {
       height: 900,
       name: { pt: "Início", en: "Home" },
       caption: {
-        pt: "Entradas para leituras, grafo, mapa e itinerários, com busca no acervo.",
-        en: "Entry points to readings, graph, map and itineraries, with search across the collection.",
+        pt: "Busque no acervo ou comece pelas leituras, pelos itinerários, pelo grafo ou pelo mapa.",
+        en: "Search the collection or start with a reading, an itinerary, the graph or the map.",
       },
       alt: {
-        pt: "Captura real da home do ATLAS, com a chamada principal, a busca no acervo e uma composição geométrica.",
-        en: "Actual screenshot of the ATLAS home page, with the main headline, catalogue search and a geometric visual composition.",
+        pt: "Página inicial do ATLAS com busca e atalhos para explorar o acervo.",
+        en: "ATLAS home page with search and shortcuts to explore the collection.",
       },
     },
     {
@@ -135,8 +134,8 @@ export const flagship = {
         en: "Browse readings by theme and open their chapters.",
       },
       alt: {
-        pt: "Captura real do ATLAS: índice de leituras contínuas, com trilhas temáticas, filtros e acesso aos capítulos.",
-        en: "Actual screenshot of ATLAS: the continuous readings index, with thematic tracks, filters and chapter entry points.",
+        pt: "ATLAS. índice de leituras contínuas, com trilhas temáticas, filtros e acesso aos capítulos.",
+        en: "ATLAS reading index with themed tracks, filters and links to chapters.",
       },
     },
     {
@@ -147,12 +146,12 @@ export const flagship = {
       height: 900,
       name: { pt: "Itinerários", en: "Itineraries" },
       caption: {
-        pt: "Roteiros em paradas que ligam leituras, verbetes e nós do grafo.",
-        en: "Step-by-step routes that link readings, entries and graph nodes.",
+        pt: "Siga roteiros temáticos que conectam leituras, verbetes e o grafo.",
+        en: "Follow themed routes through readings, entries and the graph.",
       },
       alt: {
-        pt: "Captura real do ATLAS: página de itinerários, com filtros por tipo e cartões em forma de selo.",
-        en: "Actual screenshot of ATLAS: the itineraries page, with type filters and stamp-style cards.",
+        pt: "Página de itinerários do ATLAS com filtros por tipo e cartões em forma de selo.",
+        en: "ATLAS itineraries with filters by type and stamp-shaped cards.",
       },
     },
     {
@@ -167,8 +166,8 @@ export const flagship = {
         en: "A network of entries with filters, search and paths between nodes.",
       },
       alt: {
-        pt: "Captura real do ATLAS: grafo do acervo com painel de tipos de nó e sugestões de por onde começar.",
-        en: "Actual screenshot of ATLAS: the collection graph with a node-type panel and suggested starting points.",
+        pt: "Grafo do ATLAS com painel de tipos de nó e sugestões de por onde começar.",
+        en: "ATLAS graph with a panel of node types and suggested starting points.",
       },
     },
     {
@@ -183,8 +182,8 @@ export const flagship = {
         en: "An interactive globe with territory filters and a timeline.",
       },
       alt: {
-        pt: "Captura real do ATLAS: mapa-múndi em globo com conexões históricas e linha do tempo.",
-        en: "Actual screenshot of ATLAS: a world globe with historical connections and a timeline.",
+        pt: "Globo do ATLAS com conexões históricas e linha do tempo.",
+        en: "ATLAS globe showing historical connections alongside a timeline.",
       },
     },
   ] satisfies TourView[],
@@ -204,24 +203,24 @@ export const flagship = {
       label: { pt: "PROBLEMA", en: "PROBLEM" },
       title: { pt: "Que problema o ATLAS resolve?", en: "What problem does ATLAS solve?" },
       body: {
-        pt: "Texto enciclopédico costuma misturar fato documentado, tese atribuída e interpretação no mesmo parágrafo. Os grafos de conhecimento que separam essas coisas raramente são legíveis para quem não é especialista. O ATLAS tenta as duas coisas: uma leitura para estudantes e curiosos, apoiada em dados que um desenvolvedor consegue auditar.",
-        en: "Encyclopedic text tends to blend documented fact, attributed thesis and interpretation in the same paragraph. Knowledge graphs that keep them apart are rarely readable by non-specialists. ATLAS tries to do both: a reading experience for students and curious readers, backed by data a developer can audit.",
+        pt: "No ATLAS, estudantes e leitores curiosos podem consultar a fonte de uma afirmação enquanto leem. O grafo registra quais relações têm evidência documentada, quais são propostas por um autor e quais dependem de interpretação. Quem desenvolve também pode auditar esses dados.",
+        en: "ATLAS lets students and curious readers check a claim’s source as they read. The graph records which relationships have documented evidence, which an author proposes and which depend on interpretation. Developers can audit that data.",
       },
     },
     {
       label: { pt: "MODELO EPISTÊMICO", en: "EPISTEMIC MODEL" },
       title: { pt: "Como o ATLAS classifica afirmações?", en: "How does ATLAS classify claims?" },
       body: {
-        pt: "Afirmações são registros tipados, com citação própria, validados por um schema Zod. Lacunas conhecidas são declaradas no capítulo, em vez de preenchidas com texto genérico.",
-        en: "Claims are typed records with their own citation, validated by a Zod schema. Known gaps are declared at chapter level instead of being filled with generic text.",
+        pt: "Cada afirmação tem um tipo e uma citação própria. Valido esses registros com Zod e sinalizo no capítulo o que as fontes ainda não esclarecem.",
+        en: "Each claim has a type and its own citation. I validate those records with Zod and flag what the sources leave unresolved in each chapter.",
       },
     },
     {
       label: { pt: "ARQUITETURA", en: "ARCHITECTURE" },
       title: { pt: "Como o conteúdo chega ao navegador?", en: "How does content reach the browser?" },
       body: {
-        pt: "O conteúdo versionado em JSON é validado e compilado em manifesto, índice de busca, adjacência, layouts e pacotes autocontidos por leitura, e publicado no Cloudflare R2 como objetos imutáveis nomeados pelo SHA-256. O build Angular 21 baixa o release fixado, confere tamanho e hash e pré-renderiza as rotas publicadas. Um CDN próprio entrega os pacotes de leitura sob demanda.",
-        en: "Versioned JSON content is validated, compiled into a manifest, search index, adjacency, layouts and self-contained reading packages, and published to Cloudflare R2 as immutable objects named by their SHA-256. The Angular 21 build fetches the pinned release, checks size and hash, and prerenders the published routes. A dedicated CDN serves reading packages on demand.",
+        pt: "A partir do JSON versionado, gero o manifesto, o índice de busca, as estruturas do grafo e os pacotes de leitura. Publico esses arquivos no Cloudflare R2 com nomes baseados no hash SHA-256. No build, o Angular 21 baixa a versão fixada, confere tamanho e hash e pré-renderiza as rotas. Uma CDN entrega o pacote de cada leitura sob demanda.",
+        en: "I build the manifest, search index, graph structures and reading packs from versioned JSON. I publish those files to Cloudflare R2 under names based on their SHA-256 hashes. The Angular 21 build fetches the pinned release, checks file sizes and hashes, and prerenders the routes. A CDN serves each reading pack on demand.",
       },
       points: {
         pt: [
@@ -237,27 +236,27 @@ export const flagship = {
       },
     },
     {
-      label: { pt: "IA COM TRAVAS", en: "AI WITH GUARDRAILS" },
+      label: { pt: "USO DE IA", en: "USE OF AI" },
       title: { pt: "Onde a IA entra no projeto?", en: "Where does AI fit in?" },
       body: {
-        pt: "A ingestão lê capturas reproduzíveis da Wikipédia, do Wikidata e do Commons. A extração assistida por LLM só mantém citações encontradas literalmente na fonte, um pipeline RAG local (embeddings bge-m3 e reranker) sugere relações como rascunho, e a revisão de IA aparece rotulada como tal. Publicar continua sendo decisão humana.",
-        en: "Ingestion reads reproducible Wikipedia, Wikidata and Commons snapshots. LLM-assisted extraction keeps only quotes found verbatim in the source, a local RAG pipeline (bge-m3 embeddings and a reranker) suggests relations as drafts, and AI review is labelled as such. Publishing stays a human decision.",
+        pt: "A extração com IA só aceita citações que aparecem literalmente na fonte. Um pipeline RAG local sugere relações como rascunho. Identifico revisões feitas por IA, e a decisão de publicar cabe a uma pessoa.",
+        en: "AI-assisted extraction accepts only quotations that appear verbatim in the source. A local RAG pipeline suggests draft relationships. I label AI reviews, and a person decides what gets published.",
       },
     },
     {
       label: { pt: "QUALIDADE", en: "QUALITY" },
       title: { pt: "O que passa pelos testes?", en: "What do the tests cover?" },
       body: {
-        pt: "Vitest nos componentes, Playwright nas jornadas, axe na acessibilidade automatizada e na estabilidade de layout, e node --test nos scripts de conteúdo e ingestão. Tudo roda no CI, junto com lint, typecheck, build e verificação de links.",
-        en: "Vitest for components, Playwright for user journeys, axe for automated accessibility and layout stability checks, and node --test for the content and ingestion scripts. All of it runs in CI alongside lint, typecheck, build and link checks.",
+        pt: "Uso Vitest nos componentes, Playwright nos fluxos de navegação e axe nas checagens de acessibilidade. Os scripts de conteúdo e ingestão têm testes com node --test. O CI roda essas verificações junto com lint, checagem de tipos, build e validação dos links.",
+        en: "I use Vitest for components, Playwright for navigation flows and axe for automated accessibility checks. I test content and ingestion scripts with node --test. CI runs those checks alongside linting, type checking, the build and link validation.",
       },
     },
     {
       label: { pt: "LIMITES", en: "LIMITS" },
       title: { pt: "Onde a cobertura ainda é desigual?", en: "Where is coverage still uneven?" },
       body: {
-        pt: "A cobertura varia entre as tradições. A interface tem português, inglês e modo escuro nativo. As leituras em inglês carregam sob demanda.",
-        en: "Coverage varies across traditions. The interface supports Portuguese and English and includes a native dark mode. English readings load on demand.",
+        pt: "Algumas tradições têm mais material no acervo do que outras. A interface está disponível em português e inglês, e o texto das leituras em inglês carrega sob demanda.",
+        en: "Some traditions have more material in the collection than others. The interface is available in Portuguese and English, and English reading texts load on demand.",
       },
     },
   ] satisfies ChapterItem[],
@@ -273,8 +272,8 @@ export const experiences: ExperienceItem[] = [
     role: { pt: "Engenheiro front-end pleno", en: "Mid-level front-end engineer" },
     title: { pt: "Responsabilidade técnica nos projetos Dexco e RecargaPay", en: "Technical ownership of the Dexco and RecargaPay projects" },
     description: {
-      pt: "Atuo na arquitetura front-end, na manutenção das aplicações e nas entregas em produção.",
-      en: "I work on front-end architecture, application maintenance and production releases.",
+      pt: "Cuido da arquitetura front-end, da manutenção das aplicações e das entregas em produção.",
+      en: "I work across front-end architecture, ongoing maintenance and production releases.",
     },
     bullets: {
       pt: [
@@ -298,8 +297,8 @@ export const experiences: ExperienceItem[] = [
     role: { pt: "Estagiário em engenharia front-end", en: "Front-end engineering intern" },
     title: { pt: "Refatoração do portal de operações internacionais", en: "Refactoring the international operations portal" },
     description: {
-      pt: "Trabalhei na refatoração do portal interno em Vue.js para facilitar a manutenção e a reutilização de componentes.",
-      en: "I helped refactor the internal portal in Vue.js to make it easier to maintain and reuse components.",
+      pt: "Ajudei a reorganizar o portal interno em Vue.js para facilitar a manutenção e o reaproveitamento dos componentes.",
+      en: "I helped refactor the internal Vue.js portal so the team could maintain it and reuse its components more easily.",
     },
     bullets: {
       pt: [
@@ -336,12 +335,8 @@ export const otherWork: WorkItem[] = [
       en: "A searchable catalogue for the 28th USP Book Fair.",
     },
     description: {
-      pt: "Reuni as listas das editoras em um catálogo que roda no navegador, sem servidor de aplicação.",
-      en: "I combined the publishers’ lists into a catalogue that runs in the browser without an application server.",
-    },
-    caseSummary: {
-      pt: "Quem visita a feira pode comparar edições, montar uma lista pelo celular e compartilhar a seleção por link ou PDF.",
-      en: "Fair visitors can compare editions, build a list on their phones and share it as a link or PDF.",
+      pt: "Reuni as listas das editoras em um catálogo que roda no navegador. Na feira, dá para comparar edições, montar uma lista pelo celular e compartilhar a seleção por link ou PDF.",
+      en: "I brought the publishers’ lists together in a browser-based catalogue. At the fair, visitors can compare editions, build a list on their phones and share it as a link or PDF.",
     },
   },
   {
@@ -357,8 +352,8 @@ export const otherWork: WorkItem[] = [
       en: "Recipe, production and market planner for Black Desert Online.",
     },
     description: {
-      pt: "Monorepo TypeScript para a comunidade brasileira: receitas aninhadas, custos de produção e dados de mercado, com as regras de cálculo compartilhadas entre navegador e API.",
-      en: "A TypeScript monorepo for the Brazilian player community: nested recipes, production costs and market data, with calculation rules shared by the browser and the API.",
+      pt: "Modelei receitas com várias etapas de produção. O navegador e a API compartilham as regras de cálculo de custos.",
+      en: "I modeled recipes with multiple production steps. The browser and the API share the cost calculation rules.",
     },
   },
   {
@@ -373,8 +368,8 @@ export const otherWork: WorkItem[] = [
       en: "Three command-line tools for deployment, Docker and webhooks.",
     },
     description: {
-      pt: "Utilitários tipados com saída em texto ou JSON e pipelines de teste no GitHub Actions.",
-      en: "Typed utilities with text or JSON output and CI test suites on GitHub Actions.",
+      pt: "Cada ferramenta oferece saída em texto ou JSON e tem testes no GitHub Actions.",
+      en: "Each tool supports text or JSON output and has tests that run in GitHub Actions.",
     },
     items: [
       {
@@ -397,8 +392,8 @@ export const otherWork: WorkItem[] = [
         name: "Local Webhook Recorder",
         href: "https://github.com/bellussi1/local-webhook-recorder",
         summary: {
-          pt: "Captura webhooks em SQLite local com bytes preservados e replay em loopback.",
-          en: "Byte-preserving webhook capture in local SQLite with loopback replay.",
+          pt: "Guarda os webhooks originais em SQLite e permite reenviá-los para um endereço local.",
+          en: "Stores the original webhooks in local SQLite and replays them to a loopback address.",
         },
       },
     ],
@@ -420,34 +415,34 @@ export const otherWork: WorkItem[] = [
       en: "Core Go contributions and three zero-dependency metadata plugins.",
     },
     description: {
-      pt: "Localização pt-BR (1.072 chaves ICU), ordenação de colunas, sync de tipos no SDK e plugins para Hardcover (sync bidirecional), CBL/BrasilAPI e Open Library.",
-      en: "Full pt-BR localization (1,072 ICU keys), column sorting, SDK type sync, plus plugins for two-way Hardcover sync, CBL/BrasilAPI ISBN lookup and Open Library.",
+      pt: "Traduzi 1.072 chaves ICU para português, implementei a ordenação de colunas e sincronizei os tipos do SDK. Os plugins conectam o Dalibre a Hardcover, CBL/BrasilAPI e Open Library.",
+      en: "I translated 1,072 ICU keys into Brazilian Portuguese, added column sorting and synced SDK types. The plugins connect Dalibre to Hardcover, CBL/BrasilAPI and Open Library.",
     },
   },
 ];
 
 export const approaches: ApproachItem[] = [
   {
-    title: { pt: "Defino limites no código", en: "I define clear boundaries in code" },
+    title: { pt: "Organizo o código para evoluir", en: "I structure code for change" },
     description: {
-      pt: "Componentes reutilizáveis, Design Systems e gerenciamento de estado. Uma base consistente para evoluir interfaces sem multiplicar complexidade. No ATLAS, cada registro passa por schemas Zod antes de chegar à página.",
-      en: "Reusable components, Design Systems and state management. A consistent foundation for evolving interfaces without multiplying complexity. In ATLAS, every content record passes Zod schemas before it reaches the page.",
+      pt: "Separo componentes, estado e acesso aos dados para limitar o impacto de uma mudança na interface. Uso o design system para reaproveitar padrões de interação.",
+      en: "I separate components, state and data access to limit the impact of an interface change. I use the design system to reuse interaction patterns.",
     },
     stack: "React · Angular · Vue · TypeScript",
   },
   {
-    title: { pt: "Testo o uso real da interface", en: "I test how people use the interface" },
+    title: { pt: "Testo a interface em uso", en: "I test the interface in use" },
     description: {
-      pt: "Confiro o que acontece em telas estreitas, com teclado e sob rede lenta. Uso axe, Playwright e Lighthouse para medir os problemas que encontro.",
-      en: "I check what happens on narrow screens, with a keyboard and on slow connections. I use axe, Playwright and Lighthouse to measure the problems I find.",
+      pt: "Percorro os fluxos com teclado, em telas estreitas e com conexão lenta. Uso Playwright, axe e Lighthouse para detectar regressões de navegação, acessibilidade e desempenho.",
+      en: "I run through key flows with a keyboard, on narrow screens and on slow connections. I use Playwright, axe and Lighthouse to catch navigation, accessibility and performance regressions.",
     },
     stack: "WCAG · Web Vitals · Responsive UI",
   },
   {
     title: { pt: "Acompanho o caminho dos dados", en: "I follow the data through the system" },
     description: {
-      pt: "APIs REST, microsserviços e dados na interface. Vivência com Node.js, PostgreSQL, AWS S3 e pipelines de entrega. No ATLAS, Wikipédia, Wikidata e Commons entram por um pipeline reproduzível.",
-      en: "REST APIs, microservices and data in the interface. Experience with Node.js, PostgreSQL, AWS S3 and delivery pipelines. ATLAS ingests Wikipedia, Wikidata and Commons through a reproducible pipeline.",
+      pt: "Investigo de onde vem cada dado e como ele chega à interface. No ATLAS, a importação reproduzível permite rastrear os dados até versões específicas da Wikipédia, do Wikidata e do Commons.",
+      en: "I trace where data comes from and how it reaches the interface. In ATLAS, reproducible imports let me trace data back to specific snapshots of Wikipedia, Wikidata and Commons.",
     },
     stack: "Node.js · REST · AWS · CI/CD",
   },

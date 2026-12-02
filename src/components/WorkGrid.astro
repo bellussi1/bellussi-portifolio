@@ -57,10 +57,6 @@ const bentoSpan: Record<string, string> = {
               {item.status && <p class="text-xs text-[var(--text-secondary)]">{item.status[locale]}</p>}
               <p class="text-sm leading-relaxed text-[var(--text-secondary)]"><NumericText text={item.description[locale]} /></p>
 
-              {item.caseSummary && (
-                <p class="max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)]"><NumericText text={item.caseSummary[locale]} /></p>
-              )}
-
               {item.items && (
                 <ul class="divide-y divide-[var(--border-hairline)] border-t border-[var(--border-hairline)] pt-1">
                   {item.items.map((sub) => (

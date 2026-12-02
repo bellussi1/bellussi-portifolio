@@ -3,7 +3,7 @@ import type { Dictionary } from "./types";
 export const en: Dictionary = {
   meta: {
     title: "Enzo Bellussi — Front-end engineer",
-    description: "Front-end software engineer in São Paulo. I build web applications with Angular and TypeScript. Explore ATLAS, Acervo USP and my production work.",
+    description: "Enzo Bellussi’s portfolio. Front-end engineer in São Paulo working with Angular and TypeScript. Read the ATLAS case study and explore my open-source projects.",
     ogAlt: "Enzo Bellussi, a front-end engineer working with Angular and TypeScript, beside an illustration of São Paulo.",
     langTag: "en",
     ogLocale: "en_US",
@@ -40,13 +40,13 @@ export const en: Dictionary = {
     caseStudy: "ATLAS case study",
   },
   atlas: {
-    fullImage: "Full-size image",
+    fullImage: "View full-size image",
     closeAnswer: "Close answer",
     tourOpen: "Open in ATLAS:",
     title: "How I built ATLAS",
   },
   experience: {
-    confidentiality: "Internal systems and code belong to the companies listed.",
+    confidentiality: "The code and systems described here are for internal use.",
     title: "Professional experience",
   },
   work: {
@@ -71,7 +71,7 @@ export const en: Dictionary = {
   },
   contact: {
     title: "Let’s talk.",
-    description: "I’m looking for a mid-level front-end role with Angular and TypeScript. If that’s the profile you need, reach me by email or on LinkedIn.",
+    description: "I’m open to mid-level front-end roles with Angular and TypeScript. If you’re building or growing a team in that area, I’d like to hear about the role.",
     emailCta: "Send an email",
     resume: "Download resume",
     copyEmail: "Copy email",

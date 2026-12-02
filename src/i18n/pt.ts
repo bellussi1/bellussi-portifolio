@@ -3,7 +3,7 @@ import type { Dictionary } from "./types";
 export const pt: Dictionary = {
   meta: {
     title: "Enzo Bellussi — Engenheiro front-end",
-    description: "Engenheiro de software front-end em São Paulo. Desenvolvo aplicações web com Angular e TypeScript. Conheça o ATLAS, o Acervo USP e meu trabalho em produção.",
+    description: "Portfólio de Enzo Bellussi, engenheiro front-end em São Paulo. Experiência com Angular e TypeScript, estudo de caso do ATLAS e projetos de código aberto.",
     ogAlt: "Enzo Bellussi, engenheiro front-end com Angular e TypeScript, ao lado de uma gravura de São Paulo.",
     langTag: "pt-BR",
     ogLocale: "pt_BR",
@@ -20,7 +20,7 @@ export const pt: Dictionary = {
     closeMenu: "Fechar menu",
     mobileNav: "Menu de navegação",
     brandHome: "Enzo Bellussi, início",
-    emailCopied: "Endereço copiado.",
+    emailCopied: "Endereço de e-mail copiado.",
   },
   nav: {
     atlas: "ATLAS",
@@ -40,13 +40,13 @@ export const pt: Dictionary = {
     caseStudy: "Caso ATLAS",
   },
   atlas: {
-    fullImage: "Ampliar imagem",
+    fullImage: "Ver em tamanho real",
     closeAnswer: "Fechar resposta",
     tourOpen: "Abrir no ATLAS:",
     title: "Como construí o ATLAS",
   },
   experience: {
-    confidentiality: "Os sistemas e o código internos pertencem às empresas citadas.",
+    confidentiality: "O código e os sistemas citados são de uso interno.",
     title: "Experiência profissional",
   },
   work: {
@@ -71,7 +71,7 @@ export const pt: Dictionary = {
   },
   contact: {
     title: "Vamos conversar?",
-    description: "Tenho interesse em vagas de front-end pleno com Angular e TypeScript. Se esse for o perfil que você está buscando, me escreva por e-mail ou pelo LinkedIn.",
+    description: "Tenho interesse em vagas de front-end pleno com Angular e TypeScript. Se você está montando ou ampliando uma equipe nessa área, me conte sobre a oportunidade.",
     emailCta: "Enviar e-mail",
     resume: "Baixar currículo",
     copyEmail: "Copiar e-mail",
