@@ -27,7 +27,7 @@ Histórico completo até 22/11/2026 arquivado verbatim em [`archive/ACTIVE_CONTE
 
 - As peças para perfis estão em `assets/branding/`: capa do LinkedIn (1584 × 396), banner do README do GitHub (1280 × 366) e avatar EB (512 × 512).
 - A revisão editorial em PT e EN distingue estudo de caso, contribuições e contato. Em Sobre, a apresentação e o LinkedIn ficam ao lado da trajetória, formação e idiomas.
-- No celular, a abertura usa gravura proporcional e duas colunas no modo paisagem. Galeria, projetos e contato usam alvos de toque de 44 px ou mais.
+- No celular, a abertura usa gravura proporcional e duas colunas no modo paisagem. Galeria, projetos e contato usam alvos de toque de 44 px ou mais. No desktop, o gap chega a 15 rem.
 
 ## Validation and open items
 
