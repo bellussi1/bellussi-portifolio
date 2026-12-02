@@ -43,41 +43,40 @@ const t = getDict(locale);
 
   <!-- 05 About -->
   <section id="about" aria-labelledby="about-title" class="sp-section__content section-spacing mx-auto max-w-6xl px-5 sm:px-8">
-    <div class="grid items-start gap-5 md:grid-cols-[0.42fr_0.58fr]">
-      <div data-reveal>
+    <div class="grid grid-cols-1 items-start gap-6 [overflow-wrap:anywhere] md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-10 lg:gap-14">
+      <div class="min-w-0" data-reveal>
         <h2 id="about-title" class="text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] font-medium tracking-[-0.025em]">
           {t.about.title}
         </h2>
-        <p class="mt-4 text-sm text-[var(--text-secondary)]">{t.about.location}</p>
-      </div>
-
-      <div class="spotlight-card rounded-3xl p-6 sm:p-8 lg:p-10 space-y-4" data-reveal style="--reveal-delay: 80ms">
-        <p class="text-xl leading-snug font-medium text-[var(--text-primary)]">{t.about.lead}</p>
-        <p class="leading-relaxed text-[var(--text-secondary)]">{t.about.body}</p>
-        <p class="leading-relaxed text-[var(--text-secondary)]">{t.about.learning}</p>
-
-        <div class="grid gap-4 border-y border-[var(--border-hairline)] py-5 sm:grid-cols-2">
-          <div>
-            <span class="font-mono-tech text-[11px] tracking-widest text-[var(--technical)] uppercase">{t.about.educationLabel}</span>
-            <h3 class="mt-1 text-base font-semibold">{t.about.educationTitle}</h3>
-            <p class="text-sm text-[var(--text-secondary)]"><NumericText text={t.about.educationDetails} /></p>
-          </div>
-          <div>
-            <span class="font-mono-tech text-[11px] tracking-widest text-[var(--technical)] uppercase">{t.about.languagesLabel}</span>
-            <h3 class="mt-1 text-base font-semibold">{t.about.languagesTitle}</h3>
-            <p class="text-sm text-[var(--text-secondary)]"><NumericText text={t.about.languagesDetails} /></p>
-          </div>
-        </div>
-
+        <p class="mt-2 text-sm text-[var(--text-secondary)]">{t.about.location}</p>
+        <p class="mt-4 max-w-[34ch] text-lg leading-snug font-medium text-[var(--text-primary)] sm:text-xl">{t.about.lead}</p>
+        <p class="mt-3 max-w-[46ch] leading-relaxed text-[var(--text-secondary)]">{t.about.independentWork}</p>
         <a
           href={profile.linkedin}
           target="_blank"
           rel="noopener noreferrer"
-          class="link-editorial inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent)]"
+          class="link-editorial mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent)]"
         >
           <span>{t.about.linkedinCta}</span>
           <span data-arrow="ne" aria-hidden="true">↗</span>
         </a>
+      </div>
+
+      <div class="spotlight-card min-w-0 space-y-4 rounded-3xl p-[clamp(1rem,5vw,1.5rem)] sm:p-8 lg:p-10" data-reveal style="--reveal-delay: 80ms">
+        <p class="leading-relaxed text-[var(--text-secondary)]">{t.about.career}</p>
+
+        <dl class="grid grid-cols-1 gap-4 border-t border-[var(--border-hairline)] pt-4 sm:grid-cols-2">
+          <div>
+            <dt class="font-mono-tech text-[11px] tracking-widest text-[var(--technical)] uppercase">{t.about.educationLabel}</dt>
+            <dd class="mt-1 text-base font-semibold">{t.about.educationTitle}</dd>
+            <dd class="text-sm text-[var(--text-secondary)]"><NumericText text={t.about.educationDetails} /></dd>
+          </div>
+          <div>
+            <dt class="font-mono-tech text-[11px] tracking-widest text-[var(--technical)] uppercase">{t.about.languagesLabel}</dt>
+            <dd class="mt-1 text-base font-semibold">{t.about.languagesTitle}</dd>
+            <dd class="text-sm text-[var(--text-secondary)]"><NumericText text={t.about.languagesDetails} /></dd>
+          </div>
+        </dl>
       </div>
     </div>
   </section>

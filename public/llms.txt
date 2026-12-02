@@ -13,7 +13,7 @@
 - Role: Mid-level Software Engineer (Front-end)
 - Location: São Paulo, SP, Brazil
 - Education: B.Sc. in Computer Science, Universidade FAM (2022–2025)
-- Languages: Native Portuguese, English B2+
+- Languages: Native Portuguese, English B2 for speaking and C1 for reading, writing and listening
 - Core Stack: Angular, React, TypeScript, Astro, Tailwind CSS, Node.js, REST APIs
 - Contact: enzobellussi3@gmail.com
 - GitHub: https://github.com/bellussi1

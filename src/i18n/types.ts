@@ -58,8 +58,8 @@ export interface Dictionary {
   about: {
     location: string;
     lead: string;
-    body: string;
-    learning: string;
+    career: string;
+    independentWork: string;
     educationLabel: string;
     educationTitle: string;
     educationDetails: string;
