@@ -90,32 +90,48 @@ if (drawer && openBtn) {
   });
 }
 
-// 3. Theme toggle with a radial reveal.
-const themeButton = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+// 3. Theme toggle with a radial reveal from the solar disc.
+const themeButtons = document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]");
+const themeOrigin = document.querySelector("[data-theme-origin]");
 const themeMeta = document.querySelector<HTMLMetaElement>("[data-theme-color]");
-const applyTheme = (theme: "dark" | "light") => {
+let theme = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+let themeTransition: ViewTransition | undefined;
+
+const applyTheme = () => {
   document.documentElement.dataset.theme = theme;
   try { localStorage.setItem("portfolio-theme", theme); } catch {}
   themeMeta?.setAttribute("content", theme === "light" ? "#f4efe3" : "#141311");
-  if (themeButton) {
-    themeButton.setAttribute("aria-pressed", String(theme === "light"));
-    const label = theme === "dark" ? themeButton.dataset.labelDark : themeButton.dataset.labelLight;
-    if (label) themeButton.setAttribute("aria-label", label);
-  }
+  themeButtons.forEach((button) => {
+    button.setAttribute("aria-pressed", String(theme === "light"));
+    const label = theme === "dark" ? button.dataset.labelDark : button.dataset.labelLight;
+    if (label) button.setAttribute("aria-label", label);
+  });
 };
-applyTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
-themeButton?.addEventListener("click", (event) => {
-  const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
-  const x = event.clientX || window.innerWidth / 2;
-  const y = event.clientY || 24;
-  document.documentElement.style.setProperty("--vt-x", x + "px");
-  document.documentElement.style.setProperty("--vt-y", y + "px");
-  document.documentElement.style.setProperty("--vt-r", Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y)) + "px");
-  if (!reducedMotion && typeof document.startViewTransition === "function") {
-    document.startViewTransition(() => applyTheme(next));
-  } else {
-    applyTheme(next);
-  }
+applyTheme();
+
+themeButtons.forEach((button) => {
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    theme = theme === "light" ? "dark" : "light";
+    if (!window.matchMedia("(prefers-reduced-motion: no-preference)").matches ||
+        typeof document.startViewTransition !== "function") {
+      applyTheme();
+      return;
+    }
+
+    const sun = themeOrigin?.getBoundingClientRect();
+    const sunX = sun ? sun.left + sun.width / 2 : -1;
+    const sunY = sun ? sun.top + sun.height / 2 : -1;
+    const sunVisible = sunX > 0 && sunX < window.innerWidth && sunY > 0 && sunY < window.innerHeight;
+    const trigger = button.getBoundingClientRect();
+    const x = sunVisible ? sunX : trigger.left + trigger.width / 2;
+    const y = sunVisible ? sunY : trigger.top + trigger.height / 2;
+    document.documentElement.style.setProperty("--vt-x", `${x}px`);
+    document.documentElement.style.setProperty("--vt-y", `${y}px`);
+    document.documentElement.style.setProperty("--vt-r", `${Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y))}px`);
+    themeTransition?.skipTransition();
+    themeTransition = document.startViewTransition(applyTheme);
+  });
 });
 
 // 4. Language switcher scrollY persistence + ATLAS tabs + reveal + copy email

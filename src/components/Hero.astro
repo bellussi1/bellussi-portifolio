@@ -66,6 +66,17 @@ const t = getDict(locale);
         <div role="img" aria-label={t.hero.artworkLabel}>
           <div aria-hidden="true" set:html={heroSpPlate} />
         </div>
+        <button
+          type="button"
+          class="sp-hero__sun"
+          data-theme-toggle
+          data-theme-origin
+          data-label-dark={t.a11y.themeToggleDark}
+          data-label-light={t.a11y.themeToggleLight}
+          aria-label={t.a11y.themeToggleDark}
+          aria-pressed="false"
+          hidden
+        ></button>
       </div>
     </div>
   </div>

@@ -734,6 +734,23 @@ html[data-theme="dark"] .sp-hero__artwork {
   height: auto;
 }
 
+/* The solar disc is centered at (224, 170) in the plate's 440 × 540 viewBox. */
+.sp-hero__sun {
+  position: absolute;
+  inset-inline-start: 46.3636%;
+  inset-block-start: 27.7778%;
+  width: 30%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sp-hero__sun:hover {
+    box-shadow: 0 0 0 2px var(--bg-surface), 0 0 0 4px var(--accent);
+  }
+}
+
 @media (min-width: 61rem) {
   .sp-hero__body {
     grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
