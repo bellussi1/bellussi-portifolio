@@ -1,0 +1,303 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Zilla Slab";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("/fonts/zilla-slab-300-normal-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Zilla Slab";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/zilla-slab-400-italic-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Zilla Slab";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/zilla-slab-400-normal-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Zilla Slab";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/zilla-slab-500-normal-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Zilla Slab";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/zilla-slab-600-normal-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Zilla Slab";
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/zilla-slab-600-italic-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Zilla Slab";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/zilla-slab-700-normal-latin.woff2") format("woff2");
+}
+
+:root {
+  --font-editorial: "Zilla Slab", Georgia, serif;
+  --font-mono: ui-monospace, "Cascadia Code", "Fira Code", monospace;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --vt-x: 50vw;
+  --vt-y: 24px;
+  --vt-r: 150vmax;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-canvas: oklch(0.165 0.008 75);
+  --bg-surface: oklch(0.205 0.01 75);
+  --bg-elevated: oklch(0.248 0.012 75);
+  --border-hairline: color-mix(in oklch, var(--text-primary) 14%, transparent);
+  --border-strong: color-mix(in oklch, var(--text-primary) 34%, transparent);
+  --text-primary: oklch(0.958 0.014 85);
+  --text-secondary: oklch(0.815 0.018 82);
+  --accent: oklch(0.745 0.145 42);
+  --accent-hover: oklch(0.815 0.125 45);
+  --accent-glow: color-mix(in oklch, var(--accent) 20%, transparent);
+  --on-accent: oklch(0.165 0.008 75);
+  --technical: oklch(0.835 0.082 178);
+  --island-bg: color-mix(in oklch, var(--bg-surface) 74%, transparent);
+  --shadow-island: 0 12px 32px -12px oklch(0.08 0.005 75 / 0.72);
+  --shadow-card: 0 18px 40px -24px oklch(0.06 0.005 75 / 0.85);
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg-canvas: oklch(0.952 0.015 86);
+  --bg-surface: oklch(0.982 0.01 86);
+  --bg-elevated: oklch(0.912 0.02 84);
+  --border-hairline: color-mix(in oklch, var(--text-primary) 16%, transparent);
+  --border-strong: color-mix(in oklch, var(--text-primary) 38%, transparent);
+  --text-primary: oklch(0.185 0.01 75);
+  --text-secondary: oklch(0.375 0.016 75);
+  --accent: oklch(0.495 0.185 28);
+  --accent-hover: oklch(0.415 0.165 26);
+  --accent-glow: color-mix(in oklch, var(--accent) 14%, transparent);
+  --on-accent: oklch(0.982 0.01 86);
+  --technical: oklch(0.365 0.088 268);
+  --island-bg: color-mix(in oklch, var(--bg-surface) 78%, transparent);
+  --shadow-island: 0 12px 30px -14px oklch(0.25 0.015 75 / 0.18);
+  --shadow-card: 0 16px 36px -22px oklch(0.25 0.015 75 / 0.14);
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-editorial);
+  font-size: clamp(1rem, 0.97rem + 0.12vw, 1.0625rem);
+  line-height: 1.6;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* View Transitions radial reveal */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: vt-radial-in 520ms var(--ease-out-expo) both;
+}
+
+@keyframes vt-radial-in {
+  from {
+    clip-path: circle(0px at var(--vt-x) var(--vt-y));
+  }
+  to {
+    clip-path: circle(var(--vt-r) at var(--vt-x) var(--vt-y));
+  }
+}
+
+/* Layered atmosphere: SVG grain + masked architectural dot mesh */
+.bg-grain {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  opacity: 0.03;
+  mix-blend-mode: overlay;
+}
+
+.bg-arch-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    color-mix(in oklch, var(--text-primary) 16%, transparent) 1px,
+    transparent 0
+  );
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse 78% 68% at 50% 24%, #000 18%, transparent 88%);
+  -webkit-mask-image: radial-gradient(ellipse 78% 68% at 50% 24%, #000 18%, transparent 88%);
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-orbit-slow {
+    animation: orbit-drift linear both;
+    animation-timeline: scroll(root);
+  }
+  .scroll-orbit-reverse {
+    animation: orbit-drift-reverse linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes orbit-drift {
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(0, -48px, 0) rotate(28deg);
+  }
+}
+
+@keyframes orbit-drift-reverse {
+  from {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  to {
+    transform: translate3d(0, 42px, 0) rotate(-24deg);
+  }
+}
+
+/* Floating Dynamic Island */
+.island-header {
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  background-color: var(--island-bg);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-island);
+  transition:
+    transform 360ms var(--ease-out-expo),
+    padding 280ms var(--ease-out-expo),
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.island-header[data-scrolled="true"] {
+  border-color: var(--border-strong);
+}
+
+.island-header[data-hidden="true"] {
+  transform: translate3d(-50%, -140%, 0);
+}
+
+.island-progress {
+  transform-origin: left center;
+  transform: scaleX(var(--scroll-progress, 0));
+  background: linear-gradient(90deg, var(--accent), var(--technical));
+}
+
+/* Cursor spotlight cards (hover-capable fine pointers only) */
+.spotlight-card {
+  position: relative;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-card);
+  transition: border-color 240ms ease, transform 320ms var(--ease-out-expo);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spotlight-card::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      360px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+      var(--accent-glow),
+      transparent 65%
+    );
+    transition: opacity 260ms ease;
+  }
+
+  .spotlight-card:hover {
+    border-color: var(--border-strong);
+  }
+
+  .spotlight-card:hover::before {
+    opacity: 1;
+  }
+}
+
+/* GPU-only entrance choreography */
+[data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 640ms var(--ease-out-expo) var(--reveal-delay, 0ms),
+    transform 640ms var(--ease-out-expo) var(--reveal-delay, 0ms);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Accessible focus ring */
+:is(a, button, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(root),
+  ::view-transition-old(root) {
+    animation: none !important;
+  }
+
+  .scroll-orbit-slow,
+  .scroll-orbit-reverse {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .island-header,
+  .spotlight-card {
+    transition: none !important;
+  }
+}
