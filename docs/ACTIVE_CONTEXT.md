@@ -26,11 +26,12 @@ Histórico completo até 22/11/2026 arquivado verbatim em [`archive/ACTIVE_CONTE
 - As métricas do Acervo USP usam fonte menor e colunas definidas pela largura disponível no card. Os cards de compartilhamento são localizados para PT e EN. As imagens Open Graph usam 1200 × 630, e as de X/Twitter usam 1200 × 600.
 
 - As peças para perfis estão em `assets/branding/`: capa do LinkedIn (1584 × 396), banner do README do GitHub (1280 × 366) e avatar EB (512 × 512).
+- O README do portfólio usa capturas da produção em `docs/images/`. O README de perfil vive em `bellussi1/bellussi1`.
 - A revisão editorial em PT e EN distingue estudo de caso, contribuições e contato. Em Sobre, a apresentação e o LinkedIn ficam ao lado da trajetória, formação e idiomas.
 - No celular, a abertura usa gravura proporcional e duas colunas no modo paisagem. Galeria, projetos e contato usam alvos de toque de 44 px ou mais. No desktop, o gap chega a 15 rem.
 
 ## Validation and open items
 
 - Build, check e test passaram. Chromium em PT/EN e ambos os temas: oito SVGs inline, zero IDs duplicados, axe sem violações. Conferidos 320 px, título a 200% e ausência de corte no parallax em ultrawide.
-- `npm run test:indexing` valida as duas páginas compiladas antes do deploy. O novo `404.html` desativa o fallback da home em URLs inexistentes. Confirmar o status no domínio após publicar.
+- `npm run test:indexing` valida as duas páginas compiladas antes do deploy. A release `v2.0.0` retorna HTTP 404 para URLs inexistentes em produção.
 - WebP em 640/960/1440 px, fontes iniciais em 27 KiB e Tailwind restrito a `src`. O parallax interno começa ao rolar em navegadores compatíveis. Medir Lighthouse em produção após o deploy.
