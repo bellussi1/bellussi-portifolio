@@ -946,6 +946,12 @@ html[data-theme="dark"] .sp-hero__artwork {
       animation-range: entry 0% exit 100%;
     }
 
+    @media (width < 61rem) {
+      .sp-hero__backdrop > svg {
+        will-change: transform;
+      }
+    }
+
     .sp-hero {
       view-timeline-name: --hero-view;
     }
