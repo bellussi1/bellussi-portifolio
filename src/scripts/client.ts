@@ -20,7 +20,7 @@ if (smoothWheel.matches) {
     const navigationEvents = new AbortController();
     document.addEventListener("click", (event) => {
       if (lenis.isScrolling !== "smooth" || !(event.target instanceof Element)) return;
-      if (!event.target.closest('a[href^="#"], [data-menu-open]')) return;
+      if (!event.target.closest('a[href^="#"], [data-atlas-question], [data-menu-open]')) return;
 
       // End wheel inertia before native navigation or a modal takes focus.
       lenis.stop();
@@ -149,6 +149,37 @@ if (tabRoot) {
       const idx = e.key === "ArrowRight" ? (i + 1) % tabs.length : e.key === "ArrowLeft" ? (i - 1 + tabs.length) % tabs.length : e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : -1;
       if (idx >= 0 && tabs[idx]) { e.preventDefault(); activate(tabs[idx]); tabs[idx].focus(); }
     });
+  });
+}
+
+const atlasAnswer = document.querySelector<HTMLDialogElement>("#atlas-answer");
+const answerHeading = atlasAnswer?.querySelector<HTMLElement>("#atlas-answer-title");
+const answerBody = atlasAnswer?.querySelector<HTMLElement>(".atlas-answer__body");
+if (atlasAnswer && answerHeading && answerBody) {
+  document.querySelectorAll<HTMLDetailsElement>("[data-atlas-chapter]").forEach((chapter) => {
+    const summary = chapter.querySelector("summary");
+    const title = summary?.firstElementChild?.textContent?.trim();
+    const copy = chapter.querySelector("[data-atlas-copy]");
+    if (!summary || !title || !copy) return;
+
+    const question = document.createElement("button");
+    question.type = "button";
+    question.className = summary.className;
+    question.setAttribute("aria-haspopup", "dialog");
+    question.setAttribute("aria-controls", atlasAnswer.id);
+    question.setAttribute("data-atlas-question", "");
+    question.append(...Array.from(summary.childNodes, (node) => node.cloneNode(true)));
+    question.addEventListener("click", () => {
+      if (atlasAnswer.open) return;
+      answerHeading.textContent = title;
+      answerBody.replaceChildren(...Array.from(copy.childNodes, (node) => node.cloneNode(true)));
+      atlasAnswer.toggleAttribute("data-reserve-scrollbar", window.innerWidth > document.documentElement.clientWidth);
+      atlasAnswer.showModal();
+      answerBody.scrollTop = 0;
+      answerHeading.focus({ preventScroll: true });
+    });
+    chapter.after(question);
+    chapter.hidden = true;
   });
 }
 

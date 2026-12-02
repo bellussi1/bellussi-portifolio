@@ -41,6 +41,7 @@ export interface Dictionary {
   };
   atlas: {
     fullImage: string;
+    closeAnswer: string;
     tourOpen: string;
     title: string;
   };

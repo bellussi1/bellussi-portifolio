@@ -239,14 +239,135 @@ section[id] {
   transition: border-color 240ms ease;
 }
 
-html:has([data-mobile-drawer][open]) {
+html:has(:is(.atlas-answer, [data-mobile-drawer])[open]) {
   overflow-y: hidden;
 }
 
 html:has(
-  [data-mobile-drawer][open][data-reserve-scrollbar]
+  :is(.atlas-answer, [data-mobile-drawer])[open][data-reserve-scrollbar]
 ) {
   scrollbar-gutter: stable;
+}
+
+.atlas-answer {
+  --answer-gutter: clamp(1rem, 3vw, 2rem);
+  --answer-max-height: calc(100dvh - clamp(1rem, 6vh, 3rem));
+  position: fixed;
+  inset: 0;
+  width: min(41rem, 100% - clamp(1rem, 4vw, 3rem));
+  max-height: var(--answer-max-height);
+  margin: auto;
+  overflow: clip;
+  border: 1px solid var(--border-strong);
+  border-radius: 1.5rem;
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: var(--shadow-card);
+}
+
+.atlas-answer::backdrop {
+  background: oklch(0.12 0.008 75 / 68%);
+}
+
+.atlas-answer__panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  max-height: calc(var(--answer-max-height) - 2px);
+  overflow-wrap: anywhere;
+}
+
+.atlas-answer__header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.75rem;
+  padding: var(--answer-gutter);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.atlas-answer__title {
+  align-self: center;
+  font-size: clamp(1.25rem, 3.1vw, 1.75rem);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* The static title receives focus so assistive technology announces it. */
+.atlas-answer .atlas-answer__title:focus {
+  outline: none;
+}
+
+.atlas-answer__close {
+  display: grid;
+  min-width: 44px;
+  min-height: 44px;
+  place-items: center;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  color: var(--text-primary);
+}
+
+.atlas-answer__close:hover {
+  background-color: var(--bg-elevated);
+}
+
+.atlas-answer__body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+  padding: var(--answer-gutter);
+  color: var(--text-secondary);
+  line-height: 1.65;
+}
+
+.atlas-answer__body:focus-visible {
+  outline-offset: -3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (transition-behavior: allow-discrete) and (overlay: auto) {
+    .atlas-answer {
+      opacity: 0;
+      transform: translate3d(0, 8px, 0) scale(0.97);
+      transition:
+        opacity var(--dur-fast) var(--ease-out-expo),
+        transform var(--dur-fast) var(--ease-out-expo),
+        overlay var(--dur-fast) allow-discrete,
+        display var(--dur-fast) allow-discrete;
+    }
+
+    .atlas-answer[open] {
+      opacity: 1;
+      transform: none;
+      transition-duration: var(--dur-mid);
+    }
+
+    .atlas-answer::backdrop {
+      opacity: 0;
+      transition:
+        opacity var(--dur-fast) var(--ease-out-expo),
+        overlay var(--dur-fast) allow-discrete,
+        display var(--dur-fast) allow-discrete;
+    }
+
+    .atlas-answer[open]::backdrop {
+      opacity: 1;
+      transition-duration: var(--dur-mid);
+    }
+
+    @starting-style {
+      .atlas-answer[open] {
+        opacity: 0;
+        transform: translate3d(0, 8px, 0) scale(0.97);
+      }
+
+      .atlas-answer[open]::backdrop {
+        opacity: 0;
+      }
+    }
+  }
 }
 
 @media (hover: hover) and (pointer: fine) {

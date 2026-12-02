@@ -188,6 +188,21 @@ const t = getDict(locale);
         }
       </ul>
 
+      <dialog id="atlas-answer" class="atlas-answer" aria-labelledby="atlas-answer-title" closedby="any" data-lenis-prevent>
+        <div class="atlas-answer__panel">
+          <header class="atlas-answer__header">
+            <h3 id="atlas-answer-title" tabindex="-1" class="atlas-answer__title"></h3>
+            <form method="dialog">
+              <button type="submit" class="atlas-answer__close" aria-label={t.atlas.closeAnswer}>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                  <path d="m6 6 12 12M18 6 6 18" />
+                </svg>
+              </button>
+            </form>
+          </header>
+          <div class="atlas-answer__body" role="region" aria-labelledby="atlas-answer-title" tabindex="0"></div>
+        </div>
+      </dialog>
     </article>
   </div>
 </section>

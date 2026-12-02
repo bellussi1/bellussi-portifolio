@@ -41,6 +41,7 @@ export const pt: Dictionary = {
   },
   atlas: {
     fullImage: "Ampliar imagem",
+    closeAnswer: "Fechar resposta",
     tourOpen: "Abrir no ATLAS:",
     title: "Como construí o ATLAS",
   },
