@@ -319,18 +319,22 @@ section[id] {
   transform: scale(0.97);
 }
 
-.tab-panel-enter {
-  animation: panel-fade-up 260ms var(--ease-out-expo) both;
+.atlas-panel {
+  opacity: 0;
+  transform: translate3d(0, 6px, 0) scale(0.992);
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 260ms var(--ease-out-expo),
+    transform 320ms var(--ease-out-expo),
+    visibility 260ms;
 }
-@keyframes panel-fade-up {
-  from {
-    opacity: 0;
-    transform: translate3d(0, 8px, 0);
-  }
-  to {
-    opacity: 1;
-    transform: translate3d(0, 0, 0);
-  }
+
+.atlas-panel[data-active="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  visibility: visible;
+  pointer-events: auto;
 }
 
 /* Native <details> accordion smooth motion */
@@ -427,6 +431,7 @@ summary,
   .link-editorial,
   .link-editorial [data-arrow],
   .pill-interactive,
+  .atlas-panel,
   details summary,
   details summary span[aria-hidden="true"],
   details::details-content,

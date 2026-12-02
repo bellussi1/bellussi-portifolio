@@ -211,7 +211,10 @@ if (tabRoot) {
       tab.tabIndex = selected ? 0 : -1;
     });
     panels.forEach((panel) => {
-      panel.hidden = panel.id !== targetId;
+      const isTarget = panel.id === targetId;
+      panel.dataset.active = isTarget ? "true" : "false";
+      panel.setAttribute("aria-hidden", String(!isTarget));
+      panel.inert = !isTarget;
     });
   };
 

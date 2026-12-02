@@ -84,41 +84,45 @@ const t = getDict(locale);
           }
         </div>
 
-        {
-          flagship.tour.map((view, idx) => (
-            <div
-              role="tabpanel"
-              id={`atlas-panel-${view.key}`}
-              aria-labelledby={`atlas-tab-${view.key}`}
-              hidden={idx !== 0}
-              class="tab-panel-enter space-y-3"
-            >
-              <img
-                src={view.src}
-                alt={view.alt[locale]}
-                width={view.width}
-                height={view.height}
-                loading={idx === 0 ? "eager" : "lazy"}
-                decoding="async"
-                class="w-full rounded-xl border border-[var(--border-hairline)] object-cover"
-              />
-              <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
-                <p class="text-[var(--text-secondary)]">{view.caption[locale]}</p>
-                <a
-                  href={view.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="inline-flex min-h-10 items-center gap-1 font-medium text-[var(--accent)] underline underline-offset-4"
-                >
-                  <span>
-                    {t.atlas.tourOpen} {view.name[locale]}
-                  </span>
-                  <span aria-hidden="true">↗</span>
-                </a>
+        <div class="grid">
+          {
+            flagship.tour.map((view, idx) => (
+              <div
+                role="tabpanel"
+                id={`atlas-panel-${view.key}`}
+                aria-labelledby={`atlas-tab-${view.key}`}
+                data-active={idx === 0 ? "true" : "false"}
+                aria-hidden={idx === 0 ? "false" : "true"}
+                inert={idx !== 0}
+                class="atlas-panel col-start-1 row-start-1 flex flex-col justify-between space-y-3"
+              >
+                <img
+                  src={view.src}
+                  alt={view.alt[locale]}
+                  width={view.width}
+                  height={view.height}
+                  loading={idx === 0 ? "eager" : "lazy"}
+                  decoding="async"
+                  class="aspect-[1200/704] w-full rounded-xl border border-[var(--border-hairline)] object-cover object-top"
+                />
+                <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
+                  <p class="text-[var(--text-secondary)]">{view.caption[locale]}</p>
+                  <a
+                    href={view.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="link-editorial inline-flex min-h-10 items-center gap-1 font-medium text-[var(--accent)] underline underline-offset-4"
+                  >
+                    <span>
+                      {t.atlas.tourOpen} {view.name[locale]}
+                    </span>
+                    <span data-arrow="ne" aria-hidden="true">↗</span>
+                  </a>
+                </div>
               </div>
-            </div>
-          ))
-        }
+            ))
+          }
+        </div>
       </div>
     </div>
 
