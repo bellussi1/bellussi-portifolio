@@ -1,13 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" fill="#1d1c19" />
-  <text
-    x="8"
-    y="45"
-    fill="#eeeae1"
-    font-family="Georgia, 'Times New Roman', serif"
-    font-size="41"
-    font-weight="700"
-    letter-spacing="-4"
-  >eb</text>
-  <circle cx="54" cy="31" r="3" fill="#c47d5c" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="12" fill="#141210" />
+  <g transform="translate(4.5, 10) scale(0.585)">
+    <path
+      fill="#f2ede4"
+      fill-rule="evenodd"
+      d="M 4 8 H 36 V 18 H 15 V 30.5 H 33 V 40 H 15 V 54 H 38 V 8 H 64 C 73.5 8 78 13 78 21 C 78 27 74.5 31.5 69 33.5 C 76 35 80 40 80 48 C 80 58 74 64 63 64 H 4 Z M 49 17 V 29.5 H 61.5 C 65.5 29.5 67.5 27.5 67.5 23.2 C 67.5 19 65.5 17 61.5 17 Z M 49 39 V 55 H 62.5 C 67 55 69.2 52.5 69.2 47 C 69.2 41.5 67 39 62.5 39 Z"
+    />
+    <circle cx="84.5" cy="58.5" r="5.5" fill="#e07a47" />
+  </g>
 </svg>

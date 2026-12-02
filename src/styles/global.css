@@ -1,18 +1,11 @@
 @import "tailwindcss";
 
 @font-face {
-  font-family: "Zilla Slab";
+  font-family: "DM Sans";
   font-style: normal;
-  font-weight: 300;
+  font-weight: 100 900;
   font-display: swap;
-  src: url("/fonts/zilla-slab-300-normal-latin.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Zilla Slab";
-  font-style: italic;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/zilla-slab-400-italic-latin.woff2") format("woff2");
+  src: url("/fonts/dm-sans-latin.woff2") format("woff2");
 }
 @font-face {
   font-family: "Zilla Slab";
@@ -24,23 +17,9 @@
 @font-face {
   font-family: "Zilla Slab";
   font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-  src: url("/fonts/zilla-slab-500-normal-latin.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Zilla Slab";
-  font-style: normal;
   font-weight: 600;
   font-display: swap;
   src: url("/fonts/zilla-slab-600-normal-latin.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Zilla Slab";
-  font-style: italic;
-  font-weight: 600;
-  font-display: swap;
-  src: url("/fonts/zilla-slab-600-italic-latin.woff2") format("woff2");
 }
 @font-face {
   font-family: "Zilla Slab";
@@ -51,8 +30,18 @@
 }
 
 :root {
-  --font-editorial: "Zilla Slab", Georgia, serif;
+  /* Duotone Editorial-Brutalist Core */
+  --color-dark: #141210;
+  --color-light: #d6c8b4;
+  --color-accent: oklch(0.68 0.165 36);
+
+  /* Typography */
+  --font-display: "Syne", "DM Sans", sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-editorial: var(--font-sans);
   --font-mono: ui-monospace, "Cascadia Code", "Fira Code", monospace;
+  --text-display: clamp(2.4rem, 6.2vw, 5.2rem);
+
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-fast: 180ms;
   --dur-mid: 280ms;
@@ -60,11 +49,6 @@
   --vt-x: 50vw;
   --vt-y: 24px;
   --vt-r: 150vmax;
-  /* Paleta unificada azul marinho + areia clara para todas as ilustrações de SP */
-  --sp-dark: oklch(0.24 0.045 258);
-  --sp-mid: oklch(0.37 0.065 256);
-  --sp-far: oklch(0.45 0.072 256);
-  --sp-light: oklch(0.91 0.032 76);
 }
 
 /* Native MPA view-transition only when user prefers motion */
@@ -116,12 +100,31 @@ html,
 body {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
-  font-family: var(--font-editorial);
+  font-family: var(--font-sans);
   font-size: clamp(1rem, 0.97rem + 0.12vw, 1.0625rem);
   line-height: 1.6;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+}
+
+/* Global italic ban */
+em,
+i {
+  font-style: normal;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.emphasis-brutal {
+  display: inline-block;
+  background-color: var(--accent);
+  color: var(--on-accent);
+  padding: 0.02em 0.22em;
+  font-weight: 800;
+  letter-spacing: -0.04em;
 }
 
 .tabular-nums {
@@ -157,16 +160,6 @@ body {
   }
 }
 
-/* Layered atmosphere: SVG grain + masked architectural dot mesh */
-.bg-grain {
-  position: fixed;
-  inset: 0;
-  z-index: 30;
-  pointer-events: none;
-  opacity: 0.03;
-  mix-blend-mode: overlay;
-}
-
 .bg-arch-grid {
   position: fixed;
   inset: 0;
@@ -182,23 +175,15 @@ body {
   -webkit-mask-image: radial-gradient(ellipse 78% 68% at 50% 24%, #000 18%, transparent 88%);
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: scroll()) {
-    @keyframes sp-horizon-y {
-      from {
-        transform: translate3d(0, 0, 0);
-      }
-      to {
-        transform: translate3d(0, -64px, 0);
-      }
-    }
+/* Page-bottom Ponte Estaiada SVG backdrop */
+.page-bottom-art {
+  opacity: 0.68;
+  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.48) 32%, #000 72%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.48) 32%, #000 72%);
+}
 
-    .sp-horizon-top {
-      animation: sp-horizon-y linear both;
-      animation-timeline: scroll(root block);
-      will-change: transform;
-    }
-  }
+html[data-theme="light"] .page-bottom-art {
+  opacity: 0.54;
 }
 
 /* Floating Dynamic Island */
@@ -434,9 +419,7 @@ summary,
     animation: none !important;
   }
 
-  .sp-horizon-top,
-  .sp-bridge-mid,
-  .tab-panel-enter {
+  .sp-layer {
     animation: none !important;
     transform: none !important;
   }

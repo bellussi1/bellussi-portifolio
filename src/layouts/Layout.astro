@@ -227,9 +227,10 @@ const jsonLd = {
     <link rel="alternate" hreflang="en" href={`${profile.siteUrl}en/`} />
     <link rel="alternate" hreflang="x-default" href={profile.siteUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
-    <link rel="preload" href="/fonts/zilla-slab-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/zilla-slab-500-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/zilla-slab-400-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&display=swap" />
+    <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body class="relative min-h-screen antialiased selection:bg-[var(--accent)] selection:text-[var(--on-accent)]">
@@ -242,13 +243,6 @@ const jsonLd = {
 
     <!-- Atmospheric layers -->
     <div class="bg-arch-grid" aria-hidden="true"></div>
-    <svg class="bg-grain h-full w-full" aria-hidden="true">
-      <filter id="editorial-grain">
-        <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" />
-      </filter>
-      <rect width="100%" height="100%" filter="url(#editorial-grain)" />
-    </svg>
-
     <div class="pointer-events-none absolute inset-x-0 bottom-0 z-0 overflow-hidden" aria-hidden="true">
       <img
         src="/footer-sp-bg.svg"
@@ -261,7 +255,7 @@ const jsonLd = {
       />
     </div>
 
-    <div class="relative">
+    <div class="relative z-10">
       <slot />
     </div>
 
