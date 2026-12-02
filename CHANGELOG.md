@@ -2,6 +2,23 @@
 
 All notable changes to this project will be documented in this file.
 
+## [v2.0.0] — 2026-12-02
+
+The São Paulo redesign makes the bilingual portfolio, the ATLAS case study and the contact path work together on desktop and mobile.
+
+### Portfolio
+
+- Rebuilt the visual identity around the original São Paulo illustrations, with light and dark themes and a theme switch on the sun in the hero.
+- Expanded the ATLAS case study with responsive desktop screenshots, a keyboard-accessible gallery and a technical FAQ.
+- Reworked the experience, projects, biography and contact copy in Portuguese and English.
+- Improved narrow-screen and landscape layouts, touch targets and section spacing on desktop.
+
+### Search and performance
+
+- Added localized Open Graph and X cards, search metadata checks in CI and an HTTP 404 page.
+- Reduced first-load font and JavaScript payloads, added responsive images and improved mobile parallax composition.
+- Kept wheel smoothing in sync with the system motion preference and preserved an HTML fallback for FAQ answers.
+
 ## [v1.0.0] — 2026-11-21
 
 First production release on the custom domain **`https://bellussi.dev`**, hosted on Cloudflare Pages.
