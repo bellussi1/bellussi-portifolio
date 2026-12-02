@@ -520,3 +520,111 @@ html[data-concept="index"] #contact > * {
   position: relative;
   z-index: 1;
 }
+
+/* ---------- Halftone Print Texture, Palette Gradients & Corner '+' Marks ---------- */
+
+html[data-concept="index"] #atlas,
+html[data-concept="index"] #work {
+  position: relative;
+}
+
+html[data-theme="light"][data-concept="index"] #atlas {
+  background: linear-gradient(180deg, #fbf8f1 0%, #f4eee1 100%);
+}
+
+html[data-theme="dark"][data-concept="index"] #atlas {
+  background: linear-gradient(180deg, #171411 0%, #1f1b16 100%);
+}
+
+html[data-theme="dark"][data-concept="index"] #work {
+  background: linear-gradient(180deg, #1c2036 0%, #15182b 100%);
+}
+
+html[data-theme="light"][data-concept="index"] #work {
+  background: linear-gradient(180deg, #eef1f8 0%, #e3e8f4 100%);
+}
+
+html[data-concept="index"] #atlas::before,
+html[data-concept="index"] #work::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: url("/halftone-texture.webp");
+  background-size: 420px auto;
+  background-repeat: repeat;
+}
+
+html[data-theme="light"][data-concept="index"] #atlas::before,
+html[data-theme="light"][data-concept="index"] #work::before {
+  mix-blend-mode: multiply;
+  opacity: 0.055;
+}
+
+html[data-theme="dark"][data-concept="index"] #atlas::before,
+html[data-theme="dark"][data-concept="index"] #work::before {
+  filter: invert(1);
+  mix-blend-mode: screen;
+  opacity: 0.05;
+}
+
+html[data-concept="index"] #atlas > *,
+html[data-concept="index"] #work > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Corner '+' registration marks on featured & editorial frames */
+html[data-concept="index"] .work-tile--featured,
+html[data-concept="index"] .approach-card,
+html[data-concept="index"] .atlas-viewer {
+  position: relative;
+}
+
+html[data-concept="index"] .work-tile--featured::before,
+html[data-concept="index"] .work-tile--featured::after,
+html[data-concept="index"] .approach-card::before,
+html[data-concept="index"] .approach-card::after,
+html[data-concept="index"] .atlas-viewer::before,
+html[data-concept="index"] .atlas-viewer::after {
+  position: absolute;
+  content: "+";
+  pointer-events: none;
+  font: 500 14px/1 ui-monospace, monospace;
+  color: var(--accent);
+  z-index: 2;
+}
+
+html[data-concept="index"] .approach-card::before,
+html[data-concept="index"] .approach-card::after {
+  color: var(--line-strong);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+html[data-concept="index"] .approach-card:hover::before,
+html[data-concept="index"] .approach-card:hover::after {
+  color: var(--accent);
+}
+
+html[data-concept="index"] .work-tile--featured::before,
+html[data-concept="index"] .approach-card::before {
+  top: 8px;
+  left: 10px;
+}
+
+html[data-concept="index"] .work-tile--featured::after,
+html[data-concept="index"] .approach-card::after {
+  right: 10px;
+  bottom: 8px;
+}
+
+html[data-concept="index"] .atlas-viewer::before {
+  top: -18px;
+  left: -2px;
+}
+
+html[data-concept="index"] .atlas-viewer::after {
+  right: -2px;
+  bottom: -18px;
+}
