@@ -35,9 +35,9 @@ export const pt: Dictionary = {
     titleFirst: "Do detalhe visual",
     titleSecond: "à ",
     titleAccent: "arquitetura.",
-    description: "Sou Enzo Bellussi, engenheiro front-end em São Paulo. Trabalho com Angular e TypeScript em aplicações corporativas e desenvolvo o ATLAS, uma enciclopédia aberta com fontes em cada afirmação.",
+    description: "Sou Enzo Bellussi, engenheiro front-end. Trabalho com Angular e TypeScript e criei o ATLAS, uma enciclopédia aberta com fontes.",
     cta: "Fale comigo",
-    caseStudy: "Conheça o ATLAS",
+    caseStudy: "Caso ATLAS",
   },
   atlas: {
     fullImage: "Ampliar imagem",

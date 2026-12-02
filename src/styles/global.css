@@ -237,7 +237,7 @@ html[data-theme="light"] .footer-bar {
 }
 
 section[id] {
-  scroll-margin-top: 6rem;
+  scroll-margin-top: max(6rem, calc(env(safe-area-inset-top) + 5.25rem));
 }
 
 .no-scrollbar {
@@ -512,6 +512,8 @@ details[open]::details-content {
 [data-mobile-drawer] {
   padding-top: max(1.5rem, env(safe-area-inset-top));
   padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+  padding-inline-start: max(1.5rem, env(safe-area-inset-left));
+  padding-inline-end: max(1.5rem, env(safe-area-inset-right));
   overscroll-behavior: contain;
 }
 
@@ -571,6 +573,38 @@ html[data-reveal-ready] [data-reveal].is-visible {
 @media (max-width: 39.99rem) {
   .island-header .brand-svg {
     inline-size: min(28vw, 5.2rem);
+  }
+}
+
+@media (width < 64rem) {
+  .island-header {
+    --header-gutter: max(
+      0.5rem,
+      env(safe-area-inset-left),
+      env(safe-area-inset-right)
+    );
+    top: max(0.75rem, env(safe-area-inset-top));
+    width: calc(100% - 2 * var(--header-gutter));
+  }
+
+  :is(
+    .section-spacing,
+    .sp-hero > .sp-section__content,
+    .footer-editorial > div
+  ) {
+    --content-gutter: 1.25rem;
+    padding-inline-start: max(var(--content-gutter), env(safe-area-inset-left));
+    padding-inline-end: max(var(--content-gutter), env(safe-area-inset-right));
+  }
+}
+
+@media (40rem <= width < 64rem) {
+  :is(
+    .section-spacing,
+    .sp-hero > .sp-section__content,
+    .footer-editorial > div
+  ) {
+    --content-gutter: 2rem;
   }
 }
 
@@ -769,6 +803,31 @@ html[data-theme="dark"] .sp-hero__artwork {
   aspect-ratio: 1;
   transform: translate(-50%, -50%);
   border-radius: 50%;
+}
+
+@media (width < 40rem) {
+  .sp-hero > .sp-section__content {
+    padding-block: max(5.5rem, calc(4.75rem + env(safe-area-inset-top))) 1.75rem;
+  }
+
+  .sp-hero__artwork {
+    width: min(100%, clamp(13rem, 38svh, 21rem));
+  }
+}
+
+@media (40rem <= width < 61rem) and (max-height: 32rem) and (orientation: landscape) {
+  .sp-hero > .sp-section__content {
+    padding-block: max(5.5rem, calc(4.75rem + env(safe-area-inset-top))) 1.5rem;
+  }
+
+  .sp-hero__body {
+    grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+  }
+
+  .sp-hero__artwork {
+    width: min(100%, 49svh);
+    justify-self: end;
+  }
 }
 
 @media (hover: hover) and (pointer: fine) {

@@ -21,10 +21,10 @@ const t = getDict(locale);
     </h2>
   </div>
 
-  <div class="grid gap-5 md:grid-cols-3">
+  <div class="grid grid-cols-1 gap-5 md:grid-cols-3">
     {
       approaches.map((card, idx) => (
-        <article data-reveal style={`--reveal-delay: ${idx * 70}ms`} class="spotlight-card rounded-3xl p-6 sm:p-7 lg:p-8 flex flex-col justify-between">
+        <article data-reveal style={`--reveal-delay: ${idx * 70}ms`} class="spotlight-card flex min-w-0 flex-col justify-between rounded-3xl p-6 [overflow-wrap:anywhere] sm:p-7 lg:p-8">
           <div class="space-y-3">
             <h3 class="text-xl font-semibold text-[var(--text-primary)]">{card.title[locale]}</h3>
             <p class="text-sm leading-relaxed text-[var(--text-secondary)]"><NumericText text={card.description[locale]} /></p>

@@ -172,7 +172,7 @@ const t = getDict(locale);
             <li>
               <details data-atlas-chapter>
                 <summary class="flex min-h-12 w-full list-none items-center justify-between gap-4 rounded-lg py-2 text-left text-base font-medium">
-                  <span>{chapter.title[locale]}</span>
+                  <span class="min-w-0 [overflow-wrap:anywhere]">{chapter.title[locale]}</span>
                   <span class="font-mono-tech inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--border-hairline)] text-sm text-[var(--text-secondary)]" aria-hidden="true">+</span>
                 </summary>
                 <div class="pb-4 text-[var(--text-secondary)]" data-atlas-copy>
