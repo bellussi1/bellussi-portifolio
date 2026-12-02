@@ -45,6 +45,12 @@ export interface ExperienceItem {
   details?: LocalizedText;
 }
 
+export interface WorkSubItem {
+  name: string;
+  href: string;
+  summary: LocalizedText;
+}
+
 export interface WorkItem {
   id: string;
   name: string;
@@ -59,6 +65,7 @@ export interface WorkItem {
   description: LocalizedText;
   caseSummary?: LocalizedText;
   metrics?: MetricItem[];
+  items?: WorkSubItem[];
 }
 
 export interface ApproachItem {
@@ -347,27 +354,9 @@ export const otherWork: WorkItem[] = [
     },
   },
   {
-    id: "koreader-ecosystem",
-    name: "KOReader Ecosystem",
-    category: "DESKTOP · READING TOOLS",
-    technologies: ["Electron", "React", "TypeScript", "Python", "SQLite"],
-    primaryHref: "https://github.com/bellussi1/koreader-ecosystem",
-    primaryAriaLabel: { pt: "KOReader Ecosystem: Código", en: "KOReader Ecosystem: Code" },
-    links: [],
-    status: { pt: "Em desenvolvimento", en: "In development" },
-    headline: {
-      pt: "Calibre, Hardcover e um Kindle com KOReader em um só app para Windows.",
-      en: "Calibre, Hardcover and a Kindle running KOReader in one Windows app.",
-    },
-    description: {
-      pt: "Interface React e Electron sobre um serviço Python local, com edição de metadados, backups criptografados e sincronização de progresso ainda em validação no dispositivo.",
-      en: "A React and Electron interface over a local Python service, with metadata editing, encrypted backups and reading-progress sync still being validated on device.",
-    },
-  },
-  {
     id: "black-market",
     name: "Black Market",
-    category: "WEB · GAME TOOLS",
+    category: "WEB · FULLSTACK MONOREPO",
     technologies: ["Angular SSR", "NestJS", "PostgreSQL", "Drizzle", "Docker"],
     primaryHref: "https://github.com/bellussi1/Black-Market",
     primaryAriaLabel: { pt: "Black Market: Código", en: "Black Market: Code" },
@@ -383,99 +372,68 @@ export const otherWork: WorkItem[] = [
     },
   },
   {
-    id: "deploy-preflight",
-    name: "Deploy Preflight",
-    category: "CLI · DEPLOY / CI",
-    technologies: ["TypeScript", "Node.js", "GitHub Actions"],
+    id: "developer-clis",
+    name: "Developer CLIs",
+    category: "CLI SUITE · DEVEX / INFRA",
+    technologies: ["TypeScript", "Node.js", "Docker Compose", "SQLite", "GitHub Actions"],
     primaryHref: "https://github.com/bellussi1/deploy-preflight",
-    primaryAriaLabel: { pt: "Deploy Preflight: Código", en: "Deploy Preflight: Code" },
-    links: [{ href: "https://github.com/bellussi1/deploy-preflight/actions", label: { pt: "Testes e CI", en: "Tests and CI" } }],
-    headline: { pt: "Configuração validada antes do deploy.", en: "Validate configuration before deployment." },
-    description: {
-      pt: "Variáveis ausentes, artefatos ilegíveis e endpoints com falha em um só relatório, com códigos de saída para CI e valores de ambiente fora do output.",
-      en: "Missing variables, unreadable artifacts and failing endpoints in one report, with CI exit codes and environment values kept out of the output.",
-    },
-  },
-  {
-    id: "compose-doctor",
-    name: "Compose Doctor",
-    category: "CLI · INFRA / DOCKER",
-    technologies: ["TypeScript", "Docker Compose", "CLI"],
-    primaryHref: "https://github.com/bellussi1/compose-doctor",
-    primaryAriaLabel: { pt: "Compose Doctor: Código", en: "Compose Doctor: Code" },
-    links: [{ href: "https://github.com/bellussi1/compose-doctor/actions", label: { pt: "Testes e CI", en: "Tests and CI" } }],
-    headline: { pt: "Entenda o estado do seu ambiente Compose.", en: "Understand the state of your Compose environment." },
-    description: {
-      pt: "Diagnóstico somente leitura de healthchecks, reinícios e portas publicadas, em texto ou JSON.",
-      en: "Read-only diagnostics for healthchecks, restarts and published ports, as text or JSON.",
-    },
-  },
-  {
-    id: "local-webhook-recorder",
-    name: "Local Webhook Recorder",
-    category: "CLI · INTEGRATIONS",
-    technologies: ["TypeScript", "Node.js", "SQLite"],
-    primaryHref: "https://github.com/bellussi1/local-webhook-recorder",
-    primaryAriaLabel: { pt: "Local Webhook Recorder: Código", en: "Local Webhook Recorder: Code" },
-    links: [{ href: "https://github.com/bellussi1/local-webhook-recorder/actions", label: { pt: "Testes e CI", en: "Tests and CI" } }],
-    headline: { pt: "Um webhook, reproduzido quantas vezes precisar.", en: "One webhook, replayed as often as you need." },
-    description: {
-      pt: "Captura com bytes preservados em SQLite local e replay explícito para handlers em loopback.",
-      en: "Byte-preserving capture in local SQLite and explicit replay to loopback handlers.",
-    },
-  },
-  {
-    id: "dalibre",
-    name: "Dalibre",
-    category: "OPEN SOURCE · GO",
-    technologies: ["Go", "MyGo UI", "SQLite", "ICU MessageFormat"],
-    primaryHref: "https://github.com/bellussi1/dalibre",
-    primaryAriaLabel: { pt: "Dalibre: Ver o fork", en: "Dalibre: View the fork" },
-    links: [{ href: "https://github.com/bellussi1/dalibre-plugin-template", label: { pt: "Template de plugin", en: "Plugin template" } }],
-    headline: {
-      pt: "Contribuições para uma alternativa nativa ao Calibre, em Go.",
-      en: "Contributions to a native Go alternative to Calibre.",
-    },
-    description: {
-      pt: "Localização completa para pt-BR (1.072 chaves ICU), ordenação de colunas na listagem e sincronização de tipos no SDK de plugins.",
-      en: "Full pt-BR localization (1,072 ICU keys), list-view column sorting and type sync in the plugin SDK.",
-    },
-  },
-  {
-    id: "dalibre-plugins",
-    name: "Dalibre Plugins",
-    category: "PLUGINS · E-BOOK METADATA",
-    technologies: ["JavaScript", "GraphQL", "BrasilAPI", "Open Library"],
-    primaryHref: "https://github.com/bellussi1/dalibre-hardcover",
-    primaryAriaLabel: { pt: "Dalibre Plugins: Hardcover", en: "Dalibre Plugins: Hardcover" },
-    links: [
-      { href: "https://github.com/bellussi1/dalibre-isbn-brasil", label: { pt: "ISBN Brasil", en: "ISBN Brasil" } },
-      { href: "https://github.com/bellussi1/dalibre-openlibrary", label: { pt: "Open Library", en: "Open Library" } },
-    ],
-    headline: {
-      pt: "Sincronização com o Hardcover e metadados brasileiros para o Dalibre.",
-      en: "Hardcover sync and Brazilian metadata for Dalibre.",
-    },
-    description: {
-      pt: "Três plugins sem dependências: leitura sincronizada nos dois sentidos com o Hardcover, ISBN brasileiro via CBL/BrasilAPI e Open Library.",
-      en: "Three zero-dependency plugins: two-way Hardcover reading sync, Brazilian ISBN lookup via CBL/BrasilAPI, and Open Library.",
-    },
-  },
-  {
-    id: "scriptorium",
-    name: "Scriptorium",
-    category: "PYTHON · LOCAL LLM",
-    technologies: ["Python", "Ollama", "EPUB"],
-    primaryHref: "https://github.com/bellussi1/Scriptorium",
-    primaryAriaLabel: { pt: "Scriptorium: Código", en: "Scriptorium: Code" },
+    primaryAriaLabel: { pt: "Developer CLIs: Deploy Preflight", en: "Developer CLIs: Deploy Preflight" },
     links: [],
     headline: {
-      pt: "Tradução literária retomável com modelos locais.",
-      en: "Resumable literary translation with local models.",
+      pt: "Três ferramentas de linha de comando para deploy, Docker e webhooks.",
+      en: "Three command-line tools for deployment, Docker and webhooks.",
     },
     description: {
-      pt: "Fork pessoal de TranslateBooksWithLLMs com glossário por série, checkpoints e saída EPUB, rodando no Ollama.",
-      en: "A personal fork of TranslateBooksWithLLMs with per-series glossaries, checkpoints and EPUB output, running on Ollama.",
+      pt: "Utilitários tipados com saída em texto ou JSON e pipelines de teste no GitHub Actions.",
+      en: "Typed utilities with text or JSON output and CI test suites on GitHub Actions.",
+    },
+    items: [
+      {
+        name: "Deploy Preflight",
+        href: "https://github.com/bellussi1/deploy-preflight",
+        summary: {
+          pt: "Valida variáveis, artefatos e endpoints antes do deploy sem vazar segredos.",
+          en: "Validates env vars, artifacts and endpoints before deployment without leaking secrets.",
+        },
+      },
+      {
+        name: "Compose Doctor",
+        href: "https://github.com/bellussi1/compose-doctor",
+        summary: {
+          pt: "Diagnóstico somente leitura de healthchecks, reinícios e portas no Compose.",
+          en: "Read-only diagnostics for Compose healthchecks, restarts and published ports.",
+        },
+      },
+      {
+        name: "Local Webhook Recorder",
+        href: "https://github.com/bellussi1/local-webhook-recorder",
+        summary: {
+          pt: "Captura webhooks em SQLite local com bytes preservados e replay em loopback.",
+          en: "Byte-preserving webhook capture in local SQLite with loopback replay.",
+        },
+      },
+    ],
+  },
+  {
+    id: "dalibre-ecosystem",
+    name: "Dalibre & Plugins",
+    category: "OPEN SOURCE · GO & PLUGINS",
+    technologies: ["Go", "JavaScript", "SQLite", "GraphQL", "ICU MessageFormat"],
+    primaryHref: "https://github.com/bellussi1/dalibre",
+    primaryAriaLabel: { pt: "Dalibre: Ver o fork", en: "Dalibre: View the fork" },
+    links: [
+      { href: "https://github.com/bellussi1/dalibre-hardcover", label: { pt: "Hardcover", en: "Hardcover" } },
+      { href: "https://github.com/bellussi1/dalibre-isbn-brasil", label: { pt: "ISBN Brasil", en: "ISBN Brasil" } },
+      { href: "https://github.com/bellussi1/dalibre-openlibrary", label: { pt: "Open Library", en: "Open Library" } },
+      { href: "https://github.com/bellussi1/dalibre-plugin-template", label: { pt: "Template SDK", en: "Plugin template" } },
+    ],
+    headline: {
+      pt: "Contribuições ao núcleo em Go e três plugins de metadados sem dependências.",
+      en: "Core Go contributions and three zero-dependency metadata plugins.",
+    },
+    description: {
+      pt: "Localização pt-BR (1.072 chaves ICU), ordenação de colunas, sync de tipos no SDK e plugins para Hardcover (sync bidirecional), CBL/BrasilAPI e Open Library.",
+      en: "Full pt-BR localization (1,072 ICU keys), column sorting, SDK type sync, plus plugins for two-way Hardcover sync, CBL/BrasilAPI ISBN lookup and Open Library.",
     },
   },
 ];

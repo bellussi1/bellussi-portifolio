@@ -28,4 +28,6 @@
 
 ## Selected Projects
 - **Acervo USP**: Zero-backend searchable catalogue for the 28th USP Book Fair (37,197 books from 187 publishers, ~65,000 visits in 5 days). Live at https://acervousp.bellussi.dev
-- **KOReader Ecosystem**, **Black Market**, **Deploy Preflight**, **Compose Doctor**, **Local Webhook Recorder**, **Dalibre**, **Dalibre Plugins**, **Scriptorium**.
+- **Black Market**: Fullstack TypeScript monorepo (Angular SSR, NestJS, PostgreSQL, Drizzle, Docker).
+- **Developer CLIs**: Deploy Preflight, Compose Doctor, Local Webhook Recorder.
+- **Dalibre & Plugins**: Core Go contributions (1,072 ICU pt-BR keys, sorting, SDK type sync) and 3 zero-dependency metadata plugins (Hardcover, ISBN Brasil, Open Library).

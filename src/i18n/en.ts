@@ -76,8 +76,8 @@ export const en: Dictionary = {
   work: {
     sectionIndex: "03",
     label: "OTHER WORK",
-    titleLine1: "Desktop apps, CLIs",
-    titleLine2: "and contributions.",
+    titleLine1: "Public product, CLIs",
+    titleLine2: "and open source.",
   },
   approach: {
     sectionIndex: "04",

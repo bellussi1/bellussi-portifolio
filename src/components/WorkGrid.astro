@@ -65,6 +65,25 @@ const t = getDict(locale);
               <p class="max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)]">{item.caseSummary[locale]}</p>
             )}
 
+            {item.items && (
+              <ul class="divide-y divide-[var(--border-hairline)] border-t border-[var(--border-hairline)] pt-1">
+                {item.items.map((sub) => (
+                  <li class="py-2.5">
+                    <a
+                      href={sub.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="link-editorial inline-flex items-baseline gap-1 text-sm font-semibold text-[var(--text-primary)] underline decoration-[var(--border-hairline)] underline-offset-4 hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
+                    >
+                      <span>{sub.name}</span>
+                      <span data-arrow="ne" class="text-xs text-[var(--accent)]" aria-hidden="true">↗</span>
+                    </a>
+                    <p class="mt-0.5 text-xs leading-relaxed text-[var(--text-secondary)]">{sub.summary[locale]}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
+
             {item.metrics && (
               <dl class="grid grid-cols-2 gap-4 border-y border-[var(--border-hairline)] py-4 sm:grid-cols-4">
                 {item.metrics.map((m) => (
