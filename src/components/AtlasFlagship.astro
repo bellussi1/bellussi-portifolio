@@ -24,7 +24,7 @@ const t = getDict(locale);
 
   <article class="space-y-10" aria-labelledby="product-atlas">
     <div class="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
-      <div class="space-y-5" data-reveal>
+      <div class="min-w-0 space-y-5" data-reveal>
         <p class="font-mono-tech text-[11px] tracking-[0.14em] text-[var(--text-secondary)] uppercase">
           {flagship.category}
         </p>
@@ -60,7 +60,7 @@ const t = getDict(locale);
       </div>
 
       <!-- 5-view accessible tablist -->
-      <div class="spotlight-card rounded-2xl p-4 sm:p-5" data-reveal style="--reveal-delay: 80ms" data-atlas-tabs>
+      <div class="spotlight-card min-w-0 overflow-hidden rounded-2xl p-4 sm:p-5" data-reveal style="--reveal-delay: 80ms" data-atlas-tabs>
         <div
           role="tablist"
           aria-label={flagship.tourLabel[locale]}
