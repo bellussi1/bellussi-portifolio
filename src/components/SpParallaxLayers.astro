@@ -1,0 +1,39 @@
+<!-- Estágio 1: Plano Distante (0.10x) — Horizonte da Avenida Paulista e Farol Santander -->
+<div class="pointer-events-none fixed inset-x-0 top-0 z-0 overflow-hidden" aria-hidden="true">
+  <svg
+    class="sp-horizon-top block h-auto w-full opacity-[0.58] select-none"
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 1200 320"
+    width="1200"
+    height="320"
+    preserveAspectRatio="xMidYMin meet"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <defs>
+      <linearGradient id="sp-horizon-fade" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85" />
+        <stop offset="72%" stop-color="#ffffff" stop-opacity="0.4" />
+        <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+      </linearGradient>
+      <mask id="sp-horizon-mask">
+        <rect width="1200" height="320" fill="url(#sp-horizon-fade)" />
+      </mask>
+    </defs>
+    <g mask="url(#sp-horizon-mask)" fill="var(--sp-far)">
+      <!-- Farol Santander (Art Déco escalonado à esquerda) -->
+      <path d="M 48 290 L 48 178 L 66 178 L 66 140 L 82 140 L 82 104 L 96 104 L 96 76 L 101 76 L 101 46 L 105 46 L 105 76 L 110 76 L 110 104 L 124 104 L 124 140 L 140 140 L 140 178 L 158 178 L 158 290 Z" />
+      <!-- Torres e blocos da Paulista -->
+      <rect x="205" y="42" width="3" height="248" />
+      <rect x="192" y="132" width="29" height="158" />
+      <rect x="242" y="162" width="38" height="128" />
+      <rect x="318" y="28" width="3" height="262" />
+      <rect x="302" y="146" width="35" height="144" />
+      <rect x="860" y="154" width="44" height="136" />
+      <rect x="938" y="34" width="3" height="256" />
+      <rect x="920" y="124" width="39" height="166" />
+      <rect x="984" y="148" width="48" height="142" />
+      <rect x="1062" y="112" width="42" height="178" />
+    </g>
+  </svg>
+</div>

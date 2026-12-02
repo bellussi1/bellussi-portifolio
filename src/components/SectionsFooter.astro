@@ -1,6 +1,7 @@
 ---
 import { getDict, type Locale } from "../i18n";
 import { approaches, profile } from "../data/portfolio";
+import BrandLogo from "./BrandLogo.astro";
 
 interface Props {
   locale: Locale;
@@ -141,23 +142,16 @@ const t = getDict(locale);
 </section>
 
 <!-- Footer -->
-<footer class="footer-editorial relative flex min-h-[260px] items-end overflow-hidden border-t border-[var(--border-hairline)] pt-16 sm:min-h-[320px] lg:min-h-[380px]">
-  <img
-    src="/footer-rio-bg.jpg"
-    alt=""
-    aria-hidden="true"
-    loading="lazy"
-    decoding="async"
-    class="footer-bg-art pointer-events-none absolute inset-0 h-full w-full object-cover select-none"
-  />
-  <div class="footer-bg-fade pointer-events-none absolute inset-0" aria-hidden="true"></div>
-  <div class="relative z-10 mx-auto w-full max-w-6xl px-5 sm:px-8">
-    <div class="footer-bar flex flex-col items-start justify-between gap-4 rounded-2xl border border-[var(--border-hairline)] px-5 py-4 text-xs text-[var(--text-secondary)] sm:flex-row sm:items-center">
-      <a href="#home" aria-label={t.a11y.brandHome} class="font-mono-tech text-base font-bold text-[var(--accent)]">
-        {profile.monogram}
-      </a>
-      <p class="tabular-nums">© {profile.year} {profile.name}</p>
-      <div class="flex flex-wrap items-center gap-4">
+<footer class="footer-editorial relative py-8">
+  <div class="mx-auto w-full max-w-6xl px-5 sm:px-8">
+    <div class="footer-bar grid gap-3 rounded-2xl border border-[var(--border-hairline)] px-5 py-4 text-xs text-[var(--text-secondary)] sm:px-6 md:grid-cols-[1fr_auto_1fr] md:items-center">
+      <div class="flex items-center justify-between md:contents">
+        <a href="#home" aria-label={t.a11y.brandHome} class="pill-interactive inline-flex min-h-9 items-center rounded-lg md:justify-self-start">
+          <BrandLogo showName={false} size="sm" />
+        </a>
+        <p class="tabular-nums md:justify-self-center">© {profile.year} {profile.name}</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-[var(--border-hairline)] pt-2.5 md:justify-self-end md:border-0 md:pt-0">
         <a href={profile.github} target="_blank" rel="noopener noreferrer" class="link-editorial inline-flex min-h-10 items-center gap-1 hover:text-[var(--text-primary)]"><span>GitHub</span><span data-arrow="ne" aria-hidden="true">↗</span></a>
         <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" class="link-editorial inline-flex min-h-10 items-center gap-1 hover:text-[var(--text-primary)]"><span>LinkedIn</span><span data-arrow="ne" aria-hidden="true">↗</span></a>
         <a href={profile.resumes.pt} download class="link-editorial inline-flex min-h-10 items-center gap-1 hover:text-[var(--text-primary)]"><span>{t.footer.cvPt}</span><span data-arrow="down" aria-hidden="true">↓</span></a>

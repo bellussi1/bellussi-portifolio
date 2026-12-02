@@ -283,3 +283,17 @@ copyBtn?.addEventListener("click", async () => {
     }, 1800);
   } catch {}
 });
+
+// 10. Parallax fallback for browsers without CSS animation-timeline: view()
+const pageBottomArt = document.querySelector<HTMLElement>(".page-bottom-art");
+if (pageBottomArt && !prefersReducedMotion && !CSS.supports("animation-timeline", "view()")) {
+  const updateParallax = () => {
+    const remaining = Math.max(0, document.documentElement.scrollHeight - window.innerHeight - window.scrollY);
+    const ratio = Math.min(1, remaining / Math.max(1, window.innerHeight));
+    const offsetY = (ratio * 80).toFixed(1);
+    const scale = (1 + ratio * 0.04).toFixed(4);
+    pageBottomArt.style.transform = `translate3d(0, ${offsetY}px, 0) scale(${scale})`;
+  };
+  window.addEventListener("scroll", updateParallax, { passive: true });
+  updateParallax();
+}
