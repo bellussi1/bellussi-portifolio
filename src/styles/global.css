@@ -396,20 +396,20 @@ details[open]::details-content {
 
 /* Editorial footer artwork */
 .footer-bg-art {
-  opacity: 0.42;
-  object-position: 88% bottom;
+  opacity: 0.68;
+  object-position: 90% bottom;
 }
 
 html[data-theme="light"] .footer-bg-art {
-  opacity: 0.34;
+  opacity: 0.56;
 }
 
 .footer-bg-fade {
   background: linear-gradient(
     to bottom,
     var(--bg-canvas) 0%,
-    color-mix(in oklch, var(--bg-canvas) 56%, transparent) 42%,
-    color-mix(in oklch, var(--bg-canvas) 22%, transparent) 100%
+    color-mix(in oklch, var(--bg-canvas) 28%, transparent) 34%,
+    transparent 100%
   );
 }
 
