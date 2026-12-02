@@ -13,10 +13,18 @@ Histórico completo até 22/11/2026 arquivado verbatim em [`archive/ACTIVE_CONTE
 
 ## Working rules
 
-- Trabalhar **sempre direto na branch `main`** (sem criar branches extras ou worktrees).
+- O redesign de São Paulo está na branch `develop`. O estado publicado acima é a referência da `main`.
 - Manter `src/i18n/pt.ts`, `src/i18n/en.ts` e `src/data/portfolio.ts` sincronizados sob `Dictionary` estrito (`strict: true`, `noUncheckedIndexedAccess: true`).
 - Após edições, rodar `npm run check` (`npm test`) e `npm run build`.
 
-## Open items
+## São Paulo redesign
 
-- Medir Lighthouse na nova arquitetura Astro SSG em produção e adicionar suíte enxuta de smoke/a11y/SEO sobre `dist/` se desejado.
+- Os oito SVGs originais entram inline, com máscaras, IDs e proporções preservados. Hero e títulos seguem livres de painel. Header, cards, FAQ e barra do rodapé compartilham blur de 3 px.
+- O ATLAS usa cinco capturas WebP em modo claro (1440 × 900), carregadas por aba. O FAQ tem fallback em HTML e diálogo com transições para quem usa JavaScript. A seção de experiência traz contribuições visíveis e o CV.
+- O sol da Hero alterna o tema e origina a revelação radial quando está visível. O scroll com roda usa Lenis (lerp 0,11), e o parallax usa timelines CSS. Ambos respeitam movimento reduzido.
+- Os cards de compartilhamento são localizados para PT e EN. As imagens Open Graph usam 1200 × 630, e as de X/Twitter usam 1200 × 600.
+
+## Validation and open items
+
+- Build, check e test passaram. Chromium em PT/EN e ambos os temas: oito SVGs inline, zero IDs duplicados, axe sem violações. Conferidos 320 px, título a 200% e ausência de corte no parallax em ultrawide.
+- Lighthouse local anterior ao diálogo: desktop 100/100/100/100, mobile 72/100/100/100. Performance mobile anterior: develop 78, HEAD 85. Sondagens anteriores: 98 com os SVGs ocultos, 75 sem parallax. Preservar os originais inline e medir em produção. npm audit (omit dev) reportou cinco avisos; a correção automática exige uma major do Astro.
