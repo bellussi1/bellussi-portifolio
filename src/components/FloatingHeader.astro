@@ -8,8 +8,8 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = getDict(locale);
-const ptHref = "/";
-const enHref = "/en/";
+const nextLocale: Locale = locale === "pt" ? "en" : "pt";
+const toggleHref = nextLocale === "pt" ? "/" : "/en/";
 
 const navItems = [
   { href: "#atlas", label: t.nav.atlas, id: "atlas" },
@@ -50,40 +50,35 @@ const navItems = [
     </nav>
 
     <div class="flex items-center gap-1.5">
-      <div
-        role="group"
-        aria-label={t.a11y.languageGroup}
-        class="inline-flex min-h-11 items-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/70 p-0.5 text-xs font-medium"
+      <a
+        href={toggleHref}
+        data-lang-switch={nextLocale}
+        aria-label={nextLocale === "en" ? t.a11y.switchToEn : t.a11y.switchToPt}
+        class="inline-flex min-h-11 items-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/70 p-0.5 text-xs font-medium transition-colors hover:border-[var(--border-strong)]"
       >
-        <a
-          href={ptHref}
-          data-lang-switch="pt"
-          aria-label={t.a11y.switchToPt}
-          aria-current={locale === "pt" ? "page" : undefined}
+        <span
+          aria-hidden="true"
           class:list={[
             "inline-flex min-h-9 min-w-9 items-center justify-center rounded-full px-2.5 transition-colors",
             locale === "pt"
               ? "bg-[var(--accent)] font-semibold text-[var(--on-accent)]"
-              : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
+              : "text-[var(--text-secondary)]",
           ]}
         >
           PT
-        </a>
-        <a
-          href={enHref}
-          data-lang-switch="en"
-          aria-label={t.a11y.switchToEn}
-          aria-current={locale === "en" ? "page" : undefined}
+        </span>
+        <span
+          aria-hidden="true"
           class:list={[
             "inline-flex min-h-9 min-w-9 items-center justify-center rounded-full px-2.5 transition-colors",
             locale === "en"
               ? "bg-[var(--accent)] font-semibold text-[var(--on-accent)]"
-              : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
+              : "text-[var(--text-secondary)]",
           ]}
         >
           EN
-        </a>
-      </div>
+        </span>
+      </a>
 
       <button
         type="button"
