@@ -25,5 +25,6 @@ npm run preview
 - Preserve semantic HTML, keyboard navigation, visible focus, the skip link, both themes, and reduced motion. Verify at 320 px and 200% text.
 - Keep screenshots in WebP or AVIF with explicit dimensions. Keep fonts locally hosted and subsetted.
 - Keep the Lighthouse target at 100 in all four categories on mobile and desktop. Measure and document any performance tradeoffs.
+- Finish each feature or fix with atomic local commits before handing it back. Give each commit one responsibility and include its directly related tests or documentation. Keep each commit buildable, review the staged diff, and run the relevant checks before committing.
 - Never push or deploy without explicit authorization.
 - Report exactly which checks ran and their results.

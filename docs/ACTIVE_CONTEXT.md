@@ -16,6 +16,7 @@ Histórico completo até 22/11/2026 arquivado verbatim em [`archive/ACTIVE_CONTE
 - O redesign de São Paulo está na branch `develop`. O estado publicado acima é a referência da `main`.
 - Manter `src/i18n/pt.ts`, `src/i18n/en.ts` e `src/data/portfolio.ts` sincronizados sob `Dictionary` estrito (`strict: true`, `noUncheckedIndexedAccess: true`).
 - Após edições, rodar `npm run check` (`npm test`) e `npm run build`.
+- Encerrar cada feature ou correção com commits locais atômicos, cada um com uma responsabilidade.
 
 ## São Paulo redesign
 
