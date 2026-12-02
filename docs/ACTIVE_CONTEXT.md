@@ -23,9 +23,14 @@ Histórico completo até 22/11/2026 arquivado verbatim em [`archive/ACTIVE_CONTE
 - Os oito SVGs originais entram inline, com máscaras, IDs e proporções preservados. Hero e títulos seguem livres de painel. Header, cards, FAQ e barra do rodapé compartilham blur de 3 px.
 - O ATLAS usa cinco capturas WebP em modo claro (1440 × 900), carregadas por aba. O FAQ tem fallback em HTML e diálogo com transições para quem usa JavaScript. A seção de experiência traz contribuições visíveis e o CV.
 - O sol da Hero alterna o tema e origina a revelação radial quando está visível. O scroll com roda usa Lenis (lerp 0,11), e o parallax usa timelines CSS. Ambos respeitam movimento reduzido.
-- Os cards de compartilhamento são localizados para PT e EN. As imagens Open Graph usam 1200 × 630, e as de X/Twitter usam 1200 × 600.
+- As métricas do Acervo USP usam fonte menor e colunas definidas pela largura disponível no card. Os cards de compartilhamento são localizados para PT e EN. As imagens Open Graph usam 1200 × 630, e as de X/Twitter usam 1200 × 600.
+
+- As peças para perfis estão em `assets/branding/`: capa do LinkedIn (1584 × 396), banner do README do GitHub (1280 × 366) e avatar EB (512 × 512).
+- A revisão editorial em PT e EN distingue estudo de caso, contribuições e contato. Em Sobre, a apresentação e o LinkedIn ficam ao lado da trajetória, formação e idiomas.
+- No celular, a abertura usa gravura proporcional e duas colunas no modo paisagem. Galeria, projetos e contato usam alvos de toque de 44 px ou mais.
 
 ## Validation and open items
 
 - Build, check e test passaram. Chromium em PT/EN e ambos os temas: oito SVGs inline, zero IDs duplicados, axe sem violações. Conferidos 320 px, título a 200% e ausência de corte no parallax em ultrawide.
-- Lighthouse local anterior ao diálogo: desktop 100/100/100/100, mobile 72/100/100/100. Performance mobile anterior: develop 78, HEAD 85. Sondagens anteriores: 98 com os SVGs ocultos, 75 sem parallax. Preservar os originais inline e medir em produção. npm audit (omit dev) reportou cinco avisos; a correção automática exige uma major do Astro.
+- `npm run test:indexing` valida as duas páginas compiladas antes do deploy. O novo `404.html` desativa o fallback da home em URLs inexistentes. Confirmar o status no domínio após publicar.
+- A galeria entrega WebP de 640, 960 ou 1440 px. O parallax interno da Hero começa no primeiro movimento em navegadores com suporte ao estado de scroll em CSS. Medir Lighthouse em produção após o deploy.
