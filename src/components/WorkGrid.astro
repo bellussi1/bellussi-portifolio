@@ -39,7 +39,7 @@ const bentoSpan: Record<string, string> = {
               bentoSpan[item.id],
             ]}
           >
-            <div class="space-y-3">
+            <div class="@container space-y-3">
               <h3 class="text-xl font-semibold">
                 <a
                   href={item.primaryHref}
@@ -81,11 +81,11 @@ const bentoSpan: Record<string, string> = {
               )}
 
               {item.metrics && (
-                <dl class="grid grid-cols-2 gap-4 border-y border-[var(--border-hairline)] py-4 sm:grid-cols-4">
+                <dl class="grid gap-4 border-y border-[var(--border-hairline)] py-4 [--metric-size:clamp(1.125rem,2.15vw,2rem)] @min-[13rem]:grid-cols-2 @min-[28rem]:grid-cols-4">
                   {item.metrics.map((m) => (
                     <div class="flex flex-col">
                       <dt class="order-2 mt-0.5 text-xs text-[var(--text-secondary)]"><NumericText text={m.label[locale]} /></dt>
-                      <dd class="numeric-metric order-1">{m.value[locale]}</dd>
+                      <dd class="numeric-metric order-1 whitespace-nowrap">{m.value[locale]}</dd>
                     </div>
                   ))}
                 </dl>

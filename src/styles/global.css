@@ -137,7 +137,7 @@ i {
 }
 
 .numeric-metric {
-  font-size: clamp(1.5rem, 3.4vw, 3.25rem);
+  font-size: var(--metric-size, clamp(1.5rem, 3.4vw, 3.25rem));
   line-height: 1.1;
   letter-spacing: -0.035em;
   overflow-wrap: anywhere;
