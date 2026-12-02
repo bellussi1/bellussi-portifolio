@@ -465,12 +465,24 @@ html[data-concept="index"] .approach-card .card-bottom {
   padding-top: 16px;
 }
 
-html[data-concept="index"] main > section:not(#home) {
+html[data-concept="index"] #atlas,
+html[data-concept="index"] #experience,
+html[data-concept="index"] #work {
   min-height: 100vh;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
+}
+
+html[data-concept="index"] #approach,
+html[data-concept="index"] #about,
+html[data-concept="index"] #contact {
+  padding-block: clamp(56px, 7vw, 88px);
+}
+
+html[data-concept="index"] .status-dot {
+  animation: none;
 }
 
 /* ---------- Cedar Smoke Texture Gradient (flow lines, 12px spacing) ---------- */
