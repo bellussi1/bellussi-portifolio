@@ -8,6 +8,13 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = getDict(locale);
+
+const bentoSpan: Record<string, string> = {
+  "acervo-usp": "md:col-span-2 lg:col-span-8 lg:row-start-1 lg:p-8",
+  "developer-clis": "md:col-span-2 lg:col-span-4 lg:col-start-9 lg:row-start-1 lg:row-span-2",
+  "black-market": "lg:col-span-4 lg:col-start-1 lg:row-start-2",
+  "dalibre-ecosystem": "lg:col-span-4 lg:col-start-5 lg:row-start-2",
+};
 ---
 
 <section id="work" aria-labelledby="work-title" class="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24">
@@ -22,7 +29,7 @@ const t = getDict(locale);
     </h2>
   </div>
 
-  <ul class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+  <ul class="grid gap-4 md:grid-cols-2 lg:grid-cols-12 lg:gap-5">
     {
       otherWork.map((item, idx) => (
         <li
@@ -30,7 +37,7 @@ const t = getDict(locale);
           style={`--reveal-delay: ${(idx % 3) * 60}ms`}
           class:list={[
             "spotlight-card flex flex-col justify-between rounded-2xl p-5 sm:p-6",
-            item.featured && "md:col-span-2 lg:col-span-3 lg:p-8",
+            bentoSpan[item.id],
           ]}
         >
           <div class="space-y-3">
