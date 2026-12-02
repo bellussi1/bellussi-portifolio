@@ -749,9 +749,24 @@ html[data-theme="dark"] .sp-work__backdrop {
   mask-image: linear-gradient(
     to bottom,
     transparent,
-    rgb(0 0 0 / 48%) 32%,
-    #000 72%
+    rgb(0 0 0 / var(--bridge-fade-mid, 48%)) 32%,
+    #000 var(--bridge-fade-end, 72%)
   );
+}
+
+html[data-theme="dark"] .sp-contact__backdrop {
+  --color-dark: #162238;
+  --color-light: #f2dfc8;
+  --bridge-fade-mid: 42%;
+  --bridge-fade-end: 75%;
+}
+
+html[data-theme="dark"] .sp-contact__backdrop > svg {
+  opacity: 0.79;
+}
+
+html[data-theme="dark"] :is(#contact .spotlight-card, .footer-bar) {
+  --panel-opacity: 85%;
 }
 
 html[data-theme="light"] .sp-contact__backdrop > svg {

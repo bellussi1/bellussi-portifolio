@@ -20,7 +20,7 @@ Histórico completo até 22/11/2026 arquivado verbatim em [`archive/ACTIVE_CONTE
 
 ## São Paulo redesign
 
-- Os oito SVGs originais entram inline, com máscaras, IDs e proporções preservados. Hero e títulos seguem livres de painel. Header, cards, FAQ e barra do rodapé compartilham blur de 3 px.
+- Os oito SVGs originais entram inline, com máscaras, IDs e proporções preservados. Hero e títulos seguem livres de painel. Header, cards, FAQ e barra do rodapé compartilham blur de 3 px. Ponte em azul e bege no modo escuro.
 - O ATLAS usa cinco capturas WebP em modo claro (1440 × 900), carregadas por aba. O FAQ tem fallback em HTML e diálogo com transições para quem usa JavaScript. A seção de experiência traz contribuições visíveis e o CV.
 - O sol da Hero alterna o tema e origina a revelação radial quando está visível. O scroll com roda usa Lenis (lerp 0,11), e o parallax usa timelines CSS. Ambos respeitam movimento reduzido.
 - As métricas do Acervo USP usam fonte menor e colunas definidas pela largura disponível no card. Os cards de compartilhamento são localizados para PT e EN. As imagens Open Graph usam 1200 × 630, e as de X/Twitter usam 1200 × 600.
