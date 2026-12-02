@@ -1,7 +1,7 @@
 ---
 import "../styles/global.css";
 import { getDict, type Locale } from "../i18n";
-import { profile } from "../data/portfolio";
+import { flagship, profile } from "../data/portfolio";
 
 interface Props {
   locale: Locale;
@@ -11,76 +11,18 @@ const { locale } = Astro.props;
 const t = getDict(locale);
 const canonicalUrl = locale === "pt" ? profile.siteUrl : `${profile.siteUrl}en/`;
 
-const faqEntities =
-  locale === "pt"
-    ? [
-        {
-          "@type": "Question",
-          name: "Quem é Enzo Bellussi?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Enzo Bellussi é um engenheiro de software brasileiro baseado em São Paulo, com foco em front-end e engenharia de produto desde 2022. Atua na MarketData (Angular, React, TypeScript) e trabalhou anteriormente no Banco do Brasil.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "O que é o projeto ATLAS?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "ATLAS (atlas.bellussi.dev) é uma enciclopédia visual e interativa open source construída sobre um grafo de conhecimento tipado com Angular 21, TypeScript, Zod e Cloudflare R2.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "O que é o Acervo USP?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Acervo USP (acervousp.bellussi.dev) é um catálogo pesquisável sem backend para a 28ª Festa do Livro da USP, indexando 37.197 livros de 187 editoras com ~65 mil visitas em 5 dias.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Como entrar em contato ou baixar o currículo de Enzo Bellussi?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Pelo e-mail enzobellussi3@gmail.com, LinkedIn (/in/enzo-bellussi), GitHub (bellussi1) ou baixando os currículos ATS em /curriculo-pt.pdf e /curriculo-en.pdf.",
-          },
-        },
-      ]
-    : [
-        {
-          "@type": "Question",
-          name: "Who is Enzo Bellussi?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Enzo Bellussi is a Brazilian software engineer based in São Paulo focused on front-end and product engineering since 2022, working at MarketData with Angular, React and TypeScript, and previously at Banco do Brasil.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "What is ATLAS?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "ATLAS (atlas.bellussi.dev) is an open source visual and interactive encyclopedia built on a typed knowledge graph with Angular 21, TypeScript, Zod and Cloudflare R2.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "What is Acervo USP?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Acervo USP (acervousp.bellussi.dev) is a zero-backend searchable catalogue for the 28th USP Book Fair, indexing 37,197 books from 187 publishers with ~65,000 visits in 5 days.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "How can I contact Enzo Bellussi or download his resume?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Via email at enzobellussi3@gmail.com, LinkedIn (/in/enzo-bellussi), GitHub (bellussi1), or by downloading the ATS resumes at /curriculo-en.pdf and /curriculo-pt.pdf.",
-          },
-        },
-      ];
+const imageSuffix = locale === "en" ? "-en" : "";
+const openGraphImage = new URL(`og-image${imageSuffix}.png`, profile.siteUrl).href;
+const twitterImage = new URL(`twitter-image${imageSuffix}.png`, profile.siteUrl).href;
+
+const faqEntities = flagship.chapters.map((chapter) => ({
+  "@type": "Question",
+  name: chapter.title[locale],
+  acceptedAnswer: {
+    "@type": "Answer",
+    text: [chapter.body[locale], ...(chapter.points?.[locale] ?? [])].join("\n"),
+  },
+}));
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -89,17 +31,18 @@ const jsonLd = {
       "@type": "WebSite",
       "@id": `${profile.siteUrl}#website`,
       url: profile.siteUrl,
-      name: t.meta.title,
+      name: profile.name,
       inLanguage: ["pt-BR", "en"],
       publisher: { "@id": `${profile.siteUrl}#person` },
     },
     {
       "@type": "ProfilePage",
-      "@id": `${profile.siteUrl}#profile`,
+      "@id": `${canonicalUrl}#profile`,
       url: canonicalUrl,
       name: t.meta.title,
       description: t.meta.description,
       dateModified: "2026-12-02",
+      primaryImageOfPage: { "@type": "ImageObject", url: openGraphImage, width: 1200, height: 630, caption: t.meta.ogAlt },
       inLanguage: t.meta.langTag,
       isPartOf: { "@id": `${profile.siteUrl}#website` },
       mainEntity: { "@id": `${profile.siteUrl}#person` },
@@ -156,7 +99,7 @@ const jsonLd = {
     },
     {
       "@type": "FAQPage",
-      "@id": `${canonicalUrl}#faq`,
+      "@id": `${canonicalUrl}#atlas-faq`,
       inLanguage: t.meta.langTag,
       mainEntity: faqEntities,
     },
@@ -209,8 +152,8 @@ const jsonLd = {
     <meta property="og:site_name" content={profile.name} />
     <meta property="og:locale" content={t.meta.ogLocale} />
     <meta property="og:locale:alternate" content={t.meta.ogLocaleAlternate} />
-    <meta property="og:image" content={`${profile.siteUrl}og-image.png`} />
-    <meta property="og:image:secure_url" content={`${profile.siteUrl}og-image.png`} />
+    <meta property="og:image" content={openGraphImage} />
+    <meta property="og:image:secure_url" content={openGraphImage} />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -218,7 +161,7 @@ const jsonLd = {
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={t.meta.title} />
     <meta name="twitter:description" content={t.meta.description} />
-    <meta name="twitter:image" content={`${profile.siteUrl}og-image.png`} />
+    <meta name="twitter:image" content={twitterImage} />
     <meta name="twitter:image:alt" content={t.meta.ogAlt} />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="prefetch" href={locale === "pt" ? "/en/" : "/"} />
@@ -240,6 +183,7 @@ const jsonLd = {
 
     <!-- Atmospheric layers -->
     <div class="bg-arch-grid" aria-hidden="true"></div>
+
     <div class="relative z-10">
       <slot />
     </div>

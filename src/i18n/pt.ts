@@ -2,9 +2,9 @@ import type { Dictionary } from "./types";
 
 export const pt: Dictionary = {
   meta: {
-    title: "Enzo Bellussi — Engenheiro de Software",
+    title: "Enzo Bellussi — Engenheiro front-end",
     description: "Engenheiro de software front-end em São Paulo. Desenvolvo aplicações web com Angular e TypeScript. Conheça o ATLAS, o Acervo USP e meu trabalho em produção.",
-    ogAlt: "Enzo Bellussi — Engenheiro de Software. TypeScript, React, Angular e Node.js.",
+    ogAlt: "Enzo Bellussi, engenheiro front-end com Angular e TypeScript, ao lado de uma gravura de São Paulo.",
     langTag: "pt-BR",
     ogLocale: "pt_BR",
     ogLocaleAlternate: "en_US",
