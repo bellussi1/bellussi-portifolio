@@ -6,6 +6,9 @@ const lenisOptions = {
   stopInertiaOnNavigate: true,
   syncTouch: false,
   respectReducedMotion: true,
+  lerp: 0.08,
+  wheelMultiplier: 0.9,
+  smoothWheel: true,
 };
 
 export function initSmoothScroll({

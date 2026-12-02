@@ -22,6 +22,8 @@ import { renderScrollProgress } from "./utils/scroll-progress.js";
 import { initTabs } from "./utils/tabs.js";
 import { initReveal } from "./utils/reveal.js";
 import { initCountUp } from "./utils/count-up.js";
+import { initSmoothScroll } from "./utils/smooth-scroll.js";
+import { shouldEnableSmoothScroll } from "./utils/smooth-scroll-capability.js";
 import {
   renderPortfolioSection,
   renderPortfolioSections,
@@ -115,6 +117,7 @@ function syncPortfolioContent({ frameByFrame = false } = {}) {
 initTabs(document);
 initReveal();
 initCountUp();
+if (shouldEnableSmoothScroll()) initSmoothScroll();
 if (language !== "en") syncPortfolioContent({ frameByFrame: true });
 const translatedElements = [...document.querySelectorAll("[data-i18n]")];
 const translatedAltElements = [...document.querySelectorAll("[data-i18n-alt]")];

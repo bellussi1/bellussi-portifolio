@@ -57,6 +57,9 @@ test("creates Lenis with document scrolling and anchor-friendly options", () => 
     stopInertiaOnNavigate: true,
     syncTouch: false,
     respectReducedMotion: true,
+    lerp: 0.08,
+    wheelMultiplier: 0.9,
+    smoothWheel: true,
   });
   assert.equal(instances[0].started, 1);
   cleanup();
