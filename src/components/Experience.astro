@@ -23,12 +23,17 @@ const t = getDict(locale);
   </div>
 
   <div class="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]" role="region" aria-label={t.experience.tableAria}>
+    <div class="font-mono-tech hidden gap-6 py-3 text-[11px] tracking-[0.14em] text-[var(--text-secondary)] uppercase md:grid md:grid-cols-[0.22fr_0.28fr_0.5fr]" aria-hidden="true">
+      <span>{t.experience.colPeriod}</span>
+      <span>{t.experience.colOrganization}</span>
+      <span>{t.experience.colContribution}</span>
+    </div>
     {
       experiences.map((exp, idx) => (
         <article
           data-reveal
           style={`--reveal-delay: ${idx * 80}ms`}
-          class="grid gap-6 py-8 md:grid-cols-[0.22fr_0.28fr_0.5fr]"
+          class="grid gap-4 py-6 sm:gap-6 sm:py-8 md:grid-cols-[0.22fr_0.28fr_0.5fr]"
         >
           <div class="font-mono-tech text-xs text-[var(--text-secondary)]">
             <time>{exp.period[locale]}</time>

@@ -34,9 +34,8 @@ document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((anchor) =>
   });
 });
 
-// 2. Floating Dynamic Island: reading progress + smart hide/show + active section
+// 2. Floating Dynamic Island: reading progress + scroll state + active section (always visible)
 const island = document.querySelector<HTMLElement>("[data-island-header]");
-let lastScrollY = window.scrollY;
 
 const updateScrollState = () => {
   const currentY = window.scrollY;
@@ -46,14 +45,7 @@ const updateScrollState = () => {
   if (island) {
     island.style.setProperty("--scroll-progress", progress.toFixed(4));
     island.dataset.scrolled = currentY > 24 ? "true" : "false";
-    const delta = currentY - lastScrollY;
-    if (currentY > 140 && delta > 14) {
-      island.dataset.hidden = "true";
-    } else if (delta < -6 || currentY <= 140) {
-      island.dataset.hidden = "false";
-    }
   }
-  lastScrollY = currentY;
 };
 
 window.addEventListener("scroll", updateScrollState, { passive: true });

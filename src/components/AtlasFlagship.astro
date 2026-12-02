@@ -64,7 +64,7 @@ const t = getDict(locale);
         <div
           role="tablist"
           aria-label={flagship.tourLabel[locale]}
-          class="mb-4 flex flex-wrap gap-1.5 border-b border-[var(--border-hairline)] pb-3"
+          class="no-scrollbar mb-4 flex flex-nowrap gap-1.5 overflow-x-auto border-b border-[var(--border-hairline)] pb-3 sm:flex-wrap"
         >
           {
             flagship.tour.map((view, idx) => (
@@ -76,7 +76,7 @@ const t = getDict(locale);
                 aria-selected={idx === 0 ? "true" : "false"}
                 tabindex={idx === 0 ? 0 : -1}
                 data-tab-key={view.key}
-                class="pill-interactive min-h-10 rounded-full px-3.5 py-1.5 text-xs font-medium aria-selected:bg-[var(--accent)] aria-selected:font-semibold aria-selected:text-[var(--on-accent)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                class="pill-interactive min-h-10 shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium aria-selected:bg-[var(--accent)] aria-selected:font-semibold aria-selected:text-[var(--on-accent)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               >
                 {view.name[locale]}
               </button>
@@ -152,7 +152,7 @@ const t = getDict(locale);
       {
         flagship.chapters.map((ch, idx) => (
           <details class="group py-4" name="atlas-chapters" open={idx === 0}>
-            <summary class="flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 text-left">
+            <summary class="flex min-h-11 cursor-pointer list-none items-start justify-between gap-4 text-left sm:items-center">
               <div class="flex flex-wrap items-baseline gap-3 sm:gap-5">
                 <span class="font-mono-tech text-[11px] font-semibold tracking-widest text-[var(--technical)] uppercase">
                   {ch.label[locale]}
