@@ -1,0 +1,171 @@
+---
+import "../styles/global.css";
+import { getDict, type Locale } from "../i18n";
+import { profile } from "../data/portfolio";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDict(locale);
+const canonicalUrl = locale === "pt" ? profile.siteUrl : `${profile.siteUrl}en/`;
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${profile.siteUrl}#website`,
+      url: profile.siteUrl,
+      name: t.meta.title,
+      inLanguage: ["pt-BR", "en"],
+      publisher: { "@id": `${profile.siteUrl}#person` },
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${profile.siteUrl}#profile`,
+      url: canonicalUrl,
+      name: t.meta.title,
+      description: t.meta.description,
+      inLanguage: t.meta.langTag,
+      isPartOf: { "@id": `${profile.siteUrl}#website` },
+      mainEntity: { "@id": `${profile.siteUrl}#person` },
+    },
+    {
+      "@type": "Person",
+      "@id": `${profile.siteUrl}#person`,
+      name: profile.name,
+      jobTitle: "Software Engineer",
+      description: t.meta.description,
+      url: profile.siteUrl,
+      worksFor: { "@type": "Organization", name: "MarketData" },
+      alumniOf: { "@type": "CollegeOrUniversity", name: "Universidade FAM" },
+      knowsAbout: [
+        "Front-end engineering",
+        "Angular",
+        "React",
+        "TypeScript",
+        "Web accessibility",
+        "Web performance",
+        "REST APIs",
+        "Node.js",
+      ],
+      sameAs: [profile.github, profile.linkedin],
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang={t.meta.langTag} data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#141311" data-theme-color />
+    <script is:inline>
+      (() => {
+        let theme = "dark";
+        try {
+          const saved = localStorage.getItem("portfolio-theme");
+          if (saved === "light" || saved === "dark") {
+            theme = saved;
+          } else if (window.matchMedia("(prefers-color-scheme: light)").matches) {
+            theme = "light";
+          }
+        } catch {}
+        document.documentElement.dataset.theme = theme;
+        const meta = document.querySelector("[data-theme-color]");
+        if (meta) {
+          meta.setAttribute("content", theme === "light" ? "#f4efe3" : "#141311");
+        }
+        try {
+          const savedScroll = sessionStorage.getItem("portfolio-scroll-y");
+          if (savedScroll !== null) {
+            sessionStorage.removeItem("portfolio-scroll-y");
+            const y = Number(savedScroll);
+            if (Number.isFinite(y) && y > 0) {
+              requestAnimationFrame(() => window.scrollTo(0, y));
+            }
+          }
+        } catch {}
+      })();
+    </script>
+    <title>{t.meta.title}</title>
+    <meta name="author" content={profile.name} />
+    <meta name="description" content={t.meta.description} />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:title" content={t.meta.title} />
+    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={profile.name} />
+    <meta property="og:locale" content={t.meta.ogLocale} />
+    <meta property="og:locale:alternate" content={t.meta.ogLocaleAlternate} />
+    <meta property="og:image" content={`${profile.siteUrl}og-image.png`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.meta.ogAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={t.meta.title} />
+    <meta name="twitter:description" content={t.meta.description} />
+    <meta name="twitter:image" content={`${profile.siteUrl}og-image.png`} />
+    <meta name="twitter:image:alt" content={t.meta.ogAlt} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="pt-BR" href={profile.siteUrl} />
+    <link rel="alternate" hreflang="en" href={`${profile.siteUrl}en/`} />
+    <link rel="alternate" hreflang="x-default" href={profile.siteUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="preload" href="/fonts/zilla-slab-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/zilla-slab-500-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/zilla-slab-400-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body class="relative min-h-screen antialiased selection:bg-[var(--accent)] selection:text-[var(--on-accent)]">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-full focus:bg-[var(--accent)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-[var(--on-accent)]"
+    >
+      {t.a11y.skipToContent}
+    </a>
+
+    <!-- Atmospheric layers -->
+    <div class="bg-arch-grid" aria-hidden="true"></div>
+    <svg class="bg-grain h-full w-full" aria-hidden="true">
+      <filter id="editorial-grain">
+        <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="3" stitchTiles="stitch" />
+      </filter>
+      <rect width="100%" height="100%" filter="url(#editorial-grain)" />
+    </svg>
+
+    <div class="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
+      <svg
+        class="scroll-orbit-slow absolute -top-24 -right-24 h-96 w-96 opacity-[0.06]"
+        viewBox="0 0 100 100"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="0.6"
+      >
+        <circle cx="50" cy="50" r="46" />
+        <circle cx="50" cy="50" r="32" stroke-dasharray="2 4" />
+        <path d="M50 0v14M50 86v14M0 50h14M86 50h14" />
+      </svg>
+      <svg
+        class="scroll-orbit-reverse absolute bottom-12 -left-20 h-72 w-72 opacity-[0.05]"
+        viewBox="0 0 100 100"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="0.6"
+      >
+        <circle cx="50" cy="50" r="40" />
+        <path d="M18 18l64 64M82 18L18 82" stroke-dasharray="1.5 3.5" />
+      </svg>
+    </div>
+
+    <div class="relative z-10">
+      <slot />
+    </div>
+
+    <script src="../scripts/client.ts"></script>
+  </body>
+</html>

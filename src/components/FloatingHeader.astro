@@ -1,0 +1,164 @@
+---
+import { getDict, type Locale } from "../i18n";
+import { profile } from "../data/portfolio";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDict(locale);
+const ptHref = "/";
+const enHref = "/en/";
+
+const navItems = [
+  { href: "#atlas", label: t.nav.atlas, id: "atlas" },
+  { href: "#experience", label: t.nav.experience, id: "experience" },
+  { href: "#work", label: t.nav.work, id: "work" },
+  { href: "#approach", label: t.nav.approach, id: "approach" },
+  { href: "#about", label: t.nav.about, id: "about" },
+  { href: "#contact", label: `${t.nav.contact} ↗`, id: "contact" },
+];
+---
+
+<header
+  class="island-header fixed top-4 left-1/2 z-50 w-[min(calc(100%-1.5rem),58rem)] -translate-x-1/2 overflow-hidden rounded-full px-3 py-2 md:top-6 md:w-auto md:px-4"
+  data-island-header
+>
+  <div class="flex items-center justify-between gap-3 md:gap-5">
+    <a
+      href="#home"
+      aria-label={t.a11y.brandHome}
+      class="inline-flex min-h-11 min-w-11 shrink-0 items-center gap-1.5 rounded-full px-2.5 text-sm font-semibold tracking-tight whitespace-nowrap text-[var(--text-primary)] transition-colors hover:text-[var(--accent)]"
+    >
+      <span class="font-mono-tech text-base font-bold text-[var(--accent)]">{profile.monogram}</span>
+      <span class="hidden sm:inline">{profile.name}</span>
+    </a>
+
+    <nav aria-label={t.a11y.mainNav} class="hidden items-center gap-1 md:flex" data-desktop-nav>
+      {
+        navItems.map((item) => (
+          <a
+            href={item.href}
+            data-nav-target={item.id}
+            class="nav-pill inline-flex min-h-9 items-center rounded-full px-3 py-1.5 text-xs font-medium tracking-wide whitespace-nowrap text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)] data-[active=true]:bg-[var(--bg-elevated)] data-[active=true]:text-[var(--accent)]"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="flex items-center gap-1.5">
+      <div
+        role="group"
+        aria-label={t.a11y.languageGroup}
+        class="inline-flex min-h-11 items-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/70 p-0.5 text-xs font-medium"
+      >
+        <a
+          href={ptHref}
+          data-lang-switch="pt"
+          aria-label={t.a11y.switchToPt}
+          aria-current={locale === "pt" ? "page" : undefined}
+          class:list={[
+            "inline-flex min-h-9 min-w-9 items-center justify-center rounded-full px-2.5 transition-colors",
+            locale === "pt"
+              ? "bg-[var(--accent)] font-semibold text-[var(--on-accent)]"
+              : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
+          ]}
+        >
+          PT
+        </a>
+        <a
+          href={enHref}
+          data-lang-switch="en"
+          aria-label={t.a11y.switchToEn}
+          aria-current={locale === "en" ? "page" : undefined}
+          class:list={[
+            "inline-flex min-h-9 min-w-9 items-center justify-center rounded-full px-2.5 transition-colors",
+            locale === "en"
+              ? "bg-[var(--accent)] font-semibold text-[var(--on-accent)]"
+              : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]",
+          ]}
+        >
+          EN
+        </a>
+      </div>
+
+      <button
+        type="button"
+        data-theme-toggle
+        data-label-dark={t.a11y.themeToggleDark}
+        data-label-light={t.a11y.themeToggleLight}
+        aria-label={t.a11y.themeToggleDark}
+        aria-pressed="false"
+        class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/70 text-[var(--text-primary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--accent)]"
+      >
+        <svg class="h-4 w-4 [[data-theme='light']_&]:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <circle cx="12" cy="12" r="3.5" />
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+        </svg>
+        <svg class="hidden h-4 w-4 [[data-theme='light']_&]:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="M19.5 15.5A8 8 0 0 1 8.5 4.5a8.2 8.2 0 1 0 11 11Z" />
+          <path d="M16 3v4m-2-2h4" />
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        data-menu-open
+        aria-controls="mobile-drawer"
+        aria-expanded="false"
+        aria-label={t.a11y.openMenu}
+        class="inline-flex min-h-11 min-w-11 flex-col items-center justify-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/70 text-[var(--text-primary)] md:hidden"
+      >
+        <span class="h-0.5 w-4 rounded-full bg-current"></span>
+        <span class="h-0.5 w-4 rounded-full bg-current"></span>
+      </button>
+    </div>
+  </div>
+  <div class="island-progress pointer-events-none absolute right-4 bottom-0 left-4 h-[2px] rounded-full" aria-hidden="true"></div>
+</header>
+
+<!-- Mobile Drawer -->
+<div
+  id="mobile-drawer"
+  data-mobile-drawer
+  role="dialog"
+  aria-modal="true"
+  aria-label={t.a11y.mobileNav}
+  hidden
+  class="fixed inset-0 z-50 flex flex-col justify-between bg-[var(--bg-canvas)]/95 p-6 backdrop-blur-xl md:hidden"
+>
+  <div class="flex items-center justify-between">
+    <span class="font-mono-tech text-lg font-bold text-[var(--accent)]">{profile.monogram} {profile.name}</span>
+    <button
+      type="button"
+      data-menu-close
+      aria-label={t.a11y.closeMenu}
+      class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-[var(--border-strong)] text-lg text-[var(--text-primary)]"
+    >
+      ×
+    </button>
+  </div>
+  <nav class="flex flex-col gap-3">
+    {
+      navItems.map((item) => (
+        <a
+          href={item.href}
+          data-drawer-link
+          class="flex min-h-12 items-center justify-between border-b border-[var(--border-hairline)] py-2 text-2xl font-medium text-[var(--text-primary)] transition-colors hover:text-[var(--accent)]"
+        >
+          <span>{item.label}</span>
+          <span class="font-mono-tech text-xs text-[var(--text-secondary)]">↘</span>
+        </a>
+      ))
+    }
+  </nav>
+  <div class="flex items-center justify-between text-xs text-[var(--text-secondary)]">
+    <span>{t.hero.location}</span>
+    <a href={profile.resumes[locale]} download class="font-semibold text-[var(--accent)] underline underline-offset-4">
+      {t.hero.resume} ↓
+    </a>
+  </div>
+</div>

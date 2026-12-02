@@ -1,0 +1,25 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import FloatingHeader from "../../components/FloatingHeader.astro";
+import Hero from "../../components/Hero.astro";
+import AtlasFlagship from "../../components/AtlasFlagship.astro";
+import Experience from "../../components/Experience.astro";
+import WorkGrid from "../../components/WorkGrid.astro";
+import SectionsFooter from "../../components/SectionsFooter.astro";
+---
+
+<Layout locale="en">
+  <script is:inline>
+    if (new URLSearchParams(window.location.search).get("lang") === "pt") {
+      window.location.replace("/" + window.location.hash);
+    }
+  </script>
+  <FloatingHeader locale="en" />
+  <main id="main">
+    <Hero locale="en" />
+    <AtlasFlagship locale="en" />
+    <Experience locale="en" />
+    <WorkGrid locale="en" />
+    <SectionsFooter locale="en" />
+  </main>
+</Layout>

@@ -1,0 +1,78 @@
+---
+import { getDict, type Locale } from "../i18n";
+import { experiences } from "../data/portfolio";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDict(locale);
+---
+
+<section id="experience" aria-labelledby="experience-title" class="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24">
+  <div class="mb-10" data-reveal>
+    <p class="font-mono-tech mb-3 flex items-center gap-3 text-xs tracking-[0.16em] text-[var(--technical)] uppercase">
+      <span class="font-semibold text-[var(--accent)]">{t.experience.sectionIndex}</span>
+      <span>{t.experience.label}</span>
+    </p>
+    <h2 id="experience-title" class="text-[clamp(1.85rem,3.6vw,3rem)] leading-[1.12] font-medium tracking-[-0.025em]">
+      {t.experience.titleLine1}<br />
+      {t.experience.titleLine2}
+    </h2>
+  </div>
+
+  <div class="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]" role="region" aria-label={t.experience.tableAria}>
+    {
+      experiences.map((exp, idx) => (
+        <article
+          data-reveal
+          style={`--reveal-delay: ${idx * 80}ms`}
+          class="grid gap-6 py-8 md:grid-cols-[0.22fr_0.28fr_0.5fr]"
+        >
+          <div class="font-mono-tech text-xs text-[var(--text-secondary)]">
+            <time>{exp.period[locale]}</time>
+          </div>
+          <div class="space-y-1.5">
+            <strong class="block text-xl font-semibold text-[var(--text-primary)]">{exp.name}</strong>
+            <span class="inline-block rounded-full border border-[var(--border-hairline)] px-2.5 py-0.5 text-[11px] text-[var(--text-secondary)]">
+              {exp.pill[locale]}
+            </span>
+            <span class="font-mono-tech block pt-1 text-[11px] font-semibold tracking-wider text-[var(--technical)] uppercase">
+              {exp.role[locale]}
+            </span>
+          </div>
+          <div class="space-y-4">
+            <h3 class="text-xl font-medium text-[var(--text-primary)]">{exp.title[locale]}</h3>
+            <p class="leading-relaxed text-[var(--text-secondary)]">{exp.description[locale]}</p>
+            <ul class="list-disc space-y-1.5 pl-5 text-sm text-[var(--text-secondary)]">
+              {exp.bullets[locale].map((b) => (
+                <li>{b}</li>
+              ))}
+            </ul>
+            <ul class="flex flex-wrap gap-2 pt-1">
+              {exp.technologies.map((tech) => (
+                <li class="font-mono-tech rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-0.5 text-[11px] text-[var(--text-secondary)]">
+                  {tech}
+                </li>
+              ))}
+            </ul>
+            {exp.details && exp.detailsLabel && (
+              <details class="group pt-1">
+                <summary class="inline-flex min-h-10 cursor-pointer list-none items-center gap-2 text-xs font-semibold text-[var(--accent)]">
+                  <span>{exp.detailsLabel[locale]}</span>
+                  <span class="transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+                </summary>
+                <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">{exp.details[locale]}</p>
+              </details>
+            )}
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  <p class="mt-6 text-xs text-[var(--text-secondary)]" data-reveal>
+    {t.experience.confidentiality}
+  </p>
+</section>
