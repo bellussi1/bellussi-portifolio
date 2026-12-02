@@ -1,38 +1,50 @@
 const smoothWheel = window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)");
-if (smoothWheel.matches) {
-  void import("lenis").then(({ default: Lenis }) => {
-    if (!smoothWheel.matches) return;
+let stopSmoothWheel: (() => void) | undefined;
+let loadingSmoothWheel = false;
+const updateSmoothWheel = async () => {
+  if (!smoothWheel.matches) {
+    stopSmoothWheel?.();
+    stopSmoothWheel = undefined;
+    return;
+  }
+  if (stopSmoothWheel || loadingSmoothWheel) return;
 
-    const lenis = new Lenis({
-      lerp: 0.11,
-      prevent: (node) => node.hasAttribute("data-mobile-drawer"),
-    });
-    let frame = 0;
-    const tick = (now: number) => {
-      lenis.raf(now);
-      frame = lenis.isScrolling === "smooth" ? requestAnimationFrame(tick) : 0;
-    };
-    lenis.on("virtual-scroll", () => {
-      if (frame) return;
-      lenis.raf(performance.now());
-      frame = requestAnimationFrame(tick);
-    });
-    const navigationEvents = new AbortController();
-    document.addEventListener("click", (event) => {
-      if (lenis.isScrolling !== "smooth" || !(event.target instanceof Element)) return;
-      if (!event.target.closest('a[href^="#"], [data-atlas-question], [data-menu-open]')) return;
+  loadingSmoothWheel = true;
+  const module = await import("lenis").catch(() => undefined);
+  loadingSmoothWheel = false;
+  if (!module || !smoothWheel.matches) return;
 
-      // End wheel inertia before native navigation or a modal takes focus.
-      lenis.stop();
-      lenis.start();
-    }, { capture: true, signal: navigationEvents.signal });
-    smoothWheel.addEventListener("change", () => {
-      cancelAnimationFrame(frame);
-      navigationEvents.abort();
-      lenis.destroy();
-    }, { once: true });
+  const lenis = new module.default({
+    lerp: 0.11,
+    prevent: (node) => node.hasAttribute("data-mobile-drawer"),
   });
-}
+  let frame = 0;
+  const tick = (now: number) => {
+    lenis.raf(now);
+    frame = lenis.isScrolling === "smooth" ? requestAnimationFrame(tick) : 0;
+  };
+  lenis.on("virtual-scroll", () => {
+    if (frame) return;
+    lenis.raf(performance.now());
+    frame = requestAnimationFrame(tick);
+  });
+  const navigationEvents = new AbortController();
+  document.addEventListener("click", (event) => {
+    if (lenis.isScrolling !== "smooth" || !(event.target instanceof Element)) return;
+    if (!event.target.closest('a[href^="#"], [data-atlas-question], [data-menu-open]')) return;
+
+    // End wheel inertia before native navigation or a modal takes focus.
+    lenis.stop();
+    lenis.start();
+  }, { capture: true, signal: navigationEvents.signal });
+  stopSmoothWheel = () => {
+    cancelAnimationFrame(frame);
+    navigationEvents.abort();
+    lenis.destroy();
+  };
+};
+smoothWheel.addEventListener("change", updateSmoothWheel);
+void updateSmoothWheel();
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
