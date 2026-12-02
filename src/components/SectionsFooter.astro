@@ -2,6 +2,7 @@
 import { getDict, type Locale } from "../i18n";
 import { approaches, profile } from "../data/portfolio";
 import BrandLogo from "./BrandLogo.astro";
+import footerPonte from "../assets/svg/footer-ponte-estaiada.svg?raw";
 
 interface Props {
   locale: Locale;
@@ -12,22 +13,17 @@ const t = getDict(locale);
 ---
 
 <!-- 04 Approach -->
-<section id="approach" aria-labelledby="approach-title" class="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24">
-  <div class="mb-10" data-reveal>
-    <p class="font-mono-tech mb-3 flex items-center gap-3 text-xs tracking-[0.16em] text-[var(--technical)] uppercase">
-      <span class="font-semibold text-[var(--accent)]">{t.approach.sectionIndex}</span>
-      <span>{t.approach.label}</span>
-    </p>
+<section id="approach" aria-labelledby="approach-title" class="section-spacing mx-auto max-w-6xl px-5 sm:px-8">
+  <div class="mb-6" data-reveal>
     <h2 id="approach-title" class="text-[clamp(1.85rem,3.6vw,3rem)] leading-[1.12] font-medium tracking-[-0.025em]">
-      {t.approach.titleLine1}<br />
-      {t.approach.titleLine2}
+      {t.approach.title}
     </h2>
   </div>
 
   <div class="grid gap-5 md:grid-cols-3">
     {
       approaches.map((card, idx) => (
-        <article data-reveal style={`--reveal-delay: ${idx * 70}ms`} class="spotlight-card flex flex-col justify-between rounded-2xl p-6">
+        <article data-reveal style={`--reveal-delay: ${idx * 70}ms`} class="spotlight-card rounded-3xl p-6 sm:p-7 lg:p-8 flex flex-col justify-between">
           <div class="space-y-3">
             <h3 class="text-xl font-semibold text-[var(--text-primary)]">{card.title[locale]}</h3>
             <p class="text-sm leading-relaxed text-[var(--text-secondary)]">{card.description[locale]}</p>
@@ -41,122 +37,116 @@ const t = getDict(locale);
   </div>
 </section>
 
-<!-- 05 About -->
-<section id="about" aria-labelledby="about-title" class="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24">
-  <div class="grid gap-10 md:grid-cols-[0.42fr_0.58fr]">
-    <div data-reveal>
-      <p class="font-mono-tech mb-3 flex items-center gap-3 text-xs tracking-[0.16em] text-[var(--technical)] uppercase">
-        <span class="font-semibold text-[var(--accent)]">{t.about.sectionIndex}</span>
-        <span>{t.about.label}</span>
-      </p>
-      <h2 id="about-title" class="text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] font-medium tracking-[-0.025em]">
-        {t.about.titlePrefix}<br />
-        <span class="font-bold text-[var(--accent)]">{t.about.titleName}</span>
-      </h2>
-      <p class="mt-4 text-sm text-[var(--text-secondary)]">{t.about.location}</p>
-    </div>
+<div class="sp-section">
+  <div class="sp-section__backdrop sp-contact__backdrop" aria-hidden="true" set:html={footerPonte} />
 
-    <div class="space-y-5" data-reveal style="--reveal-delay: 80ms">
-      <p class="text-xl leading-snug font-medium text-[var(--text-primary)]">{t.about.lead}</p>
-      <p class="leading-relaxed text-[var(--text-secondary)]">{t.about.body}</p>
-      <p class="leading-relaxed text-[var(--text-secondary)]">{t.about.learning}</p>
-
-      <div class="grid gap-4 border-y border-[var(--border-hairline)] py-5 sm:grid-cols-2">
-        <div>
-          <span class="font-mono-tech text-[11px] tracking-widest text-[var(--technical)] uppercase">{t.about.educationLabel}</span>
-          <h3 class="mt-1 text-base font-semibold">{t.about.educationTitle}</h3>
-          <p class="text-sm text-[var(--text-secondary)]">{t.about.educationDetails}</p>
-        </div>
-        <div>
-          <span class="font-mono-tech text-[11px] tracking-widest text-[var(--technical)] uppercase">{t.about.languagesLabel}</span>
-          <h3 class="mt-1 text-base font-semibold">{t.about.languagesTitle}</h3>
-          <p class="text-sm text-[var(--text-secondary)]">{t.about.languagesDetails}</p>
-        </div>
+  <!-- 05 About -->
+  <section id="about" aria-labelledby="about-title" class="sp-section__content section-spacing mx-auto max-w-6xl px-5 sm:px-8">
+    <div class="grid items-start gap-5 md:grid-cols-[0.42fr_0.58fr]">
+      <div data-reveal>
+        <h2 id="about-title" class="text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] font-medium tracking-[-0.025em]">
+          {t.about.title}
+        </h2>
+        <p class="mt-4 text-sm text-[var(--text-secondary)]">{t.about.location}</p>
       </div>
 
-      <a
-        href={profile.linkedin}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="link-editorial inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent)]"
-      >
-        <span>{t.about.linkedinCta}</span>
-        <span data-arrow="ne" aria-hidden="true">↗</span>
-      </a>
-    </div>
-  </div>
-</section>
+      <div class="spotlight-card rounded-3xl p-6 sm:p-8 lg:p-10 space-y-4" data-reveal style="--reveal-delay: 80ms">
+        <p class="text-xl leading-snug font-medium text-[var(--text-primary)]">{t.about.lead}</p>
+        <p class="leading-relaxed text-[var(--text-secondary)]">{t.about.body}</p>
+        <p class="leading-relaxed text-[var(--text-secondary)]">{t.about.learning}</p>
 
-<!-- 06 Contact -->
-<section id="contact" aria-labelledby="contact-title" class="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24" data-reveal>
-  <div class="spotlight-card rounded-3xl p-6 sm:p-10 lg:p-12">
-    <div class="flex flex-wrap items-center justify-between gap-3">
-      <p class="font-mono-tech flex items-center gap-3 text-xs tracking-[0.16em] text-[var(--technical)] uppercase">
-        <span class="font-semibold text-[var(--accent)]">{t.contact.sectionIndex}</span>
-        <span>{t.contact.label}</span>
-      </p>
-      <span class="text-xs text-[var(--text-secondary)]">{t.contact.note}</span>
-    </div>
+        <div class="grid gap-4 border-y border-[var(--border-hairline)] py-5 sm:grid-cols-2">
+          <div>
+            <span class="font-mono-tech text-[11px] tracking-widest text-[var(--technical)] uppercase">{t.about.educationLabel}</span>
+            <h3 class="mt-1 text-base font-semibold">{t.about.educationTitle}</h3>
+            <p class="text-sm text-[var(--text-secondary)]">{t.about.educationDetails}</p>
+          </div>
+          <div>
+            <span class="font-mono-tech text-[11px] tracking-widest text-[var(--technical)] uppercase">{t.about.languagesLabel}</span>
+            <h3 class="mt-1 text-base font-semibold">{t.about.languagesTitle}</h3>
+            <p class="text-sm text-[var(--text-secondary)]">{t.about.languagesDetails}</p>
+          </div>
+        </div>
 
-    <h2 id="contact-title" class="mt-6 text-[clamp(2rem,4.5vw,3.5rem)] leading-[1.06] font-medium tracking-[-0.03em]">
-      {t.contact.titleFirst}<br />
-      <span class="font-bold text-[var(--accent)]">{t.contact.titleAccent}</span>
-    </h2>
-    <p class="mt-4 max-w-xl leading-relaxed text-[var(--text-secondary)]">{t.contact.description}</p>
-
-    <div class="mt-8 flex flex-wrap items-center gap-4">
-      <a
-        href={`mailto:${profile.email}`}
-        class="btn-editorial link-editorial inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-2.5 text-sm font-semibold text-[var(--on-accent)] hover:bg-[var(--accent-hover)]"
-      >
-        <span>{t.contact.emailCta}</span>
-        <span data-arrow="ne" aria-hidden="true">↗</span>
-      </a>
-      <a
-        href={profile.resumes[locale]}
-        download
-        class="link-editorial inline-flex min-h-11 items-center gap-1.5 px-2 text-sm font-medium text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent)]"
-      >
-        <span>{t.contact.resume}</span>
-        <span data-arrow="down" aria-hidden="true">↓</span>
-      </a>
-    </div>
-
-    <div class="mt-8 flex flex-wrap items-center gap-3 border-t border-[var(--border-hairline)] pt-5 text-sm">
-      <a href={`mailto:${profile.email}`} class="font-mono-tech break-all text-[var(--text-primary)] hover:text-[var(--accent)]">
-        {profile.email}
-      </a>
-      <button
-        type="button"
-        data-copy-email={profile.email}
-        data-copied-msg={t.a11y.emailCopied}
-        aria-label={t.a11y.copyEmailLabel}
-        class="pill-interactive inline-flex min-h-10 items-center gap-1.5 rounded-full border border-[var(--border-hairline)] px-3.5 py-1 text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] data-[copied=true]:border-[var(--technical)] data-[copied=true]:text-[var(--technical)]"
-      >
-        <span>{t.contact.copyEmail}</span>
-        <span aria-hidden="true">⧉</span>
-      </button>
-      <span class="sr-only" role="status" data-copy-status></span>
-    </div>
-  </div>
-</section>
-
-<!-- Footer -->
-<footer class="footer-editorial relative py-8">
-  <div class="mx-auto w-full max-w-6xl px-5 sm:px-8">
-    <div class="footer-bar grid gap-3 rounded-2xl border border-[var(--border-hairline)] px-5 py-4 text-xs text-[var(--text-secondary)] sm:px-6 md:grid-cols-[1fr_auto_1fr] md:items-center">
-      <div class="flex items-center justify-between md:contents">
-        <a href="#home" aria-label={t.a11y.brandHome} class="pill-interactive inline-flex min-h-9 items-center rounded-lg md:justify-self-start">
-          <BrandLogo showName={true} size="sm" />
+        <a
+          href={profile.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="link-editorial inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent)]"
+        >
+          <span>{t.about.linkedinCta}</span>
+          <span data-arrow="ne" aria-hidden="true">↗</span>
         </a>
-        <p class="tabular-nums md:justify-self-center">© {profile.year} {profile.name}</p>
-      </div>
-      <div class="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-[var(--border-hairline)] pt-2.5 md:justify-self-end md:border-0 md:pt-0">
-        <a href={profile.github} target="_blank" rel="noopener noreferrer" class="link-editorial inline-flex min-h-10 items-center gap-1 hover:text-[var(--text-primary)]"><span>GitHub</span><span data-arrow="ne" aria-hidden="true">↗</span></a>
-        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" class="link-editorial inline-flex min-h-10 items-center gap-1 hover:text-[var(--text-primary)]"><span>LinkedIn</span><span data-arrow="ne" aria-hidden="true">↗</span></a>
-        <a href={profile.resumes.pt} download class="link-editorial inline-flex min-h-10 items-center gap-1 hover:text-[var(--text-primary)]"><span>{t.footer.cvPt}</span><span data-arrow="down" aria-hidden="true">↓</span></a>
-        <a href={profile.resumes.en} download class="link-editorial inline-flex min-h-10 items-center gap-1 hover:text-[var(--text-primary)]"><span>{t.footer.cvEn}</span><span data-arrow="down" aria-hidden="true">↓</span></a>
       </div>
     </div>
-  </div>
-</footer>
+  </section>
+
+  <!-- 06 Contact -->
+  <section id="contact" aria-labelledby="contact-title" class="sp-section__content section-spacing mx-auto max-w-6xl px-5 sm:px-8" data-reveal>
+    <h2 id="contact-title" class="mb-8 text-[clamp(2rem,4.5vw,3.5rem)] leading-[1.06] font-medium tracking-[-0.03em]">
+      {t.contact.title}
+    </h2>
+    <div class="spotlight-card rounded-3xl p-6 sm:p-8 lg:p-10">
+      <p class="max-w-xl leading-relaxed text-[var(--text-secondary)]">{t.contact.description}</p>
+
+      <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-1">
+        <a
+          href={`mailto:${profile.email}`}
+          class="btn-editorial link-editorial inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-2.5 text-sm font-semibold text-[var(--on-accent)] hover:bg-[var(--accent-hover)]"
+        >
+          <span>{t.contact.emailCta}</span>
+          <span data-arrow="ne" aria-hidden="true">↗</span>
+        </a>
+        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer"
+          class="link-editorial inline-flex min-h-11 items-center gap-1.5 text-sm font-medium underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent)]">
+          <span>LinkedIn</span>
+          <span data-arrow="ne" aria-hidden="true">↗</span>
+        </a>
+        <a
+          href={profile.resumes[locale]}
+          download
+          class="link-editorial inline-flex min-h-11 items-center gap-1.5 px-2 text-sm font-medium text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent)]"
+        >
+          <span>{t.contact.resume}</span>
+          <span data-arrow="down" aria-hidden="true">↓</span>
+        </a>
+      </div>
+
+      <div class="mt-5 flex flex-wrap items-center gap-3 border-t border-[var(--border-hairline)] pt-5 text-sm">
+        <a href={`mailto:${profile.email}`} class="font-mono-tech break-all text-[var(--text-primary)] hover:text-[var(--accent)]">
+          {profile.email}
+        </a>
+        <button
+          type="button"
+          data-copy-email={profile.email}
+          data-copied-msg={t.a11y.emailCopied}
+          class="pill-interactive inline-flex min-h-10 items-center gap-1.5 rounded-full border border-[var(--border-hairline)] px-3.5 py-1 text-xs font-medium text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] data-[copied=true]:border-[var(--technical)] data-[copied=true]:text-[var(--technical)]"
+        >
+          <span>{t.contact.copyEmail}</span>
+          <span aria-hidden="true">⧉</span>
+        </button>
+        <span class="sr-only" role="status" data-copy-status></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="sp-section__content footer-editorial py-8">
+    <div class="mx-auto w-full max-w-6xl px-5 sm:px-8">
+      <div class="footer-bar grid gap-3 rounded-2xl border border-[var(--border-hairline)] px-5 py-4 text-xs text-[var(--text-primary)] sm:px-6 md:grid-cols-[1fr_auto_1fr] md:items-center">
+        <div class="flex items-center justify-between md:contents">
+          <a href="#home" aria-label={t.a11y.brandHome} class="pill-interactive inline-flex min-h-9 items-center rounded-lg md:justify-self-start">
+            <BrandLogo variant="monogram" />
+          </a>
+          <p class="tabular-nums md:justify-self-center">© {profile.year} {profile.name}</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-[var(--border-hairline)] pt-2.5 md:justify-self-end md:border-0 md:pt-0">
+          <a href={profile.github} target="_blank" rel="noopener noreferrer" class="link-editorial inline-flex min-h-10 items-center gap-1 hover:underline"><span>GitHub</span><span data-arrow="ne" aria-hidden="true">↗</span></a>
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" class="link-editorial inline-flex min-h-10 items-center gap-1 hover:underline"><span>LinkedIn</span><span data-arrow="ne" aria-hidden="true">↗</span></a>
+          <a href={profile.resumes.pt} download class="link-editorial inline-flex min-h-10 items-center gap-1 hover:underline"><span>{t.footer.cvPt}</span><span data-arrow="down" aria-hidden="true">↓</span></a>
+          <a href={profile.resumes.en} download class="link-editorial inline-flex min-h-10 items-center gap-1 hover:underline"><span>{t.footer.cvEn}</span><span data-arrow="down" aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>

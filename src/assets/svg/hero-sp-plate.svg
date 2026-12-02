@@ -1,0 +1,262 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="20 20 440 540" width="440" height="540" role="img" aria-label="Gravura arquitetônica de São Paulo em halftone: Avenida Paulista, Edifício Copan, Farol Santander com bandeira e MASP">
+  <defs>
+    <!-- Retículas halftone ortogonais (passo 6px) -->
+    <pattern id="ha3-ht-xl" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="2.65" fill="var(--color-dark, #141210)" />
+    </pattern>
+    <pattern id="ha3-ht-lg" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.95" fill="var(--color-dark, #141210)" />
+    </pattern>
+    <pattern id="ha3-ht-md" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.3" fill="var(--color-dark, #141210)" />
+    </pattern>
+    <pattern id="ha3-ht-sm" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="0.75" fill="var(--color-dark, #141210)" />
+    </pattern>
+    <pattern id="ha3-ht-light-lg" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.65" fill="var(--color-light, #d6c8b4)" />
+    </pattern>
+    <pattern id="ha3-ht-light-md" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.15" fill="var(--color-light, #d6c8b4)" />
+    </pattern>
+
+    <!-- Grade de janelas Art Déco para o Farol Santander -->
+    <pattern id="ha3-win-deco" width="8" height="12" patternUnits="userSpaceOnUse">
+      <rect x="2.5" y="2.5" width="2.6" height="6.5" fill="var(--color-light, #d6c8b4)" opacity="0.24" />
+    </pattern>
+
+    <!-- Módulo de brise-soleil do Copan -->
+    <path id="ha3-copan-fin" d="M 18 0 C 74 -18, 134 20, 228 -6" fill="none" stroke="var(--color-light, #d6c8b4)" stroke-width="1.45" />
+
+    <!-- Gradiente atmosférico do céu -->
+    <linearGradient id="ha3-sky-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--color-dark, #141210)" />
+      <stop offset="36%" stop-color="var(--color-dark, #141210)" stop-opacity="0.74" />
+      <stop offset="72%" stop-color="var(--color-light, #d6c8b4)" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="var(--color-light, #d6c8b4)" />
+    </linearGradient>
+
+    <!-- Máscaras das 4 bandas halftone -->
+    <linearGradient id="ha3-m-xl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="26%" stop-color="#ffffff" />
+      <stop offset="44%" stop-color="#000000" />
+    </linearGradient>
+    <mask id="ha3-mask-xl"><rect x="20" y="20" width="440" height="540" fill="url(#ha3-m-xl)" /></mask>
+
+    <linearGradient id="ha3-m-lg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="18%" stop-color="#000000" />
+      <stop offset="36%" stop-color="#ffffff" />
+      <stop offset="56%" stop-color="#ffffff" />
+      <stop offset="70%" stop-color="#000000" />
+    </linearGradient>
+    <mask id="ha3-mask-lg"><rect x="20" y="20" width="440" height="540" fill="url(#ha3-m-lg)" /></mask>
+
+    <linearGradient id="ha3-m-md" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="44%" stop-color="#000000" />
+      <stop offset="60%" stop-color="#ffffff" />
+      <stop offset="78%" stop-color="#ffffff" />
+      <stop offset="90%" stop-color="#000000" />
+    </linearGradient>
+    <mask id="ha3-mask-md"><rect x="20" y="20" width="440" height="540" fill="url(#ha3-m-md)" /></mask>
+
+    <linearGradient id="ha3-m-sm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="66%" stop-color="#000000" />
+      <stop offset="82%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#ffffff" />
+    </linearGradient>
+    <mask id="ha3-mask-sm"><rect x="20" y="20" width="440" height="540" fill="url(#ha3-m-sm)" /></mask>
+
+    <!-- Retícula sobre o disco solar -->
+    <linearGradient id="ha3-sun-fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72" />
+      <stop offset="56%" stop-color="#000000" stop-opacity="0" />
+    </linearGradient>
+    <mask id="ha3-sun-mask"><rect x="140" y="96" width="160" height="160" fill="url(#ha3-sun-fade)" /></mask>
+
+    <!-- Sombreamento 3D do Copan -->
+    <linearGradient id="ha3-copan-shade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.18" />
+      <stop offset="30%" stop-color="#ffffff" stop-opacity="0.92" />
+      <stop offset="58%" stop-color="#000000" stop-opacity="0.06" />
+      <stop offset="84%" stop-color="#ffffff" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.82" />
+    </linearGradient>
+    <mask id="ha3-copan-mask"><rect x="20" y="210" width="210" height="350" fill="url(#ha3-copan-shade)" /></mask>
+
+    <!-- Luz lateral esquerda do Farol Santander -->
+    <linearGradient id="ha3-farol-shade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+      <stop offset="76%" stop-color="#ffffff" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.12" />
+    </linearGradient>
+    <mask id="ha3-farol-mask"><rect x="280" y="114" width="72" height="446" fill="url(#ha3-farol-shade)" /></mask>
+
+    <!-- Luminosidade atmosférica no Vão Livre do MASP -->
+    <linearGradient id="ha3-vao-glow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="var(--color-light, #d6c8b4)" stop-opacity="0" />
+      <stop offset="38%" stop-color="var(--color-light, #d6c8b4)" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="var(--color-light, #d6c8b4)" stop-opacity="0.95" />
+    </linearGradient>
+
+    <!-- Sombra halftone na base dos pórticos do MASP -->
+    <linearGradient id="ha3-pillar-shade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="56%" stop-color="#000000" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.78" />
+    </linearGradient>
+    <mask id="ha3-pillar-mask"><rect x="44" y="394" width="392" height="160" fill="url(#ha3-pillar-shade)" /></mask>
+
+    <!-- Recortes geométricos -->
+    <clipPath id="ha3-frame-clip"><rect x="20" y="20" width="440" height="540" /></clipPath>
+    <clipPath id="ha3-copan-clip">
+      <path d="M 20 242 C 76 224, 136 262, 226 236 V 560 H 20 Z" />
+    </clipPath>
+    <clipPath id="ha3-farol-left-clip">
+      <path d="M 284 560 V 330 H 296 V 256 H 308 V 198 H 320 V 154 H 332 V 120 H 350 V 560 Z" />
+    </clipPath>
+    <clipPath id="ha3-flag-clip">
+      <path d="M 351 60 C 367 53, 379 67, 396 60 C 404 57, 411 55.5, 418 58 L 413 84 C 406 81.5, 399 83, 391 86 C 375 92.5, 364 79, 351 85 Z" />
+    </clipPath>
+    <clipPath id="ha3-masp-portals-clip">
+      <rect x="48" y="396" width="380" height="11" />
+      <rect x="92" y="396" width="22" height="152" />
+      <rect x="342" y="396" width="22" height="152" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#ha3-frame-clip)">
+    <!-- PLANO 0: Céu Halftone + Disco Solar Terracota -->
+    <g class="hero-layer-sky">
+      <rect x="20" y="20" width="440" height="540" fill="var(--color-light, #d6c8b4)" />
+      <rect x="20" y="20" width="440" height="540" fill="url(#ha3-sky-grad)" opacity="0.62" />
+      <rect x="20" y="20" width="440" height="540" fill="url(#ha3-ht-xl)" mask="url(#ha3-mask-xl)" />
+      <rect x="20" y="20" width="440" height="540" fill="url(#ha3-ht-lg)" mask="url(#ha3-mask-lg)" />
+      <rect x="20" y="20" width="440" height="540" fill="url(#ha3-ht-md)" mask="url(#ha3-mask-md)" />
+      <rect x="20" y="20" width="440" height="540" fill="url(#ha3-ht-sm)" mask="url(#ha3-mask-sm)" />
+
+      <circle cx="224" cy="170" r="66" fill="var(--color-accent, #e07a47)" />
+      <circle cx="224" cy="170" r="66" fill="url(#ha3-ht-md)" mask="url(#ha3-sun-mask)" />
+    </g>
+
+    <!-- PLANO 1: Torres da Avenida Paulista e Skyline Distante -->
+    <g class="hero-layer-far">
+      <g fill="none" stroke="var(--color-dark, #141210)" stroke-linecap="square">
+        <line x1="92" y1="88" x2="92" y2="132" stroke-width="1.8" />
+        <line x1="86" y1="112" x2="98" y2="112" stroke-width="1.1" />
+        <path d="M 79 250 L 89 132 M 105 250 L 95 132" stroke-width="1.9" />
+        <path d="M 88 146 H 96 M 86 170 H 98 M 83 196 H 101 M 81 224 H 103
+                 M 88 146 L 98 170 M 96 146 L 86 170
+                 M 86 170 L 101 196 M 98 170 L 83 196
+                 M 83 196 L 103 224 M 101 196 L 81 224" stroke-width="1" />
+      </g>
+
+      <g fill="none" stroke="var(--color-dark, #141210)">
+        <line x1="150" y1="142" x2="150" y2="256" stroke-width="1.5" />
+        <path d="M 145 256 L 148 174 M 155 256 L 152 174 M 146 202 H 154 M 145 228 H 155" stroke-width="0.9" />
+      </g>
+
+      <path fill="var(--color-dark, #141210)" opacity="0.62" d="
+        M 20 560 V 306 H 52 V 278 H 84 V 292 H 136 V 268 H 188 V 294 H 242 V 318 H 284 V 560 Z
+        M 416 560 V 326 H 442 V 298 H 460 V 560 Z
+      " />
+    </g>
+
+    <!-- PLANO 2: Edifício Copan (Esquerda) + Farol Santander com Bandeira (Direita) -->
+    <g class="hero-layer-mid">
+      <path fill="var(--color-dark, #141210)" d="M 20 242 C 76 224, 136 262, 226 236 V 560 H 20 Z" />
+      <g clip-path="url(#ha3-copan-clip)">
+        <rect x="20" y="220" width="208" height="340" fill="url(#ha3-ht-light-md)" mask="url(#ha3-copan-mask)" opacity="0.46" />
+        <g mask="url(#ha3-copan-mask)" opacity="0.72">
+          <use href="#ha3-copan-fin" y="250" /><use href="#ha3-copan-fin" y="258" />
+          <use href="#ha3-copan-fin" y="266" /><use href="#ha3-copan-fin" y="274" />
+          <use href="#ha3-copan-fin" y="282" /><use href="#ha3-copan-fin" y="290" />
+          <use href="#ha3-copan-fin" y="298" /><use href="#ha3-copan-fin" y="306" />
+          <use href="#ha3-copan-fin" y="314" /><use href="#ha3-copan-fin" y="322" />
+          <use href="#ha3-copan-fin" y="330" /><use href="#ha3-copan-fin" y="338" />
+          <use href="#ha3-copan-fin" y="346" /><use href="#ha3-copan-fin" y="354" />
+          <use href="#ha3-copan-fin" y="362" /><use href="#ha3-copan-fin" y="370" />
+          <use href="#ha3-copan-fin" y="378" /><use href="#ha3-copan-fin" y="386" />
+          <use href="#ha3-copan-fin" y="394" /><use href="#ha3-copan-fin" y="402" />
+        </g>
+      </g>
+      <path fill="none" stroke="var(--color-light, #d6c8b4)" stroke-width="1.5" opacity="0.65" d="M 20 242 C 76 224, 136 262, 226 236" />
+      <line x1="226" y1="236" x2="226" y2="410" stroke="var(--color-light, #d6c8b4)" stroke-width="1" opacity="0.34" />
+
+      <polygon points="348.8,120 349.5,55 350.5,55 351.2,120" fill="var(--color-light, #d6c8b4)" opacity="0.82" />
+      <circle cx="350" cy="54" r="2" fill="var(--color-light, #d6c8b4)" />
+
+      <path fill="var(--color-accent, #e07a47)" d="
+        M 351 60 C 367 53, 379 67, 396 60 C 404 57, 411 55.5, 418 58
+        L 413 84 C 406 81.5, 399 83, 391 86 C 375 92.5, 364 79, 351 85 Z
+      " />
+      <g clip-path="url(#ha3-flag-clip)">
+        <path fill="var(--color-dark, #141210)" opacity="0.4" d="M 368 57 C 378 63, 384 65, 392 61 L 386 88 C 376 90, 370 85, 362 81 Z" />
+        <path fill="url(#ha3-ht-md)" opacity="0.65" d="M 365 55 C 378 63, 386 66, 395 59 L 389 90 C 376 92, 368 85, 359 81 Z" />
+        <path fill="none" stroke="var(--color-light, #f2ede4)" stroke-width="1.3" opacity="0.52" d="M 353 63 C 363 59, 369 60, 375 64" />
+        <path fill="none" stroke="var(--color-light, #f2ede4)" stroke-width="1.1" opacity="0.45" d="M 392 64 C 400 61, 406 60, 413 61" />
+      </g>
+
+      <path fill="var(--color-dark, #1a1815)" d="M 284 560 V 330 H 296 V 256 H 308 V 198 H 320 V 154 H 332 V 120 H 350 V 560 Z" />
+      <path fill="var(--color-dark, #0f0e0c)" d="M 350 560 V 120 H 368 V 154 H 380 V 198 H 392 V 256 H 404 V 330 H 416 V 560 Z" />
+
+      <g clip-path="url(#ha3-farol-left-clip)">
+        <rect x="284" y="120" width="66" height="440" fill="url(#ha3-ht-light-lg)" mask="url(#ha3-farol-mask)" opacity="0.45" />
+        <rect x="284" y="138" width="66" height="422" fill="url(#ha3-win-deco)" />
+        <g stroke="var(--color-light, #d6c8b4)" stroke-width="0.9" opacity="0.34">
+          <line x1="292" y1="334" x2="292" y2="410" />
+          <line x1="304" y1="260" x2="304" y2="410" />
+          <line x1="316" y1="202" x2="316" y2="410" />
+          <line x1="328" y1="158" x2="328" y2="410" />
+          <line x1="340" y1="124" x2="340" y2="410" />
+        </g>
+        <g fill="var(--color-light, #f2ede4)" opacity="0.72">
+          <rect x="336" y="128" width="10" height="3.5" />
+          <rect x="324" y="162" width="22" height="3.5" />
+          <rect x="312" y="208" width="16" height="3.5" />
+          <rect x="300" y="274" width="14" height="3.5" />
+        </g>
+      </g>
+      <line x1="350" y1="120" x2="350" y2="410" stroke="var(--color-light, #d6c8b4)" stroke-width="1" opacity="0.44" />
+    </g>
+
+    <!-- PLANO 3: MASP em Perspectiva 3/4 + Vão Livre Iluminado -->
+    <g class="hero-layer-front">
+      <rect x="20" y="454" width="440" height="106" fill="url(#ha3-vao-glow)" />
+      <rect x="20" y="484" width="440" height="76" fill="url(#ha3-ht-sm)" opacity="0.52" />
+
+      <g fill="var(--color-dark, #141210)" opacity="0.78">
+        <rect x="64" y="388" width="376" height="9" />
+        <rect x="118" y="392" width="18" height="148" />
+        <rect x="366" y="392" width="18" height="148" />
+      </g>
+
+      <polygon points="56,474 420,474 434,482 72,482" fill="var(--color-dark, #0d0c0a)" />
+
+      <rect x="56" y="411" width="364" height="63" fill="var(--color-dark, #181614)" />
+      <polygon points="420,411 434,405 434,482 420,474" fill="var(--color-dark, #0e0d0b)" />
+
+      <polygon points="68,468 176,417 284,417 176,468" fill="url(#ha3-ht-light-md)" opacity="0.32" />
+      <line x1="56" y1="442" x2="420" y2="442" stroke="var(--color-light, #d6c8b4)" stroke-width="0.8" opacity="0.22" />
+      <g stroke="var(--color-light, #d6c8b4)" stroke-width="0.9" opacity="0.28">
+        <line x1="146" y1="414" x2="146" y2="471" /><line x1="176" y1="414" x2="176" y2="471" />
+        <line x1="206" y1="414" x2="206" y2="471" /><line x1="236" y1="414" x2="236" y2="471" />
+        <line x1="266" y1="414" x2="266" y2="471" /><line x1="296" y1="414" x2="296" y2="471" />
+        <line x1="326" y1="414" x2="326" y2="471" />
+      </g>
+      <line x1="56" y1="474" x2="420" y2="474" stroke="var(--color-light, #d6c8b4)" stroke-width="1.4" opacity="0.62" />
+
+      <g fill="var(--color-accent, #e07a47)">
+        <rect x="48" y="396" width="380" height="11" />
+        <rect x="92" y="396" width="22" height="152" />
+        <rect x="342" y="396" width="22" height="152" />
+      </g>
+      <g clip-path="url(#ha3-masp-portals-clip)">
+        <rect x="48" y="396" width="380" height="152" fill="url(#ha3-ht-md)" mask="url(#ha3-pillar-mask)" />
+      </g>
+
+      <rect x="20" y="548" width="440" height="12" fill="var(--color-dark, #141210)" />
+      <polygon points="114,548 342,548 366,540 136,540" fill="var(--color-dark, #141210)" opacity="0.34" />
+    </g>
+  </g>
+</svg>

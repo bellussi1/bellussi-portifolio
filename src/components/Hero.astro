@@ -1,6 +1,8 @@
 ---
 import { getDict, type Locale } from "../i18n";
 import { profile } from "../data/portfolio";
+import heroBgSkyline from "../assets/svg/hero-bg-skyline.svg?raw";
+import heroSpPlate from "../assets/svg/hero-sp-plate.svg?raw";
 
 interface Props {
   locale: Locale;
@@ -10,129 +12,61 @@ const { locale } = Astro.props;
 const t = getDict(locale);
 ---
 
-<section id="home" aria-labelledby="hero-title" class="mx-auto max-w-6xl px-5 pt-24 pb-12 sm:px-8 sm:pt-28 lg:pt-36 lg:pb-20">
-  <div class="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr] lg:gap-12">
-    <div>
-      <p class="font-mono-tech mb-5 inline-flex items-center gap-2.5 text-[11px] font-medium tracking-[0.12em] text-[var(--technical)] uppercase sm:text-xs sm:tracking-[0.16em]" data-reveal>
-        <span class="h-2 w-2 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
-        {t.hero.eyebrow}
-      </p>
-      <h1
-        id="hero-title"
-        data-reveal
-        style="--reveal-delay: 60ms"
-        class="text-[clamp(2.15rem,5.4vw,4.35rem)] leading-[1.03] font-medium tracking-[-0.035em] text-[var(--text-primary)]"
-      >
-        <span class="block">{t.hero.titleFirst}</span>
-        <span class="block">
-          {t.hero.titleSecond}
-          <em class="font-normal text-[var(--accent)] italic">{t.hero.titleAccent}</em>
-        </span>
-      </h1>
-      <p
-        data-reveal
-        style="--reveal-delay: 120ms"
-        class="mt-6 max-w-xl text-[clamp(1.02rem,1.2vw,1.15rem)] leading-relaxed text-[var(--text-secondary)]"
-      >
-        {t.hero.description}
-      </p>
-      <div data-reveal style="--reveal-delay: 180ms" class="mt-8 flex flex-wrap items-center gap-4">
-        <a
-          href="#atlas"
-          class="btn-editorial link-editorial inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-2.5 text-sm font-semibold text-[var(--on-accent)] hover:bg-[var(--accent-hover)]"
-        >
-          <span>{t.hero.cta}</span>
-          <span data-arrow="se" aria-hidden="true">↘</span>
-        </a>
-        <a
-          href={profile.resumes[locale]}
-          download
-          class="link-editorial inline-flex min-h-11 items-center gap-1.5 px-2 text-sm font-medium text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
-        >
-          <span>{t.hero.resume}</span>
-          <span data-arrow="down" aria-hidden="true">↓</span>
-        </a>
-      </div>
-      <div
-        data-reveal
-        style="--reveal-delay: 240ms"
-        class="mt-8 flex flex-wrap items-center gap-3 text-xs text-[var(--text-secondary)]"
-      >
-        <span>{t.hero.location}</span>
-        <span class="h-px w-6 bg-[var(--border-strong)]" aria-hidden="true"></span>
-        <span>{t.hero.since}</span>
-      </div>
-    </div>
+<section id="home" aria-labelledby="hero-title" class="sp-section sp-hero">
+  <div class="sp-section__backdrop sp-section__backdrop--drift sp-hero__backdrop" aria-hidden="true" set:html={heroBgSkyline} />
 
-    <div class="spotlight-card rounded-2xl p-4 sm:p-5" data-reveal style="--reveal-delay: 160ms">
-      <div class="font-mono-tech mb-3 flex items-center justify-between text-[11px] tracking-widest text-[var(--text-secondary)] uppercase">
-        <span>{t.hero.visualCaption}</span>
-        <span class="text-[var(--accent)]">EB.</span>
-      </div>
-      <div class="overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
-        <div class="font-mono-tech flex items-center justify-between border-b border-[var(--border-hairline)] px-3 py-2 text-[11px] text-[var(--text-secondary)]">
-          <div class="flex items-center gap-1.5" aria-hidden="true">
-            <span class="h-2 w-2 rounded-full bg-[var(--border-strong)]"></span>
-            <span class="h-2 w-2 rounded-full bg-[var(--border-strong)]"></span>
-            <span class="h-2 w-2 rounded-full bg-[var(--border-strong)]"></span>
-          </div>
-          <a
-            href="https://atlas.bellussi.dev"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="link-editorial inline-flex items-center gap-1 hover:text-[var(--accent)]"
-          >
-            <span>atlas.bellussi.dev</span>
-            <span data-arrow="ne" aria-hidden="true">↗</span>
-          </a>
-        </div>
-        <img
-          src="/atlas-home.webp"
-          alt=""
-          width="1200"
-          height="716"
-          decoding="async"
-          fetchpriority="high"
-          class="aspect-[1200/716] w-full object-cover"
-        />
-        <div class="font-mono-tech flex items-center justify-between border-t border-[var(--border-hairline)] px-3 py-2 text-[11px] text-[var(--text-secondary)]">
-          <span class="inline-flex items-center gap-1.5">
-            <span class="h-1.5 w-1.5 rounded-full bg-[var(--technical)]" aria-hidden="true"></span>
-            {t.hero.visualWindowStatus}
+  <div class="sp-section__content mx-auto w-full max-w-6xl px-5 pt-24 pb-12 sm:px-8">
+    <div class="sp-hero__body">
+      <div class="min-w-0">
+        <h1
+          id="hero-title"
+          class="sp-hero__title font-display leading-[1.02] tracking-[-0.035em] text-[var(--text-primary)]"
+        >
+          <span class="block font-normal">{t.hero.titleFirst}</span>
+          <span class="block">
+            <span class="font-normal">{t.hero.titleSecond.trim()}</span>{"\u00A0"}<span class="sp-hero__accent font-extrabold">{t.hero.titleAccent}</span>
           </span>
-          <span>{t.hero.visualWindowTech}</span>
+        </h1>
+
+        <p
+          class="sp-hero__description mt-5 max-w-[56ch] text-[clamp(1rem,1.25vw,1.15rem)] leading-relaxed"
+        >
+          {t.hero.description}
+        </p>
+
+        <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-1">
+          <a
+            href="#contact"
+            class="btn-editorial link-editorial inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-2.5 text-sm font-semibold text-[var(--on-accent)] hover:bg-[var(--accent-hover)]"
+          >
+            <span>{t.hero.cta}</span>
+            <span data-arrow="se" aria-hidden="true">↘</span>
+          </a>
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <a
+              href="#atlas"
+              class="link-editorial inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent)]"
+            >
+              <span>{t.hero.caseStudy}</span>
+              <span data-arrow="se" aria-hidden="true">↘</span>
+            </a>
+            <a
+              href={profile.resumes[locale]}
+              download
+              class="link-editorial inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
+            >
+              <span>{t.contact.resume}</span>
+              <span data-arrow="down" aria-hidden="true">↓</span>
+            </a>
+          </div>
         </div>
       </div>
-      <div class="font-mono-tech mt-3 flex items-center justify-between text-[11px] text-[var(--text-secondary)]">
-        <span>✳ {t.hero.visualTag}</span>
-        <span class="tabular-nums">01 / 06</span>
+
+      <div class="sp-hero__artwork">
+        <div role="img" aria-label={t.hero.artworkLabel}>
+          <div aria-hidden="true" set:html={heroSpPlate} />
+        </div>
       </div>
-    </div>
-  </div>
-
-  <!-- Technical index meta + credential strip -->
-  <div class="mt-12 grid gap-4 border-y border-[var(--border-hairline)] py-4 text-xs sm:grid-cols-3">
-    <div class="font-mono-tech flex items-center justify-between sm:justify-start sm:gap-3">
-      <span class="font-semibold text-[var(--accent)]">01</span>
-      <span class="text-[var(--text-secondary)]">{t.hero.metaProfile}</span>
-    </div>
-    <div class="font-mono-tech flex items-center justify-between sm:justify-start sm:gap-3">
-      <span class="font-semibold text-[var(--technical)]">{t.hero.metaBase}</span>
-      <span class="text-[var(--text-secondary)]">{t.hero.location}</span>
-    </div>
-    <div class="font-mono-tech flex items-center justify-between sm:justify-start sm:gap-3">
-      <span class="font-semibold text-[var(--technical)]">{t.hero.metaWeb}</span>
-      <span class="text-[var(--text-secondary)]">{t.hero.since}</span>
-    </div>
-  </div>
-
-  <div class="mt-6 flex flex-wrap items-center justify-between gap-3 text-sm text-[var(--text-secondary)]" data-reveal>
-    <p>{t.hero.trajectoryLabel}</p>
-    <div class="flex flex-wrap items-center gap-2 font-medium text-[var(--text-primary)]">
-      <span>MarketData</span>
-      <span class="text-[var(--border-strong)]" aria-hidden="true">/</span>
-      <span>Banco do Brasil</span>
-      <span class="text-xs text-[var(--text-secondary)]">· {t.hero.credentialNote}</span>
     </div>
   </div>
 </section>

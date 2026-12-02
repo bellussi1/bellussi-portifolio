@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Gradiente base do fundo -->
+    <linearGradient id="pe-bg-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="var(--color-dark, #141210)" />
+      <stop offset="32%" stop-color="var(--color-dark, #141210)" stop-opacity="0.88" />
+      <stop offset="68%" stop-color="var(--color-light, #d6c8b4)" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="var(--color-light, #d6c8b4)" />
+    </linearGradient>
+
+    <!-- Padrões de malha halftone ortogonal (passo de 6px) -->
+    <pattern id="pe-ht-xl" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="2.75" fill="var(--color-dark, #141210)" />
+    </pattern>
+    <pattern id="pe-ht-lg" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="2.1" fill="var(--color-dark, #141210)" />
+    </pattern>
+    <pattern id="pe-ht-md" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.45" fill="var(--color-dark, #141210)" />
+    </pattern>
+    <pattern id="pe-ht-sm" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="0.85" fill="var(--color-dark, #141210)" />
+    </pattern>
+    <pattern id="pe-ht-light-dots" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.15" fill="var(--color-light, #d6c8b4)" />
+    </pattern>
+
+    <!-- Máscara superior suave para transição limpa com a seção anterior -->
+    <linearGradient id="pe-top-fade-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="22%" stop-color="#ffffff" stop-opacity="1" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="1" />
+    </linearGradient>
+    <mask id="pe-top-fade-mask">
+      <rect width="1200" height="675" fill="url(#pe-top-fade-grad)" />
+    </mask>
+
+    <!-- Máscaras de transição vertical dos pontos halftone -->
+    <linearGradient id="pe-mask-grad-xl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="30%" stop-color="#ffffff" />
+      <stop offset="48%" stop-color="#000000" />
+    </linearGradient>
+    <mask id="pe-mask-xl"><rect width="1200" height="675" fill="url(#pe-mask-grad-xl)" /></mask>
+
+    <linearGradient id="pe-mask-grad-lg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="18%" stop-color="#000000" />
+      <stop offset="35%" stop-color="#ffffff" />
+      <stop offset="58%" stop-color="#ffffff" />
+      <stop offset="72%" stop-color="#000000" />
+    </linearGradient>
+    <mask id="pe-mask-lg"><rect width="1200" height="675" fill="url(#pe-mask-grad-lg)" /></mask>
+
+    <linearGradient id="pe-mask-grad-md" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="45%" stop-color="#000000" />
+      <stop offset="60%" stop-color="#ffffff" />
+      <stop offset="78%" stop-color="#ffffff" />
+      <stop offset="90%" stop-color="#000000" />
+    </linearGradient>
+    <mask id="pe-mask-md"><rect width="1200" height="675" fill="url(#pe-mask-grad-md)" /></mask>
+
+    <linearGradient id="pe-mask-grad-sm" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="65%" stop-color="#000000" />
+      <stop offset="78%" stop-color="#ffffff" />
+      <stop offset="94%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#000000" />
+    </linearGradient>
+    <mask id="pe-mask-sm"><rect width="1200" height="675" fill="url(#pe-mask-grad-sm)" /></mask>
+
+    <linearGradient id="pe-bridge-highlight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.85" />
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </linearGradient>
+    <mask id="pe-mask-bridge-light"><rect width="1200" height="675" fill="url(#pe-bridge-highlight)" /></mask>
+
+    <clipPath id="pe-clip-ponte">
+      <path d="M 862 675 L 944 452 L 1018 268 L 1038 268 L 969 452 L 892 675 Z" />
+      <path d="M 1058 675 L 976 452 L 902 268 L 882 268 L 951 452 L 1028 675 Z" />
+    </clipPath>
+  </defs>
+
+  <g mask="url(#pe-top-fade-mask)">
+    <rect width="1200" height="675" fill="var(--color-light, #d6c8b4)" />
+    <rect width="1200" height="675" fill="url(#pe-bg-gradient)" opacity="0.55" />
+
+    <g id="pe-halftone-sky">
+      <rect width="1200" height="675" fill="url(#pe-ht-xl)" mask="url(#pe-mask-xl)" />
+      <rect width="1200" height="675" fill="url(#pe-ht-lg)" mask="url(#pe-mask-lg)" />
+      <rect width="1200" height="675" fill="url(#pe-ht-md)" mask="url(#pe-mask-md)" />
+      <rect width="1200" height="675" fill="url(#pe-ht-sm)" mask="url(#pe-mask-sm)" />
+    </g>
+
+    <g id="pe-sp-skyline" opacity="0.85">
+      <path fill="var(--color-dark, #141210)" d="
+        M 470 675 L 470 648 L 492 648 L 492 632 L 510 632 L 510 644 L 528 644 L 528 615 L 552 615 L 552 638
+        L 570 638 L 570 605 L 578 605 L 578 588 L 584 588 L 584 574 L 594 574 L 594 560 L 597 560 L 597 535 L 599 535 L 599 560 L 602 560 L 602 574 L 612 574 L 612 588 L 618 588 L 618 605 L 626 605 L 626 632
+        L 648 632 L 648 612 L 674 612 L 674 628 L 690 628 L 690 598 L 718 598 L 718 622 L 735 622 L 735 585 L 748 585 L 748 545 L 750 545 L 750 585 L 764 585 L 764 624
+        L 788 624 L 788 608 L 820 608 L 820 635 L 855 635 L 855 618 L 885 618 L 885 675 Z
+        M 1060 675 L 1060 620 L 1092 620 L 1092 595 L 1126 595 L 1126 614 L 1152 614 L 1152 582 L 1185 582 L 1185 608 L 1200 608 L 1200 675 Z
+      " />
+      <rect x="470" y="535" width="730" height="140" fill="url(#pe-ht-light-dots)" opacity="0.45" />
+    </g>
+
+    <g id="pe-ponte-estaiada">
+      <g stroke="var(--color-dark, #141210)" stroke-width="1.3" opacity="0.9">
+        <line x1="892" y1="282" x2="625" y2="622" />
+        <line x1="897" y1="296" x2="655" y2="615" />
+        <line x1="902" y1="310" x2="685" y2="609" />
+        <line x1="908" y1="324" x2="715" y2="604" />
+        <line x1="914" y1="338" x2="745" y2="599" />
+        <line x1="919" y1="352" x2="775" y2="595" />
+        <line x1="925" y1="366" x2="805" y2="592" />
+        <line x1="931" y1="380" x2="835" y2="589" />
+        <line x1="936" y1="394" x2="865" y2="587" />
+        <line x1="942" y1="408" x2="895" y2="586" />
+      </g>
+
+      <g stroke="var(--color-dark, #141210)" stroke-width="1.3" opacity="0.9">
+        <line x1="1028" y1="282" x2="1198" y2="602" />
+        <line x1="1023" y1="296" x2="1182" y2="599" />
+        <line x1="1018" y1="310" x2="1162" y2="596" />
+        <line x1="1012" y1="324" x2="1140" y2="593" />
+        <line x1="1006" y1="338" x2="1116" y2="591" />
+        <line x1="1001" y1="352" x2="1092" y2="589" />
+        <line x1="995" y1="366" x2="1068" y2="587" />
+        <line x1="989" y1="380" x2="1044" y2="586" />
+        <line x1="984" y1="394" x2="1020" y2="585" />
+        <line x1="978" y1="408" x2="996" y2="585" />
+      </g>
+
+      <g stroke="var(--color-mid, #2a2622)" stroke-width="0.9" opacity="0.65">
+        <line x1="1024" y1="292" x2="730" y2="628" />
+        <line x1="1015" y1="316" x2="770" y2="622" />
+        <line x1="1006" y1="340" x2="810" y2="618" />
+        <line x1="896" y1="292" x2="1165" y2="624" />
+        <line x1="905" y1="316" x2="1125" y2="620" />
+        <line x1="914" y1="340" x2="1085" y2="616" />
+      </g>
+
+      <path fill="var(--color-dark, #141210)" d="M 862 675 L 944 452 L 1018 268 L 1038 268 L 969 452 L 892 675 Z" />
+      <path fill="var(--color-dark, #141210)" d="M 1058 675 L 976 452 L 902 268 L 882 268 L 951 452 L 1028 675 Z" />
+
+      <rect x="938" y="446" width="44" height="14" fill="var(--color-dark, #141210)" />
+
+      <g clip-path="url(#pe-clip-ponte)">
+        <rect x="860" y="265" width="200" height="415" fill="url(#pe-ht-light-dots)" mask="url(#pe-mask-bridge-light)" />
+      </g>
+
+      <path fill="var(--color-dark, #141210)" d="M 520 648 Q 865 556 1200 604 L 1200 622 Q 865 574 520 662 Z" />
+      <path fill="none" stroke="var(--color-light, #d6c8b4)" stroke-width="2" d="M 520 648 Q 865 556 1200 604" />
+
+      <path fill="var(--color-dark, #141210)" d="M 595 668 Q 915 592 1200 634 L 1200 650 Q 915 608 595 675 Z" />
+      <path fill="none" stroke="var(--color-light, #d6c8b4)" stroke-width="1.5" opacity="0.85" d="M 595 668 Q 915 592 1200 634" />
+
+      <g fill="var(--color-dark, #141210)">
+        <rect x="655" y="618" width="8" height="57" />
+        <rect x="745" y="600" width="9" height="75" />
+        <rect x="1120" y="608" width="9" height="67" />
+      </g>
+    </g>
+  </g>
+</svg>

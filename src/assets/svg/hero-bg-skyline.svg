@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Retículas halftone ortogonais (passo 6px) -->
+    <pattern id="hb2-ht-mist" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.2" fill="var(--color-light, #d6c8b4)" />
+    </pattern>
+    <pattern id="hb2-ht-face" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.35" fill="var(--color-light, #d6c8b4)" />
+    </pattern>
+
+    <!-- Três tipologias de fachadas envidraçadas paulistanas -->
+    <pattern id="hb2-win-dense" width="12" height="14" patternUnits="userSpaceOnUse">
+      <rect x="3" y="3" width="5" height="7" fill="var(--color-light, #d6c8b4)" opacity="0.16" />
+    </pattern>
+    <pattern id="hb2-win-wide" width="22" height="11" patternUnits="userSpaceOnUse">
+      <rect x="2" y="3" width="15" height="3.5" fill="var(--color-light, #d6c8b4)" opacity="0.15" />
+    </pattern>
+    <pattern id="hb2-win-tall" width="10" height="20" patternUnits="userSpaceOnUse">
+      <rect x="3" y="3" width="3" height="12" fill="var(--color-light, #d6c8b4)" opacity="0.14" />
+    </pattern>
+
+    <!-- Máscara global: gradiente para transparente no topo e na base -->
+    <linearGradient id="hb2-fade-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="18%" stop-color="#ffffff" stop-opacity="1" />
+      <stop offset="76%" stop-color="#ffffff" stop-opacity="1" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </linearGradient>
+    <mask id="hb2-fade-mask">
+      <rect width="1440" height="620" fill="url(#hb2-fade-grad)" />
+    </mask>
+
+    <!-- Névoa atmosférica halftone separando plano distante e plano principal -->
+    <linearGradient id="hb2-mist-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="48%" stop-color="#ffffff" stop-opacity="0.32" />
+      <stop offset="80%" stop-color="#ffffff" stop-opacity="0.58" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </linearGradient>
+    <mask id="hb2-mist-mask">
+      <rect width="1440" height="620" fill="url(#hb2-mist-grad)" />
+    </mask>
+
+    <!-- Iluminação direcional sobre as faces esquerdas das torres -->
+    <linearGradient id="hb2-rim-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.42" />
+      <stop offset="65%" stop-color="#ffffff" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </linearGradient>
+    <mask id="hb2-rim-mask">
+      <rect width="1440" height="620" fill="url(#hb2-rim-grad)" />
+    </mask>
+
+    <!-- Recortes por tipologia de janela -->
+    <clipPath id="hb2-clip-dense">
+      <rect x="86" y="236" width="76" height="384" />
+      <rect x="334" y="178" width="84" height="442" />
+      <rect x="826" y="198" width="88" height="422" />
+      <rect x="1084" y="162" width="92" height="458" />
+    </clipPath>
+    <clipPath id="hb2-clip-wide">
+      <rect x="0" y="328" width="86" height="292" />
+      <rect x="206" y="274" width="90" height="346" />
+      <rect x="562" y="246" width="102" height="374" />
+      <rect x="1220" y="252" width="104" height="368" />
+    </clipPath>
+    <clipPath id="hb2-clip-tall">
+      <rect x="460" y="294" width="70" height="326" />
+      <rect x="708" y="264" width="84" height="356" />
+      <rect x="962" y="244" width="82" height="376" />
+      <rect x="1352" y="298" width="88" height="322" />
+    </clipPath>
+
+    <!-- Recorte combinado das faces esquerdas iluminadas -->
+    <clipPath id="hb2-clip-lit-faces">
+      <rect x="86" y="236" width="76" height="384" />
+      <rect x="206" y="274" width="90" height="346" />
+      <rect x="334" y="178" width="84" height="442" />
+      <rect x="562" y="246" width="102" height="374" />
+      <rect x="826" y="198" width="88" height="422" />
+      <rect x="1084" y="162" width="92" height="458" />
+      <rect x="1220" y="252" width="104" height="368" />
+    </clipPath>
+  </defs>
+
+  <g mask="url(#hb2-fade-mask)">
+    <!-- 1. Plano distante: horizonte adensado em baixa opacidade -->
+    <g fill="var(--color-dark, #1b1916)" opacity="0.58">
+      <path d="
+        M 20 620 V 294 H 74 V 256 H 138 V 286 H 196 V 230 H 276 V 262 H 316 V 208 H 432 V 254
+        H 506 V 214 H 592 V 270 H 676 V 222 H 768 V 258 H 890 V 188 H 996 V 238 H 1068 V 204
+        H 1196 V 248 H 1288 V 224 H 1390 V 276 H 1440 V 620 Z
+      " />
+    </g>
+
+    <!-- Névoa halftone separando o plano distante do plano principal -->
+    <rect width="1440" height="620" fill="url(#hb2-ht-mist)" mask="url(#hb2-mist-mask)" opacity="0.34" />
+
+    <!-- 2. Antenas de transmissão em treliça (referência à Av. Paulista) -->
+    <g fill="none" stroke="var(--color-dark, #161412)">
+      <line x1="376" y1="104" x2="376" y2="132" stroke-width="1.6" />
+      <path d="M 366 178 L 374 130 M 386 178 L 378 130" stroke-width="1.6" />
+      <path d="M 372 142 H 380 M 369 158 H 383 M 372 142 L 383 158 M 380 142 L 369 158" stroke-width="0.9" />
+
+      <line x1="1130" y1="96" x2="1130" y2="122" stroke-width="1.6" />
+      <path d="M 1120 162 L 1128 120 M 1140 162 L 1132 120" stroke-width="1.6" />
+      <path d="M 1126 132 H 1134 M 1123 146 H 1137 M 1126 132 L 1137 146 M 1134 132 L 1123 146" stroke-width="0.9" />
+    </g>
+
+    <!-- 3. Plano principal: torres volumétricas -->
+    <g fill="var(--color-dark, #161412)">
+      <rect x="100" y="222" width="48" height="14" />
+      <rect x="348" y="164" width="56" height="14" />
+      <rect x="578" y="234" width="66" height="12" />
+      <rect x="844" y="182" width="52" height="16" />
+      <rect x="1098" y="146" width="64" height="16" />
+
+      <rect x="0" y="328" width="86" height="292" />
+      <rect x="86" y="236" width="76" height="384" />
+      <rect x="206" y="274" width="90" height="346" />
+      <rect x="334" y="178" width="84" height="442" />
+      <rect x="460" y="294" width="70" height="326" />
+      <rect x="562" y="246" width="102" height="374" />
+      <rect x="708" y="264" width="84" height="356" />
+      <rect x="826" y="198" width="88" height="422" />
+      <rect x="962" y="244" width="82" height="376" />
+      <rect x="1084" y="162" width="92" height="458" />
+      <rect x="1220" y="252" width="104" height="368" />
+      <rect x="1352" y="298" width="88" height="322" />
+    </g>
+
+    <!-- Faces direitas em sombra profunda -->
+    <g fill="var(--color-dark, #0d0c0a)" opacity="0.95">
+      <rect x="162" y="242" width="44" height="378" />
+      <rect x="296" y="280" width="38" height="340" />
+      <rect x="418" y="186" width="42" height="434" />
+      <rect x="530" y="300" width="32" height="320" />
+      <rect x="664" y="254" width="44" height="366" />
+      <rect x="792" y="270" width="34" height="350" />
+      <rect x="914" y="206" width="48" height="414" />
+      <rect x="1044" y="252" width="40" height="368" />
+      <rect x="1176" y="170" width="44" height="450" />
+      <rect x="1324" y="258" width="28" height="362" />
+    </g>
+
+    <!-- Luz halftone sutil sobre o topo das faces iluminadas -->
+    <g clip-path="url(#hb2-clip-lit-faces)">
+      <rect width="1440" height="620" fill="url(#hb2-ht-face)" mask="url(#hb2-rim-mask)" opacity="0.28" />
+    </g>
+
+    <!-- 4. Grades de janelas recortadas por edifício -->
+    <g clip-path="url(#hb2-clip-dense)">
+      <rect width="1440" height="620" fill="url(#hb2-win-dense)" />
+    </g>
+    <g clip-path="url(#hb2-clip-wide)">
+      <rect width="1440" height="620" fill="url(#hb2-win-wide)" />
+    </g>
+    <g clip-path="url(#hb2-clip-tall)">
+      <rect width="1440" height="620" fill="url(#hb2-win-tall)" />
+    </g>
+
+    <!-- Arestas de recorte de luz -->
+    <g stroke="var(--color-light, #d6c8b4)" stroke-width="0.9" opacity="0.24" fill="none">
+      <path d="M 86 236 H 162 V 620 M 206 274 H 296 V 620 M 334 178 H 418 V 620" />
+      <path d="M 562 246 H 664 V 620 M 826 198 H 914 V 620 M 1084 162 H 1176 V 620 M 1220 252 H 1324 V 620" />
+    </g>
+
+    <!-- 5. Janelas acesas pontuais -->
+    <g fill="var(--color-light, #d6c8b4)" opacity="0.54">
+      <rect x="99" y="255" width="5" height="7" /><rect x="111" y="255" width="5" height="7" />
+      <rect x="135" y="283" width="5" height="7" /><rect x="99" y="325" width="5" height="7" />
+      <rect x="123" y="367" width="5" height="7" />
+      <rect x="222" y="289" width="15" height="3.5" /><rect x="244" y="289" width="15" height="3.5" />
+      <rect x="266" y="322" width="15" height="3.5" /><rect x="222" y="355" width="15" height="3.5" />
+      <rect x="351" y="199" width="5" height="7" /><rect x="363" y="199" width="5" height="7" />
+      <rect x="387" y="227" width="5" height="7" /><rect x="351" y="269" width="5" height="7" />
+      <rect x="375" y="269" width="5" height="7" /><rect x="399" y="311" width="5" height="7" />
+      <rect x="363" y="353" width="5" height="7" />
+      <rect x="574" y="267" width="15" height="3.5" /><rect x="596" y="267" width="15" height="3.5" />
+      <rect x="618" y="300" width="15" height="3.5" /><rect x="574" y="344" width="15" height="3.5" />
+      <rect x="843" y="227" width="5" height="7" /><rect x="855" y="227" width="5" height="7" />
+      <rect x="879" y="255" width="5" height="7" /><rect x="843" y="297" width="5" height="7" />
+      <rect x="867" y="339" width="5" height="7" /><rect x="891" y="339" width="5" height="7" />
+      <rect x="1095" y="185" width="5" height="7" /><rect x="1107" y="185" width="5" height="7" />
+      <rect x="1131" y="213" width="5" height="7" /><rect x="1143" y="213" width="5" height="7" />
+      <rect x="1107" y="255" width="5" height="7" /><rect x="1155" y="283" width="5" height="7" />
+      <rect x="1119" y="325" width="5" height="7" /><rect x="1143" y="367" width="5" height="7" />
+      <rect x="1234" y="278" width="15" height="3.5" /><rect x="1256" y="311" width="15" height="3.5" />
+      <rect x="1278" y="344" width="15" height="3.5" />
+    </g>
+
+    <!-- 6. Sinalização aérea e pontos quentes isolados em terracota -->
+    <g fill="var(--color-accent, #e07a47)" opacity="0.82">
+      <circle cx="376" cy="104" r="2.2" />
+      <circle cx="1130" cy="96" r="2.2" />
+      <rect x="375" y="227" width="5" height="7" opacity="0.7" />
+      <rect x="867" y="269" width="5" height="7" opacity="0.7" />
+      <rect x="1119" y="213" width="5" height="7" opacity="0.7" />
+    </g>
+  </g>
+</svg>

@@ -1,6 +1,7 @@
 ---
 import { getDict, type Locale } from "../i18n";
 import { otherWork } from "../data/portfolio";
+import sectionFarol from "../assets/svg/section-03-farol-santander.svg?raw";
 
 interface Props {
   locale: Locale;
@@ -10,119 +11,107 @@ const { locale } = Astro.props;
 const t = getDict(locale);
 
 const bentoSpan: Record<string, string> = {
-  "acervo-usp": "md:col-span-2 lg:col-span-8 lg:row-start-1 lg:p-8",
+  "acervo-usp": "md:col-span-2 lg:col-span-8 lg:row-start-1",
   "developer-clis": "md:col-span-2 lg:col-span-4 lg:col-start-9 lg:row-start-1 lg:row-span-2",
   "black-market": "lg:col-span-4 lg:col-start-1 lg:row-start-2",
   "dalibre-ecosystem": "lg:col-span-4 lg:col-start-5 lg:row-start-2",
 };
 ---
 
-<section id="work" aria-labelledby="work-title" class="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24">
-  <div class="mb-10" data-reveal>
-    <p class="font-mono-tech mb-3 flex items-center gap-3 text-xs tracking-[0.16em] text-[var(--technical)] uppercase">
-      <span class="font-semibold text-[var(--accent)]">{t.work.sectionIndex}</span>
-      <span>{t.work.label}</span>
-    </p>
-    <h2 id="work-title" class="text-[clamp(1.85rem,3.6vw,3rem)] leading-[1.12] font-medium tracking-[-0.025em]">
-      {t.work.titleLine1}<br />
-      {t.work.titleLine2}
-    </h2>
-  </div>
+<section id="work" aria-labelledby="work-title" class="sp-section">
+  <div class="sp-section__backdrop sp-section__backdrop--drift sp-work__backdrop" aria-hidden="true" set:html={sectionFarol} />
+  <div class="sp-section__content sp-work__content section-spacing mx-auto max-w-6xl px-5 sm:px-8">
+    <div class="mb-6" data-reveal>
+      <h2 id="work-title" class="text-[clamp(1.85rem,3.6vw,3rem)] leading-[1.12] font-medium tracking-[-0.025em]">
+        {t.work.title}
+      </h2>
+    </div>
 
-  <ul class="grid gap-4 md:grid-cols-2 lg:grid-cols-12 lg:gap-5">
-    {
-      otherWork.map((item, idx) => (
-        <li
-          data-reveal
-          style={`--reveal-delay: ${(idx % 3) * 60}ms`}
-          class:list={[
-            "spotlight-card flex flex-col justify-between rounded-2xl p-5 sm:p-6",
-            bentoSpan[item.id],
-          ]}
-        >
-          <div class="space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <p class="font-mono-tech text-[11px] tracking-[0.12em] text-[var(--technical)] uppercase">
-                {item.category}
-              </p>
-              {item.status && (
-                <span class="rounded-full border border-[var(--border-hairline)] px-2.5 py-0.5 text-[11px] text-[var(--text-secondary)]">
-                  {item.status[locale]}
-                </span>
+    <ul class="grid gap-4 md:grid-cols-2 lg:grid-cols-12 lg:gap-5">
+      {
+        otherWork.map((item, idx) => (
+          <li
+            data-reveal
+            style={`--reveal-delay: ${(idx % 3) * 60}ms`}
+            class:list={[
+              "spotlight-card rounded-3xl p-6 sm:p-7 lg:p-8 min-w-0 flex flex-col justify-between",
+              bentoSpan[item.id],
+            ]}
+          >
+            <div class="space-y-3">
+              <h3 class="text-xl font-semibold">
+                <a
+                  href={item.primaryHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={item.primaryAriaLabel[locale]}
+                  class="link-editorial inline-flex items-baseline gap-1.5 text-[var(--text-primary)] underline decoration-[var(--border-hairline)] underline-offset-4 hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
+                >
+                  <span>{item.name}</span>
+                  <span data-arrow="ne" class="text-sm text-[var(--accent)]" aria-hidden="true">↗</span>
+                </a>
+              </h3>
+
+              <p class="text-base font-medium">{item.headline[locale]}</p>
+              {item.status && <p class="text-xs text-[var(--text-secondary)]">{item.status[locale]}</p>}
+              <p class="text-sm leading-relaxed text-[var(--text-secondary)]">{item.description[locale]}</p>
+
+              {item.caseSummary && (
+                <p class="max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)]">{item.caseSummary[locale]}</p>
+              )}
+
+              {item.items && (
+                <ul class="divide-y divide-[var(--border-hairline)] border-t border-[var(--border-hairline)] pt-1">
+                  {item.items.map((sub) => (
+                    <li class="py-2.5">
+                      <a
+                        href={sub.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="link-editorial inline-flex items-baseline gap-1 text-sm font-semibold text-[var(--text-primary)] underline decoration-[var(--border-hairline)] underline-offset-4 hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
+                      >
+                        <span>{sub.name}</span>
+                        <span data-arrow="ne" class="text-xs text-[var(--accent)]" aria-hidden="true">↗</span>
+                      </a>
+                      <p class="mt-0.5 text-xs leading-relaxed text-[var(--text-secondary)]">{sub.summary[locale]}</p>
+                    </li>
+                  ))}
+                </ul>
+              )}
+
+              {item.metrics && (
+                <dl class="grid grid-cols-2 gap-4 border-y border-[var(--border-hairline)] py-4 sm:grid-cols-4">
+                  {item.metrics.map((m) => (
+                    <div class="flex flex-col">
+                      <dt class="order-2 mt-0.5 text-xs text-[var(--text-secondary)]">{m.label[locale]}</dt>
+                      <dd class="order-1 tabular-nums text-2xl font-semibold text-[var(--accent)]">{m.value[locale]}</dd>
+                    </div>
+                  ))}
+                </dl>
               )}
             </div>
 
-            <h3 class="text-xl font-semibold">
-              <a
-                href={item.primaryHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={item.primaryAriaLabel[locale]}
-                class="link-editorial inline-flex items-baseline gap-1.5 text-[var(--text-primary)] underline decoration-[var(--border-hairline)] underline-offset-4 hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
-              >
-                <span>{item.name}</span>
-                <span data-arrow="ne" class="text-sm text-[var(--accent)]" aria-hidden="true">↗</span>
-              </a>
-            </h3>
-
-            <h4 class="text-base font-medium text-[var(--text-primary)]">{item.headline[locale]}</h4>
-            <p class="text-sm leading-relaxed text-[var(--text-secondary)]">{item.description[locale]}</p>
-
-            {item.caseSummary && (
-              <p class="max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)]">{item.caseSummary[locale]}</p>
-            )}
-
-            {item.items && (
-              <ul class="divide-y divide-[var(--border-hairline)] border-t border-[var(--border-hairline)] pt-1">
-                {item.items.map((sub) => (
-                  <li class="py-2.5">
+            <div class="mt-5 space-y-3 pt-2">
+              {item.links.length > 0 && (
+                <div class="flex flex-wrap gap-4">
+                  {item.links.map((l) => (
                     <a
-                      href={sub.href}
+                      href={l.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="link-editorial inline-flex items-baseline gap-1 text-sm font-semibold text-[var(--text-primary)] underline decoration-[var(--border-hairline)] underline-offset-4 hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
+                      class="link-editorial inline-flex min-h-9 items-center gap-1 text-xs font-semibold text-[var(--text-primary)] underline underline-offset-4 hover:text-[var(--accent)]"
                     >
-                      <span>{sub.name}</span>
-                      <span data-arrow="ne" class="text-xs text-[var(--accent)]" aria-hidden="true">↗</span>
+                      <span>{l.label[locale]}</span>
+                      <span data-arrow="ne" aria-hidden="true">↗</span>
                     </a>
-                    <p class="mt-0.5 text-xs leading-relaxed text-[var(--text-secondary)]">{sub.summary[locale]}</p>
-                  </li>
-                ))}
-              </ul>
-            )}
-
-            {item.metrics && (
-              <dl class="grid grid-cols-2 gap-4 border-y border-[var(--border-hairline)] py-4 sm:grid-cols-4">
-                {item.metrics.map((m) => (
-                  <div>
-                    <dd class="tabular-nums text-2xl font-semibold text-[var(--accent)]">{m.value[locale]}</dd>
-                    <dt class="mt-0.5 text-xs text-[var(--text-secondary)]">{m.label[locale]}</dt>
-                  </div>
-                ))}
-              </dl>
-            )}
-          </div>
-
-          <div class="mt-5 space-y-3 pt-2">
-            {item.links.length > 0 && (
-              <div class="flex flex-wrap gap-4">
-                {item.links.map((l) => (
-                  <a
-                    href={l.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="link-editorial inline-flex min-h-9 items-center gap-1 text-xs font-semibold text-[var(--text-primary)] underline underline-offset-4 hover:text-[var(--accent)]"
-                  >
-                    <span>{l.label[locale]}</span>
-                    <span data-arrow="ne" aria-hidden="true">↗</span>
-                  </a>
-                ))}
-              </div>
-            )}
-            <p class="font-mono-tech text-[11px] text-[var(--text-secondary)]">{item.technologies.join(", ")}</p>
-          </div>
-        </li>
-      ))
-    }
-  </ul>
+                  ))}
+                </div>
+              )}
+              <p class="font-mono-tech text-[11px] text-[var(--text-secondary)]">{item.technologies.join(", ")}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
 </section>

@@ -36,13 +36,11 @@ export interface ExperienceItem {
   name: string;
   technologies: string[];
   period: LocalizedText;
-  pill: LocalizedText;
+  context: LocalizedText;
   role: LocalizedText;
   title: LocalizedText;
   description: LocalizedText;
   bullets: Record<Locale, string[]>;
-  detailsLabel?: LocalizedText;
-  details?: LocalizedText;
 }
 
 export interface WorkSubItem {
@@ -55,7 +53,6 @@ export interface WorkItem {
   id: string;
   name: string;
   featured?: boolean;
-  category: string;
   technologies: string[];
   primaryHref: string;
   primaryAriaLabel: LocalizedText;
@@ -98,12 +95,12 @@ export const flagship = {
     { href: "https://github.com/bellussi1/ATLAS", label: { pt: "Ver o código", en: "View the code" } },
   ] satisfies LinkItem[],
   headline: {
-    pt: "História como uma rede navegável, com a fonte ao lado de cada afirmação.",
-    en: "History as a navigable network, with the source beside every claim.",
+    pt: "Uma enciclopédia para explorar as relações entre pessoas, obras e acontecimentos.",
+    en: "An encyclopedia for exploring connections between people, works and events.",
   },
   description: {
-    pt: "Enciclopédia visual e interativa de história, política, economia e sociedade. Pessoas, obras, conceitos e acontecimentos formam um único grafo tipado, reaproveitado por todas as telas: leituras longas, verbetes permanentes, linhas do tempo e redes.",
-    en: "A visual, interactive encyclopedia of history, politics, economics and society. People, works, concepts and events form one typed knowledge graph that every screen reuses: long-form readings, permanent entries, timelines and network views.",
+    pt: "Modelei o acervo como um grafo tipado. As mesmas fontes e relações alimentam leituras, verbetes, linhas do tempo e redes.",
+    en: "I modeled the collection as a typed graph. Readings, entries, timelines and network views share the same sources and relationships.",
   },
   tourLabel: {
     pt: "Cinco telas do mesmo grafo",
@@ -205,7 +202,7 @@ export const flagship = {
   chapters: [
     {
       label: { pt: "PROBLEMA", en: "PROBLEM" },
-      title: { pt: "Opinião apresentada como fato.", en: "Opinion presented as fact." },
+      title: { pt: "Que problema o ATLAS resolve?", en: "What problem does ATLAS solve?" },
       body: {
         pt: "Texto enciclopédico costuma misturar fato documentado, tese atribuída e interpretação no mesmo parágrafo. Os grafos de conhecimento que separam essas coisas raramente são legíveis para quem não é especialista. O ATLAS tenta as duas coisas: uma leitura para estudantes e curiosos, apoiada em dados que um desenvolvedor consegue auditar.",
         en: "Encyclopedic text tends to blend documented fact, attributed thesis and interpretation in the same paragraph. Knowledge graphs that keep them apart are rarely readable by non-specialists. ATLAS tries to do both: a reading experience for students and curious readers, backed by data a developer can audit.",
@@ -213,7 +210,7 @@ export const flagship = {
     },
     {
       label: { pt: "MODELO EPISTÊMICO", en: "EPISTEMIC MODEL" },
-      title: { pt: "Cada afirmação diz que tipo de afirmação é.", en: "Every claim says what kind of claim it is." },
+      title: { pt: "Como o ATLAS classifica afirmações?", en: "How does ATLAS classify claims?" },
       body: {
         pt: "Afirmações são registros tipados, com citação própria, validados por um schema Zod. Lacunas conhecidas são declaradas no capítulo, em vez de preenchidas com texto genérico.",
         en: "Claims are typed records with their own citation, validated by a Zod schema. Known gaps are declared at chapter level instead of being filled with generic text.",
@@ -221,7 +218,7 @@ export const flagship = {
     },
     {
       label: { pt: "ARQUITETURA", en: "ARCHITECTURE" },
-      title: { pt: "Static-first, endereçado por conteúdo.", en: "Static-first and content-addressed." },
+      title: { pt: "Como o conteúdo chega ao navegador?", en: "How does content reach the browser?" },
       body: {
         pt: "O conteúdo versionado em JSON é validado e compilado em manifesto, índice de busca, adjacência, layouts e pacotes autocontidos por leitura, e publicado no Cloudflare R2 como objetos imutáveis nomeados pelo SHA-256. O build Angular 21 baixa o release fixado, confere tamanho e hash e pré-renderiza as rotas publicadas. Um CDN próprio entrega os pacotes de leitura sob demanda.",
         en: "Versioned JSON content is validated, compiled into a manifest, search index, adjacency, layouts and self-contained reading packages, and published to Cloudflare R2 as immutable objects named by their SHA-256. The Angular 21 build fetches the pinned release, checks size and hash, and prerenders the published routes. A dedicated CDN serves reading packages on demand.",
@@ -241,7 +238,7 @@ export const flagship = {
     },
     {
       label: { pt: "IA COM TRAVAS", en: "AI WITH GUARDRAILS" },
-      title: { pt: "Uma pessoa publica o que o modelo rascunha.", en: "A person publishes what the model drafts." },
+      title: { pt: "Onde a IA entra no projeto?", en: "Where does AI fit in?" },
       body: {
         pt: "A ingestão lê capturas reproduzíveis da Wikipédia, do Wikidata e do Commons. A extração assistida por LLM só mantém citações encontradas literalmente na fonte, um pipeline RAG local (embeddings bge-m3 e reranker) sugere relações como rascunho, e a revisão de IA aparece rotulada como tal. Publicar continua sendo decisão humana.",
         en: "Ingestion reads reproducible Wikipedia, Wikidata and Commons snapshots. LLM-assisted extraction keeps only quotes found verbatim in the source, a local RAG pipeline (bge-m3 embeddings and a reranker) suggests relations as drafts, and AI review is labelled as such. Publishing stays a human decision.",
@@ -249,7 +246,7 @@ export const flagship = {
     },
     {
       label: { pt: "QUALIDADE", en: "QUALITY" },
-      title: { pt: "Testado no CI.", en: "Tested in CI." },
+      title: { pt: "O que passa pelos testes?", en: "What do the tests cover?" },
       body: {
         pt: "Vitest nos componentes, Playwright nas jornadas, axe na acessibilidade automatizada e na estabilidade de layout, e node --test nos scripts de conteúdo e ingestão. Tudo roda no CI, junto com lint, typecheck, build e verificação de links.",
         en: "Vitest for components, Playwright for user journeys, axe for automated accessibility and layout stability checks, and node --test for the content and ingestion scripts. All of it runs in CI alongside lint, typecheck, build and link checks.",
@@ -257,7 +254,7 @@ export const flagship = {
     },
     {
       label: { pt: "LIMITES", en: "LIMITS" },
-      title: { pt: "O que ainda falta.", en: "What is not done yet." },
+      title: { pt: "Onde a cobertura ainda é desigual?", en: "Where is coverage still uneven?" },
       body: {
         pt: "A cobertura varia entre as tradições. A interface tem português, inglês e modo escuro nativo. As leituras em inglês carregam sob demanda.",
         en: "Coverage varies across traditions. The interface supports Portuguese and English and includes a native dark mode. English readings load on demand.",
@@ -270,31 +267,26 @@ export const experiences: ExperienceItem[] = [
   {
     id: "marketdata",
     name: "MarketData",
-    technologies: ["Angular", "React", "TypeScript", "REST APIs", "AWS S3", "GitLab CI/CD"],
+    technologies: ["Angular", "React", "TypeScript", "Tailwind CSS", "Sass", "AWS S3", "GitLab CI/CD"],
     period: { pt: "Ago. 2024 – atual", en: "Aug. 2024 – present" },
-    pill: { pt: "Consultoria · múltiplos clientes", en: "Consulting · multiple clients" },
-    role: { pt: "ENGENHEIRO DE SOFTWARE PLENO (FRONT-END)", en: "MID-LEVEL SOFTWARE ENGINEER (FRONT-END)" },
-    title: { pt: "Da interface à responsabilidade técnica.", en: "From interface development to technical ownership." },
+    context: { pt: "Consultoria · projetos para Natura e Nissan", en: "Consulting · projects for Natura and Nissan" },
+    role: { pt: "Engenheiro front-end pleno", en: "Mid-level front-end engineer" },
+    title: { pt: "Responsabilidade técnica nos projetos Dexco e RecargaPay", en: "Technical ownership of the Dexco and RecargaPay projects" },
     description: {
-      pt: "Desenvolvimento e sustentação de aplicações com Angular, React e TypeScript. Responsável técnico pelos projetos Dexco e RecargaPay, com atuação em arquitetura, manutenção e entrega em produção.",
-      en: "Development and maintenance of applications with Angular, React and TypeScript. Technical ownership of Dexco and RecargaPay projects, contributing to architecture, maintenance and production delivery.",
+      pt: "Atuo na arquitetura front-end, na manutenção das aplicações e nas entregas em produção.",
+      en: "I work on front-end architecture, application maintenance and production releases.",
     },
     bullets: {
       pt: [
-        "Integração com APIs REST e back-ends em ASP.NET MVC.",
-        "Interfaces responsivas e acessíveis, com atenção a SEO técnico.",
-        "Modernização gradual de sistemas legados e acompanhamento de pipelines no GitLab.",
+        "Integro interfaces em Angular, React e TypeScript a APIs REST e sistemas em ASP.NET MVC.",
+        "Desenvolvo interfaces responsivas e acessíveis com atenção a SEO técnico.",
+        "Modernizo sistemas legados, migro código jQuery por etapas e acompanho os deploys no GitLab.",
       ],
       en: [
-        "Integration with REST APIs and ASP.NET MVC back-ends.",
-        "Responsive, accessible interfaces with attention to technical SEO.",
-        "Gradual legacy modernization and deployment pipeline monitoring in GitLab.",
+        "I integrate Angular, React and TypeScript interfaces with REST APIs and ASP.NET MVC systems.",
+        "I build responsive, accessible interfaces and work on technical SEO.",
+        "I modernize legacy systems, migrate jQuery code in stages and monitor deployments in GitLab.",
       ],
-    },
-    detailsLabel: { pt: "Mais sobre o contexto", en: "More about the context" },
-    details: {
-      pt: "Atuação em projetos para clientes de diferentes setores, incluindo Natura, Nissan e Dexco. Trabalho com Tailwind CSS e SASS, armazenamento de assets no AWS S3 e migração gradual de jQuery para frameworks modernos.",
-      en: "Work on projects for clients across different industries, including Natura, Nissan and Dexco. Experience with Tailwind CSS and SASS, asset storage on AWS S3 and gradual migration from jQuery to modern frameworks.",
     },
   },
   {
@@ -302,23 +294,23 @@ export const experiences: ExperienceItem[] = [
     name: "Banco do Brasil",
     technologies: ["Vue.js", "Node.js", "Design System", "Code Review", "Scrum"],
     period: { pt: "Out. 2022 – ago. 2024", en: "Oct. 2022 – Aug. 2024" },
-    pill: { pt: "Tecnologia · operações internacionais", en: "Technology · international operations" },
-    role: { pt: "ESTAGIÁRIO EM ENGENHARIA DE SOFTWARE (FRONT-END)", en: "SOFTWARE ENGINEER INTERN (FRONT-END)" },
-    title: { pt: "Uma nova base para um sistema legado.", en: "A new foundation for a legacy system." },
+    context: { pt: "Unidade de Negócios Internacionais", en: "International Business Unit" },
+    role: { pt: "Estagiário em engenharia front-end", en: "Front-end engineering intern" },
+    title: { pt: "Refatoração do portal de operações internacionais", en: "Refactoring the international operations portal" },
     description: {
-      pt: "Atuação no portal interno da Unidade de Negócios Internacionais. Refatoração do sistema legado em Vue.js, com uma arquitetura voltada à reutilização e à manutenção.",
-      en: "Work on the internal portal of the International Business Unit. Refactoring of a legacy system using Vue.js, with an architecture focused on reuse and maintainability.",
+      pt: "Trabalhei na refatoração do portal interno em Vue.js para facilitar a manutenção e a reutilização de componentes.",
+      en: "I helped refactor the internal portal in Vue.js to make it easier to maintain and reuse components.",
     },
     bullets: {
       pt: [
-        "Criação de componentes reutilizáveis e manutenção de Design System interno.",
-        "Integração com microsserviços Node.js e tratamento de dados na interface.",
-        "Otimização de carregamento, compatibilidade entre navegadores e revisão de código.",
+        "Criei componentes reutilizáveis e ajudei a manter o design system interno.",
+        "Integrei a interface a microsserviços em Node.js.",
+        "Trabalhei em melhorias de carregamento, compatibilidade entre navegadores e revisões de código.",
       ],
       en: [
-        "Reusable components and maintenance of an internal Design System.",
-        "Integration with Node.js microservices and data handling in the interface.",
-        "Loading performance optimization, browser compatibility and code reviews.",
+        "I built reusable components and helped maintain the internal design system.",
+        "I integrated the interface with Node.js microservices.",
+        "I worked on loading performance, cross-browser compatibility and code reviews.",
       ],
     },
   },
@@ -329,7 +321,6 @@ export const otherWork: WorkItem[] = [
     id: "acervo-usp",
     name: "Acervo USP",
     featured: true,
-    category: "CASE STUDY · PUBLIC PRODUCT",
     technologies: ["React 19", "TypeScript", "Vite", "jsPDF", "Cloudflare Pages"],
     primaryHref: "https://acervousp.bellussi.dev",
     primaryAriaLabel: { pt: "Acervo USP: Abrir o catálogo", en: "Acervo USP: Open the catalogue" },
@@ -345,18 +336,17 @@ export const otherWork: WorkItem[] = [
       en: "A searchable catalogue for the 28th USP Book Fair.",
     },
     description: {
-      pt: "37.197 livros de 187 editoras indexados em um app web sem backend para a 28ª Festa do Livro da USP (25–29 nov. 2026).",
-      en: "37,197 books from 187 publishers indexed in one zero-backend web app for the 28th USP Book Fair (Nov 25–29, 2026).",
+      pt: "Reuni as listas das editoras em um catálogo que roda no navegador, sem servidor de aplicação.",
+      en: "I combined the publishers’ lists into a catalogue that runs in the browser without an application server.",
     },
     caseSummary: {
-      pt: "Quem vai à feira normalmente precisa abrir dezenas de PDFs de editoras para comparar edições e planejar o orçamento. O Acervo USP unificou as listas com busca instantânea no navegador, comparador de edições, Modo Feira para uso com uma mão no celular, links compartilháveis compactos (LEB128 + Base64URL) e exportação em PDF A4 sob demanda via jsPDF.",
-      en: "Fairgoers normally have to open dozens of scattered publisher PDFs to compare editions and plan a budget. Acervo USP unified all lists with instant client-side search, multi-edition price comparison, one-handed mobile Fair Mode, compact LEB128 + Base64URL shareable list links, and on-demand A4 PDF export via jsPDF.",
+      pt: "Quem visita a feira pode comparar edições, montar uma lista pelo celular e compartilhar a seleção por link ou PDF.",
+      en: "Fair visitors can compare editions, build a list on their phones and share it as a link or PDF.",
     },
   },
   {
     id: "black-market",
     name: "Black Market",
-    category: "WEB · FULLSTACK MONOREPO",
     technologies: ["Angular SSR", "NestJS", "PostgreSQL", "Drizzle", "Docker"],
     primaryHref: "https://github.com/bellussi1/Black-Market",
     primaryAriaLabel: { pt: "Black Market: Código", en: "Black Market: Code" },
@@ -374,7 +364,6 @@ export const otherWork: WorkItem[] = [
   {
     id: "developer-clis",
     name: "Developer CLIs",
-    category: "CLI SUITE · DEVEX / INFRA",
     technologies: ["TypeScript", "Node.js", "Docker Compose", "SQLite", "GitHub Actions"],
     primaryHref: "https://github.com/bellussi1/deploy-preflight",
     primaryAriaLabel: { pt: "Developer CLIs: Deploy Preflight", en: "Developer CLIs: Deploy Preflight" },
@@ -417,10 +406,9 @@ export const otherWork: WorkItem[] = [
   {
     id: "dalibre-ecosystem",
     name: "Dalibre & Plugins",
-    category: "OPEN SOURCE · GO & PLUGINS",
     technologies: ["Go", "JavaScript", "SQLite", "GraphQL", "ICU MessageFormat"],
     primaryHref: "https://github.com/bellussi1/dalibre",
-    primaryAriaLabel: { pt: "Dalibre: Ver o fork", en: "Dalibre: View the fork" },
+    primaryAriaLabel: { pt: "Dalibre & Plugins: Ver o fork", en: "Dalibre & Plugins: View the fork" },
     links: [
       { href: "https://github.com/bellussi1/dalibre-hardcover", label: { pt: "Hardcover", en: "Hardcover" } },
       { href: "https://github.com/bellussi1/dalibre-isbn-brasil", label: { pt: "ISBN Brasil", en: "ISBN Brasil" } },
@@ -440,7 +428,7 @@ export const otherWork: WorkItem[] = [
 
 export const approaches: ApproachItem[] = [
   {
-    title: { pt: "Arquitetura que acompanha.", en: "Architecture that keeps up." },
+    title: { pt: "Defino limites no código", en: "I define clear boundaries in code" },
     description: {
       pt: "Componentes reutilizáveis, Design Systems e gerenciamento de estado. Uma base consistente para evoluir interfaces sem multiplicar complexidade. No ATLAS, cada registro passa por schemas Zod antes de chegar à página.",
       en: "Reusable components, Design Systems and state management. A consistent foundation for evolving interfaces without multiplying complexity. In ATLAS, every content record passes Zod schemas before it reaches the page.",
@@ -448,15 +436,15 @@ export const approaches: ApproachItem[] = [
     stack: "React · Angular · Vue · TypeScript",
   },
   {
-    title: { pt: "Experiência que funciona.", en: "An experience that works." },
+    title: { pt: "Testo o uso real da interface", en: "I test how people use the interface" },
     description: {
-      pt: "Responsividade, acessibilidade, performance e SEO técnico. Atenção ao comportamento real da aplicação, em diferentes telas e navegadores. Esta página tem Lighthouse 100 em desempenho, acessibilidade, boas práticas e SEO, no mobile e no desktop.",
-      en: "Responsive design, accessibility, performance and technical SEO. Attention to how applications behave across screens and browsers. This page scores 100 in Lighthouse for performance, accessibility, best practices and SEO, on mobile and desktop.",
+      pt: "Confiro o que acontece em telas estreitas, com teclado e sob rede lenta. Uso axe, Playwright e Lighthouse para medir os problemas que encontro.",
+      en: "I check what happens on narrow screens, with a keyboard and on slow connections. I use axe, Playwright and Lighthouse to measure the problems I find.",
     },
     stack: "WCAG · Web Vitals · Responsive UI",
   },
   {
-    title: { pt: "Integração de ponta a ponta.", en: "End-to-end integration." },
+    title: { pt: "Acompanho o caminho dos dados", en: "I follow the data through the system" },
     description: {
       pt: "APIs REST, microsserviços e dados na interface. Vivência com Node.js, PostgreSQL, AWS S3 e pipelines de entrega. No ATLAS, Wikipédia, Wikidata e Commons entram por um pipeline reproduzível.",
       en: "REST APIs, microservices and data in the interface. Experience with Node.js, PostgreSQL, AWS S3 and delivery pipelines. ATLAS ingests Wikipedia, Wikidata and Commons through a reproducible pipeline.",

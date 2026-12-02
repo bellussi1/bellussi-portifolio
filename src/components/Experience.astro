@@ -1,6 +1,7 @@
 ---
 import { getDict, type Locale } from "../i18n";
-import { experiences } from "../data/portfolio";
+import { experiences, profile } from "../data/portfolio";
+import sectionCopan from "../assets/svg/section-02-copan.svg?raw";
 
 interface Props {
   locale: Locale;
@@ -10,74 +11,58 @@ const { locale } = Astro.props;
 const t = getDict(locale);
 ---
 
-<section id="experience" aria-labelledby="experience-title" class="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24">
-  <div class="mb-10" data-reveal>
-    <p class="font-mono-tech mb-3 flex items-center gap-3 text-xs tracking-[0.16em] text-[var(--technical)] uppercase">
-      <span class="font-semibold text-[var(--accent)]">{t.experience.sectionIndex}</span>
-      <span>{t.experience.label}</span>
-    </p>
-    <h2 id="experience-title" class="text-[clamp(1.85rem,3.6vw,3rem)] leading-[1.12] font-medium tracking-[-0.025em]">
-      {t.experience.titleLine1}<br />
-      {t.experience.titleLine2}
-    </h2>
-  </div>
-
-  <div class="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]" role="region" aria-label={t.experience.tableAria}>
-    <div class="font-mono-tech hidden gap-6 py-3 text-[11px] tracking-[0.14em] text-[var(--text-secondary)] uppercase md:grid md:grid-cols-[0.22fr_0.28fr_0.5fr]" aria-hidden="true">
-      <span>{t.experience.colPeriod}</span>
-      <span>{t.experience.colOrganization}</span>
-      <span>{t.experience.colContribution}</span>
+<section id="experience" aria-labelledby="experience-title" class="sp-section [overflow-wrap:anywhere]">
+  <div class="sp-section__backdrop sp-section__backdrop--drift" aria-hidden="true" set:html={sectionCopan} />
+  <div class="sp-section__content section-spacing mx-auto max-w-6xl px-5 sm:px-8">
+    <div class="mb-6" data-reveal>
+      <h2 id="experience-title" class="text-[clamp(1.85rem,3.6vw,3rem)] leading-[1.12] font-medium tracking-[-0.025em]">
+        {t.experience.title}
+      </h2>
     </div>
-    {
-      experiences.map((exp, idx) => (
-        <article
-          data-reveal
-          style={`--reveal-delay: ${idx * 80}ms`}
-          class="grid gap-4 py-6 sm:gap-6 sm:py-8 md:grid-cols-[0.22fr_0.28fr_0.5fr]"
-        >
-          <div class="font-mono-tech text-xs text-[var(--text-secondary)]">
-            <time>{exp.period[locale]}</time>
-          </div>
-          <div class="space-y-1.5">
-            <strong class="block text-xl font-semibold text-[var(--text-primary)]">{exp.name}</strong>
-            <span class="inline-block rounded-full border border-[var(--border-hairline)] px-2.5 py-0.5 text-[11px] text-[var(--text-secondary)]">
-              {exp.pill[locale]}
-            </span>
-            <span class="font-mono-tech block pt-1 text-[11px] font-semibold tracking-wider text-[var(--technical)] uppercase">
-              {exp.role[locale]}
-            </span>
-          </div>
-          <div class="space-y-4">
-            <h3 class="text-xl font-medium text-[var(--text-primary)]">{exp.title[locale]}</h3>
-            <p class="leading-relaxed text-[var(--text-secondary)]">{exp.description[locale]}</p>
-            <ul class="list-disc space-y-1.5 pl-5 text-sm text-[var(--text-secondary)]">
-              {exp.bullets[locale].map((b) => (
-                <li>{b}</li>
-              ))}
-            </ul>
-            <ul class="flex flex-wrap gap-2 pt-1">
-              {exp.technologies.map((tech) => (
-                <li class="font-mono-tech rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-2.5 py-0.5 text-[11px] text-[var(--text-secondary)]">
-                  {tech}
-                </li>
-              ))}
-            </ul>
-            {exp.details && exp.detailsLabel && (
-              <details class="group pt-1">
-                <summary class="inline-flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-full border border-[var(--border-hairline)] px-3 py-1 text-xs font-semibold text-[var(--accent)] transition-colors hover:border-[var(--accent)]">
-                  <span>{exp.detailsLabel[locale]}</span>
-                  <span class="transition-transform group-open:rotate-45" aria-hidden="true">+</span>
-                </summary>
-                <p class="mt-2 text-sm leading-relaxed text-[var(--text-secondary)]">{exp.details[locale]}</p>
-              </details>
-            )}
-          </div>
-        </article>
-      ))
-    }
-  </div>
 
-  <p class="mt-6 text-xs text-[var(--text-secondary)]" data-reveal>
-    {t.experience.confidentiality}
-  </p>
+    <ol class="grid gap-5" role="list">
+      {
+        experiences.map((exp, idx) => (
+          <li data-reveal style={`--reveal-delay: ${idx * 80}ms`}>
+            <article
+              aria-labelledby={`experience-${exp.id}-name`}
+              class="spotlight-card grid gap-5 rounded-3xl p-[20px] sm:p-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] md:gap-8 lg:px-10"
+            >
+              <header class="min-w-0 space-y-2">
+                <h3 id={`experience-${exp.id}-name`} class="text-2xl leading-tight font-semibold tracking-tight lg:text-3xl">
+                  {exp.name}
+                </h3>
+                <p class="font-medium leading-snug text-[var(--text-primary)]">{exp.role[locale]}</p>
+                <p class="font-mono-tech text-xs tabular-nums text-[var(--text-primary)]">{exp.period[locale]}</p>
+                <p class="text-sm text-[var(--text-secondary)]">{exp.context[locale]}</p>
+              </header>
+
+              <div class="min-w-0 space-y-3 border-t border-[var(--border-hairline)] pt-5 md:border-0 md:pt-0">
+                <h4 class="text-lg leading-snug font-semibold sm:text-xl">{exp.title[locale]}</h4>
+                <p class="max-w-[66ch] text-sm leading-relaxed text-[var(--text-secondary)]">{exp.description[locale]}</p>
+                <ul class="max-w-[66ch] list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  {exp.bullets[locale].map((bullet) => <li>{bullet}</li>)}
+                </ul>
+                <p class="border-t border-[var(--border-hairline)] pt-3 text-xs leading-relaxed text-[var(--text-primary)]">
+                  {exp.technologies.join(" · ")}
+                </p>
+              </div>
+            </article>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="mt-4 flex flex-wrap items-center justify-between gap-x-5 gap-y-1" data-reveal>
+      <p class="text-xs text-[var(--text-primary)]">{t.experience.confidentiality}</p>
+      <a
+        href={profile.resumes[locale]}
+        download
+        class="link-editorial inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent)]"
+      >
+        <span>{t.contact.resume}</span>
+        <span data-arrow="down" aria-hidden="true">↓</span>
+      </a>
+    </div>
+  </div>
 </section>

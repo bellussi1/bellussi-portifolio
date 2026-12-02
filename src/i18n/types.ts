@@ -12,7 +12,6 @@ export interface Dictionary {
   a11y: {
     skipToContent: string;
     mainNav: string;
-    languageGroup: string;
     switchToPt: string;
     switchToEn: string;
     themeToggleDark: string;
@@ -21,7 +20,6 @@ export interface Dictionary {
     closeMenu: string;
     mobileNav: string;
     brandHome: string;
-    copyEmailLabel: string;
     emailCopied: string;
   };
   nav: {
@@ -33,60 +31,29 @@ export interface Dictionary {
     contact: string;
   };
   hero: {
-    eyebrow: string;
+    artworkLabel: string;
     titleFirst: string;
     titleSecond: string;
     titleAccent: string;
     description: string;
     cta: string;
-    resume: string;
-    location: string;
-    since: string;
-    metaProfile: string;
-    metaBase: string;
-    metaWeb: string;
-    visualCaption: string;
-    visualWindowStatus: string;
-    visualWindowTech: string;
-    visualTag: string;
-    trajectoryLabel: string;
-    credentialNote: string;
+    caseStudy: string;
   };
   atlas: {
-    sectionIndex: string;
-    label: string;
-    titleLine1: string;
-    titleLine2: string;
     tourOpen: string;
+    title: string;
   };
   experience: {
-    sectionIndex: string;
-    label: string;
-    titleLine1: string;
-    titleLine2: string;
-    tableAria: string;
-    colPeriod: string;
-    colOrganization: string;
-    colContribution: string;
     confidentiality: string;
+    title: string;
   };
   work: {
-    sectionIndex: string;
-    label: string;
-    titleLine1: string;
-    titleLine2: string;
+    title: string;
   };
   approach: {
-    sectionIndex: string;
-    label: string;
-    titleLine1: string;
-    titleLine2: string;
+    title: string;
   };
   about: {
-    sectionIndex: string;
-    label: string;
-    titlePrefix: string;
-    titleName: string;
     location: string;
     lead: string;
     body: string;
@@ -98,13 +65,10 @@ export interface Dictionary {
     languagesTitle: string;
     languagesDetails: string;
     linkedinCta: string;
+    title: string;
   };
   contact: {
-    sectionIndex: string;
-    label: string;
-    note: string;
-    titleFirst: string;
-    titleAccent: string;
+    title: string;
     description: string;
     emailCta: string;
     resume: string;

@@ -22,15 +22,16 @@ const navItems = [
 ];
 ---
 
+<div data-header-scroll-boundary class="pointer-events-none absolute inset-x-0 top-0 h-6" aria-hidden="true"></div>
 <header
-  class="island-header backdrop-blur-[4px] fixed top-3 left-1/2 z-50 w-[calc(100%-1rem)] max-w-5xl -translate-x-1/2 overflow-hidden rounded-full px-2.5 py-1.5 sm:top-4 lg:top-6 lg:w-auto lg:px-4 lg:py-2"
+  class="island-header fixed top-3 left-1/2 z-50 w-[calc(100%-1rem)] max-w-5xl -translate-x-1/2 overflow-hidden rounded-full px-2.5 py-1.5 sm:top-4 lg:top-6 lg:w-auto lg:px-4 lg:py-2"
   data-island-header
 >
-  <div class="flex items-center justify-between gap-3 md:gap-5">
+  <div class="flex items-center justify-between gap-1 sm:gap-3 md:gap-5">
     <a
       href="#home"
       aria-label={t.a11y.brandHome}
-      class="pill-interactive inline-flex min-h-11 min-w-11 shrink-0 items-center rounded-full px-2 whitespace-nowrap text-[var(--text-primary)] hover:text-[var(--accent)]"
+      class="pill-interactive inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center rounded-full px-1 whitespace-nowrap sm:px-2 text-[var(--text-primary)] hover:text-[var(--accent)]"
     >
       <BrandLogo />
     </a>
@@ -41,7 +42,10 @@ const navItems = [
           <a
             href={item.href}
             data-nav-target={item.id}
-            class="nav-pill pill-interactive inline-flex min-h-9 items-center rounded-full px-3 py-1.5 text-xs font-medium tracking-wide whitespace-nowrap text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)] data-[active=true]:bg-[var(--bg-elevated)] data-[active=true]:text-[var(--accent)]"
+            class:list={[
+              "nav-pill pill-interactive inline-flex min-h-9 items-center rounded-full px-3 py-1.5 text-xs font-medium tracking-wide whitespace-nowrap hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)] data-[active=true]:bg-[var(--bg-elevated)] data-[active=true]:text-[var(--accent)]",
+              item.id === "contact" ? "text-[var(--text-primary)] underline decoration-[var(--accent)] underline-offset-4" : "text-[var(--text-secondary)]",
+            ]}
           >
             {item.label}
           </a>
@@ -49,17 +53,17 @@ const navItems = [
       }
     </nav>
 
-    <div class="flex items-center gap-1.5">
+    <div class="flex items-center gap-1 sm:gap-1.5">
       <a
         href={toggleHref}
         data-lang-switch={nextLocale}
-        aria-label={nextLocale === "en" ? t.a11y.switchToEn : t.a11y.switchToPt}
+        aria-label={`PT EN · ${nextLocale === "en" ? t.a11y.switchToEn : t.a11y.switchToPt}`}
         class="inline-flex min-h-11 items-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/70 p-0.5 text-xs font-medium transition-colors hover:border-[var(--border-strong)]"
       >
         <span
           aria-hidden="true"
           class:list={[
-            "inline-flex min-h-9 min-w-9 items-center justify-center rounded-full px-2.5 transition-colors",
+            "inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-full px-1 sm:px-2.5",
             locale === "pt"
               ? "bg-[var(--accent)] font-semibold text-[var(--on-accent)]"
               : "text-[var(--text-secondary)]",
@@ -70,7 +74,7 @@ const navItems = [
         <span
           aria-hidden="true"
           class:list={[
-            "inline-flex min-h-9 min-w-9 items-center justify-center rounded-full px-2.5 transition-colors",
+            "inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-full px-1 sm:px-2.5",
             locale === "en"
               ? "bg-[var(--accent)] font-semibold text-[var(--on-accent)]"
               : "text-[var(--text-secondary)]",
@@ -87,7 +91,7 @@ const navItems = [
         data-label-light={t.a11y.themeToggleLight}
         aria-label={t.a11y.themeToggleDark}
         aria-pressed="false"
-        class="pill-interactive inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/70 text-[var(--text-primary)] hover:border-[var(--border-strong)] hover:text-[var(--accent)]"
+        class="pill-interactive inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/70 text-[var(--text-primary)] hover:border-[var(--border-strong)] hover:text-[var(--accent)]"
       >
         <svg class="h-4 w-4 [[data-theme='light']_&]:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <circle cx="12" cy="12" r="3.5" />
@@ -102,10 +106,11 @@ const navItems = [
       <button
         type="button"
         data-menu-open
+        hidden
         aria-controls="mobile-drawer"
         aria-expanded="false"
         aria-label={t.a11y.openMenu}
-        class="inline-flex min-h-11 min-w-11 flex-col items-center justify-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/70 text-[var(--text-primary)] lg:hidden"
+        class="inline-flex min-h-[44px] min-w-[44px] flex-col items-center justify-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/70 text-[var(--text-primary)] lg:hidden"
       >
         <span class="h-0.5 w-4 rounded-full bg-current"></span>
         <span class="h-0.5 w-4 rounded-full bg-current"></span>
@@ -116,25 +121,24 @@ const navItems = [
 </header>
 
 <!-- Mobile Drawer -->
-<div
+<dialog
   id="mobile-drawer"
   data-mobile-drawer
-  role="dialog"
-  aria-modal="true"
   aria-label={t.a11y.mobileNav}
-  hidden
-  class="fixed inset-0 z-50 flex flex-col justify-between bg-[var(--bg-canvas)]/95 p-6 backdrop-blur-xl lg:hidden"
+  class="fixed inset-0 h-dvh max-h-none w-full max-w-none flex-col justify-between gap-6 overflow-y-auto bg-[var(--bg-canvas)]/95 p-6 text-[var(--text-primary)] backdrop-blur-[3px]"
 >
   <div class="flex items-center justify-between">
-    <BrandLogo />
-    <button
-      type="button"
-      data-menu-close
-      aria-label={t.a11y.closeMenu}
-      class="inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border border-[var(--border-strong)] text-lg text-[var(--text-primary)]"
-    >
-      ×
-    </button>
+    <BrandLogo variant="monogram" />
+    <form method="dialog">
+      <button
+        type="submit"
+        data-menu-close
+        aria-label={t.a11y.closeMenu}
+        class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[var(--border-strong)] text-lg text-[var(--text-primary)]"
+      >
+        ×
+      </button>
+    </form>
   </div>
   <nav class="flex flex-col gap-3">
     {
@@ -151,9 +155,9 @@ const navItems = [
     }
   </nav>
   <div class="flex items-center justify-between text-xs text-[var(--text-secondary)]">
-    <span>{t.hero.location}</span>
+    <span>{t.about.location}</span>
     <a href={profile.resumes[locale]} download class="font-semibold text-[var(--accent)] underline underline-offset-4">
-      {t.hero.resume} ↓
+      {t.contact.resume} ↓
     </a>
   </div>
-</div>
+</dialog>

@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" preserveAspectRatio="xMinYMax slice" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="fs2-ht-light" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.45" fill="var(--color-light, #d6c8b4)" />
+    </pattern>
+    <pattern id="fs2-ht-dark" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.3" fill="var(--color-dark, #141210)" />
+    </pattern>
+    <pattern id="fs2-win-deco" width="10" height="14" patternUnits="userSpaceOnUse">
+      <rect x="3" y="3" width="3.2" height="7.5" fill="var(--color-light, #d6c8b4)" opacity="0.22" />
+    </pattern>
+
+    <!-- Máscara global: topo dissolve cedo (0%->10%) para preservar a bandeira; base dissolve em 78%->100% -->
+    <linearGradient id="fs2-fade-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="10%" stop-color="#ffffff" stop-opacity="1" />
+      <stop offset="78%" stop-color="#ffffff" stop-opacity="1" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </linearGradient>
+    <mask id="fs2-fade-mask">
+      <rect width="1200" height="560" fill="url(#fs2-fade-grad)" />
+    </mask>
+
+    <radialGradient id="fs2-halo-grad" cx="260" cy="240" r="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55" />
+      <stop offset="65%" stop-color="#ffffff" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+    <mask id="fs2-halo-mask">
+      <rect width="620" height="560" fill="url(#fs2-halo-grad)" />
+    </mask>
+
+    <linearGradient id="fs2-left-light" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92" />
+      <stop offset="78%" stop-color="#ffffff" stop-opacity="0.38" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.12" />
+    </linearGradient>
+    <mask id="fs2-left-mask">
+      <rect x="155" y="140" width="110" height="420" fill="url(#fs2-left-light)" />
+    </mask>
+
+    <clipPath id="fs2-clip-left">
+      <path d="M 162 560 V 382 H 178 V 304 H 196 V 238 H 214 V 188 H 232 V 156 H 246 V 138 H 260 V 560 Z" />
+    </clipPath>
+    <clipPath id="fs2-clip-right">
+      <path d="M 260 560 V 138 H 274 V 156 H 288 V 188 H 306 V 238 H 324 V 304 H 342 V 382 H 358 V 560 Z" />
+    </clipPath>
+    <clipPath id="fs2-clip-flag">
+      <path d="M 261 68 C 282 59, 298 78, 320 69 C 331 64.5, 340 62.5, 349 66 L 343 99 C 334 95.5, 325 97.5, 314 102 C 293 110.5, 278 92, 261 100 Z" />
+    </clipPath>
+  </defs>
+
+  <g mask="url(#fs2-fade-mask)">
+    <rect width="620" height="560" fill="url(#fs2-ht-light)" mask="url(#fs2-halo-mask)" opacity="0.28" />
+
+    <path fill="var(--color-dark, #12110f)" opacity="0.72" d="
+      M 0 560 V 396 H 68 V 358 H 126 V 386 H 162 V 560 Z
+      M 358 560 V 374 H 424 V 342 H 496 V 390 H 566 V 426 H 640 V 560 Z
+    " />
+
+    <!-- Mastro e Bandeira Hasteada em movimento estático -->
+    <g id="fs2-flag-assembly">
+      <polygon points="258.4,138 259.3,62 260.7,62 261.6,138" fill="var(--color-light, #d6c8b4)" opacity="0.78" />
+      <circle cx="260" cy="60.5" r="2.4" fill="var(--color-light, #d6c8b4)" />
+
+      <path fill="var(--color-accent, #e07a47)" d="
+        M 261 68 C 282 59, 298 78, 320 69 C 331 64.5, 340 62.5, 349 66
+        L 343 99 C 334 95.5, 325 97.5, 314 102 C 293 110.5, 278 92, 261 100 Z
+      " />
+
+      <g clip-path="url(#fs2-clip-flag)">
+        <path fill="var(--color-dark, #141210)" opacity="0.42" d="M 284 64 C 296 72, 304 75, 314 70 L 306 106 C 294 108, 286 102, 276 96 Z" />
+        <path fill="url(#fs2-ht-dark)" opacity="0.65" d="M 280 62 C 296 72, 306 76, 318 68 L 310 108 C 294 110, 284 102, 272 96 Z" />
+        <path fill="var(--color-dark, #141210)" opacity="0.28" d="M 334 62 L 352 64 L 346 102 L 328 100 Z" />
+        <path fill="none" stroke="var(--color-light, #f2ede4)" stroke-width="1.6" opacity="0.55" d="M 263 72 C 276 66, 284 68, 292 73" />
+        <path fill="none" stroke="var(--color-light, #f2ede4)" stroke-width="1.3" opacity="0.48" d="M 314 74 C 324 70, 333 68, 342 70" />
+      </g>
+
+      <path fill="none" stroke="var(--color-light, #f2ede4)" stroke-width="0.9" opacity="0.4" d="
+        M 261 68 C 282 59, 298 78, 320 69 C 331 64.5, 340 62.5, 349 66
+      " />
+    </g>
+
+    <!-- Volume do Farol Santander -->
+    <path fill="var(--color-dark, #1a1815)" d="M 162 560 V 382 H 178 V 304 H 196 V 238 H 214 V 188 H 232 V 156 H 246 V 138 H 260 V 560 Z" />
+    <path fill="var(--color-dark, #0f0e0c)" d="M 260 560 V 138 H 274 V 156 H 288 V 188 H 306 V 238 H 324 V 304 H 342 V 382 H 358 V 560 Z" />
+
+    <g clip-path="url(#fs2-clip-left)">
+      <rect x="160" y="138" width="100" height="422" fill="url(#fs2-ht-light)" mask="url(#fs2-left-mask)" opacity="0.42" />
+      <rect x="162" y="160" width="98" height="400" fill="url(#fs2-win-deco)" />
+
+      <g stroke="var(--color-light, #d6c8b4)" stroke-width="1" opacity="0.34">
+        <line x1="170" y1="384" x2="170" y2="540" />
+        <line x1="186" y1="306" x2="186" y2="540" />
+        <line x1="204" y1="240" x2="204" y2="540" />
+        <line x1="222" y1="190" x2="222" y2="540" />
+        <line x1="240" y1="158" x2="240" y2="540" />
+        <line x1="252" y1="142" x2="252" y2="540" />
+      </g>
+
+      <g fill="var(--color-light, #f2ede4)" opacity="0.72">
+        <rect x="248" y="144" width="10" height="4" />
+        <rect x="236" y="164" width="22" height="4.5" />
+        <rect x="220" y="198" width="18" height="4" />
+        <rect x="202" y="252" width="12" height="4" />
+        <rect x="226" y="278" width="14" height="4" />
+        <rect x="184" y="324" width="16" height="4" />
+        <rect x="210" y="362" width="12" height="4" />
+      </g>
+    </g>
+
+    <g clip-path="url(#fs2-clip-right)">
+      <g fill="var(--color-light, #d6c8b4)" opacity="0.16">
+        <rect x="266" y="164" width="16" height="4.5" />
+        <rect x="272" y="212" width="8" height="6" />
+        <rect x="288" y="254" width="8" height="6" />
+        <rect x="276" y="318" width="8" height="6" />
+        <rect x="304" y="346" width="8" height="6" />
+      </g>
+    </g>
+
+    <g stroke="var(--color-light, #d6c8b4)" stroke-width="1" fill="none">
+      <line x1="260" y1="138" x2="260" y2="530" opacity="0.45" />
+      <path opacity="0.35" d="
+        M 246 138 H 274 M 232 156 H 288 M 214 188 H 306
+        M 196 238 H 324 M 178 304 H 342 M 162 382 H 358
+      " />
+    </g>
+  </g>
+</svg>

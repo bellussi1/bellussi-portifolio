@@ -7,36 +7,36 @@
   font-display: swap;
   src: url("/fonts/dm-sans-latin.woff2") format("woff2");
 }
+
 @font-face {
-  font-family: "Zilla Slab";
+  font-family: "Bricolage Grotesque";
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url("/fonts/zilla-slab-400-normal-latin.woff2") format("woff2");
+  src: url("/fonts/bricolage-grotesque-400-latin.woff2") format("woff2");
 }
+
 @font-face {
-  font-family: "Zilla Slab";
+  font-family: "Bricolage Grotesque";
   font-style: normal;
-  font-weight: 600;
+  font-weight: 800;
   font-display: swap;
-  src: url("/fonts/zilla-slab-600-normal-latin.woff2") format("woff2");
+  src: url("/fonts/bricolage-grotesque-800-latin.woff2") format("woff2");
 }
-@font-face {
-  font-family: "Zilla Slab";
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url("/fonts/zilla-slab-700-normal-latin.woff2") format("woff2");
+
+html {
+  scroll-behavior: smooth;
 }
 
 :root {
-  /* Duotone Editorial-Brutalist Core */
-  --color-dark: #141210;
-  --color-light: #d6c8b4;
-  --color-accent: oklch(0.68 0.165 36);
+  /* Color roles consumed by the supplied inline SVGs. */
+  --color-dark: var(--bg-canvas);
+  --color-mid: var(--bg-elevated);
+  --color-light: var(--text-primary);
+  --color-accent: var(--accent);
 
   /* Typography */
-  --font-display: "Syne", "DM Sans", sans-serif;
+  --font-display: "Bricolage Grotesque", "DM Sans", sans-serif;
   --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
   --font-editorial: var(--font-sans);
   --font-mono: ui-monospace, "Cascadia Code", "Fira Code", monospace;
@@ -72,7 +72,6 @@ html[data-theme="dark"] {
   --accent-glow: color-mix(in oklch, var(--accent) 20%, transparent);
   --on-accent: oklch(0.165 0.008 75);
   --technical: oklch(0.835 0.082 178);
-  --island-bg: color-mix(in oklch, var(--bg-surface) 58%, transparent);
   --shadow-island: 0 12px 32px -12px oklch(0.08 0.005 75 / 0.72);
   --shadow-card: 0 18px 40px -24px oklch(0.06 0.005 75 / 0.85);
 }
@@ -91,9 +90,11 @@ html[data-theme="light"] {
   --accent-glow: color-mix(in oklch, var(--accent) 14%, transparent);
   --on-accent: oklch(0.982 0.01 86);
   --technical: oklch(0.365 0.088 268);
-  --island-bg: color-mix(in oklch, var(--bg-surface) 64%, transparent);
   --shadow-island: 0 12px 30px -14px oklch(0.25 0.015 75 / 0.18);
   --shadow-card: 0 16px 36px -22px oklch(0.25 0.015 75 / 0.14);
+  --color-dark: var(--text-primary);
+  --color-mid: var(--text-secondary);
+  --color-light: var(--bg-surface);
 }
 
 html,
@@ -119,10 +120,7 @@ i {
 }
 
 .emphasis-brutal {
-  display: inline-block;
-  background-color: var(--accent);
-  color: var(--on-accent);
-  padding: 0.02em 0.22em;
+  color: var(--accent);
   font-weight: 800;
   letter-spacing: -0.04em;
 }
@@ -171,27 +169,33 @@ i {
     transparent 0
   );
   background-size: 32px 32px;
-  mask-image: radial-gradient(ellipse 78% 68% at 50% 24%, #000 18%, transparent 88%);
-  -webkit-mask-image: radial-gradient(ellipse 78% 68% at 50% 24%, #000 18%, transparent 88%);
+  mask-image: radial-gradient(
+    ellipse 78% 68% at 50% 24%,
+    #000 18%,
+    transparent 88%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 78% 68% at 50% 24%,
+    #000 18%,
+    transparent 88%
+  );
 }
 
-/* Page-bottom Ponte Estaiada SVG backdrop */
-.page-bottom-art {
-  opacity: 0.68;
-  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.48) 32%, #000 72%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.48) 32%, #000 72%);
-}
-
-html[data-theme="light"] .page-bottom-art {
-  opacity: 0.54;
+/* Shared translucent surfaces */
+:is(.island-header, .spotlight-card, .atlas-chapters, .footer-bar) {
+  background-color: color-mix(
+    in oklch,
+    var(--bg-surface) var(--panel-opacity, 50%),
+    transparent
+  );
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
 }
 
 /* Floating Dynamic Island */
 .island-header {
   top: max(0.75rem, env(safe-area-inset-top));
-  -webkit-backdrop-filter: blur(4px) saturate(150%);
-  backdrop-filter: blur(4px) saturate(150%);
-  background-color: var(--island-bg);
+  --panel-opacity: 55%;
   border: 1px solid var(--border-hairline);
   box-shadow: var(--shadow-island);
   transition:
@@ -220,24 +224,37 @@ section[id] {
 
 .island-progress {
   transform-origin: left center;
-  transform: scaleX(var(--scroll-progress, 0));
+  transform: scaleX(0);
   background: linear-gradient(90deg, var(--accent), var(--technical));
 }
 
 /* Cursor spotlight cards (hover-capable fine pointers only) */
 .spotlight-card {
   position: relative;
-  background-color: var(--bg-surface);
+  isolation: isolate;
   border: 1px solid var(--border-hairline);
-  box-shadow: var(--shadow-card);
-  transition: border-color 240ms ease, transform 320ms var(--ease-out-expo);
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklch, var(--text-primary) 12%, transparent),
+    var(--shadow-card);
+  transition: border-color 240ms ease;
+}
+
+html:has([data-mobile-drawer][open]) {
+  overflow-y: hidden;
+}
+
+html:has(
+  [data-mobile-drawer][open][data-reserve-scrollbar]
+) {
+  scrollbar-gutter: stable;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .spotlight-card::before {
     content: "";
     position: absolute;
-    inset: -1px;
+    z-index: -1;
+    inset: 0;
     border-radius: inherit;
     pointer-events: none;
     opacity: 0;
@@ -251,7 +268,6 @@ section[id] {
 
   .spotlight-card:hover {
     border-color: var(--border-strong);
-    transform: translate3d(0, -2px, 0);
   }
 
   .spotlight-card:hover::before {
@@ -345,23 +361,36 @@ details[open]::details-content {
   block-size: auto;
 }
 
-/* Mobile drawer entrance/exit */
+/* Keep the native dialog out of the top layer until it opens. */
 [data-mobile-drawer] {
   padding-top: max(1.5rem, env(safe-area-inset-top));
   padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
-  opacity: 0;
-  transform: translate3d(0, -10px, 0);
-  transition:
-    opacity var(--dur-mid) var(--ease-out-expo),
-    transform var(--dur-mid) var(--ease-out-expo);
+  overscroll-behavior: contain;
 }
-[data-mobile-drawer][data-open="true"] {
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
+
+[data-mobile-drawer][open] {
+  display: flex;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-mobile-drawer][open] {
+    animation: drawer-in var(--dur-mid) var(--ease-out-expo);
+  }
+}
+
+@keyframes drawer-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* GPU-only entrance choreography */
-[data-reveal] {
+html[data-reveal-ready] [data-reveal] {
   opacity: 0;
   transform: translate3d(0, 12px, 0);
   transition:
@@ -369,26 +398,293 @@ details[open]::details-content {
     transform var(--dur-reveal) var(--ease-out-expo) var(--reveal-delay, 0ms);
 }
 
-[data-reveal].is-visible {
+html[data-reveal-ready] [data-reveal].is-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0);
 }
 
-/* Page-bottom Ponte Estaiada SVG backdrop */
-.page-bottom-art {
-  opacity: 0.68;
-  mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.48) 32%, #000 72%);
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.48) 32%, #000 72%);
+/* The SVG viewport follows its viewBox, including assets authored with slice. */
+.brand-svg {
+  --color-light: var(--text-primary);
+  display: inline-flex;
+  flex-shrink: 0;
 }
 
-html[data-theme="light"] .page-bottom-art {
+.island-header .brand-svg {
+  height: auto;
+  inline-size: 6.5rem;
+  min-inline-size: 0;
+}
+
+.island-header .brand-svg svg {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 39.99rem) {
+  .island-header .brand-svg {
+    inline-size: min(28vw, 5.2rem);
+  }
+}
+
+.brand-svg svg {
+  display: block;
+  width: auto;
+  height: 100%;
+}
+
+.sp-section {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+
+.sp-section__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  container-type: size;
+}
+
+.sp-section__backdrop > svg {
+  position: absolute;
+  inset-inline-start: 0;
+  bottom: 35px;
+  display: block;
+  width: 100%;
+  max-width: calc((100cqh - 80px) * var(--landmark-ratio));
+  height: auto;
+  opacity: 0.5;
+}
+
+#atlas .sp-section__backdrop {
+  --landmark-ratio: (1200 / 460);
+}
+#experience .sp-section__backdrop {
+  --landmark-ratio: (1200 / 520);
+}
+
+html[data-theme="dark"] .sp-section__backdrop--drift {
+  --color-dark: color-mix(
+    in oklch,
+    var(--bg-elevated),
+    var(--text-primary) 34%
+  );
+}
+
+html[data-theme="dark"] :is(#atlas, #experience) .sp-section__backdrop > svg {
+  opacity: 0.62;
+}
+
+#experience .sp-section__backdrop > svg,
+.sp-contact__backdrop > svg {
+  inset-inline-start: auto;
+  inset-inline-end: 0;
+}
+
+html[data-theme="light"] .sp-section__backdrop--drift > svg {
+  opacity: 0.29;
+}
+
+.sp-hero__backdrop {
+  --landmark-ratio: (1440 / 620);
+}
+
+.sp-hero__backdrop > svg {
+  opacity: 0.19;
+}
+
+html[data-theme="light"] .sp-section__backdrop--drift.sp-hero__backdrop > svg {
+  opacity: 0.15;
+}
+
+.section-spacing {
+  padding-block: clamp(2.25rem, 1.75rem + 2.4vw, 3.5rem);
+}
+
+#work {
+  --farol-width: min(100vw, 42rem);
+}
+
+.sp-work__content {
+  padding-block-start: calc(5.75rem + var(--farol-width) * 0.09);
+}
+
+@media (min-width: 48rem) {
+  #work {
+    --farol-width: min(68vw, 66rem);
+  }
+
+  .sp-work__content {
+    padding-block-start: 5rem;
+  }
+
+  #work-title {
+    /* Let the flag move beside the title rather than behind it. */
+    padding-inline-start: max(
+      0px,
+      calc(var(--farol-width) * 0.3 + 0.75rem - max(2rem, (100vw - 68rem) / 2))
+    );
+  }
+}
+
+html[data-theme="dark"] .sp-work__backdrop {
+  --color-light: var(--text-secondary);
+}
+
+.sp-work__backdrop > svg {
+  top: 45px;
+  bottom: auto;
+  width: var(--farol-width);
+  max-width: min(100%, calc((100cqh - 80px) * 1200 / 560));
+  opacity: 0.8;
+}
+
+.sp-contact__backdrop > svg {
+  bottom: 0;
+  max-width: calc(100cqh * 1200 / 675);
+  opacity: 0.68;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    rgb(0 0 0 / 48%) 32%,
+    #000 72%
+  );
+}
+
+html[data-theme="light"] .sp-contact__backdrop > svg {
   opacity: 0.54;
 }
 
-.footer-bar {
-  background-color: color-mix(in oklch, var(--bg-canvas) 84%, transparent);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
+.sp-section__content {
+  position: relative;
+  z-index: 1;
+}
+
+.sp-hero {
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+}
+
+.sp-hero__body {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.5rem, 3vw, 3rem);
+}
+
+.sp-hero__title {
+  font-size: clamp(2rem, 5.1vw, 4.4rem);
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.sp-hero__accent {
+  color: var(--color-accent);
+  font-style: normal;
+}
+
+html[data-theme="light"] .sp-hero__accent {
+  color: color-mix(in oklch, var(--color-accent), var(--text-primary) 18%);
+}
+
+.sp-hero__description {
+  color: var(--text-secondary);
+}
+
+html[data-theme="light"] .sp-hero__description {
+  color: var(--text-primary);
+}
+
+.sp-hero__artwork {
+  position: relative;
+  width: min(100%, 28rem);
+  justify-self: center;
+}
+
+html[data-theme="dark"] .sp-hero__artwork {
+  --color-dark: var(--bg-elevated);
+}
+
+.sp-hero__artwork svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 61rem) {
+  .sp-hero__body {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  }
+
+  .sp-hero__artwork {
+    justify-self: end;
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  @keyframes reading-progress {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  .island-progress {
+    animation: reading-progress linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes sp-drift {
+      from {
+        transform: translate3d(0, 35px, 0);
+      }
+      to {
+        transform: translate3d(0, -45px, 0);
+      }
+    }
+
+    @keyframes sp-plate-drift {
+      from {
+        transform: translate3d(0, 0, 0);
+      }
+      to {
+        transform: translate3d(0, var(--plate-drift), 0);
+      }
+    }
+
+    .sp-section__backdrop--drift > svg {
+      animation: sp-drift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+
+    .sp-hero {
+      view-timeline-name: --hero-view;
+    }
+
+    .sp-hero__artwork :is(.hero-layer-far, .hero-layer-mid, .hero-layer-front) {
+      animation: sp-plate-drift linear both;
+      animation-timeline: --hero-view;
+      animation-range: exit 0% exit 100%;
+    }
+
+    .hero-layer-far {
+      --plate-drift: -12px;
+    }
+    .hero-layer-mid {
+      --plate-drift: -26px;
+    }
+    .hero-layer-front {
+      --plate-drift: -48px;
+    }
+  }
 }
 
 .footer-editorial {
@@ -410,6 +706,9 @@ summary,
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   @view-transition {
     navigation: none;
   }
@@ -417,11 +716,6 @@ summary,
   ::view-transition-new(root),
   ::view-transition-old(root) {
     animation: none !important;
-  }
-
-  .sp-layer {
-    animation: none !important;
-    transform: none !important;
   }
 
   [data-reveal] {
@@ -437,6 +731,7 @@ summary,
   .link-editorial [data-arrow],
   .pill-interactive,
   .atlas-panel,
+  [data-lang-switch],
   details summary,
   details summary span[aria-hidden="true"],
   details::details-content,

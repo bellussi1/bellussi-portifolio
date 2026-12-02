@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" preserveAspectRatio="xMinYMax slice" aria-hidden="true" focusable="false">
+  <defs>
+    <pattern id="ms3-ht-light" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.25" fill="var(--color-light, #d6c8b4)" />
+    </pattern>
+    <pattern id="ms3-ht-dark" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.35" fill="var(--color-dark, #141210)" />
+    </pattern>
+
+    <!-- Máscara global: gradiente para transparente no topo e na base -->
+    <linearGradient id="ms3-fade-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="16%" stop-color="#ffffff" stop-opacity="1" />
+      <stop offset="78%" stop-color="#ffffff" stop-opacity="1" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </linearGradient>
+    <mask id="ms3-fade-mask">
+      <rect width="1200" height="460" fill="url(#ms3-fade-grad)" />
+    </mask>
+
+    <!-- Halo halftone recortando o Vão Livre -->
+    <radialGradient id="ms3-vao-grad" cx="395" cy="330" r="340" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65" />
+      <stop offset="62%" stop-color="#ffffff" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0" />
+    </radialGradient>
+    <mask id="ms3-vao-mask">
+      <rect x="0" y="210" width="880" height="250" fill="url(#ms3-vao-grad)" />
+    </mask>
+
+    <!-- Sombreamento halftone na base dos pórticos frontais -->
+    <linearGradient id="ms3-pillar-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.1" />
+      <stop offset="55%" stop-color="#000000" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.82" />
+    </linearGradient>
+    <mask id="ms3-pillar-mask">
+      <rect x="64" y="130" width="668" height="270" fill="url(#ms3-pillar-grad)" />
+    </mask>
+
+    <clipPath id="ms3-front-portals-clip">
+      <rect x="68" y="134" width="656" height="16" />
+      <rect x="150" y="134" width="32" height="256" />
+      <rect x="574" y="134" width="32" height="256" />
+    </clipPath>
+  </defs>
+
+  <g mask="url(#ms3-fade-mask)">
+    <!-- 1. Entorno distante -->
+    <path fill="var(--color-dark, #13110f)" opacity="0.58" d="
+      M 0 460 V 334 H 64 V 460 Z
+      M 680 460 V 262 H 768 V 224 H 856 V 288 H 954 V 318 H 1060 V 356 H 1200 V 460 Z
+    " />
+
+    <!-- 2. Retícula halftone iluminando o Vão Livre -->
+    <rect x="0" y="210" width="880" height="250" fill="url(#ms3-ht-light)" mask="url(#ms3-vao-mask)" opacity="0.34" />
+
+    <!-- 3. Par de pórticos traseiros -->
+    <g fill="var(--color-dark, #141210)">
+      <rect x="104" y="122" width="644" height="13" opacity="0.82" />
+      <rect x="196" y="130" width="26" height="246" opacity="0.88" />
+      <rect x="614" y="130" width="26" height="246" opacity="0.88" />
+    </g>
+    <rect x="104" y="122" width="644" height="13" fill="var(--color-accent, #e07a47)" opacity="0.22" />
+
+    <!-- 4. Laje inferior (teto do Vão Livre) -->
+    <polygon points="82,256 710,256 738,268 118,268" fill="var(--color-dark, #0d0c0a)" />
+    <g stroke="var(--color-light, #d6c8b4)" stroke-width="0.7" opacity="0.14">
+      <line x1="210" y1="256" x2="236" y2="268" />
+      <line x1="330" y1="256" x2="356" y2="268" />
+      <line x1="450" y1="256" x2="476" y2="268" />
+      <line x1="570" y1="256" x2="596" y2="268" />
+    </g>
+
+    <!-- 5. Volume suspenso envidraçado -->
+    <rect x="82" y="156" width="628" height="100" fill="var(--color-dark, #1a1815)" />
+    <polygon points="710,156 738,146 738,268 710,256" fill="var(--color-dark, #0f0e0c)" />
+
+    <g fill="var(--color-light, #d6c8b4)" opacity="0.18">
+      <rect x="206" y="172" width="112" height="16" />
+      <rect x="374" y="172" width="84" height="16" />
+      <rect x="248" y="218" width="142" height="18" />
+      <rect x="442" y="218" width="96" height="18" />
+    </g>
+
+    <polygon points="104,250 264,162 436,162 276,250" fill="url(#ms3-ht-light)" opacity="0.26" />
+    <polygon points="468,250 568,162 628,162 528,250" fill="url(#ms3-ht-light)" opacity="0.16" />
+
+    <line x1="82" y1="206" x2="710" y2="206" stroke="var(--color-light, #d6c8b4)" stroke-width="1.4" opacity="0.26" />
+    <g stroke="var(--color-light, #d6c8b4)" stroke-width="0.9" opacity="0.24">
+      <line x1="112" y1="160" x2="112" y2="252" /><line x1="210" y1="160" x2="210" y2="252" />
+      <line x1="242" y1="160" x2="242" y2="252" /><line x1="274" y1="160" x2="274" y2="252" />
+      <line x1="306" y1="160" x2="306" y2="252" /><line x1="338" y1="160" x2="338" y2="252" />
+      <line x1="370" y1="160" x2="370" y2="252" /><line x1="402" y1="160" x2="402" y2="252" />
+      <line x1="434" y1="160" x2="434" y2="252" /><line x1="466" y1="160" x2="466" y2="252" />
+      <line x1="498" y1="160" x2="498" y2="252" /><line x1="530" y1="160" x2="530" y2="252" />
+      <line x1="562" y1="160" x2="562" y2="252" /><line x1="634" y1="160" x2="634" y2="252" />
+      <line x1="672" y1="160" x2="672" y2="252" />
+    </g>
+
+    <line x1="82" y1="256" x2="710" y2="256" stroke="var(--color-light, #d6c8b4)" stroke-width="1.5" opacity="0.52" />
+    <line x1="710" y1="156" x2="710" y2="256" stroke="var(--color-light, #d6c8b4)" stroke-width="1" opacity="0.34" />
+
+    <!-- 6. Pórticos frontais do MASP -->
+    <g fill="var(--color-accent, #e07a47)" opacity="0.62">
+      <rect x="68" y="134" width="656" height="16" />
+      <rect x="150" y="134" width="32" height="256" />
+      <rect x="574" y="134" width="32" height="256" />
+    </g>
+    <g clip-path="url(#ms3-front-portals-clip)">
+      <rect x="68" y="134" width="656" height="256" fill="url(#ms3-ht-dark)" mask="url(#ms3-pillar-mask)" />
+    </g>
+    <g stroke="var(--color-light, #f2ede4)" stroke-width="1" opacity="0.32" fill="none">
+      <line x1="68" y1="134" x2="724" y2="134" />
+      <line x1="150" y1="134" x2="150" y2="390" />
+      <line x1="574" y1="134" x2="574" y2="390" />
+    </g>
+
+    <!-- 7. Esplanada do Vão Livre -->
+    <polygon points="182,390 574,390 614,376 222,376" fill="var(--color-dark, #0d0c0a)" opacity="0.48" />
+    <line x1="0" y1="390" x2="960" y2="390" stroke="var(--color-light, #d6c8b4)" stroke-width="1.2" opacity="0.3" />
+    <rect x="0" y="391" width="1200" height="69" fill="var(--color-dark, #12110f)" opacity="0.72" />
+  </g>
+</svg>

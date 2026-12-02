@@ -1,299 +1,183 @@
-import Lenis from "lenis";
+const smoothWheel = window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)");
+if (smoothWheel.matches) {
+  void import("lenis").then(({ default: Lenis }) => {
+    if (!smoothWheel.matches) return;
 
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const lenis = new Lenis({
+      lerp: 0.11,
+      prevent: (node) => node.hasAttribute("data-mobile-drawer"),
+    });
+    let frame = 0;
+    const tick = (now: number) => {
+      lenis.raf(now);
+      frame = lenis.isScrolling === "smooth" ? requestAnimationFrame(tick) : 0;
+    };
+    lenis.on("virtual-scroll", () => {
+      if (frame) return;
+      lenis.raf(performance.now());
+      frame = requestAnimationFrame(tick);
+    });
+    const navigationEvents = new AbortController();
+    document.addEventListener("click", (event) => {
+      if (lenis.isScrolling !== "smooth" || !(event.target instanceof Element)) return;
+      if (!event.target.closest('a[href^="#"], [data-menu-open]')) return;
 
-// 1. Calibrated Lenis smooth scroll
-let lenis: Lenis | null = null;
-if (!prefersReducedMotion) {
-  lenis = new Lenis({
-    lerp: 0.14,
-    wheelMultiplier: 1.05,
-    smoothWheel: true,
+      // End wheel inertia before native navigation or a modal takes focus.
+      lenis.stop();
+      lenis.start();
+    }, { capture: true, signal: navigationEvents.signal });
+    smoothWheel.addEventListener("change", () => {
+      cancelAnimationFrame(frame);
+      navigationEvents.abort();
+      lenis.destroy();
+    }, { once: true });
   });
-
-  const raf = (time: number) => {
-    lenis?.raf(time);
-    requestAnimationFrame(raf);
-  };
-  requestAnimationFrame(raf);
 }
 
-// Smooth anchor navigation
-document.querySelectorAll<HTMLAnchorElement>('a[href^="#"]').forEach((anchor) => {
-  anchor.addEventListener("click", (e) => {
-    const href = anchor.getAttribute("href");
-    if (!href || href === "#") return;
-    const target = document.querySelector<HTMLElement>(href);
-    if (!target) return;
-    e.preventDefault();
-    if (lenis) {
-      lenis.scrollTo(target, { offset: -84, duration: 0.7 });
-    } else {
-      target.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
-    }
-  });
-});
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// 2. Floating Dynamic Island: reading progress + scroll state + active section (always visible)
+// 1. Floating Dynamic Island: reading progress + active section
 const island = document.querySelector<HTMLElement>("[data-island-header]");
-
-const updateScrollState = () => {
-  const currentY = window.scrollY;
-  const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-  const progress = Math.min(1, Math.max(0, currentY / maxScroll));
-
-  if (island) {
-    island.style.setProperty("--scroll-progress", progress.toFixed(4));
-    island.dataset.scrolled = currentY > 24 ? "true" : "false";
-  }
-};
-
-window.addEventListener("scroll", updateScrollState, { passive: true });
-updateScrollState();
+const headerBoundary = document.querySelector("[data-header-scroll-boundary]");
+if (island && headerBoundary) {
+  const headerObserver = new IntersectionObserver(([entry]) => {
+    if (entry) island.dataset.scrolled = String(!entry.isIntersecting);
+  });
+  headerObserver.observe(headerBoundary);
+}
 
 const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-nav-target]"));
-const sections = navLinks
-  .map((link) => {
-    const id = link.dataset.navTarget;
-    return id ? document.getElementById(id) : null;
-  })
-  .filter((el): el is HTMLElement => el !== null);
-
+const sections = [document.getElementById("home"), ...navLinks.map((link) =>
+  document.getElementById(link.dataset.navTarget ?? "")
+)].filter((section): section is HTMLElement => section !== null);
 if (sections.length > 0) {
-  const navObserver = new IntersectionObserver(
+  const navObs = new IntersectionObserver(
     (entries) => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
-        const activeId = entry.target.id;
         for (const link of navLinks) {
-          const isActive = link.dataset.navTarget === activeId;
-          link.dataset.active = isActive ? "true" : "false";
-          if (isActive) {
-            link.setAttribute("aria-current", "location");
-          } else {
-            link.removeAttribute("aria-current");
-          }
+          const active = link.dataset.navTarget === entry.target.id;
+          link.dataset.active = String(active);
+          active ? link.setAttribute("aria-current", "location") : link.removeAttribute("aria-current");
         }
       }
     },
     { rootMargin: "-35% 0px -55% 0px" }
   );
-  sections.forEach((sec) => navObserver.observe(sec));
+  sections.forEach((s) => navObs.observe(s));
 }
 
-// 3. Mobile drawer with focus-trap, Escape, and scroll lock
-const drawer = document.querySelector<HTMLElement>("[data-mobile-drawer]");
+// 2. Mobile drawer
+const drawer = document.querySelector<HTMLDialogElement>("[data-mobile-drawer]");
 const openBtn = document.querySelector<HTMLButtonElement>("[data-menu-open]");
-const closeBtn = document.querySelector<HTMLButtonElement>("[data-menu-close]");
+if (drawer && openBtn) {
+  openBtn.hidden = false;
+  openBtn.addEventListener("click", () => {
+    if (drawer.open) return;
+    drawer.toggleAttribute("data-reserve-scrollbar", window.innerWidth > document.documentElement.clientWidth);
+    drawer.showModal();
+    openBtn.setAttribute("aria-expanded", "true");
+  });
+  drawer.addEventListener("close", () => {
+    if (!drawer.open) openBtn.setAttribute("aria-expanded", "false");
+  });
+  drawer.querySelectorAll("[data-drawer-link]").forEach((link) => {
+    link.addEventListener("click", () => drawer.close());
+  });
+  const desktop = window.matchMedia("(min-width: 64rem)");
+  desktop.addEventListener("change", () => {
+    if (desktop.matches && drawer.open) drawer.close();
+  });
+}
 
-const setDrawerOpen = (open: boolean) => {
-  if (!drawer || !openBtn) return;
-  openBtn.setAttribute("aria-expanded", String(open));
-  document.body.style.overflow = open ? "hidden" : "";
-  if (open) {
-    drawer.hidden = false;
-    requestAnimationFrame(() => {
-      drawer.dataset.open = "true";
-    });
-    lenis?.stop();
-    closeBtn?.focus();
-  } else {
-    drawer.dataset.open = "false";
-    const finishClose = () => {
-      drawer.hidden = true;
-    };
-    if (prefersReducedMotion) {
-      finishClose();
-    } else {
-      window.setTimeout(finishClose, 260);
-    }
-    lenis?.start();
-    openBtn.focus();
+// 3. Theme toggle with a radial reveal.
+const themeButton = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+const themeMeta = document.querySelector<HTMLMetaElement>("[data-theme-color]");
+const applyTheme = (theme: "dark" | "light") => {
+  document.documentElement.dataset.theme = theme;
+  try { localStorage.setItem("portfolio-theme", theme); } catch {}
+  themeMeta?.setAttribute("content", theme === "light" ? "#f4efe3" : "#141311");
+  if (themeButton) {
+    themeButton.setAttribute("aria-pressed", String(theme === "light"));
+    const label = theme === "dark" ? themeButton.dataset.labelDark : themeButton.dataset.labelLight;
+    if (label) themeButton.setAttribute("aria-label", label);
   }
 };
-
-openBtn?.addEventListener("click", () => setDrawerOpen(true));
-closeBtn?.addEventListener("click", () => setDrawerOpen(false));
-drawer?.addEventListener("click", (e) => {
-  if (e.target === drawer) setDrawerOpen(false);
-});
-drawer?.querySelectorAll("[data-drawer-link]").forEach((link) => {
-  link.addEventListener("click", () => setDrawerOpen(false));
-});
-
-document.addEventListener("keydown", (e) => {
-  if (!drawer || drawer.hidden) return;
-  if (e.key === "Escape") {
-    setDrawerOpen(false);
-    return;
-  }
-  if (e.key === "Tab") {
-    const focusables = Array.from(
-      drawer.querySelectorAll<HTMLElement>('a[href], button:not([disabled])')
-    );
-    const first = focusables[0];
-    const last = focusables[focusables.length - 1];
-    if (!first || !last) return;
-    if (e.shiftKey && document.activeElement === first) {
-      e.preventDefault();
-      last.focus();
-    } else if (!e.shiftKey && document.activeElement === last) {
-      e.preventDefault();
-      first.focus();
-    }
-  }
-});
-
-// 4. Theme toggle with View Transitions radial reveal
-const themeBtn = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
-const themeColorMeta = document.querySelector<HTMLMetaElement>("[data-theme-color]");
-
-const syncThemeButton = (theme: "dark" | "light") => {
-  if (!themeBtn) return;
-  themeBtn.setAttribute("aria-pressed", String(theme === "light"));
-  const label = theme === "dark" ? themeBtn.dataset.labelDark : themeBtn.dataset.labelLight;
-  if (label) themeBtn.setAttribute("aria-label", label);
-};
-
-syncThemeButton(document.documentElement.dataset.theme === "light" ? "light" : "dark");
-
-const applyTheme = (nextTheme: "dark" | "light") => {
-  document.documentElement.dataset.theme = nextTheme;
-  try {
-    localStorage.setItem("portfolio-theme", nextTheme);
-  } catch {}
-  themeColorMeta?.setAttribute("content", nextTheme === "light" ? "#f4efe3" : "#141311");
-  syncThemeButton(nextTheme);
-};
-
-themeBtn?.addEventListener("click", (e) => {
-  const current = document.documentElement.dataset.theme === "light" ? "light" : "dark";
-  const next: "dark" | "light" = current === "dark" ? "light" : "dark";
-
-  const x = e.clientX || window.innerWidth / 2;
-  const y = e.clientY || 24;
-  const maxR = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
-  document.documentElement.style.setProperty("--vt-x", `${x}px`);
-  document.documentElement.style.setProperty("--vt-y", `${y}px`);
-  document.documentElement.style.setProperty("--vt-r", `${maxR}px`);
-
-  const docWithVT = document as Document & {
-    startViewTransition?: (cb: () => void) => { finished: Promise<void> };
-  };
-
-  if (!prefersReducedMotion && typeof docWithVT.startViewTransition === "function") {
-    docWithVT.startViewTransition(() => applyTheme(next));
+applyTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
+themeButton?.addEventListener("click", (event) => {
+  const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+  const x = event.clientX || window.innerWidth / 2;
+  const y = event.clientY || 24;
+  document.documentElement.style.setProperty("--vt-x", x + "px");
+  document.documentElement.style.setProperty("--vt-y", y + "px");
+  document.documentElement.style.setProperty("--vt-r", Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y)) + "px");
+  if (!reducedMotion && typeof document.startViewTransition === "function") {
+    document.startViewTransition(() => applyTheme(next));
   } else {
     applyTheme(next);
   }
 });
 
-// 5. Language switcher preserving scroll position
-document.querySelectorAll<HTMLAnchorElement>("[data-lang-switch]").forEach((link) => {
-  link.addEventListener("click", () => {
-    try {
-      sessionStorage.setItem("portfolio-scroll-y", String(window.scrollY));
-    } catch {}
-  });
-});
+// 4. Language switcher scrollY persistence + ATLAS tabs + reveal + copy email
+document.querySelectorAll<HTMLAnchorElement>("[data-lang-switch]").forEach((l) =>
+  l.addEventListener("click", () => { try { sessionStorage.setItem("portfolio-scroll-y", String(window.scrollY)); } catch {} })
+);
 
-// 6. ATLAS accessible tabs
 const tabRoot = document.querySelector<HTMLElement>("[data-atlas-tabs]");
 if (tabRoot) {
   const tabs = Array.from(tabRoot.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
   const panels = Array.from(tabRoot.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
-
-  const activateTab = (targetTab: HTMLButtonElement) => {
-    const targetId = targetTab.getAttribute("aria-controls");
-    tabs.forEach((tab) => {
-      const selected = tab === targetTab;
-      tab.setAttribute("aria-selected", String(selected));
-      tab.tabIndex = selected ? 0 : -1;
-    });
+  const activate = (target: HTMLButtonElement) => {
+    const id = target.getAttribute("aria-controls");
+    tabs.forEach((t) => { t.setAttribute("aria-selected", String(t === target)); t.tabIndex = t === target ? 0 : -1; });
     panels.forEach((panel) => {
-      const isTarget = panel.id === targetId;
-      panel.dataset.active = isTarget ? "true" : "false";
-      panel.setAttribute("aria-hidden", String(!isTarget));
-      panel.inert = !isTarget;
+      const active = panel.id === id;
+      panel.dataset.active = String(active);
+      panel.setAttribute("aria-hidden", String(!active));
+      panel.inert = !active;
+
     });
   };
-
-  tabs.forEach((tab, idx) => {
-    tab.addEventListener("click", () => activateTab(tab));
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => activate(tab));
     tab.addEventListener("keydown", (e) => {
-      let nextIdx = idx;
-      if (e.key === "ArrowRight") nextIdx = (idx + 1) % tabs.length;
-      else if (e.key === "ArrowLeft") nextIdx = (idx - 1 + tabs.length) % tabs.length;
-      else if (e.key === "Home") nextIdx = 0;
-      else if (e.key === "End") nextIdx = tabs.length - 1;
-      else return;
-      e.preventDefault();
-      const nextTab = tabs[nextIdx];
-      if (nextTab) {
-        activateTab(nextTab);
-        nextTab.focus();
-      }
+      const idx = e.key === "ArrowRight" ? (i + 1) % tabs.length : e.key === "ArrowLeft" ? (i - 1 + tabs.length) % tabs.length : e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : -1;
+      if (idx >= 0 && tabs[idx]) { e.preventDefault(); activate(tabs[idx]); tabs[idx].focus(); }
     });
   });
 }
 
-// 7. Cursor spotlight cards (hover-capable fine pointers only)
-if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-  document.querySelectorAll<HTMLElement>(".spotlight-card").forEach((card) => {
-    card.addEventListener("pointermove", (e) => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
-      card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
-    });
-  });
-}
-
-// 8. Entrance reveal choreography
 const revealEls = document.querySelectorAll<HTMLElement>("[data-reveal]");
-if (prefersReducedMotion) {
-  revealEls.forEach((el) => el.classList.add("is-visible"));
-} else {
-  const revealObserver = new IntersectionObserver(
-    (entries, obs) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add("is-visible");
-        obs.unobserve(entry.target);
-      }
-    },
+if (!reducedMotion && "IntersectionObserver" in window) {
+  const revObs = new IntersectionObserver(
+    (entries, obs) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-visible"); obs.unobserve(e.target); } }),
     { threshold: 0.04, rootMargin: "0px 0px -10px 0px" }
   );
-  revealEls.forEach((el) => revealObserver.observe(el));
+  revealEls.forEach((el) => revObs.observe(el));
+  document.documentElement.dataset.revealReady = "";
 }
 
-// 9. Copy email feedback
 const copyBtn = document.querySelector<HTMLButtonElement>("[data-copy-email]");
 const copyStatus = document.querySelector<HTMLElement>("[data-copy-status]");
 copyBtn?.addEventListener("click", async () => {
-  const email = copyBtn.dataset.copyEmail;
-  if (!email) return;
+  if (!copyBtn.dataset.copyEmail) return;
   try {
-    await navigator.clipboard.writeText(email);
+    await navigator.clipboard.writeText(copyBtn.dataset.copyEmail);
     copyBtn.dataset.copied = "true";
-    if (copyStatus && copyBtn.dataset.copiedMsg) {
-      copyStatus.textContent = copyBtn.dataset.copiedMsg;
-    }
-    window.setTimeout(() => {
-      delete copyBtn.dataset.copied;
-    }, 1800);
+    if (copyStatus && copyBtn.dataset.copiedMsg) copyStatus.textContent = copyBtn.dataset.copiedMsg;
+    window.setTimeout(() => delete copyBtn.dataset.copied, 1800);
   } catch {}
 });
 
-// 10. Parallax fallback for browsers without CSS animation-timeline: view()
-const pageBottomArt = document.querySelector<HTMLElement>(".page-bottom-art");
-if (pageBottomArt && !prefersReducedMotion && !CSS.supports("animation-timeline", "view()")) {
-  const updateParallax = () => {
-    const remaining = Math.max(0, document.documentElement.scrollHeight - window.innerHeight - window.scrollY);
-    const ratio = Math.min(1, remaining / Math.max(1, window.innerHeight));
-    const offsetY = (ratio * 80).toFixed(1);
-    const scale = (1 + ratio * 0.04).toFixed(4);
-    pageBottomArt.style.transform = `translate3d(0, ${offsetY}px, 0) scale(${scale})`;
-  };
-  window.addEventListener("scroll", updateParallax, { passive: true });
-  updateParallax();
+if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  document.addEventListener("pointermove", (event) => {
+    const card = event.target instanceof Element
+      ? event.target.closest<HTMLElement>(".spotlight-card")
+      : null;
+    if (!card) return;
+
+    const bounds = card.getBoundingClientRect();
+    card.style.setProperty("--mouse-x", `${event.clientX - bounds.left}px`);
+    card.style.setProperty("--mouse-y", `${event.clientY - bounds.top}px`);
+  }, { passive: true });
 }

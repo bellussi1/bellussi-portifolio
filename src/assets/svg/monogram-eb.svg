@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 94 72" width="47" height="36" role="img" aria-label="EB">
+  <!-- EB fundido na linha de base -->
+  <path fill="var(--color-light, #f2ede4)" fill-rule="evenodd" d="M 4 8 H 36 V 18 H 15 V 30.5 H 33 V 40 H 15 V 54 H 38 V 8 H 64 C 73.5 8 78 13 78 21 C 78 27 74.5 31.5 69 33.5 C 76 35 80 40 80 48 C 80 58 74 64 63 64 H 4 Z M 49 17 V 29.5 H 61.5 C 65.5 29.5 67.5 27.5 67.5 23.2 C 67.5 19 65.5 17 61.5 17 Z M 49 39 V 55 H 62.5 C 67 55 69.2 52.5 69.2 47 C 69.2 41.5 67 39 62.5 39 Z" />
+
+  <!-- Ponto circular encaixado sob a curva inferior do B -->
+  <circle cx="84.5" cy="58.5" r="5.5" fill="var(--color-accent, #e07a47)" />
+</svg>

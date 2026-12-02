@@ -1,6 +1,7 @@
 ---
 import { getDict, type Locale } from "../i18n";
 import { flagship } from "../data/portfolio";
+import sectionMasp from "../assets/svg/section-01-masp.svg?raw";
 
 interface Props {
   locale: Locale;
@@ -10,184 +11,175 @@ const { locale } = Astro.props;
 const t = getDict(locale);
 ---
 
-<section id="atlas" aria-labelledby="atlas-title" class="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-24">
-  <div class="mb-10" data-reveal>
-    <p class="font-mono-tech mb-3 flex items-center gap-3 text-xs tracking-[0.16em] text-[var(--technical)] uppercase">
-      <span class="font-semibold text-[var(--accent)]">{t.atlas.sectionIndex}</span>
-      <span>{t.atlas.label}</span>
-    </p>
-    <h2 id="atlas-title" class="text-[clamp(1.85rem,3.6vw,3rem)] leading-[1.12] font-medium tracking-[-0.025em]">
-      {t.atlas.titleLine1}<br />
-      {t.atlas.titleLine2}
-    </h2>
-  </div>
+<section id="atlas" aria-labelledby="atlas-title" class="sp-section">
+  <div class="sp-section__backdrop sp-section__backdrop--drift" aria-hidden="true" set:html={sectionMasp} />
+  <div class="sp-section__content section-spacing mx-auto max-w-6xl px-5 sm:px-8">
+    <div class="mb-6" data-reveal>
+      <h2 id="atlas-title" class="text-[clamp(1.85rem,3.6vw,3rem)] leading-[1.12] font-medium tracking-[-0.025em]">
+        {t.atlas.title}
+      </h2>
+    </div>
 
-  <article class="space-y-10" aria-labelledby="product-atlas">
-    <div class="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
-      <div class="min-w-0 space-y-5" data-reveal>
-        <p class="font-mono-tech text-[11px] tracking-[0.14em] text-[var(--text-secondary)] uppercase">
-          {flagship.category}
-        </p>
-        <h3 id="product-atlas" class="text-3xl font-semibold tracking-tight">{flagship.name}</h3>
-        <h4 class="text-xl leading-snug font-medium text-[var(--accent)]">{flagship.headline[locale]}</h4>
-        <p class="leading-relaxed text-[var(--text-secondary)]">{flagship.description[locale]}</p>
+    <article class="space-y-10" aria-labelledby="atlas-title">
+      <div class="grid gap-8 lg:grid-cols-2 lg:items-start">
+        <div class="spotlight-card rounded-3xl p-6 sm:p-10 lg:p-12 min-w-0 space-y-5" data-reveal>
+          <h3 class="text-xl leading-snug font-semibold">{flagship.headline[locale]}</h3>
+          <p class="max-w-2xl leading-relaxed text-[var(--text-secondary)]">{flagship.description[locale]}</p>
 
-        <div class="flex flex-wrap gap-5 pt-1">
-          {
-            flagship.links.map((link) => (
-              <a
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="link-editorial inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
-              >
-                <span>{link.label[locale]}</span>
-                <span data-arrow="ne" aria-hidden="true">↗</span>
-              </a>
-            ))
-          }
+          <div class="flex flex-wrap gap-5 pt-1">
+            {
+              flagship.links.map((link, index) => (
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class:list={[
+                    "link-editorial inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold",
+                    index === 0
+                      ? "btn-editorial rounded-full bg-[var(--accent)] px-4 text-[var(--on-accent)] hover:bg-[var(--accent-hover)]"
+                      : "underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent)]",
+                  ]}
+                >
+                  <span>{link.label[locale]}</span>
+                  <span data-arrow="ne" aria-hidden="true">↗</span>
+                </a>
+              ))
+            }
+          </div>
+
+          <ul class="flex flex-wrap gap-2 pt-2">
+            {
+              flagship.technologies.map((tech) => (
+                <li class="font-mono-tech rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1 text-xs text-[var(--text-secondary)]">
+                  {tech}
+                </li>
+              ))
+            }
+          </ul>
         </div>
 
-        <ul class="flex flex-wrap gap-2 pt-2">
-          {
-            flagship.technologies.map((tech) => (
-              <li class="font-mono-tech rounded-full border border-[var(--border-hairline)] bg-[var(--bg-surface)] px-3 py-1 text-xs text-[var(--text-secondary)]">
-                {tech}
-              </li>
-            ))
-          }
-        </ul>
+        <!-- 5-view accessible tablist -->
+        <div class="spotlight-card min-w-0 scroll-mt-24 rounded-3xl p-3 sm:p-5 lg:p-6" data-reveal data-atlas-tabs>
+          <div
+            role="tablist"
+            aria-label={flagship.tourLabel[locale]}
+            class="mb-4 flex flex-wrap gap-1 border-b border-[var(--border-hairline)] pb-3 sm:gap-1.5"
+          >
+            {
+              flagship.tour.map((view, idx) => (
+                <button
+                  type="button"
+                  role="tab"
+                  id={`atlas-tab-${view.key}`}
+                  aria-controls={`atlas-panel-${view.key}`}
+                  aria-selected={idx === 0 ? "true" : "false"}
+                  tabindex={idx === 0 ? 0 : -1}
+                  data-tab-key={view.key}
+                  class="pill-interactive min-h-10 shrink-0 scroll-mt-24 rounded-full px-3.5 py-1.5 text-xs font-medium aria-selected:bg-[var(--accent)] aria-selected:font-semibold aria-selected:text-[var(--on-accent)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                >
+                  {view.name[locale]}
+                </button>
+              ))
+            }
+          </div>
+
+          <div class="grid">
+            {
+              flagship.tour.map((view, idx) => (
+                <div
+                  role="tabpanel"
+                  id={`atlas-panel-${view.key}`}
+                  aria-labelledby={`atlas-tab-${view.key}`}
+                  data-active={idx === 0 ? "true" : "false"}
+                  aria-hidden={idx === 0 ? "false" : "true"}
+                  inert={idx !== 0}
+                  class="atlas-panel col-start-1 row-start-1 flex flex-col justify-between space-y-3"
+                >
+                  <img
+                    src={view.src}
+                    alt={view.alt[locale]}
+                    width={view.width}
+                    height={view.height}
+                    loading="lazy"
+                    decoding="async"
+                    class="h-auto w-full rounded-xl border border-[var(--border-hairline)]"
+                  />
+                  <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
+                    <p class="text-[var(--text-secondary)]">{view.caption[locale]}</p>
+                      <a
+                        href={view.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="link-editorial inline-flex min-h-10 items-center gap-1 font-medium text-[var(--accent)] underline underline-offset-4"
+                      >
+                        <span>
+                          {t.atlas.tourOpen} {view.name[locale]}
+                        </span>
+                        <span data-arrow="ne" aria-hidden="true">↗</span>
+                      </a>
+
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+        </div>
       </div>
 
-      <!-- 5-view accessible tablist -->
-      <div class="spotlight-card min-w-0 overflow-hidden rounded-2xl p-4 sm:p-5" data-reveal style="--reveal-delay: 80ms" data-atlas-tabs>
-        <div
-          role="tablist"
-          aria-label={flagship.tourLabel[locale]}
-          class="no-scrollbar mb-4 flex flex-nowrap gap-1.5 overflow-x-auto border-b border-[var(--border-hairline)] pb-3 sm:flex-wrap"
-        >
+      <!-- Metrics -->
+      <div class="spotlight-card rounded-3xl p-6 sm:p-10 lg:p-12" data-reveal>
+        <dl aria-label={flagship.metricsLabel[locale]} class="grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-6 md:grid-cols-4">
           {
-            flagship.tour.map((view, idx) => (
-              <button
-                type="button"
-                role="tab"
-                id={`atlas-tab-${view.key}`}
-                aria-controls={`atlas-panel-${view.key}`}
-                aria-selected={idx === 0 ? "true" : "false"}
-                tabindex={idx === 0 ? 0 : -1}
-                data-tab-key={view.key}
-                class="pill-interactive min-h-10 shrink-0 rounded-full px-3.5 py-1.5 text-xs font-medium aria-selected:bg-[var(--accent)] aria-selected:font-semibold aria-selected:text-[var(--on-accent)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-              >
-                {view.name[locale]}
-              </button>
-            ))
-          }
-        </div>
-
-        <div class="grid">
-          {
-            flagship.tour.map((view, idx) => (
-              <div
-                role="tabpanel"
-                id={`atlas-panel-${view.key}`}
-                aria-labelledby={`atlas-tab-${view.key}`}
-                data-active={idx === 0 ? "true" : "false"}
-                aria-hidden={idx === 0 ? "false" : "true"}
-                inert={idx !== 0}
-                class="atlas-panel col-start-1 row-start-1 flex flex-col justify-between space-y-3"
-              >
-                <img
-                  src={view.src}
-                  alt={view.alt[locale]}
-                  width={view.width}
-                  height={view.height}
-                  loading={idx === 0 ? "eager" : "lazy"}
-                  decoding="async"
-                  class="aspect-[1200/704] w-full rounded-xl border border-[var(--border-hairline)] object-cover object-top"
-                />
-                <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
-                  <p class="text-[var(--text-secondary)]">{view.caption[locale]}</p>
-                  <a
-                    href={view.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="link-editorial inline-flex min-h-10 items-center gap-1 font-medium text-[var(--accent)] underline underline-offset-4"
-                  >
-                    <span>
-                      {t.atlas.tourOpen} {view.name[locale]}
-                    </span>
-                    <span data-arrow="ne" aria-hidden="true">↗</span>
-                  </a>
-                </div>
+            flagship.metrics.map((m) => (
+              <div class="flex flex-col">
+                <dt class="order-2 mt-2 text-xs text-[var(--text-secondary)]">{m.label[locale]}</dt>
+                <dd class="order-1 tabular-nums text-[clamp(1.3rem,3vw,2.5rem)] leading-none font-semibold tracking-tight text-[var(--text-primary)]">
+                  {m.href ? (
+                    <a
+                      href={m.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="link-editorial inline-flex items-baseline gap-1.5 underline decoration-[var(--border-hairline)] underline-offset-4 hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
+                    >
+                      <span>{m.value[locale]}</span>
+                      <span data-arrow="ne" class="text-sm text-[var(--accent)]" aria-hidden="true">↗</span>
+                    </a>
+                  ) : (
+                    m.value[locale]
+                  )}
+                </dd>
               </div>
             ))
           }
-        </div>
+        </dl>
+        <p class="font-mono-tech mt-4 border-t border-[var(--border-hairline)] pt-3 text-xs text-[var(--text-secondary)]">
+          {flagship.metricsNote[locale]}
+        </p>
       </div>
-    </div>
 
-    <!-- Metrics -->
-    <div class="spotlight-card rounded-2xl p-6" data-reveal>
-      <dl aria-label={flagship.metricsLabel[locale]} class="grid grid-cols-2 gap-6 md:grid-cols-4">
+      <ul id="atlas-faq" class="atlas-chapters divide-y divide-[var(--border-hairline)] rounded-2xl border border-[var(--border-hairline)] px-4 sm:px-6" data-reveal>
         {
-          flagship.metrics.map((m) => (
-            <div>
-              <dd class="tabular-nums text-[clamp(1.75rem,3vw,2.5rem)] leading-none font-semibold tracking-tight text-[var(--text-primary)]">
-                {m.href ? (
-                  <a
-                    href={m.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="link-editorial inline-flex items-baseline gap-1.5 underline decoration-[var(--border-hairline)] underline-offset-4 hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
-                  >
-                    <span>{m.value[locale]}</span>
-                    <span data-arrow="ne" class="text-sm text-[var(--accent)]" aria-hidden="true">↗</span>
-                  </a>
-                ) : (
-                  m.value[locale]
-                )}
-              </dd>
-              <dt class="mt-2 text-xs text-[var(--text-secondary)]">{m.label[locale]}</dt>
-            </div>
+          flagship.chapters.map((chapter) => (
+            <li>
+              <details data-atlas-chapter>
+                <summary class="flex min-h-12 w-full list-none items-center justify-between gap-4 rounded-lg py-2 text-left text-base font-medium">
+                  <span>{chapter.title[locale]}</span>
+                  <span class="font-mono-tech inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--border-hairline)] text-sm text-[var(--text-secondary)]" aria-hidden="true">+</span>
+                </summary>
+                <div class="pb-4 text-[var(--text-secondary)]" data-atlas-copy>
+                  <p>{chapter.body[locale]}</p>
+                  {chapter.points && (
+                    <ul class="mt-4 list-disc space-y-2 pl-5">
+                      {chapter.points[locale].map((point) => <li>{point}</li>)}
+                    </ul>
+                  )}
+                </div>
+              </details>
+            </li>
           ))
         }
-      </dl>
-      <p class="font-mono-tech mt-4 border-t border-[var(--border-hairline)] pt-3 text-xs text-[var(--text-secondary)]">
-        {flagship.metricsNote[locale]}
-      </p>
-    </div>
+      </ul>
 
-    <!-- 6 Editorial Chapters -->
-    <div class="divide-y divide-[var(--border-hairline)] border-y border-[var(--border-hairline)]" data-reveal>
-      {
-        flagship.chapters.map((ch, idx) => (
-          <details class="group py-4" name="atlas-chapters" open={idx === 0}>
-            <summary class="flex min-h-11 cursor-pointer list-none items-start justify-between gap-4 rounded-xl px-2 -mx-2 py-1 text-left transition-colors hover:bg-[var(--bg-surface)]/70 sm:items-center">
-              <div class="flex flex-wrap items-baseline gap-3 sm:gap-5">
-                <span class="font-mono-tech text-[11px] font-semibold tracking-widest text-[var(--technical)] uppercase">
-                  {ch.label[locale]}
-                </span>
-                <span class="text-base font-medium text-[var(--text-primary)] group-open:text-[var(--accent)] sm:text-lg">
-                  {ch.title[locale]}
-                </span>
-              </div>
-              <span class="font-mono-tech inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--border-hairline)] text-sm text-[var(--text-secondary)] transition-transform group-hover:border-[var(--border-strong)] group-open:rotate-45" aria-hidden="true">
-                +
-              </span>
-            </summary>
-            <div class="mt-3 max-w-3xl space-y-3 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-              <p>{ch.body[locale]}</p>
-              {ch.points && (
-                <ul class="list-disc space-y-1.5 pl-5 text-[var(--text-primary)]">
-                  {ch.points[locale].map((ptItem) => (
-                    <li>{ptItem}</li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          </details>
-        ))
-      }
-    </div>
-  </article>
+    </article>
+  </div>
 </section>
