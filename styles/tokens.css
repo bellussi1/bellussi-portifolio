@@ -49,6 +49,14 @@
     #a89e8e 75%,
     #cfc8ba 100%
   );
+  --gradient-desert-road: linear-gradient(
+    180deg,
+    #1b140e 0%,
+    #4c3524 25%,
+    #93694a 50%,
+    #d2a982 75%,
+    #f4e2c8 100%
+  );
 }
 
 html[data-theme="light"][data-concept="index"] {
