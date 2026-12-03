@@ -23,7 +23,7 @@ Personal portfolio of a front-end engineer in São Paulo, Brazil. It brings toge
 ## Selected work
 
 - [ATLAS case study](https://bellussi.dev/en/#atlas) explains how a typed knowledge graph supports an open encyclopedia with cited claims. [Explore ATLAS](https://atlas.bellussi.dev/)
-- [Professional experience](https://bellussi.dev/en/#experience) covers front-end work for Dexco and RecargaPay at MarketData and the international operations portal at Banco do Brasil.
+- [Professional experience](https://bellussi.dev/en/#experience) covers front-end work for enterprise clients in manufacturing and digital payments at MarketData and the international operations portal at Banco do Brasil.
 - [Projects and open source](https://bellussi.dev/en/#work) includes the searchable catalogue for the USP Book Fair, developer tools and contributions to Dalibre.
 
 ## How it works
