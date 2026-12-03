@@ -22,7 +22,7 @@
 - LinkedIn: https://www.linkedin.com/in/enzo-bellussi/
 
 ## Production Experience
-- **MarketData** (Aug. 2024 – present): Mid-level Front-end Software Engineer. Technical ownership of Dexco and RecargaPay projects using Angular, React, TypeScript, REST APIs, AWS S3, and GitLab CI/CD.
+- **MarketData** (Aug. 2024 – present): Mid-level Front-end Software Engineer. Technical ownership of enterprise projects in manufacturing and digital payments using Angular, React, TypeScript, REST APIs, AWS S3, and GitLab CI/CD.
 - **Banco do Brasil** (Oct. 2022 – Aug. 2024): Front-end Software Engineer Intern. Refactored legacy internal portal for the International Business Unit in Vue.js, maintained internal Design System, and integrated Node.js microservices.
 
 ## Flagship Case Study

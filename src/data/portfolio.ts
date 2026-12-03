@@ -271,9 +271,9 @@ export const experiences: ExperienceItem[] = [
     name: "MarketData",
     technologies: ["Angular", "React", "TypeScript", "Tailwind CSS", "Sass", "AWS S3", "GitLab CI/CD"],
     period: { pt: "Ago. 2024 – atual", en: "Aug. 2024 – present" },
-    context: { pt: "Consultoria · projetos para Natura e Nissan", en: "Consulting · projects for Natura and Nissan" },
+    context: { pt: "Consultoria · varejo, cosméticos e setor automotivo", en: "Consulting · retail, cosmetics and automotive" },
     role: { pt: "Engenheiro front-end pleno", en: "Mid-level front-end engineer" },
-    title: { pt: "Responsabilidade técnica nos projetos Dexco e RecargaPay", en: "Technical ownership of the Dexco and RecargaPay projects" },
+    title: { pt: "Responsabilidade técnica em projetos de indústria e meios de pagamento", en: "Technical ownership of manufacturing and digital payments projects" },
     description: {
       pt: "Cuido da arquitetura front-end, da manutenção das aplicações e das entregas em produção.",
       en: "I work across front-end architecture, ongoing maintenance and production releases.",
