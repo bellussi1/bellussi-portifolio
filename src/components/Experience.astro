@@ -1,5 +1,6 @@
 ---
-import NumericText from "./NumericText.astro";
+import LuzStation from "./LuzStation.astro";
+import LuzReferences from "./LuzReferences.astro";
 import { getDict, type Locale } from "../i18n";
 import { experiences, profile } from "../data/portfolio";
 
@@ -8,336 +9,413 @@ interface Props {
 }
 const { locale } = Astro.props;
 const t = getDict(locale);
-const stops = [
-  { id: "americas", name: "Centro Universitário das Américas", x: 54, y: 44 },
-  ...[...experiences].reverse().map(({ id, name }, i) => ({ id, name, x: i ? 90 : 154, y: i ? 324 : 194 })),
-];
-const route = "M54 44V75Q54 85 62 93L146 177Q154 185 154 194V225Q154 235 146 243L98 291Q90 299 90 309V324";
-const roads =
-  "M0 34L180 214L306 340V410M0 160H160L314 6M0 330L172 158L360 346H430M118 0V160M172 0V160M254 0V50L370 166H430M0 268H240M52 400L204 248M430 188H354L246 80V0M420 70H320L210 180V232M420 296H360L270 386V400";
-const river = "M-20 236C60 206 120 256 196 238S330 198 440 222";
+
+const cases = {
+  marketdata: {
+    preview: {
+      pt: "Front-end corporativo em produção",
+      en: "Enterprise front-end in production",
+    },
+    headline: {
+      pt: "Arquitetura e evolução de SPAs em produção",
+      en: "Architecting and maintaining production SPAs",
+    },
+    lead: {
+      pt: "Sou responsável técnico pelo front-end de projetos de indústria e meios de pagamento, da arquitetura à entrega e ao suporte em produção.",
+      en: "I own the front end of manufacturing and payments projects, from architecture through delivery and production support.",
+    },
+    proof: {
+      pt: [
+        "Integro aplicações Angular e React em TypeScript a APIs REST e sistemas ASP.NET MVC.",
+        "Migro código jQuery por etapas, crio componentes compartilhados entre marcas e acompanho deploys no GitLab CI/CD.",
+      ],
+      en: [
+        "I connect Angular and React applications in TypeScript to REST APIs and ASP.NET MVC systems.",
+        "I migrate jQuery code in stages, build components shared across brands, and monitor deployments through GitLab CI/CD.",
+      ],
+    },
+  },
+  "banco-do-brasil": {
+    preview: {
+      pt: "Portal de operações internacionais",
+      en: "International operations portal",
+    },
+    headline: {
+      pt: "Refatoração do portal de operações internacionais",
+      en: "Refactoring the international operations portal",
+    },
+    lead: {
+      pt: "Ajudei a refatorar em Vue.js o portal interno da Unidade de Negócios Internacionais do banco.",
+      en: "I helped refactor the bank’s internal portal for the International Business Unit in Vue.js.",
+    },
+    proof: {
+      pt: [
+        "Criei componentes reutilizáveis com o design system do banco e integrei microsserviços em Node.js.",
+        "Trabalhei no desempenho de carregamento do portal e na compatibilidade entre navegadores.",
+      ],
+      en: [
+        "I built reusable components with the bank’s design system and integrated Node.js microservices.",
+        "I worked on the portal’s loading performance and cross-browser compatibility.",
+      ],
+    },
+  },
+};
+const route = experiences.flatMap((experience) => {
+  const details = cases[experience.id as keyof typeof cases];
+  return details ? [{ ...experience, ...details }] : [];
+});
 ---
 
-<section id="experience" data-scene aria-labelledby="experience-title">
+<section id="experience" aria-labelledby="experience-title">
   <div class="journey">
-    <div class="directory">
+    <header class="chapter-heading">
       <h2 id="experience-title">{t.experience.title}</h2>
-      <nav aria-label={t.experience.title}>
-        <svg viewBox="0 0 420 400" aria-hidden="true" fill="none">
-          <defs>
-            <pattern id="exp-lots" width="68" height="52" patternUnits="userSpaceOnUse">
-              <path d="M0 0H68V52H0ZM0 26H68M30 0V52" stroke="var(--line)" stroke-width="1.1" />
-              <path
-                d="M5 4H21V18H5ZM26 4H40V11H26ZM47 5H63V20H47ZM5 31H26V47H5ZM33 31H47V45H33ZM52 31H63V45H52Z"
-                fill="var(--face)"
-              />
-            </pattern>
-            <pattern id="exp-east" href="#exp-lots" patternTransform="rotate(36) scale(.8)" />
-            <pattern id="exp-west" href="#exp-lots" patternTransform="rotate(-22) scale(.92)" />
-          </defs>
-          <g opacity=".5">
-            <path d="M0 0H155L180 160H0Z" fill="url(#exp-west)" />
-            <path d="M155 0H420V155L180 160Z" fill="url(#exp-east)" />
-            <path d="M0 160H180L310 400H0Z" fill="url(#exp-lots)" />
-            <path d="M180 160L420 155V400H310Z" fill="url(#exp-east)" />
-          </g>
-          <path d={river} stroke="var(--paper)" stroke-width="21" />
-          <path d={river} stroke="var(--blue)" stroke-width="14" opacity=".65" />
-          <path d={roads} stroke="var(--paper)" stroke-width="8" />
-          <path d={roads} stroke="var(--muted)" stroke-width="1.6" />
-          <path d="M-10 372H70Q86 372 98 360L360 98Q372 86 388 86H430" stroke="var(--ink)" stroke-width="4" />
-          <path d={route} stroke="var(--paper)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" />
-          <path d={route} stroke="var(--line)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
-          <path
-            d={route}
-            class="trace"
-            stroke="var(--red)"
-            stroke-width="9"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            pathLength="1"
-          />
-          {stops.map(({ x, y }, i) => (
-            <>
-              <circle
-                class="station-ring"
-                data-station-ring={i}
-                cx={x}
-                cy={y}
-                r="21"
-                stroke="var(--line)"
-                stroke-width="2"
-              />
-              <circle cx={x} cy={y} r="10" fill="var(--paper)" stroke="var(--ink)" stroke-width="4" />
-            </>
-          ))}
-          <circle class="train" r="7" fill="var(--red)" stroke="var(--paper)" stroke-width="3" />
-        </svg>
-        {stops.map(({ id, name, x, y }, i) => (
-          <a href={`#${id}`} style={`left:${(x + 16) / 4.2}%;top:${y / 4}%`} data-station={i}>
-            <span>{name}</span>
-            <span class="station-arrow" aria-hidden="true">
-              ↘
-            </span>
-          </a>
-        ))}
-      </nav>
-      <a class="ui-btn ui-btn--ghost ui-btn--small cv" href={profile.resumes[locale]} download>
-        <span>{t.contact.resume}</span>
-        <span data-arrow="down" aria-hidden="true">
-          ↓
-        </span>
-      </a>
-    </div>
-    <div>
-      <article id="americas" aria-labelledby="education-name">
-        <p>{t.about.educationDetails}</p>
-        <h3 id="education-name">{t.about.educationTitle}</h3>
-      </article>
-      {[...experiences].reverse().map((exp) => (
-        <article id={exp.id} aria-labelledby={`experience-${exp.id}-name`}>
-          <p>{exp.period[locale]}</p>
-          <h3 id={`experience-${exp.id}-name`}>{exp.name}</h3>
-          <strong>{exp.role[locale]}</strong>
-          <p class="context">{exp.context[locale]}</p>
-          <h4>{exp.title[locale]}</h4>
-          <p>{exp.description[locale]}</p>
+    </header>
+    <div class="journey-grid">
+      <div class="wayfinding" data-experience-wayfinding>
+        <figure class="station">
+          <LuzStation />
+          <figcaption>
+            <span class="station-label">Estação da Luz</span>
+            <span>São Paulo</span>
+          </figcaption>
+        </figure>
+        <nav class="directory" aria-label={locale === "pt" ? "Índice da experiência profissional" : "Experience index"}>
           <ul>
-            {exp.bullets[locale].map((bullet) => (
+            {route.map(({ id, name, preview }) => (
               <li>
-                <NumericText text={bullet} />
+                <a href={"#" + id} data-station>
+                  <span class="stop-dot" aria-hidden="true" />
+
+                  <span class="stop-copy">
+                    <span class="stop-name">{name}</span>
+                    <span class="stop-brief">{preview[locale]}</span>
+                  </span>
+                  <span class="station-arrow" aria-hidden="true">
+                    ↘
+                  </span>
+                </a>
               </li>
             ))}
           </ul>
-          <small>{exp.technologies.join(" · ")}</small>
+        </nav>
+        <LuzReferences locale={locale} />
+      </div>
+      <div class="cases">
+        {route.map((experience) => (
+          <article
+            class="career"
+            id={experience.id}
+            aria-labelledby={"experience-" + experience.id + "-name"}
+            data-experience-stop
+            tabindex="-1"
+          >
+            <header>
+              <h3 id={"experience-" + experience.id + "-name"}>{experience.name}</h3>
+              <div class="role-line">
+                <p class="role">{experience.role[locale]}</p>
+                <p class="period">{experience.period[locale]}</p>
+              </div>
+            </header>
+            <h4>{experience.headline[locale]}</h4>
+            <p class="case-lead">{experience.lead[locale]}</p>
+            <ul class="case-proof">
+              {experience.proof[locale].map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+        <article class="education" id="americas" aria-labelledby="education-name">
+          <p class="period">{t.about.educationLabel}</p>
+          <h3 id="education-name">{t.about.educationTitle}</h3>
+          <p>{t.about.educationDetails}</p>
         </article>
-      ))}
-      <p class="confidentiality">{t.experience.confidentiality}</p>
+        <footer class="chapter-footer">
+          <p>{t.experience.confidentiality}</p>
+          <a class="ui-btn ui-btn--ghost ui-btn--small" href={profile.resumes[locale]} download>
+            <span>{t.contact.resume}</span>
+            <span data-arrow="down" aria-hidden="true">
+              ↓
+            </span>
+          </a>
+        </footer>
+      </div>
     </div>
   </div>
 </section>
+
 <script>
-  const journey = document.querySelector("#experience");
-  const stops = journey?.querySelectorAll<HTMLAnchorElement>("[data-station]");
-  const rings = journey?.querySelectorAll<SVGCircleElement>("[data-station-ring]");
-  if (journey && stops && rings) {
-    let current = -1;
-    journey.addEventListener("sceneprogress", (event) => {
-      const p = (event as CustomEvent<number>).detail;
-      const next = p < 0.5 ? 0 : p < 0.68 ? 1 : 2;
-      if (current === next) return;
-      stops[current]?.removeAttribute("aria-current");
-      stops[next]?.setAttribute("aria-current", "step");
-      rings[current]?.classList.remove("is-active");
-      rings[next]?.classList.add("is-active");
-      current = next;
-    });
-    stops.forEach((stop, index) => {
-      stop.addEventListener("keydown", (event) => {
-        const step = ["ArrowDown", "ArrowRight"].includes(event.key)
-          ? 1
-          : ["ArrowUp", "ArrowLeft"].includes(event.key)
-            ? -1
-            : 0;
-        if (!step) return;
-        event.preventDefault();
-        stops[(index + step + stops.length) % stops.length]?.focus();
-      });
-    });
-  }
+  import "../scripts/experience";
 </script>
+
 <style>
+  #experience {
+    --experience-sticky-top: calc(var(--masthead-height) + 1.5rem);
+    background: linear-gradient(90deg, color-mix(in srgb, var(--face) 17%, transparent), transparent 66%);
+  }
   .journey {
-    --trip: clamp(0, (var(--p, 1) - 0.38) * 2.56, 1);
-    margin: auto;
-    width: min(88%, 88rem);
-    display: grid;
-    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
-    gap: 8%;
-    align-items: start;
-    padding-block: clamp(4rem, 9vw, 10rem);
-    overflow-wrap: anywhere;
+    padding: clamp(3.25rem, 7vw, 7rem) var(--reading-rail-gutter) clamp(3.25rem, 7vw, 7rem);
   }
-  @media (min-width: 901px) and (min-height: 740px) and (prefers-reduced-motion: no-preference) {
-    .directory {
-      position: sticky;
-      top: 13vh;
-    }
-  }
-  .directory {
-    container-type: inline-size;
+  .chapter-heading {
+    border-top: 1px solid var(--line);
+    padding-top: 1.2rem;
+    margin-bottom: clamp(1.45rem, 3.2vw, 3.25rem);
   }
   h2 {
-    font: 800 min(14cqw, clamp(2.1rem, 4.25vw, 4.75rem)) / 1 var(--font-display);
-    letter-spacing: -0.045em;
-  }
-  nav {
-    position: relative;
-    max-width: min(31rem, 54vh);
-    margin-block: 2rem 1.25rem;
-    overflow: hidden;
-    border-radius: 2rem 3rem 2.2rem 3rem / 2.2rem 2rem 3rem 2.2rem;
-    background: var(--paper);
-    box-shadow: var(--shadow-soft);
-    isolation: isolate;
-  }
-  svg {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-  .trace {
-    stroke-dasharray: 1;
-    stroke-dashoffset: calc(1 - var(--trip));
-  }
-  .train {
-    offset-path: path("M54 44V75Q54 85 62 93L146 177Q154 185 154 194V225Q154 235 146 243L98 291Q90 299 90 309V324");
-    offset-distance: calc(100% * var(--trip));
-  }
-  .station-ring {
-    opacity: 0.35;
-    transition:
-      opacity 200ms ease,
-      stroke-width 200ms ease;
-  }
-  .station-ring.is-active {
-    stroke: var(--red);
-    opacity: 0.95;
-  }
-  nav a {
-    position: absolute;
-    transform: translateY(-50%);
-    display: inline-flex;
-    align-items: center;
-    gap: 0.35em;
-    min-height: 44px;
-    max-width: 72%;
-    padding: 0.35em 0.55em;
-    border-radius: 0.55rem;
-    background: var(--paper);
+    max-width: 18ch;
     color: var(--ink);
-    font-weight: 650;
-    font-size: clamp(0.86rem, 1.32vw, 1.2rem);
-    line-height: 1.12;
-    text-decoration: none;
-    transition:
-      background-color 160ms var(--ease-out-expo),
-      color 160ms var(--ease-out-expo);
+    font: 800 var(--text-section, clamp(2.2rem, 1.5rem + 3.1vw, 4.65rem)) / var(--leading-section, 0.98)
+      var(--font-display);
+    letter-spacing: var(--tracking-section, -0.05em);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    hyphens: auto;
   }
-  nav a span:first-child {
-    min-width: 0;
+  .journey-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+    gap: clamp(1.75rem, 5vw, 5rem);
+    align-items: start;
+  }
+  @media (min-width: 62em) and (min-height: 46em) {
+    .wayfinding[data-sticky] {
+      position: sticky;
+      top: var(--experience-sticky-top);
+    }
+  }
+  .station {
+    margin: 0;
+    background: radial-gradient(ellipse at 52% 70%, color-mix(in srgb, var(--face) 62%, transparent), transparent 72%);
+  }
+  :global(:root[data-theme="light"]) .station {
+    background: radial-gradient(ellipse at 52% 72%, color-mix(in srgb, #c99b72 19%, transparent), transparent 73%);
+  }
+
+  figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1rem;
+    padding-top: 0.75rem;
+    margin-top: 0.2rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: var(--text-caption, 0.8rem);
+    line-height: var(--leading-caption, 1.45);
+  }
+  .station-label {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+    color: var(--ink);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .station-label::before {
+    content: "";
+    inline-size: 0.58rem;
+    aspect-ratio: 1;
+    flex: none;
+    background: var(--accent);
+  }
+  .directory {
+    margin-top: 1.55rem;
+  }
+  .directory ul {
+    position: relative;
+    margin: 0;
+    border-block: 1px solid var(--line);
+  }
+  .directory ul::before {
+    content: "";
+    position: absolute;
+    inset-block: 15% 15%;
+    inset-inline-start: 1.08rem;
+    inline-size: 2px;
+    background: var(--accent);
+    pointer-events: none;
+  }
+  .directory li + li {
+    border-top: 1px solid var(--line);
+  }
+  .directory a {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.4rem 0.8rem;
+    padding: 0.6rem;
+    min-block-size: max(44px, 2.8rem);
+    font-size: var(--text-ui, 1rem);
+    line-height: var(--leading-ui, 1.45);
+    text-decoration: none;
+    color: var(--ink);
     overflow-wrap: anywhere;
   }
+  .stop-dot {
+    align-self: center;
+    inline-size: 1rem;
+    aspect-ratio: 1;
+    border: 2px solid var(--accent);
+    border-radius: 50%;
+    background: var(--paper);
+  }
+  .stop-copy {
+    display: grid;
+    gap: 0.08rem;
+    min-inline-size: 0;
+  }
+  .stop-name {
+    font-weight: 700;
+  }
+  .stop-brief {
+    color: var(--muted);
+    font-size: var(--text-caption, 0.8rem);
+    line-height: var(--leading-caption, 1.45);
+  }
   .station-arrow {
-    color: var(--red);
-    flex-shrink: 0;
-    transition: transform 160ms var(--ease-out-expo);
+    color: var(--accent);
   }
-  nav a[aria-current] {
-    color: var(--red);
-    background: color-mix(in srgb, var(--accent) 9%, var(--paper));
+  .directory a[aria-current],
+  .directory a:is(:hover, :focus-visible) {
+    background: color-mix(in srgb, var(--accent) 8%, transparent);
   }
-  nav a:is(:hover, :focus-visible) {
-    color: var(--red);
-    background: color-mix(in srgb, var(--accent) 10%, var(--paper));
+  .directory a[aria-current] .stop-dot {
+    background: var(--accent);
+    box-shadow: inset 0 0 0 2px var(--paper);
   }
-  nav a:is(:hover, :focus-visible) .station-arrow {
-    transform: translate3d(2px, 2px, 0);
-  }
-  .cv {
-    margin-top: 0.5rem;
+  .directory a[aria-current] .stop-name {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
   }
   article {
+    scroll-margin-top: var(--experience-sticky-top);
+    overflow-wrap: anywhere;
+  }
+  .career {
+    padding-top: 1rem;
+    padding-bottom: clamp(1.7rem, 3vw, 3.35rem);
     border-top: 1px solid var(--line);
-    padding-block: 2rem 3.5rem;
-    scroll-margin-top: 7rem;
   }
-  article:first-child {
-    padding-block: 1.5rem 2.5rem;
+  .career:target,
+  .career[data-active] {
+    border-color: var(--accent);
   }
-  h3 {
-    font-size: clamp(1.55rem, 2.5vw, 2.9rem);
-    font-weight: 650;
-    line-height: 1.12;
-    margin: 0.35rem 0 0.4rem;
-    letter-spacing: -0.03em;
-  }
-  article > p {
-    color: var(--muted);
-    line-height: 1.6;
-  }
-  article > p:first-child {
+  .period {
+    font-size: var(--text-caption, 0.8rem);
+    line-height: var(--leading-caption, 1.45);
+    font-weight: 700;
     color: var(--blue);
-    font-weight: 600;
     font-variant-numeric: tabular-nums;
   }
-  article strong {
-    font-weight: 650;
-    font-size: 1.02rem;
+  .career h3 {
+    margin-top: 0.32rem;
+    color: var(--ink);
+    font: 800 clamp(1.65rem, 1.22rem + 1.8vw, 3.15rem) / 1.04 var(--font-display);
+    letter-spacing: -0.04em;
   }
-  .context {
-    margin-top: 0.15rem;
+  .role-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 0.9rem;
+    margin-top: 0.45rem;
   }
-  h4 {
-    font-weight: 650;
-    font-size: 1.2rem;
-    line-height: 1.3;
-    margin: 1.3rem 0 0.6rem;
-  }
-  ul {
-    padding-left: 1em;
-    list-style: square;
-    margin-block: 0.5rem 1rem;
+  .role {
     color: var(--muted);
-    line-height: 1.6;
+    font-size: var(--text-ui, 0.95rem);
+    font-weight: 600;
   }
-  li + li {
-    margin-top: 0.4rem;
+  .career h4 {
+    margin-top: 1.15rem;
+    max-width: 34ch;
+    color: var(--ink);
+    font-size: var(--text-body, 1.08rem);
+    font-weight: 750;
+    line-height: var(--leading-ui, 1.3);
+    text-wrap: pretty;
   }
-  li::marker {
-    color: var(--red);
+  .case-lead {
+    margin-top: 0.38rem;
+    max-width: 52ch;
+    color: var(--ink);
+    font-size: var(--text-body, 1rem);
+    line-height: var(--leading-body, 1.54);
   }
-  small {
-    font-size: 0.88rem;
+  .case-proof {
+    display: grid;
+    gap: 0.4rem;
+    margin-top: 0.65rem;
+    max-width: 55ch;
+    padding-inline-start: 1.15em;
+    list-style-type: square;
     color: var(--muted);
+    font-size: var(--text-ui, 0.94rem);
+    line-height: var(--leading-body, 1.54);
   }
-  .confidentiality {
+  .case-proof li::marker {
+    color: var(--blue);
+  }
+  .education {
+    display: grid;
+    gap: 0.15rem;
+    padding-block: 1rem;
+    border-block: 1px solid var(--line);
     color: var(--muted);
-    line-height: 1.6;
-    margin-top: 0.5rem;
+    font-size: var(--text-ui, 0.89rem);
+    line-height: var(--leading-ui, 1.45);
   }
-  @media (max-width: 900px) {
+  .education h3 {
+    color: var(--ink);
+    font-size: var(--text-ui, 1rem);
+    font-weight: 700;
+  }
+  .chapter-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem 1.2rem;
+    padding-top: 0.9rem;
+    color: var(--muted);
+    font-size: var(--text-caption, 0.81rem);
+    line-height: var(--leading-caption, 1.45);
+  }
+  .chapter-footer a {
+    max-inline-size: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    line-height: 1.25;
+  }
+  .chapter-footer a > span:first-child {
+    min-inline-size: 0;
+  }
+  @media (max-width: 61.99em) {
     .journey {
+      padding-block: clamp(2.25rem, 6vw, 4rem);
+    }
+    .chapter-heading {
+      margin-bottom: 1.1rem;
+    }
+    .journey-grid {
       grid-template-columns: minmax(0, 1fr);
       gap: 1.4rem;
     }
-    nav {
-      max-width: 28rem;
-    }
-  }
-  @media (max-width: 30rem) {
-    nav a {
-      font-size: 0.84rem;
-      padding: 0.25rem 0.35rem;
-    }
-  }
-  @container (max-width: 16.5rem) {
-    nav {
+    .wayfinding {
       display: grid;
-      gap: 0.2rem;
     }
-    nav a {
-      position: static;
-      transform: none;
-      border-left: 4px solid var(--red);
-      max-width: none;
+    .station,
+    .directory {
+      width: 100%;
+      max-width: 37rem;
+      margin-inline: auto;
     }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    nav a,
-    .station-arrow,
-    .station-ring {
-      transition: none;
+    .directory {
+      order: -1;
+      margin-top: 0;
+      margin-bottom: 0.85rem;
     }
   }
 </style>
