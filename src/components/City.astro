@@ -41,8 +41,7 @@ const towers = [
   [820, 466, 96, 217, 30],
   [1090, 405, 55, 223, 22],
   [1175, 431, 91, 285, 28],
-  [1320, 490, 86, 250, 24],
-  [1430, 457, 55, 148, 20],
+  [1368, 492, 68, 205, 22],
 ] as const;
 
 const blocks = towers.map(([x, y, w, h, d]) => {
@@ -96,14 +95,17 @@ const farolDx = 28;
 const farolDy = depth(farolDx);
 const farol = "M0 420V58h10V30h10V10h9V0h22v10h9v20h10v28h10v362Z";
 
-const trees = range(17).map((i) => ({
-  x: px(780 + i * 32.5),
-  y: px(642 + Math.sin(i * 1.37) * 3),
+const trees = range(14).map((i) => ({
+  x: px(780 + i * 32.3),
+  y: px(642 + Math.sin(i * 1.37) * 2.5),
 }));
 ---
 
 <svg class="city" viewBox="0 0 1440 820" fill="none" stroke="var(--ink)" stroke-width="1" aria-hidden="true">
   <defs>
+    <clipPath id="city-ground">
+      <path d="M-180 870L812 348 1600 425V950H-180Z" />
+    </clipPath>
     <pattern
       id="city-grid"
       width="106"
@@ -121,7 +123,7 @@ const trees = range(17).map((i) => ({
       <path d={footprint} fill="var(--face)" />
       <path d={wave + "v14 C255 -120 160 124 0 14Z"} fill="var(--glass)" />
       <path d={wave + "v14 C255 -120 160 124 0 14Z"} fill="url(#city-windows)" />
-      <path d="M496 -34l72 -43v14l-72 43Z" fill="var(--muted)" />
+      <path d="M496 -34l72 -43v14l-72 43Z" fill="var(--line)" />
       <path d={wave} stroke="var(--paper)" stroke-width="4" />
       <path d={wave} transform="translate(0,4)" stroke="var(--ink)" stroke-width="1.5" />
       <path d={wave} transform="translate(0,7)" stroke="var(--face)" stroke-width="2" />
@@ -132,14 +134,17 @@ const trees = range(17).map((i) => ({
       ))}
     </g>
     <g id="city-tree">
+      <ellipse cx="4" cy="1" rx="10" ry="3" fill="var(--line)" stroke="none" opacity=".55" />
       <path d="M0 0v-18" stroke-width="2" />
       <path d="M0 -7Q-11 -8 -7 -19Q0 -41 7 -19Q12 -9 0 -7" fill="var(--face)" />
       <path d="M0 -7V-22L5 -12" />
     </g>
   </defs>
   <path d="M-180 870L812 348 1600 425V950H-180Z" fill="url(#city-grid)" stroke="none" />
-  <path d="M-80 846L764 467 1540 726M70 900L1400 345M479 891L1560 441" stroke="var(--paper)" stroke-width="19" />
-  <path d="M-80 846L764 467 1540 726M70 900L1400 345M479 891L1560 441" stroke="var(--muted)" stroke-dasharray="8 6" />
+  <g clip-path="url(#city-ground)">
+    <path d="M-120 792H1560M-120 980L1500 12" stroke="var(--paper)" stroke-width="19" />
+    <path d="M-120 792H1560M-120 980L1500 12" stroke="var(--muted)" stroke-dasharray="8 6" />
+  </g>
   <circle data-theme-origin cx="1085" cy="239" r="148" fill="var(--red)" stroke="none" />
   <g stroke="var(--muted)" stroke-width="1">
     {blocks.map((block) => (
@@ -159,12 +164,12 @@ const trees = range(17).map((i) => ({
       d={farol}
       transform={`translate(${farolDx} ${-farolDy})`}
       fill="var(--face)"
-      stroke="var(--muted)"
+      stroke="var(--line)"
       stroke-width="1"
     />
     <path d={farol} fill="var(--paper)" />
     <path fill="var(--glass)" d="M13 400V72H67V400ZM25 60V28h30v32Z" />
-    <path d="M23 72v328M34 72v328M45 72v328M56 72v328" stroke="var(--paper)" stroke-width="4" />
+    <path d="M23 72v328M34 72v328M45 72v328M56 72v328" stroke="var(--line)" stroke-width="4" />
     <path d="M0 62H80M10 38H70M20 18H60" stroke-width="4" />
   </g>
   <g transform="translate(668,556)">
@@ -194,15 +199,15 @@ const trees = range(17).map((i) => ({
       ))}
     </g>
   </g>
-  <g transform="translate(360 592)" stroke-linejoin="round">
+  <g transform="translate(360 592)" stroke-linejoin="miter">
     <g class="museum">
       <path d={maspPlaza} fill="var(--face)" stroke="var(--line)" stroke-width="1" />
       <path d={maspFrame} stroke="var(--red)" stroke-width="12" transform={`translate(${masp.dx} ${-masp.dy})`} />
-      <path d={maspTop} fill="var(--paper)" />
-      <path d={maspSide} fill="var(--muted)" />
+      <path d={maspTop} fill="var(--face)" />
+      <path d={maspSide} fill="var(--line)" />
       <path d={maspFront} fill="var(--glass)" />
       <path d={maspMullions} stroke="var(--face)" stroke-width="2" />
-      <path d={maspSideMullions} stroke="var(--face)" stroke-width="2" />
+      <path d={maspSideMullions} stroke="var(--glass)" stroke-width="2" />
       <path d={maspFront} stroke-width="1.5" />
       <path d={maspTop} stroke-width="1.5" />
       <path
@@ -225,14 +230,11 @@ const trees = range(17).map((i) => ({
     overflow: visible;
   }
   .floor {
-    --build: clamp(0.55, 0.55 + 0.6 * var(--p, 1), 1);
+    --build: clamp(0.62, 0.62 + 0.54 * var(--p, 1), 1);
     translate: 0 calc(var(--rise) * var(--build) + var(--cut) * clamp(0, var(--p, 1) * 4 - 3, 1));
-    scale: 1 var(--build);
-    transform-origin: 0 0;
   }
   .museum {
-    scale: 1 calc(0.75 + var(--p, 1) * 0.25);
-    transform-origin: 0 125px;
+    translate: 0 calc((1 - var(--p, 1)) * 24px);
   }
   .route {
     stroke-dasharray: 1;
