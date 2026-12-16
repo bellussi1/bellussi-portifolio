@@ -65,22 +65,25 @@ function measureRiver(main: HTMLElement) {
 
   const rootFontSize = Number.parseFloat(getComputedStyle(root).fontSize) || 16;
   const contentHalf = Math.min(width * 0.44, 44 * rootFontSize);
-  const gutterX =
+  const rightGutter =
     width >= 1024
       ? clamp(width / 2 + contentHalf + clamp(width * 0.02, 16, 34), 24, width - 18)
       : clamp(width * 0.03, 10, 16);
+  const leftGutter = width >= 1024 ? clamp(width * 0.015, 14, 26) : clamp(width * 0.03, 10, 16);
 
   const bend = width >= 1024 ? 96 : 42;
   const bendLead = width >= 1024 ? 30 : 14;
   const endY = height;
   const crossBand = width >= 1024 ? 76 : 34;
+  const startGutter = width >= 1024 ? rightGutter : leftGutter;
   const points: [number, number][] = [
     [startX, startY],
     [startX, startY + bendLead],
-    [gutterX, startY + bend],
+    [startGutter, startY + bend],
   ];
 
-  let currentSide = gutterX;
+  let currentSide = startGutter;
+  let currentLeft = width < 1024;
   let currentY = startY + bend;
   const boundaries = ["work", "experience", "approach", "about", "contact"]
     .map((id) => document.getElementById(id))
@@ -91,10 +94,10 @@ function measureRiver(main: HTMLElement) {
 
   for (const boundaryY of boundaries) {
     pushGutter(points, currentSide, currentY, boundaryY - crossBand, width);
-    const oppositeSide = width >= 1024 ? width - currentSide : gutterX;
-    const targetSide = oppositeSide === currentSide ? currentSide : oppositeSide;
+    const targetSide = width >= 1024 ? (currentLeft ? rightGutter : leftGutter) : leftGutter;
     points.push([width / 2, boundaryY], [targetSide, boundaryY + crossBand]);
     currentSide = targetSide;
+    currentLeft = width >= 1024 ? !currentLeft : true;
     currentY = boundaryY + crossBand;
   }
   pushGutter(points, currentSide, currentY, endY, width);
