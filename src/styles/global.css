@@ -20,6 +20,10 @@ html {
   scroll-behavior: smooth;
 }
 
+html[data-fragment-entry] {
+  scroll-behavior: auto;
+}
+
 :root {
   /* Color roles consumed by the inline SVG scenes and UI primitives. */
   --paper: #12181c;

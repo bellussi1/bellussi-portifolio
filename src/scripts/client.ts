@@ -137,7 +137,21 @@ themeButtons.forEach((button) => {
 
 // 4. Language switcher scrollY persistence + prefetch
 const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-lang-switch]")) {
+const languageLinks = document.querySelectorAll<HTMLAnchorElement>("[data-lang-switch]");
+const currentFragment = () => (document.getElementById(location.hash.slice(1)) ? location.hash : "");
+const setLanguageHash = (link: HTMLAnchorElement, hash: string) => {
+  link.setAttribute("href", link.pathname + link.search + hash);
+};
+const syncLanguageHref = () => {
+  const hash = currentFragment();
+  languageLinks.forEach((link) => setLanguageHash(link, hash));
+};
+syncLanguageHref();
+for (const event of ["hashchange", "popstate", "pageshow", "portfolio:fragmentchange"]) {
+  window.addEventListener(event, syncLanguageHref);
+}
+
+for (const link of languageLinks) {
   let prefetchTimer = 0;
   let prefetched = false;
   link.addEventListener("pointerenter", (event) => {
@@ -153,8 +167,8 @@ for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-lang-swit
   link.addEventListener("pointerleave", () => clearTimeout(prefetchTimer));
   link.addEventListener("click", (event) => {
     if (!isPrimaryClick(event)) return;
-    const hash = document.getElementById(location.hash.slice(1)) ? location.hash : "";
-    link.hash = hash;
+    const hash = currentFragment();
+    setLanguageHash(link, hash);
     try {
       if (hash) sessionStorage.removeItem("portfolio-scroll-y");
       else sessionStorage.setItem("portfolio-scroll-y", String(window.scrollY));

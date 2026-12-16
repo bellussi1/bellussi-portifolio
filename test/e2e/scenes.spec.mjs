@@ -105,6 +105,18 @@ test("Copan turns around the arcade and opens without covering the résumé", as
   }
 });
 
+test("the newspaper opens to Acervo USP and turns the page without a map", async ({ page }) => {
+  await page.goto("/#work");
+  const area = page.locator("#work");
+  await expect(area.locator('img[src^="/maps/"]')).toHaveCount(0);
+  await expect(area.locator("#acervo-usp")).toBeVisible();
+  const racho = area.locator('[data-stop="racho"]');
+  await racho.click();
+  await expect(racho).toHaveAttribute("aria-current", "true");
+  await expect(area.locator("#racho h3")).toBeFocused();
+  await expect(page).toHaveURL(/#racho$/);
+});
+
 test("the Copan is sealed until scrolling, opens in phases and pauses before the next scene", async ({ page }) => {
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);

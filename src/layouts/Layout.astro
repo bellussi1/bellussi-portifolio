@@ -129,6 +129,16 @@ const jsonLd = {
     <meta name="theme-color" content="#12181c" data-theme-color />
     <script is:inline>
       (() => {
+        if (location.hash) {
+          // Let the browser resolve the initial fragment against the settled layout.
+          const root = document.documentElement;
+          root.dataset.fragmentEntry = "";
+          window.addEventListener(
+            "load",
+            () => requestAnimationFrame(() => requestAnimationFrame(() => delete root.dataset.fragmentEntry)),
+            { once: true },
+          );
+        }
         let theme = "dark";
         try {
           const saved = localStorage.getItem("portfolio-theme");

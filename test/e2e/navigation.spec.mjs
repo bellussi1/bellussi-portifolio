@@ -11,17 +11,17 @@ const sizes = [
 ];
 
 async function openProject(page, touch) {
-  const link = page.locator("#work ol [data-stop]").nth(1);
+  const link = page.locator('#work [data-stop="koreader"]');
   const panel = page.locator(await link.getAttribute("href"));
   if (touch) await link.tap();
   else await link.press("Enter");
   await expect(panel).toBeVisible();
-  await expect(panel.locator("h3 a")).toHaveAttribute("href", /^https:\/\//);
+  await expect(panel.locator("[data-project-cta]")).toHaveAttribute("href", /^https:\/\//);
   const image = panel.locator("img");
   await image.scrollIntoViewIfNeeded();
   await expect.poll(() => image.evaluate((el) => el.naturalWidth)).toBeGreaterThan(0);
-  await expect(page.locator('[data-ring="1"]')).toHaveClass(/is-active/);
-  await expect(page.locator('[data-rail-step="1"]')).toHaveClass(/is-active/);
+  await expect(link).toHaveAttribute("aria-current", "true");
+  await expect(panel.locator("h3")).toBeFocused();
 }
 
 for (const [locale, path] of [
