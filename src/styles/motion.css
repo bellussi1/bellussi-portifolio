@@ -1,0 +1,74 @@
+/* A page turn changes edition. The radial theme transition stays local. */
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-recolor])::view-transition-new(root) {
+    animation: turn 360ms cubic-bezier(.22,.72,.22,1) both;
+  }
+  html[data-archive]:not([data-recolor])::view-transition-new(root) {
+    animation-name: fold;
+  }
+  @keyframes turn {
+    from { clip-path: polygon(0 0, 0 0, -14% 100%, 0 100%); }
+    to { clip-path: polygon(0 0, 114% 0, 100% 100%, 0 100%); }
+  }
+  @keyframes fold {
+    from { clip-path: polygon(114% 0, 100% 0, 100% 100%, 100% 100%); }
+    to { clip-path: polygon(0 0, 100% 0, 100% 100%, -14% 100%); }
+  }
+
+  .nav-pill, .actions a { position: relative; }
+  .nav-pill::after, .actions a::after {
+    content: "";
+    position: absolute;
+    height: 2px;
+    inset: auto 10% 3px;
+    background: var(--accent);
+    transform-origin: left;
+    scale: 0 1;
+    transition: scale 220ms var(--ease-out-expo);
+  }
+  :is(.nav-pill, .actions a):is(:hover,:focus-visible,[aria-current])::after { scale: 1; }
+  .project-index a { transition: translate 200ms var(--ease-out-expo); }
+  .project-index a:is(:focus-visible,:hover) { translate: .35rem 0; }
+
+  @supports (animation-timeline: view()) {
+    /* The track advances from the first job toward the previous stop. */
+    html:not([data-archive]) #experience ol {
+      position: relative;
+      border-inline-start-color: var(--border-strong);
+      view-timeline-name: --career;
+    }
+    html:not([data-archive]) #experience ol::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 -3px;
+      width: 3px;
+      background: var(--accent);
+      transform-origin: top;
+      animation: track linear both;
+      animation-timeline: --career;
+      animation-range: entry 10% cover 70%;
+    }
+    @keyframes track { from { scale: 1 0; } }
+
+    .sp-hero .imprint span {
+      transform-origin: left;
+      animation: leave-line linear both;
+      animation-timeline: --hero-view;
+      animation-range: exit 0% exit 40%;
+    }
+    @keyframes leave-line { to { scale: 0 1; } }
+
+    [data-archive] :is(#atlas,#work,#experience,#approach,#contact) h2 {
+      animation: typeset linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    @keyframes typeset {
+      from { translate: -2vw 0; }
+      to { translate: 0 0; }
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .island-progress { animation: none; display: none; }
+}

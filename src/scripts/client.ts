@@ -157,7 +157,12 @@ themeButtons.forEach((button) => {
     document.documentElement.style.setProperty("--vt-y", `${y}px`);
     document.documentElement.style.setProperty("--vt-r", `${Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y))}px`);
     themeTransition?.skipTransition();
-    themeTransition = document.startViewTransition(applyTheme);
+    document.documentElement.dataset.recolor = "";
+    const transition = document.startViewTransition(applyTheme);
+    themeTransition = transition;
+    void transition.finished.finally(() => {
+      if (themeTransition === transition) delete document.documentElement.dataset.recolor;
+    });
   });
 });
 
@@ -190,6 +195,8 @@ if (tabRoot) {
   const panels = Array.from(tabRoot.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
   const activate = (target: HTMLButtonElement) => {
     const id = target.getAttribute("aria-controls");
+    const previous = tabs.findIndex(tab => tab.getAttribute("aria-selected") === "true");
+    tabRoot.style.setProperty("--entry-x", previous < tabs.indexOf(target) ? "2%" : "-2%");
     tabs.forEach((t) => { t.setAttribute("aria-selected", String(t === target)); t.tabIndex = t === target ? 0 : -1; });
     panels.forEach((panel) => {
       const active = panel.id === id;
@@ -267,25 +274,3 @@ copyBtn?.addEventListener("click", async () => {
     window.setTimeout(() => delete copyBtn.dataset.copied, 1800);
   } catch {}
 });
-
-if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-  let spotlightFrame = 0;
-  let latestPointer: { card: HTMLElement; x: number; y: number };
-  document.addEventListener("pointermove", (event) => {
-    const card = event.target instanceof Element
-      ? event.target.closest<HTMLElement>(".spotlight-card")
-      : null;
-    if (!card) return;
-
-    latestPointer = { card, x: event.clientX, y: event.clientY };
-    if (spotlightFrame) return;
-
-    spotlightFrame = requestAnimationFrame(() => {
-      spotlightFrame = 0;
-      const { card, x, y } = latestPointer;
-      const bounds = card.getBoundingClientRect();
-      card.style.setProperty("--mouse-x", `${x - bounds.left}px`);
-      card.style.setProperty("--mouse-y", `${y - bounds.top}px`);
-    });
-  }, { passive: true });
-}
