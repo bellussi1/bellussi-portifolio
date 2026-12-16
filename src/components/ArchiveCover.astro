@@ -39,7 +39,7 @@ const [first, last] = profile.name.split(" ");
   const weave = document.querySelector<SVGSVGElement>("[data-weave]");
   if (weave) {
     const lines = Array.from(weave.querySelectorAll("path"));
-    const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+    const motion = matchMedia("(min-width: 64rem) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
     let frame = 0;
     let x = 0, y = 0, targetX = 0, targetY = 0;
     function draw() {
@@ -65,13 +65,16 @@ const [first, last] = profile.name.split(" ");
       targetX = targetY = 0;
       schedule();
     });
-    const update = () => { if (motion.matches) schedule(); };
+    let visible = false;
+    function syncMotion() {
+      if (visible && motion.matches) window.addEventListener("scroll", schedule, {passive:true});
+      else window.removeEventListener("scroll", schedule);
+      if (visible) schedule();
+    }
     new IntersectionObserver(([entry]) => {
-      if (entry?.isIntersecting) {
-        window.addEventListener("scroll", update, {passive:true});
-        schedule();
-      } else window.removeEventListener("scroll", update);
+      visible = Boolean(entry?.isIntersecting);
+      syncMotion();
     }).observe(weave);
-    motion.addEventListener("change", schedule);
+    motion.addEventListener("change", syncMotion);
   }
 </script>

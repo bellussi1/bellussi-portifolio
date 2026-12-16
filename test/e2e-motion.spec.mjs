@@ -12,6 +12,15 @@ test("archive follows pointer and scroll, then returns to a static drawing", asy
   await expect.poll(async () => (await line.getAttribute("d")).split(" ")[0]).not.toBe("M990");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(line).toHaveAttribute("d", initial);
+  const tabs = page.getByRole("tab");
+  await tabs.first().press("ArrowDown");
+  await expect(tabs.nth(1)).toBeFocused();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.locator("#home").scrollIntoViewIfNeeded();
+  await page.mouse.move(120, 180);
+  await expect(line).toHaveAttribute("d", initial);
+  await page.emulateMedia({ reducedMotion: "reduce" });
   const jump = page.locator(".project-index a").last();
   await jump.focus();
   await page.keyboard.press("Enter");

@@ -79,7 +79,7 @@ the score difference to any particular UI change.
 | `/archive/` | Mobile | 96 | 1.06 | .0040 | 219 | 102.6 |
 | `/archive/` | Desktop | 100 | .38 | .0103 | 0 | 157.2 |
 
-The last four rows are single runs after removing the pointer glow and background blur. Before removal, São Paulo mobile scored 85, 77 and 75 across three runs. This variation is too large to infer a causal performance gain from the effect removal. The mobile LCP element was the role description on São Paulo and the
+The last four rows above are single runs after removing the pointer glow and background blur. Before removal, São Paulo mobile scored 85, 77 and 75 across three runs. This variation is too large to infer a causal performance gain from the effect removal. The mobile LCP element was the role description on São Paulo and the
 surname on the alternate cover. São Paulo mobile remains below the
 performance threshold. The separate Agentic Browsing category scored
 75 with the preview server, which returns fallback HTML for a missing
@@ -92,3 +92,14 @@ In another terminal:
 npx lighthouse@13.8.0 http://127.0.0.1:4424/ --chrome-flags="--headless=new" --output=json --output-path=test-results/mobile.json
 npx lighthouse@13.8.0 http://127.0.0.1:4424/ --chrome-flags="--headless=new" --preset=desktop --output=json --output-path=test-results/desktop.json
 ```
+
+## Desktop-focused revision
+
+Single lab runs after the gallery and responsive motion changes. Accessibility, Best Practices and SEO scored 100 throughout. The São Paulo mobile performance score remains below target. The 1-point changes on mobile fall inside the variation seen on the same machine.
+
+| Route | Profile | Performance | LCP (s) | CLS | TBT (ms) | Transfer (KiB) |
+| --- | --- | --- | --- | --- | --- | --- |
+| / | Desktop | 100 | .35 | .0004 | 56 | 118.4 |
+| /archive/ | Desktop | 100 | .29 | .0103 | 0 | 125.5 |
+| / | Mobile | 83 | 1.31 | .0003 | 670 | 96.2 |
+| /archive/ | Mobile | 97 | 1.06 | .0040 | 205 | 103.3 |

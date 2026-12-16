@@ -78,3 +78,62 @@ html:not([data-archive]) #experience li[data-reveal]::before {
   border: 3px solid var(--accent);
   border-radius: 50%;
 }
+
+@media (min-width: 90rem) {
+  .sp-hero > .sp-section__content {
+    max-width: min(84vw, 100rem);
+  }
+  .sp-hero .sp-hero__artwork {
+    width: min(100%, 59svh, 40rem);
+  }
+  .sp-hero #hero-title {
+    font-size: clamp(8.75rem, min(10vw, 17svh), 13rem);
+  }
+  .sp-hero .profession { font-size: clamp(1.75rem, 1.8vw, 2.35rem); }
+  .sp-hero .cover-links a { font-size: 1rem; }
+  html:not([data-archive]) #atlas .section-spacing { max-width: 84rem; }
+}
+
+/* Put the controls and the live panel in the same field of view. */
+@media (min-width: 64rem) {
+  [data-atlas-tabs] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 3.8fr);
+    gap: clamp(1.5rem, 3vw, 3rem);
+  }
+  [data-atlas-tabs] [role="tablist"] {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-self: start;
+    gap: 0;
+    border: none;
+  }
+  [data-atlas-tabs] [role="tab"] {
+    display: flex;
+    align-items: center;
+    gap: .55em;
+    padding: .85em 0;
+    background: transparent;
+    border-radius: 0;
+    border-bottom: 1px solid var(--border-hairline);
+    font-size: clamp(1rem, 1.4vw, 1.4rem);
+    line-height: 1.1;
+    text-align: start;
+    letter-spacing: -.025em;
+    overflow-wrap: anywhere;
+  }
+  [data-atlas-tabs] [role="tab"]::before {
+    content: "";
+    flex: none;
+    height: 3px;
+    width: .45em;
+    background: currentColor;
+  }
+  [data-atlas-tabs] [role="tab"][aria-selected="true"] { color: var(--accent); }
+  [data-atlas-tabs] [aria-selected="true"]::before { width: 1.4em; }
+  [data-archive] [data-atlas-tabs] [role="tab"] {
+    font: 400 clamp(1.35rem, 2vw, 2.25rem)/1.1 Anton, sans-serif;
+    text-transform: uppercase;
+    padding-block: .55em;
+  }
+}

@@ -30,7 +30,7 @@ Personal portfolio of a front-end engineer in São Paulo, Brazil. It brings toge
 
 Astro generates static HTML in Portuguese and English. Tailwind CSS and a small TypeScript entry point handle styling and interactions. The São Paulo illustrations are inline SVGs, and the fonts and responsive WebP screenshots are self-hosted. The ATLAS gallery has keyboard controls, the FAQ works without JavaScript, and scroll effects respect reduced motion.
 
-The alternate edition lives at `/archive/` and `/en/archive/`. Its responsive SVG follows the pointer and scroll. Project links branch from one index. Both editions share data, résumés and chapter IDs.
+The alternate edition lives at `/archive/` and `/en/archive/`. On desktop its SVG follows the pointer and scroll. Narrow screens keep a static drawing. Project links branch from one index. Both editions share data, résumés and chapter IDs.
 
 <img src="docs/images/archive-desktop-dark.webp" width="1440" height="910" alt="Archive cover with a bundle of red curves crossing the name">
 <img src="docs/images/archive-mobile-light.webp" width="390" height="844" alt="English mobile cover with direct project, résumé and contact links">

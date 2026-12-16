@@ -72,3 +72,36 @@
 @media (prefers-reduced-motion: reduce) {
   .island-progress { animation: none; display: none; }
 }
+
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  /* Animate child groups independently of the parent scroll timelines. */
+  .hero-layer-sky circle { animation: sunrise 900ms var(--ease-out-expo) backwards; }
+  .hero-layer-far > * { animation: build-up 700ms var(--ease-out-expo) backwards; }
+  .hero-layer-mid > * { animation: build-up 780ms 60ms var(--ease-out-expo) backwards; }
+  .hero-layer-front > * { animation: build-up 860ms 100ms var(--ease-out-expo) backwards; }
+  @keyframes sunrise { from { translate: 0 75px; } }
+  @keyframes build-up { from { translate: 0 36px; } }
+
+  [data-weave] { animation: unfold 850ms var(--ease-out-expo) backwards; }
+  @keyframes unfold {
+    from { transform: translateX(12%) skewX(-18deg); }
+  }
+  [data-atlas-tabs] [role="tab"]::before {
+    transition: width 320ms var(--ease-out-expo);
+  }
+  [data-atlas-tabs] .atlas-panel { transform: translateY(var(--entry-x, 0)); }
+  [data-atlas-tabs] .atlas-panel[data-active="true"] { transform: none; }
+  .project-index a[aria-current] path {
+    stroke-dasharray: 320;
+    animation: trace-link 520ms var(--ease-out-expo) backwards;
+  }
+  @keyframes trace-link { from { stroke-dashoffset: 320; } }
+}
+
+@media (max-width: 63.999rem), (pointer: coarse) {
+  .sp-hero .sp-hero__artwork :is(.hero-layer-far,.hero-layer-mid,.hero-layer-front),
+  .sp-section .sp-section__backdrop > svg {
+    animation: none;
+    will-change: auto;
+  }
+}

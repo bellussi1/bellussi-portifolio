@@ -193,6 +193,11 @@ const tabRoot = document.querySelector<HTMLElement>("[data-atlas-tabs]");
 if (tabRoot) {
   const tabs = Array.from(tabRoot.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
   const panels = Array.from(tabRoot.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
+  const vertical = window.matchMedia("(min-width: 64rem)");
+  const tablist = tabRoot.querySelector('[role="tablist"]');
+  const orient = () => tablist?.setAttribute("aria-orientation", vertical.matches ? "vertical" : "horizontal");
+  orient();
+  vertical.addEventListener("change", orient);
   const activate = (target: HTMLButtonElement) => {
     const id = target.getAttribute("aria-controls");
     const previous = tabs.findIndex(tab => tab.getAttribute("aria-selected") === "true");
@@ -216,8 +221,16 @@ if (tabRoot) {
   tabs.forEach((tab, i) => {
     tab.addEventListener("click", () => activate(tab));
     tab.addEventListener("keydown", (e) => {
-      const idx = e.key === "ArrowRight" ? (i + 1) % tabs.length : e.key === "ArrowLeft" ? (i - 1 + tabs.length) % tabs.length : e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : -1;
-      if (idx >= 0 && tabs[idx]) { e.preventDefault(); activate(tabs[idx]); tabs[idx].focus(); }
+      let idx = -1;
+      if (e.key === "ArrowRight" || (vertical.matches && e.key === "ArrowDown")) idx = (i + 1) % tabs.length;
+      if (e.key === "ArrowLeft" || (vertical.matches && e.key === "ArrowUp")) idx = (i - 1 + tabs.length) % tabs.length;
+      if (e.key === "Home") idx = 0;
+      if (e.key === "End") idx = tabs.length - 1;
+      const next = tabs[idx];
+      if (!next) return;
+      e.preventDefault();
+      activate(next);
+      next.focus();
     });
   });
 }
