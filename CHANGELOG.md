@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## Unreleased
+
+- Put role, level, employers and résumé on both covers. Add a bilingual alternate edition with a procedural drawing, a project index and shared canonical URLs.
+- Update ATLAS to v0.28.0, add an interactive graph excerpt and document the scope of Acervo USP metrics.
+- Add pull request checks for lint, static pages, multi-engine navigation and accessibility.
+
 ## [v2.0.0] — 2026-12-02
 
 The São Paulo redesign makes the bilingual portfolio, the ATLAS case study and the contact path work together on desktop and mobile.

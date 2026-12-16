@@ -9,14 +9,14 @@ Personal portfolio of a front-end engineer in São Paulo, Brazil. It brings toge
 <a href="https://bellussi.dev/en/">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="docs/images/portfolio-desktop-light.webp">
-    <img src="docs/images/portfolio-desktop-dark.webp" alt="Portfolio homepage with the introduction and a São Paulo engraving of the Copan Building, Farol Santander and MASP">
+    <img src="docs/images/portfolio-desktop-dark.webp" width="1440" height="910" alt="Portfolio homepage with the introduction and a São Paulo engraving of the Copan Building, Farol Santander and MASP">
   </picture>
 </a>
 
 <details>
 <summary>Mobile preview</summary>
 
-<img src="docs/images/portfolio-mobile-dark.webp" width="390" alt="Portuguese portfolio on a phone, with the contact button above the São Paulo illustration">
+<img src="docs/images/portfolio-mobile-dark.webp" width="390" height="844" alt="Portuguese portfolio on a phone, with the contact button above the São Paulo illustration">
 
 </details>
 
@@ -29,6 +29,13 @@ Personal portfolio of a front-end engineer in São Paulo, Brazil. It brings toge
 ## How it works
 
 Astro generates static HTML in Portuguese and English. Tailwind CSS and a small TypeScript entry point handle styling and interactions. The São Paulo illustrations are inline SVGs, and the fonts and responsive WebP screenshots are self-hosted. The ATLAS gallery has keyboard controls, the FAQ works without JavaScript, and scroll effects respect reduced motion.
+
+The alternate edition lives at `/archive/` and `/en/archive/`. Its responsive SVG follows the pointer and scroll. Project links branch from one index. Both editions share data, résumés and chapter IDs.
+
+<img src="docs/images/archive-desktop-dark.webp" width="1440" height="910" alt="Archive cover with a bundle of red curves crossing the name">
+<img src="docs/images/archive-mobile-light.webp" width="390" height="844" alt="English mobile cover with direct project, résumé and contact links">
+
+See [design and architecture](docs/editions.md), [research](docs/discovery.md), [project sources](docs/evidence.md) and [QA results](docs/qa.md).
 
 Each locale has its own canonical URL, share images, and metadata. The build also includes a sitemap, crawler guidance, and a custom 404 page.
 
@@ -44,9 +51,12 @@ npm run dev
 Run the source and production checks before opening a pull request.
 
 ```sh
+npm run lint
 npm run check
 npm run build
 npm run test:indexing
+npx playwright install chromium firefox webkit
+npm run test:e2e
 npm run preview
 ```
 
