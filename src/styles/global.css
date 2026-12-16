@@ -1,14 +1,6 @@
 @import "tailwindcss" source("../");
 
 @font-face {
-  font-family: "DM Sans";
-  font-style: normal;
-  font-weight: 400 800;
-  font-display: swap;
-  src: url("/fonts/dm-sans-400-800-latin.woff2") format("woff2");
-}
-
-@font-face {
   font-family: "Bricolage Grotesque";
   font-style: normal;
   font-weight: 400;
@@ -63,11 +55,22 @@ html {
   --reading-rail-gutter: max(6vw, calc(50% - 44rem));
 
   /* Typography */
-  --font-display: "Bricolage Grotesque", "DM Sans", sans-serif;
-  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
-  --font-editorial: var(--font-sans);
-  --font-mono: ui-monospace, "Cascadia Code", "Fira Code", monospace;
-  --text-display: clamp(2.4rem, 6.2vw, 5.2rem);
+  --font-site: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-display: var(--font-site);
+  --font-sans: var(--font-site);
+  --font-editorial: var(--font-site);
+  --font-mono: var(--font-site);
+  --weight-regular: 400;
+  --weight-strong: 800;
+  --text-section: clamp(2.15rem, 1.5rem + 3.2vw, 4.85rem);
+  --leading-section: 1.03;
+  --tracking-section: -0.045em;
+  --text-body: clamp(1rem, 0.97rem + 0.12vw, 1.0625rem);
+  --leading-body: 1.6;
+  --text-ui: 0.9375rem;
+  --leading-ui: 1.25;
+  --text-caption: 0.8125rem;
+  --leading-caption: 1.45;
 
   /* Elevation and shape */
   --shadow-island: 0 18px 44px -20px rgb(0 0 0 / 0.72);
@@ -111,8 +114,8 @@ body {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
   font-family: var(--font-sans);
-  font-size: clamp(1rem, 0.97rem + 0.12vw, 1.0625rem);
-  line-height: 1.6;
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -207,8 +210,8 @@ summary,
   min-height: 46px;
   padding: 0.72rem 1.3rem;
   border: 1px solid transparent;
-  border-radius: 999px;
-  font-weight: 650;
+  border-radius: 0.3rem;
+  font-weight: var(--weight-regular);
   font-size: 0.95rem;
   line-height: 1;
   text-decoration: none;

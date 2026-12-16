@@ -31,7 +31,16 @@ const family = names.join(" ");
     </div>
     <div class="caption">
       <h1 id="hero-title">
-        <span class="given">{given}</span> <span class="family">{family}</span>
+        <span class="given">{given}</span>
+        <span class="family">
+          {family === "Bellussi" ? (
+            <>
+              <span class="surname-kern">Bel</span>lussi
+            </>
+          ) : (
+            family
+          )}
+        </span>
       </h1>
       <p class="role">{t.hero.role}</p>
       <p class="call">{t.hero.call}</p>
@@ -148,6 +157,9 @@ const family = names.join(" ");
   .given,
   .family {
     display: block;
+  }
+  .surname-kern {
+    margin-inline-end: 0.035em;
   }
   .given {
     font-size: 0.73em;
