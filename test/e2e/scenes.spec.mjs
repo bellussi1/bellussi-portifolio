@@ -117,6 +117,20 @@ test("the newspaper opens to Acervo USP and turns the page without a map", async
   await expect(page).toHaveURL(/#racho$/);
 });
 
+test("experience and engineering can be traversed by keyboard", async ({ page }) => {
+  await page.goto("/");
+  const stops = page.locator("[data-station]");
+  await stops.first().press("ArrowDown");
+  await expect(stops.nth(1)).toBeFocused();
+  await stops.nth(1).press("Enter");
+  await expect(page).toHaveURL(new RegExp((await stops.nth(1).getAttribute("href")) + "$"));
+  const levels = page.locator("[data-level]");
+  await levels.first().press("End");
+  await expect(levels.last()).toBeFocused();
+  await expect(levels.last()).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator("[data-level-panel]").last()).toBeVisible();
+  await expect(page.locator('[data-floor="4"]')).toHaveClass(/active/);
+});
 test("the Copan is sealed until scrolling, opens in phases and pauses before the next scene", async ({ page }) => {
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
@@ -152,7 +166,6 @@ test("the Copan is sealed until scrolling, opens in phases and pauses before the
   await expect.poll(() => home.evaluate((el) => el.offsetHeight <= innerHeight + 1)).toBeTruthy();
   await expect(interior).toBeHidden();
 });
-
 test("native wheel movement stays unclaimed over the Copan", async ({ page }) => {
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);

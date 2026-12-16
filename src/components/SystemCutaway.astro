@@ -1,6 +1,6 @@
 ---
 import { getDict, type Locale } from "../i18n";
-import { approaches, profile } from "../data/portfolio";
+import { profile } from "../data/portfolio";
 
 interface Props {
   locale: Locale;
@@ -11,24 +11,53 @@ const pt = locale === "pt";
 const layers = [
   {
     label: "Interface",
+    name: "Acervo USP",
     project: "acervo-usp",
+    title: pt ? "Busca e lista no celular" : "Search and save on a phone",
     description: pt
-      ? "No Acervo USP, a busca, os filtros e a lista de livros dividem o espaço de uma tela de celular. A seleção acompanha o leitor até a exportação em PDF."
-      : "In Acervo USP, search, filters and the book list share a phone screen. Readers can take their selection with them as a PDF.",
+      ? "Reuni busca, filtros e lista num catálogo para consultar no celular. O leitor pode compartilhar a seleção por link ou salvar em PDF."
+      : "I put search, filters and the book list together in a mobile catalogue. Readers can share their selection by link or save it as a PDF.",
+    link: pt ? "Ver o código do Acervo USP" : "View Acervo USP source",
   },
-  { label: pt ? "Estado" : "State", project: "ATLAS", description: approaches[0]!.description[locale] },
-  { label: pt ? "Dados" : "Data", project: "ATLAS", description: approaches[2]!.description[locale] },
+  {
+    label: pt ? "Estado" : "State",
+    name: "ATLAS",
+    project: "ATLAS",
+    title: pt ? "Estado separado da interface" : "Keep state separate from the UI",
+    description: pt
+      ? "No ATLAS, uso Signals do Angular para gerenciar o estado da interface. Também separo os componentes do acesso aos dados, para poder mudar a tela sem mexer na importação."
+      : "In ATLAS, I use Angular Signals to manage UI state. I keep components separate from data access so I can change the screen without rewriting the import pipeline.",
+    link: pt ? "Ver o código do ATLAS" : "View ATLAS source",
+  },
+  {
+    label: pt ? "Dados" : "Data",
+    name: "ATLAS",
+    project: "ATLAS",
+    title: pt ? "Dados com origem rastreável" : "Trace records back to their sources",
+    description: pt
+      ? "Importo versões identificadas da Wikipédia, do Wikidata e do Commons. Assim consigo refazer a importação e conferir de onde veio cada registro."
+      : "I import specific snapshots of Wikipedia, Wikidata and Commons so I can rerun an import and check where each record came from.",
+    link: pt ? "Ver o código do ATLAS" : "View ATLAS source",
+  },
   {
     label: pt ? "Infraestrutura" : "Infrastructure",
+    name: "ATLAS",
     project: "ATLAS",
+    title: pt ? "Conteúdo sob demanda" : "Load content on demand",
     description: pt
-      ? "No ATLAS, separo o conteúdo versionado da aplicação. O navegador busca os arquivos no Cloudflare R2 conforme o leitor explora o acervo."
-      : "In ATLAS, I separate versioned content from the application. The browser fetches files from Cloudflare R2 as the reader explores the collection.",
+      ? "Publico o conteúdo do ATLAS à parte, no Cloudflare R2. O navegador baixa os arquivos de cada leitura conforme o leitor abre as páginas."
+      : "I publish ATLAS content separately in Cloudflare R2. The browser fetches the files for a reading when someone opens it.",
+    link: pt ? "Ver o código do ATLAS" : "View ATLAS source",
   },
   {
     label: pt ? "Qualidade" : "Quality",
+    name: pt ? "Este portfólio" : "This portfolio",
     project: "bellussi-portifolio",
-    description: approaches[1]!.description[locale],
+    title: pt ? "Testes de navegação" : "Test how people navigate",
+    description: pt
+      ? "Neste portfólio, uso Playwright para conferir a navegação por teclado e toque, o conteúdo sem JavaScript e o layout em 320 px com texto ampliado."
+      : "I use Playwright to check this portfolio’s keyboard and touch navigation, content without JavaScript, and layout at 320 px with enlarged text.",
+    link: pt ? "Ver o código do portfólio" : "View portfolio source",
   },
 ];
 const rows = (n: number) => Array.from({ length: n }, (_, i) => i);
@@ -38,7 +67,13 @@ const rows = (n: number) => Array.from({ length: n }, (_, i) => i);
   <div class="stage">
     <div class="assembly">
       <div class="copy">
+        <p class="drawing-label">{pt ? "Corte técnico" : "Section drawing"}</p>
         <h2 id="approach-title">{t.approach.title}</h2>
+        <p class="lead">
+          {pt
+            ? "Cinco decisões de projetos reais, da primeira tela aos testes."
+            : "Five decisions from real projects, from the first screen to testing."}
+        </p>
         <div class="switches" role="group" aria-label={pt ? "Camadas do sistema" : "System layers"}>
           {layers.map(({ label }, i) => (
             <button type="button" data-level={i} aria-controls={`level-${i}`} aria-pressed={i === 0 ? "true" : "false"}>
@@ -47,28 +82,32 @@ const rows = (n: number) => Array.from({ length: n }, (_, i) => i);
           ))}
         </div>
         <div class="explanations" aria-live="polite">
-          {layers.map(({ label, description, project }, i) => (
+          {layers.map(({ label, name, title, description, project, link }, i) => (
             <article id={`level-${i}`} data-level-panel={i}>
-              <h3>{label}</h3>
-              <p>{description}</p>
-              <a
-                class="ui-btn ui-btn--ghost ui-btn--small"
-                href={`${profile.github}/${project}`}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>
-                  {pt ? "Código" : "Source"} · {project}
-                </span>
-                <span data-arrow="ne" aria-hidden="true">
-                  ↗
-                </span>
-              </a>
+              <div class="note">
+                <p class="note-key">
+                  <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                  {label} / {name}
+                </p>
+                <h3>{title}</h3>
+                <p class="note-body">{description}</p>
+                <a
+                  class="ui-btn ui-btn--ghost ui-btn--small"
+                  href={`${profile.github}/${project}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span>{link}</span>
+                  <span data-arrow="ne" aria-hidden="true">
+                    ↗
+                  </span>
+                </a>
+              </div>
             </article>
           ))}
         </div>
       </div>
-      <svg viewBox="0 68 620 715" aria-hidden="true" fill="none" stroke="var(--ink)" stroke-linejoin="round">
+      <svg viewBox="0 37 655 760" aria-hidden="true" fill="none" stroke="var(--ink)" stroke-linejoin="round">
         <defs>
           <pattern id="floor-grid" width="24" height="24" patternUnits="userSpaceOnUse">
             <path d="M0 0H24V24H0ZM0 12H24M12 0V24" stroke="var(--muted)" stroke-width=".55" opacity=".55" />
@@ -89,11 +128,23 @@ const rows = (n: number) => Array.from({ length: n }, (_, i) => i);
             <path d={`M${x} ${[174, 88, 315, 229][j]}v440`} />
           ))}
         </g>
+        <g class="foundation" stroke="var(--line)">
+          <path d="M36 575 246 486 601 637 390 727Z" fill="var(--face)" />
+          <path d="M36 582 390 734 601 644M36 589 390 741 601 651" />
+          {rows(12).map((j) => (
+            <path d={`M${56 + j * 28} ${582 + j * 12}v44l13 6v-44`} fill="var(--line)" />
+          ))}
+        </g>
         {layers
           .map((_, i) => (
             <g data-floor={i} style={`--lift:${(i - 2) * 68}px`} transform={`translate(0 ${224 + i * 42})`}>
               <g class="slab">
                 <g class="slab-focus">
+                  <g stroke="var(--muted)" stroke-width="1.25" fill="var(--face)">
+                    {[44, 246, 374, 576].map((x, j) => (
+                      <path d={`M${x} ${[87, 1, 227, 141][j]}v45l7-3v-42Z`} />
+                    ))}
+                  </g>
                   <path fill="var(--line)" d="M44 95l330 141 202-86v-10L246 0 44 86Z" />
                   <path fill="var(--face)" d="M44 86l330 141v10L44 96Z" />
                   <path fill="var(--paper)" d="M44 86L246 0l330 141-202 86z" />
@@ -146,6 +197,8 @@ const rows = (n: number) => Array.from({ length: n }, (_, i) => i);
                         y={55 + (j % 4) * 31 + (j < 4 ? 0 : 37)}
                       />
                     ))}
+                  <path class="leader" d="M578 145h29l24-24" stroke="var(--muted)" />
+                  <circle class="terminal" cx="631" cy="121" r="5" fill="var(--muted)" stroke="var(--paper)" />
                   <path class="edge" stroke-width="5" d="M44 91l330 141 202-86" />
                 </g>
               </g>
@@ -218,21 +271,40 @@ const rows = (n: number) => Array.from({ length: n }, (_, i) => i);
     margin: auto;
     overflow-wrap: anywhere;
   }
+  .copy {
+    border-block: 1px solid var(--line);
+    padding-block: clamp(1rem, 2.5vw, 2rem);
+    min-width: 0;
+  }
+  .drawing-label,
+  .note-key {
+    font: var(--weight-regular) var(--text-caption) / var(--leading-caption) var(--font-sans);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .drawing-label {
+    color: var(--blue);
+    margin-bottom: 0.65rem;
+  }
   h2 {
-    font: 800 clamp(2.15rem, 4.4vw, 5rem)/1 var(--font-display);
-    letter-spacing: -0.045em;
+    font: 800 var(--text-section) / var(--leading-section) var(--font-display);
+    letter-spacing: var(--tracking-section);
+    text-wrap: balance;
+  }
+  .lead {
+    max-width: 42ch;
+    margin-block: 0.85rem 1.1rem;
+    color: var(--text-secondary);
+    line-height: var(--leading-body);
+    text-wrap: pretty;
   }
   .switches {
     display: none;
     flex-wrap: wrap;
-    gap: 0.3rem;
-    width: fit-content;
+    gap: 0.2rem 0.45rem;
     max-width: 100%;
-    margin: 1.9rem 0 1.7rem;
-    padding: 0.32rem;
-    border: 1px solid var(--border-hairline);
-    border-radius: 1.75rem;
-    background: color-mix(in srgb, var(--face) 52%, transparent);
+    margin: 1.25rem 0 1.2rem;
+    border-bottom: 1px solid var(--line);
   }
   .interactive .switches {
     display: flex;
@@ -240,21 +312,20 @@ const rows = (n: number) => Array.from({ length: n }, (_, i) => i);
   .switches button {
     display: inline-flex;
     align-items: center;
-    min-height: 42px;
-    padding: 0.45rem 0.82rem;
-    border: 1px solid transparent;
-    border-radius: 999px;
+    min-height: 44px;
+    padding: 0.35rem 0.38rem;
+    border-bottom: 3px solid transparent;
     background: transparent;
     color: var(--text-secondary);
-    font-weight: 600;
-    font-size: 0.88rem;
-    line-height: 1.1;
+    font-weight: var(--weight-regular);
+    font-size: var(--text-ui);
+    line-height: var(--leading-ui);
     transition:
       background-color 180ms var(--ease-out-expo),
       color 180ms var(--ease-out-expo),
       transform 180ms var(--ease-out-expo);
   }
-  .switches button:hover {
+  .switches button:is(:hover, :focus-visible) {
     color: var(--text-primary);
     background: color-mix(in srgb, var(--ink) 8%, transparent);
   }
@@ -262,24 +333,49 @@ const rows = (n: number) => Array.from({ length: n }, (_, i) => i);
     transform: scale(0.96);
   }
   .switches button[aria-pressed="true"] {
-    background: var(--accent);
-    color: var(--on-accent);
-    box-shadow: var(--shadow-soft);
+    color: var(--red);
+    border-bottom-color: var(--red);
+  }
+  .note {
+    border-inline-start: 2px solid var(--red);
+    padding-inline-start: clamp(0.7rem, 1.4vw, 1rem);
+  }
+  .note-key {
+    color: var(--text-secondary);
+    margin-bottom: 0.45rem;
+  }
+  .note-key span {
+    color: var(--red);
+    font-variant-numeric: lining-nums tabular-nums;
+    margin-inline-end: 0.35em;
   }
   h3 {
-    font-size: 1.5rem;
-    font-weight: 650;
-    letter-spacing: -0.015em;
+    font-size: clamp(1.15rem, 1rem + 0.55vw, 1.57rem);
+    font-weight: var(--weight-strong);
+    line-height: 1.15;
+    letter-spacing: -0.018em;
+    text-wrap: balance;
   }
-  p {
-    line-height: 1.6;
-    color: var(--muted);
-    margin: 0.75rem 0 1.1rem;
-    max-width: 46ch;
-    font-size: clamp(1rem, 1.24vw, 1.18rem);
+  .note-body {
+    line-height: var(--leading-body);
+    color: var(--text-secondary);
+    margin-block: 0.55rem 0.7rem;
+    max-width: 44ch;
+  }
+  .note a {
+    max-inline-size: 100%;
+    white-space: normal;
+    line-height: var(--leading-ui);
+    text-align: start;
   }
   .explanations {
     display: block;
+    margin-block-start: 0.75rem;
+  }
+  section:not(.interactive) article + article {
+    margin-block-start: 1.1rem;
+    padding-block-start: 1.1rem;
+    border-top: 1px solid var(--line);
   }
   .interactive .explanations {
     display: grid;
@@ -305,13 +401,21 @@ const rows = (n: number) => Array.from({ length: n }, (_, i) => i);
       transform 360ms var(--ease-out-expo) 50ms,
       visibility 0s;
   }
-  .interactive article + article {
-    border-top: 0;
-  }
   svg {
     width: 100%;
     max-height: 80svh;
     overflow: visible;
+  }
+  .foundation {
+    transform: translateY(calc(-126px * (1 - var(--p, 1))));
+  }
+  .active .leader {
+    stroke: var(--red);
+    stroke-width: 2.5;
+  }
+  .active .terminal {
+    fill: var(--red);
+    r: 8px;
   }
   .slab {
     transform: translateY(calc(var(--lift) * clamp(0, (var(--p, 1) - 0.07) * 1.32, 1)));
@@ -323,7 +427,7 @@ const rows = (n: number) => Array.from({ length: n }, (_, i) => i);
   }
   .interactive [data-floor] {
     cursor: pointer;
-    opacity: 0.46;
+    opacity: 0.62;
     transition: opacity 260ms ease;
   }
   .interactive [data-floor] .edge {
@@ -346,7 +450,7 @@ const rows = (n: number) => Array.from({ length: n }, (_, i) => i);
   }
   .interactive [data-floor].active .edge {
     stroke: var(--red);
-    stroke-width: 8;
+    stroke-width: 7;
   }
   @media (prefers-reduced-motion: reduce) {
     .slab-focus,
