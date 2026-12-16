@@ -1,0 +1,80 @@
+@font-face { font-family: Signature; font-weight: 400; src: url("/fonts/enzo.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: Signature; font-weight: 800; src: url("/fonts/bellussi.woff2") format("woff2"); font-display: swap; }
+.sp-hero #hero-title { font-family: Signature, var(--font-display); }
+[data-edition] {
+  display: inline-flex;
+  gap: .4em;
+  align-items: center;
+  min-height: 44px;
+  font-size: .82rem;
+  font-weight: 600;
+  line-height: 1.15;
+}
+[data-edition] span, [data-edition]:hover, .sp-hero__description a:hover {
+  color: var(--accent);
+}
+[data-edition] span { font-size: 1.4em; }
+@media (width < 40rem) {
+  .island-header { padding-inline: 6px; }
+  .island-header div { gap: 3px; }
+  [data-lang-switch] span { padding-inline: 1px; min-width: 30px; font-size: min(.8rem, 16px); }
+  .island-header a[href="#home"] { display: none; }
+  [data-edition] { padding-left: .35rem; font-size: clamp(12px, 3.5vw, 14px); }
+}
+@media (width >= 64rem) {
+  .island-header { width: min(97%, 64rem); }
+  .nav-pill { padding-inline: .6rem; }
+}
+.imprint {
+  font: 500 clamp(.65rem, 2.8vw, .78rem)/1.5 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: .12em;
+}
+.imprint {
+  display: flex;
+  align-items: center;
+  gap: .65em;
+  margin-bottom: 1.6rem;
+}
+.imprint span {
+  flex: 0 0 clamp(1rem, 5vw, 4rem);
+  height: 2px;
+  background: var(--accent);
+}
+#hero-title {
+  font-size: clamp(3.6rem, 9.5vw, 8.75rem);
+  line-height: .88;
+  letter-spacing: -.065em;
+  font-weight: 400;
+}
+#hero-title em {
+  display: block;
+  font-weight: 800;
+  font-style: normal;
+  color: var(--accent);
+}
+.profession {
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  line-height: 1.2;
+  margin-top: 1.65rem;
+  letter-spacing: -.025em;
+}
+#home .sp-hero__description { margin-top: .75rem; }
+.sp-hero__description a { text-decoration: underline; text-underline-offset: .22em; text-decoration-color: var(--border-strong); }
+html:not([data-archive]) #experience ol {
+  border-inline-start: 3px solid var(--accent);
+  padding-left: 1.4rem;
+  margin-left: .45rem;
+}
+html:not([data-archive]) #experience li[data-reveal] { position: relative; }
+html:not([data-archive]) #experience li[data-reveal]::before {
+  content: "";
+  position: absolute;
+  top: 2rem;
+  left: calc(-1.9rem - 1.5px);
+  width: 1rem;
+  height: 1rem;
+  background: var(--bg-canvas);
+  border: 3px solid var(--accent);
+  border-radius: 50%;
+}

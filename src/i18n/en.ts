@@ -32,12 +32,8 @@ export const en: Dictionary = {
   },
   hero: {
     artworkLabel: "Illustration of São Paulo with the Copan Building, Farol Santander and MASP",
-    titleFirst: "From visual detail",
-    titleSecond: "to ",
-    titleAccent: "architecture.",
-    description: "I’m Enzo Bellussi, a front-end engineer. I work with Angular and TypeScript and built ATLAS, an open encyclopedia with sources.",
+    skills: "Angular · TypeScript · Software architecture",
     cta: "Get in touch",
-    caseStudy: "ATLAS case study",
   },
   atlas: {
     fullImage: "View full-size image",
@@ -59,7 +55,7 @@ export const en: Dictionary = {
     location: "São Paulo, Brazil",
     lead: "I’ve worked in front-end development since 2022. I follow changes from the first interface decision through to production.",
     career: "I started at Banco do Brasil, where I helped refactor an internal portal. At MarketData, I work on the architecture and ongoing development of enterprise applications.",
-    independentWork: "Outside work, I maintain open-source projects. They usually start with a problem of my own, like planning a book fair visit or checking whether an app is ready to deploy.",
+    independentWork: "I read science fiction and fantasy. I like tracing how a place, a character or an idea changes across books. That interest shows up in the connections I model in ATLAS and the tools I build for my e-reader.",
     educationLabel: "Education",
     educationTitle: "BSc in Computer Science",
     educationDetails: "Universidade FAM · 2022–2025",

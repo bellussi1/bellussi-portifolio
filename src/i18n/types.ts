@@ -32,12 +32,8 @@ export interface Dictionary {
   };
   hero: {
     artworkLabel: string;
-    titleFirst: string;
-    titleSecond: string;
-    titleAccent: string;
-    description: string;
+    skills: string;
     cta: string;
-    caseStudy: string;
   };
   atlas: {
     fullImage: string;

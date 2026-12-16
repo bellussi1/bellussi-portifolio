@@ -1,4 +1,5 @@
 ---
+import ProjectIndex from "./ProjectIndex.astro";
 import NumericText from "./NumericText.astro";
 import { getDict, type Locale } from "../i18n";
 import { otherWork } from "../data/portfolio";
@@ -6,21 +7,16 @@ import sectionFarol from "../assets/svg/section-03-farol-santander.svg?raw";
 
 interface Props {
   locale: Locale;
+  archive: boolean;
 }
 
-const { locale } = Astro.props;
+const { locale, archive } = Astro.props;
 const t = getDict(locale);
 
-const bentoSpan: Record<string, string> = {
-  "acervo-usp": "md:col-span-2 lg:col-span-8 lg:row-start-1",
-  "developer-clis": "md:col-span-2 lg:col-span-4 lg:col-start-9 lg:row-start-1 lg:row-span-2",
-  "black-market": "lg:col-span-4 lg:col-start-1 lg:row-start-2",
-  "dalibre-ecosystem": "lg:col-span-4 lg:col-start-5 lg:row-start-2",
-};
 ---
 
 <section id="work" aria-labelledby="work-title" class="sp-section">
-  <div class="sp-section__backdrop sp-section__backdrop--drift sp-work__backdrop" aria-hidden="true" set:html={sectionFarol} />
+  {!archive && <div class="sp-section__backdrop sp-section__backdrop--drift sp-work__backdrop" aria-hidden="true" set:html={sectionFarol} />}
   <div class="sp-section__content sp-work__content section-spacing mx-auto max-w-6xl px-5 sm:px-8">
     <div class="mb-6" data-reveal>
       <h2 id="work-title" class="text-[clamp(1.85rem,3.6vw,3rem)] leading-[1.12] font-medium tracking-[-0.025em]">
@@ -28,19 +24,20 @@ const bentoSpan: Record<string, string> = {
       </h2>
     </div>
 
-    <ul class="grid gap-4 md:grid-cols-2 lg:grid-cols-12 lg:gap-5">
+    {archive && <ProjectIndex locale={locale} />}
+    <ul class="divide-y divide-[var(--border-strong)] bg-[var(--bg-surface)] px-4 sm:px-8">
       {
         otherWork.map((item, idx) => (
           <li
             data-reveal
-            style={`--reveal-delay: ${(idx % 3) * 60}ms`}
-            class:list={[
-              "spotlight-card rounded-3xl p-6 sm:p-7 lg:p-8 min-w-0 flex flex-col justify-between",
-              bentoSpan[item.id],
-            ]}
+            id={item.id}
+            class="grid gap-4 py-7 [overflow-wrap:anywhere] lg:grid-cols-[1fr_2fr] lg:gap-x-12 lg:py-10"
           >
-            <div class="@container space-y-3">
-              <h3 class="text-xl font-semibold">
+            <div>
+              <p class="font-mono-tech text-xs text-[var(--text-secondary)]">
+                {!archive && <span aria-hidden="true">{String(idx + 1).padStart(2, "0")} / </span>}{item.status[locale]}
+              </p>
+              <h3 class="mt-2 text-2xl font-semibold">
                 <a
                   href={item.primaryHref}
                   target="_blank"
@@ -52,9 +49,9 @@ const bentoSpan: Record<string, string> = {
                   <span data-arrow="ne" class="text-sm text-[var(--accent)]" aria-hidden="true">↗</span>
                 </a>
               </h3>
-
+            </div>
+            <div class="@container min-w-0 space-y-3 lg:row-span-2">
               <p class="text-base font-medium"><NumericText text={item.headline[locale]} /></p>
-              {item.status && <p class="text-xs text-[var(--text-secondary)]">{item.status[locale]}</p>}
               <p class="text-sm leading-relaxed text-[var(--text-secondary)]"><NumericText text={item.description[locale]} /></p>
 
               {item.items && (
@@ -81,14 +78,15 @@ const bentoSpan: Record<string, string> = {
                   {item.metrics.map((m) => (
                     <div class="flex flex-col">
                       <dt class="order-2 mt-0.5 text-xs text-[var(--text-secondary)]"><NumericText text={m.label[locale]} /></dt>
-                      <dd class="numeric-metric order-1 whitespace-nowrap">{m.value[locale]}</dd>
+                      <dd class="numeric-metric order-1">{m.value[locale]}</dd>
                     </div>
                   ))}
                 </dl>
               )}
+              {item.metricsNote && <p class="text-xs text-[var(--text-secondary)]">{item.metricsNote[locale]}</p>}
             </div>
 
-            <div class="mt-5 space-y-3 pt-2">
+            <div class="space-y-2 lg:col-start-1">
               {item.links.length > 0 && (
                 <div class="flex flex-wrap gap-4">
                   {item.links.map((l) => (

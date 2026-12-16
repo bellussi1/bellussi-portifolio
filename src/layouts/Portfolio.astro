@@ -1,0 +1,35 @@
+---
+import Layout from "./Layout.astro";
+import FloatingHeader from "../components/FloatingHeader.astro";
+import ArchiveCover from "../components/ArchiveCover.astro";
+import Hero from "../components/Hero.astro";
+import AtlasFlagship from "../components/AtlasFlagship.astro";
+import Experience from "../components/Experience.astro";
+import WorkGrid from "../components/WorkGrid.astro";
+import SectionsFooter from "../components/SectionsFooter.astro";
+import type { Locale } from "../i18n";
+import "../styles/editions.css";
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const archive = Astro.url.pathname.includes("/archive/");
+---
+
+<Layout locale={locale} archive={archive}>
+  <script is:inline>
+    const lang = new URLSearchParams(location.search).get("lang");
+    if (lang === "en" || lang === "pt") {
+      location.replace((lang === "en" ? "/en/" : "/") +
+        (location.pathname.includes("/archive/") ? "archive/" : "") + location.hash);
+    }
+  </script>
+  <FloatingHeader locale={locale} archive={archive} />
+  <main id="main" tabindex="-1">
+    {archive ? <ArchiveCover locale={locale} /> : <Hero locale={locale} />}
+    <AtlasFlagship locale={locale} archive={archive} />
+    {!archive && <Experience locale={locale} archive={archive} />}
+    <WorkGrid locale={locale} archive={archive} />
+    {archive && <Experience locale={locale} archive={archive} />}
+    <SectionsFooter locale={locale} archive={archive} />
+  </main>
+</Layout>

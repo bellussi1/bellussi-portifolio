@@ -70,13 +70,28 @@ if (sections.length > 0) {
         for (const link of navLinks) {
           const active = link.dataset.navTarget === entry.target.id;
           link.dataset.active = String(active);
-          active ? link.setAttribute("aria-current", "location") : link.removeAttribute("aria-current");
+          if (active) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
         }
       }
     },
     { rootMargin: "-35% 0px -55% 0px" }
   );
   sections.forEach((s) => navObs.observe(s));
+}
+
+// Follow the visible chapter even after the reader scrolls past a deep link.
+const edition = document.querySelector<HTMLAnchorElement>("[data-edition]");
+if (edition) {
+  const chapters = [...new Set(sections)];
+  const syncChapter = () => {
+    const current = chapters.filter(section => section.getBoundingClientRect().top <= innerHeight * 0.4).pop();
+    const end = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    edition.hash = end ? "contact" : current && current.id !== "home" ? current.id : "";
+  };
+  edition.addEventListener("focus", syncChapter);
+  edition.addEventListener("pointerenter", syncChapter);
+  edition.addEventListener("click", syncChapter);
 }
 
 // 2. Mobile drawer

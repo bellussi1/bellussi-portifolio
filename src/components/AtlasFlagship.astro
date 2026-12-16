@@ -6,10 +6,12 @@ import sectionMasp from "../assets/svg/section-01-masp.svg?raw";
 
 interface Props {
   locale: Locale;
+  archive: boolean;
 }
 
-const { locale } = Astro.props;
+const { locale, archive } = Astro.props;
 const t = getDict(locale);
+const graph = flagship.graph;
 const tour = flagship.tour.map((view) => {
   const base = view.src.slice(0, -".webp".length);
   return {
@@ -20,7 +22,7 @@ const tour = flagship.tour.map((view) => {
 ---
 
 <section id="atlas" aria-labelledby="atlas-title" class="sp-section">
-  <div class="sp-section__backdrop sp-section__backdrop--drift" aria-hidden="true" set:html={sectionMasp} />
+  {!archive && <div class="sp-section__backdrop sp-section__backdrop--drift" aria-hidden="true" set:html={sectionMasp} />}
   <div class="sp-section__content section-spacing mx-auto max-w-6xl px-5 sm:px-8">
     <div class="mb-6" data-reveal>
       <h2 id="atlas-title" class="text-[clamp(1.85rem,3.6vw,3rem)] leading-[1.12] font-medium tracking-[-0.025em]">
@@ -64,6 +66,39 @@ const tour = flagship.tour.map((view) => {
           }
         </ul>
       </div>
+
+      <figure class="spotlight-card rounded-3xl p-5 sm:p-10 lg:p-12" data-reveal>
+        <figcaption class="mb-6">
+          <h3 class="text-2xl font-semibold">{graph.title[locale]}</h3>
+          <p class="mt-1 text-sm text-[var(--text-secondary)]">{graph.hint[locale]}</p>
+        </figcaption>
+        <div class="knowledge-map">
+          <p class="origin font-medium">{graph.target}</p>
+          <div class="branches">
+            {graph.edges.map((edge, index) => (
+              <details open={index === 0}>
+                <summary>
+                  <span class="font-mono-tech text-xs text-[var(--accent)]">{edge.relation[locale]}</span>
+                  <strong>{edge.name}</strong>
+                  <span aria-hidden="true">+</span>
+                </summary>
+                <p class="max-w-prose text-sm leading-relaxed text-[var(--text-secondary)]">{edge.body[locale]}</p>
+                <a class="inline-flex min-h-11 items-center text-sm underline underline-offset-4" href={edge.href}>
+                  {graph.sourceLabel[locale]}{edge.format && ` (${edge.format})`}
+                </a>
+              </details>
+            ))}
+          </div>
+        </div>
+        <p class="mt-5 flex flex-wrap gap-x-3 text-xs text-[var(--text-secondary)]">
+          <a href={flagship.release} class="inline-flex min-h-11 items-center underline underline-offset-4">
+            {graph.credit[locale]}
+          </a>
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/" class="inline-flex min-h-11 items-center underline underline-offset-4">
+            CC BY-SA 4.0
+          </a>
+        </p>
+      </figure>
 
       <!-- 5-view accessible tablist -->
       <div class="spotlight-card min-w-0 scroll-mt-24 rounded-3xl p-3 sm:p-5 lg:p-6" data-reveal data-atlas-tabs>
@@ -172,7 +207,7 @@ const tour = flagship.tour.map((view) => {
           }
         </dl>
         <p class="font-mono-tech mt-4 border-t border-[var(--border-hairline)] pt-3 text-xs text-[var(--text-secondary)]">
-          {flagship.metricsNote[locale]}
+          <a class="inline-block py-3 underline underline-offset-4" href={flagship.release}>{flagship.metricsNote[locale]}</a>
         </p>
       </div>
 
@@ -217,3 +252,53 @@ const tour = flagship.tour.map((view) => {
     </article>
   </div>
 </section>
+
+<style>
+  .knowledge-map {
+    display: grid;
+    overflow-wrap: anywhere;
+    --branch: clamp(1.25rem, 4vw, 3.5rem);
+  }
+  .origin {
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: .75rem;
+    font-size: 1.25rem;
+  }
+  .branches {
+    border-left: 1px solid var(--accent);
+    padding-left: var(--branch);
+  }
+  .branches details + details { border-top: 1px solid var(--border-hairline); }
+  .branches summary {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    position: relative;
+    padding-block: .875rem;
+    column-gap: .5rem;
+    cursor: pointer;
+  }
+  .branches summary::-webkit-details-marker { display: none; }
+  .branches summary::before, .branches summary::after {
+    content: "";
+    position: absolute;
+    right: calc(100% + .625rem);
+    width: calc(var(--branch) - .625rem);
+    height: 1px;
+    background: var(--accent);
+  }
+  .branches summary::after {
+    width: .5rem;
+    height: .5rem;
+    border-radius: 50%;
+    background: var(--bg-surface);
+    border: 1px solid var(--accent);
+  }
+  .branches details[open] summary::after { background: var(--accent); }
+  .branches summary span:last-child { grid-area: 1 / 2 / span 2; font-size: 1.5rem; }
+  .branches details[open] summary span:last-child { transform: rotate(45deg); }
+  @media (min-width: 48rem) {
+    .knowledge-map { grid-template-columns: 30% 1fr; }
+    .origin { align-self: center; padding-right: 1rem; }
+  }
+</style>

@@ -1,6 +1,6 @@
 ---
 import { getDict, type Locale } from "../i18n";
-import { profile } from "../data/portfolio";
+import { experiences, profile } from "../data/portfolio";
 import heroBgSkyline from "../assets/svg/hero-bg-skyline.svg?raw";
 import heroSpPlate from "../assets/svg/hero-sp-plate.svg?raw";
 
@@ -10,6 +10,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = getDict(locale);
+const [first, last] = profile.name.split(" ");
 ---
 
 <section id="home" aria-labelledby="hero-title" class="sp-section sp-hero">
@@ -18,23 +19,19 @@ const t = getDict(locale);
   <div class="sp-section__content mx-auto w-full max-w-6xl px-5 pt-24 pb-12 sm:px-8">
     <div class="sp-hero__body">
       <div class="min-w-0">
-        <h1
-          id="hero-title"
-          class="sp-hero__title font-display leading-[1.02] tracking-[-0.035em] text-[var(--text-primary)]"
-        >
-          <span class="block font-normal">{t.hero.titleFirst}</span>
-          <span class="block">
-            <span class="font-normal">{t.hero.titleSecond.trim()}</span>{"\u00A0"}<span class="sp-hero__accent font-extrabold">{t.hero.titleAccent}</span>
-          </span>
-        </h1>
+        <p class="imprint">SP <span aria-hidden="true"></span> {t.about.location}</p>
+        <h1 id="hero-title" class="sp-hero__title font-display">{first} <em>{last}</em></h1>
+        <p class="profession">{experiences[0]?.role[locale]}</p>
 
         <p
           class="sp-hero__description mt-5 max-w-[56ch] text-[clamp(1rem,1.25vw,1.15rem)] leading-relaxed"
         >
-          {t.hero.description}
+          {t.hero.skills}
+          <br />
+          <a href="#experience">{experiences.map(job => job.name).join(" · ")}</a>
         </p>
 
-        <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 sm:mt-6">
+        <div class="cover-links mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 sm:mt-6">
           <a
             href="#contact"
             class="btn-editorial link-editorial inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-2.5 text-sm font-semibold text-[var(--on-accent)] hover:bg-[var(--accent-hover)]"
@@ -44,10 +41,10 @@ const t = getDict(locale);
           </a>
           <div class="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 sm:gap-x-4">
             <a
-              href="#atlas"
+              href="#work"
               class="link-editorial inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent)]"
             >
-              <span>{t.hero.caseStudy}</span>
+              <span>{t.nav.work}</span>
               <span data-arrow="se" aria-hidden="true">↘</span>
             </a>
             <a

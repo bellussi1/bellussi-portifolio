@@ -7,9 +7,10 @@ import footerPonte from "../assets/svg/footer-ponte-estaiada.svg?raw";
 
 interface Props {
   locale: Locale;
+  archive: boolean;
 }
 
-const { locale } = Astro.props;
+const { locale, archive } = Astro.props;
 const t = getDict(locale);
 ---
 
@@ -39,7 +40,7 @@ const t = getDict(locale);
 </section>
 
 <div class="sp-section">
-  <div class="sp-section__backdrop sp-contact__backdrop" aria-hidden="true" set:html={footerPonte} />
+  {!archive && <div class="sp-section__backdrop sp-contact__backdrop" aria-hidden="true" set:html={footerPonte} />}
 
   <!-- 05 About -->
   <section id="about" aria-labelledby="about-title" class="sp-section__content section-spacing mx-auto max-w-6xl px-5 sm:px-8">

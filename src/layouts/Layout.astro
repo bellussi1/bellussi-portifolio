@@ -5,9 +5,10 @@ import { flagship, profile } from "../data/portfolio";
 
 interface Props {
   locale: Locale;
+  archive?: boolean;
 }
 
-const { locale } = Astro.props;
+const { locale, archive } = Astro.props;
 const t = getDict(locale);
 const canonicalUrl = locale === "pt" ? profile.siteUrl : `${profile.siteUrl}en/`;
 
@@ -119,7 +120,7 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang={t.meta.langTag} data-theme="dark">
+<html lang={t.meta.langTag} data-theme="dark" data-archive={archive || undefined}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />

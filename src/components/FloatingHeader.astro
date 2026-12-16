@@ -5,21 +5,26 @@ import BrandLogo from "./BrandLogo.astro";
 
 interface Props {
   locale: Locale;
+  archive: boolean;
 }
 
-const { locale } = Astro.props;
+const { locale, archive } = Astro.props;
 const t = getDict(locale);
 const nextLocale: Locale = locale === "pt" ? "en" : "pt";
-const toggleHref = nextLocale === "pt" ? "/" : "/en/";
 
-const navItems = [
+const toggleHref = (nextLocale === "pt" ? "/" : "/en/") + (archive ? "archive/" : "");
+const editionHref = (locale === "pt" ? "/" : "/en/") + (archive ? "" : "archive/");
+const editionName = archive ? "São Paulo" : "The Archive";
+
+const items = [
   { href: "#atlas", label: t.nav.atlas, id: "atlas" },
   { href: "#experience", label: t.nav.experience, id: "experience" },
   { href: "#work", label: t.nav.work, id: "work" },
   { href: "#approach", label: t.nav.approach, id: "approach" },
   { href: "#about", label: t.nav.about, id: "about" },
   { href: "#contact", label: t.nav.contact, id: "contact" },
-];
+] as const;
+const navItems = archive ? [items[0], items[2], items[1], ...items.slice(3)] : items;
 ---
 
 <div data-header-scroll-boundary class="pointer-events-none absolute inset-x-0 top-0 h-6" aria-hidden="true"></div>
@@ -34,6 +39,11 @@ const navItems = [
       class="pill-interactive inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center rounded-full px-1 whitespace-nowrap sm:px-2 text-[var(--text-primary)] hover:text-[var(--accent)]"
     >
       <BrandLogo />
+    </a>
+
+    <a href={editionHref} data-edition
+      aria-label={locale === "pt" ? `Mudar para a edição ${editionName}` : `Switch to ${editionName}`}>
+      <span aria-hidden="true">⇄</span> {editionName}
     </a>
 
     <nav aria-label={t.a11y.mainNav} class="hidden items-center gap-1 lg:flex" data-desktop-nav>

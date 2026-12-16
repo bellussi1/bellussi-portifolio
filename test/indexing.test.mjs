@@ -28,8 +28,8 @@ function plainText(markup) {
 }
 
 for (const [lang, path] of Object.entries(pages)) {
-  test(`${lang} canonical and pre-rendered FAQ`, async () => {
-    const html = await read(path.slice(1) + "index.html");
+  for (const edition of ["", "archive/"]) test(`${path}${edition} canonical and pre-rendered FAQ`, async () => {
+    const html = await read(path.slice(1) + edition + "index.html");
     const canonical = origin + path;
     assert.match(html, new RegExp(`<html lang="${lang}"`));
     assert.equal(html.match(/<link rel="canonical" href="([^"]+)"/)?.[1], canonical);
