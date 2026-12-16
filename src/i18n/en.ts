@@ -36,11 +36,11 @@ export const en: Dictionary = {
     call: "I build Angular and TypeScript interfaces, from architecture to production.",
   },
   atlas: {
-    fullImage: "View full-size image",
-    tourOpen: "Open in ATLAS:",
-    title: "How I built ATLAS",
-    chaptersTitle: "Technical questions",
-    chaptersLead: "Data model, architecture, AI use and the limits of the collection.",
+    title: "ATLAS",
+    systemTitle: "How the collection is organized",
+    systemLead: "One data model connects sources, records, relations, readings and maps.",
+    decisionsTitle: "Project decisions",
+    decisionsLead: "Data model, architecture, AI use and the limits of the collection.",
   },
   experience: {
     confidentiality: "The code and systems described here are for internal use.",

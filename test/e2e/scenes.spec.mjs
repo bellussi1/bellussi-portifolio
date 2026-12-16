@@ -6,7 +6,7 @@ test("pinned scene progress follows native scrolling in both directions", async 
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
   const pinned = page.locator("[data-scene][data-pin]");
-  expect(await pinned.count()).toBeGreaterThanOrEqual(3);
+  expect(await pinned.count()).toBeGreaterThanOrEqual(2);
   for (const scene of await pinned.all()) {
     const [top, span] = await scene.evaluate((el) => [
       el.getBoundingClientRect().top + scrollY,
@@ -31,4 +31,40 @@ test("pinned scene progress follows native scrolling in both directions", async 
     }
     expect(new Set(geometry.values()).size).toBe(5);
   }
+});
+
+test("atlas graph morphs with scroll and the river path stays continuous", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  const poses = new Set();
+  for (const progress of [0, 0.5, 1]) {
+    await page.evaluate((value) => {
+      const el = document.querySelector("#atlas");
+      const top = el.getBoundingClientRect().top + scrollY;
+      const start = top - innerHeight * 0.88;
+      const finish = top + el.offsetHeight - innerHeight * 0.58;
+      scrollTo({ top: start + (finish - start) * value, behavior: "instant" });
+    }, progress);
+    await expect
+      .poll(() => page.locator("#atlas").evaluate((el) => parseFloat(getComputedStyle(el).getPropertyValue("--p"))))
+      .toBeCloseTo(progress, 1);
+    poses.add(
+      await page
+        .locator("#atlas [data-node]")
+        .evaluateAll((nodes) => nodes.map((node) => `${node.style.left}/${node.style.top}`).join(";")),
+    );
+  }
+  expect(poses.size).toBe(3);
+
+  const river = await page.evaluate(() => {
+    const paths = [...document.querySelectorAll("[data-river-path]")];
+    return {
+      count: paths.length,
+      samePath: paths.every((path) => path.getAttribute("d") === paths[0]?.getAttribute("d")),
+      d: paths[0]?.getAttribute("d") ?? "",
+    };
+  });
+  expect(river.count).toBeGreaterThanOrEqual(3);
+  expect(river.samePath).toBe(true);
+  expect(river.d.length).toBeGreaterThan(200);
 });

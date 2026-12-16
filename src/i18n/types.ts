@@ -34,11 +34,11 @@ export interface Dictionary {
     call: string;
   };
   atlas: {
-    fullImage: string;
-    tourOpen: string;
     title: string;
-    chaptersTitle: string;
-    chaptersLead: string;
+    systemTitle: string;
+    systemLead: string;
+    decisionsTitle: string;
+    decisionsLead: string;
   };
   experience: {
     confidentiality: string;

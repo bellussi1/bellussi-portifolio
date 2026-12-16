@@ -47,13 +47,15 @@ for (const [lang, path] of Object.entries(pages)) {
     const faq = graph.find(({ "@type": type }) => type === "FAQPage");
     assert.equal(faq["@id"], `${canonical}#atlas-faq`);
     assert.equal(faq.inLanguage, lang);
-    const questions = [...html.matchAll(/<details\b[^>]*data-atlas-chapter[^>]*>([\s\S]*?)<\/details>/g)].map(
-      ([, chapter]) => ({
-        name: plainText(chapter.match(/<summary\b[^>]*>\s*<span\b[^>]*>([\s\S]*?)<\/span>/)[1]),
-        answer: [...chapter.matchAll(/<(p|li)\b[^>]*>([\s\S]*?)<\/\1>/g)]
+    const questions = [...html.matchAll(/<article\b[^>]*data-atlas-chapter[^>]*>([\s\S]*?)<\/article>/g)].map(
+      ([, chapter]) => {
+        const name = plainText(chapter.match(/<h4\b[^>]*>([\s\S]*?)<\/h4>/)[1]);
+        const copy = chapter.match(/<div\b[^>]*data-atlas-copy[^>]*>([\s\S]*?)<\/div>/)[1];
+        const answer = [...copy.matchAll(/<(p|li)\b[^>]*>([\s\S]*?)<\/\1>/g)]
           .map(([, , text]) => plainText(text))
-          .join("\n"),
-      }),
+          .join("\n");
+        return { name, answer };
+      },
     );
     assert.ok(questions.length > 0);
     assert.deepEqual(

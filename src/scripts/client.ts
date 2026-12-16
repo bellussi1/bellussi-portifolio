@@ -183,55 +183,7 @@ for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-lang-swit
   });
 }
 
-// 5. ATLAS screen tabs
-const tabRoot = document.querySelector<HTMLElement>("[data-atlas-tabs]");
-if (tabRoot) {
-  const tabs = Array.from(tabRoot.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
-  const panels = Array.from(tabRoot.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
-  const activate = (target: HTMLButtonElement) => {
-    const id = target.getAttribute("aria-controls");
-    tabs.forEach((t) => {
-      t.setAttribute("aria-selected", String(t === target));
-      t.tabIndex = t === target ? 0 : -1;
-    });
-    panels.forEach((panel) => {
-      const active = panel.id === id;
-      panel.dataset.active = String(active);
-      panel.setAttribute("aria-hidden", String(!active));
-      panel.inert = !active;
-
-      const image = active ? panel.querySelector<HTMLImageElement>("img[data-src]") : null;
-      if (image?.dataset.src) {
-        if (image.dataset.srcset) image.srcset = image.dataset.srcset;
-        image.src = image.dataset.src;
-        delete image.dataset.src;
-        delete image.dataset.srcset;
-      }
-    });
-  };
-  tabs.forEach((tab, i) => {
-    tab.addEventListener("click", () => activate(tab));
-    tab.addEventListener("keydown", (e) => {
-      const idx =
-        e.key === "ArrowRight" || e.key === "ArrowDown"
-          ? (i + 1) % tabs.length
-          : e.key === "ArrowLeft" || e.key === "ArrowUp"
-            ? (i - 1 + tabs.length) % tabs.length
-            : e.key === "Home"
-              ? 0
-              : e.key === "End"
-                ? tabs.length - 1
-                : -1;
-      if (idx >= 0 && tabs[idx]) {
-        e.preventDefault();
-        activate(tabs[idx]);
-        tabs[idx].focus();
-      }
-    });
-  });
-}
-
-// 6. Copy e-mail with status feedback
+// 5. Copy e-mail with status feedback
 const copyBtn = document.querySelector<HTMLButtonElement>("[data-copy-email]");
 const copyStatus = document.querySelector<HTMLElement>("[data-copy-status]");
 copyBtn?.addEventListener("click", async () => {

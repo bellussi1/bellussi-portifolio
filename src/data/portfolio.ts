@@ -13,13 +13,10 @@ export interface MetricItem {
   label: LocalizedText;
 }
 
-export interface TourView {
-  key: "home" | "reading" | "itineraries" | "graph" | "map";
-  href: string;
+export interface PreviewImage {
   src: string;
   width: number;
   height: number;
-  name: LocalizedText;
   caption: LocalizedText;
   alt: LocalizedText;
 }
@@ -104,92 +101,19 @@ export const flagship = {
     pt: "Modelei o acervo como um grafo de conhecimento. As mesmas fontes e relações aparecem em leituras, verbetes, linhas do tempo e redes interativas.",
     en: "I modeled the collection as a knowledge graph. Readings, entries, timelines and interactive networks draw on the same sources and relationships.",
   },
-  tourLabel: {
-    pt: "Telas do ATLAS",
-    en: "ATLAS screens",
-  },
-  tour: [
-    {
-      key: "home",
-      href: "https://atlas.bellussi.dev",
-      src: "/atlas-home.webp",
-      width: 1440,
-      height: 900,
-      name: { pt: "Início", en: "Home" },
-      caption: {
-        pt: "Busque no acervo ou comece pelas leituras, pelos itinerários, pelo grafo ou pelo mapa.",
-        en: "Search the collection or start with a reading, an itinerary, the graph or the map.",
-      },
-      alt: {
-        pt: "Página inicial do ATLAS com busca e atalhos para explorar o acervo.",
-        en: "ATLAS home page with search and shortcuts to explore the collection.",
-      },
+  preview: {
+    src: "/atlas-home.webp",
+    width: 1440,
+    height: 900,
+    caption: {
+      pt: "Busque no acervo ou comece pelas leituras, pelos itinerários, pelo grafo ou pelo mapa.",
+      en: "Search the collection or start with a reading, an itinerary, the graph or the map.",
     },
-    {
-      key: "reading",
-      href: "https://atlas.bellussi.dev/leituras",
-      src: "/atlas-reading.webp",
-      width: 1440,
-      height: 900,
-      name: { pt: "Leituras", en: "Readings" },
-      caption: {
-        pt: "Índice de leituras com filtros por tema e acesso aos capítulos.",
-        en: "Browse readings by theme and open their chapters.",
-      },
-      alt: {
-        pt: "ATLAS. índice de leituras contínuas, com trilhas temáticas, filtros e acesso aos capítulos.",
-        en: "ATLAS reading index with themed tracks, filters and links to chapters.",
-      },
+    alt: {
+      pt: "Página inicial do ATLAS com busca e atalhos para explorar o acervo.",
+      en: "ATLAS home page with search and shortcuts to explore the collection.",
     },
-    {
-      key: "itineraries",
-      href: "https://atlas.bellussi.dev/itinerarios",
-      src: "/atlas-itineraries.webp",
-      width: 1440,
-      height: 900,
-      name: { pt: "Itinerários", en: "Itineraries" },
-      caption: {
-        pt: "Siga roteiros temáticos que conectam leituras, verbetes e o grafo.",
-        en: "Follow themed routes through readings, entries and the graph.",
-      },
-      alt: {
-        pt: "Página de itinerários do ATLAS com filtros por tipo e cartões em forma de selo.",
-        en: "ATLAS itineraries with filters by type and stamp-shaped cards.",
-      },
-    },
-    {
-      key: "graph",
-      href: "https://atlas.bellussi.dev/grafos",
-      src: "/atlas-graph.webp",
-      width: 1440,
-      height: 900,
-      name: { pt: "Grafo", en: "Graph" },
-      caption: {
-        pt: "Rede de verbetes com filtros, busca e caminhos entre nós.",
-        en: "A network of entries with filters, search and paths between nodes.",
-      },
-      alt: {
-        pt: "Grafo do ATLAS com painel de tipos de nó e sugestões de por onde começar.",
-        en: "ATLAS graph with a panel of node types and suggested starting points.",
-      },
-    },
-    {
-      key: "map",
-      href: "https://atlas.bellussi.dev/mapa",
-      src: "/atlas-map.webp",
-      width: 1440,
-      height: 900,
-      name: { pt: "Mapa", en: "Map" },
-      caption: {
-        pt: "Globo interativo com filtros por território e uma linha do tempo.",
-        en: "An interactive globe with territory filters and a timeline.",
-      },
-      alt: {
-        pt: "Globo do ATLAS com conexões históricas e linha do tempo.",
-        en: "ATLAS globe showing historical connections alongside a timeline.",
-      },
-    },
-  ] satisfies TourView[],
+  } satisfies PreviewImage,
   metricsLabel: { pt: "ATLAS em números", en: "ATLAS in numbers" },
   metricsNote: {
     pt: `Acervo compilado do ATLAS v${atlasVersion} em 15 de dezembro de 2026.`,

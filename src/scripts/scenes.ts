@@ -5,8 +5,7 @@ const nav = [...document.querySelectorAll<HTMLAnchorElement>("[data-nav-target]"
 const root = document.documentElement;
 const riverRoot = document.querySelector<HTMLElement>("[data-river]");
 const riverSvg = riverRoot?.querySelector<SVGSVGElement>("svg");
-const riverBed = riverRoot?.querySelector<SVGPathElement>("[data-river-bed]");
-const riverCurrent = riverRoot?.querySelector<SVGPathElement>("[data-river-current]");
+const riverPaths = [...(riverRoot?.querySelectorAll<SVGPathElement>("[data-river-path]") ?? [])];
 let frame = 0;
 let invalid = true;
 let ranges: { el: HTMLElement; start: number; span: number; last: number }[] = [];
@@ -34,9 +33,26 @@ function smoothPath(points: [number, number][]) {
   return d;
 }
 
+function pushGutter(points: [number, number][], sideX: number, fromY: number, toY: number, width: number) {
+  const span = toY - fromY;
+  if (span < 18) return;
+  const steps = Math.max(1, Math.round(span / 170));
+  const isMobile = width < 1024;
+  for (let i = 1; i <= steps; i++) {
+    const progress = i / steps;
+    const y = fromY + span * progress;
+    const amplitude = isMobile ? Math.min(2.5, width * 0.006) : 11;
+    const sway = isMobile
+      ? Math.sin(y / 150) * amplitude
+      : Math.sin(y / 150 + progress * 1.4) * amplitude + Math.sin(y / 52) * 2;
+    points.push([clamp(sideX + sway, 6, width - 6), y]);
+  }
+}
+
 function measureRiver(main: HTMLElement) {
-  if (!riverRoot || !riverSvg || !riverBed || !riverCurrent) return;
+  if (!riverRoot || !riverSvg || riverPaths.length === 0) return;
   const mainRect = main.getBoundingClientRect();
+  const mainTop = mainRect.top + scrollY;
   const width = main.offsetWidth;
   const height = main.offsetHeight;
   const home = document.getElementById("home");
@@ -47,35 +63,49 @@ function measureRiver(main: HTMLElement) {
   const startX = clamp(cityRect.left + cityRect.width * 0.5 - mainRect.left, 12, width - 12);
   const startY = Math.max(0, home.getBoundingClientRect().bottom - mainRect.top);
 
-  const contentWidth = Math.min(width * 0.88, 88 * 16);
+  const rootFontSize = Number.parseFloat(getComputedStyle(root).fontSize) || 16;
+  const contentHalf = Math.min(width * 0.44, 44 * rootFontSize);
   const gutterX =
     width >= 1024
-      ? clamp(width / 2 + contentWidth / 2 + clamp(width * 0.028, 22, 44), 20, width - 20)
+      ? clamp(width / 2 + contentHalf + clamp(width * 0.02, 16, 34), 24, width - 18)
       : clamp(width * 0.03, 10, 16);
 
-  const bend = width >= 1024 ? 128 : 44;
-  const bendLead = width >= 1024 ? 44 : 16;
-  const endY = Math.max(startY + bend + 120, height - 8);
+  const bend = width >= 1024 ? 96 : 42;
+  const bendLead = width >= 1024 ? 30 : 14;
+  const endY = height;
+  const crossBand = width >= 1024 ? 76 : 34;
   const points: [number, number][] = [
     [startX, startY],
     [startX, startY + bendLead],
     [gutterX, startY + bend],
   ];
-  const span = endY - (startY + bend);
-  const steps = Math.max(2, Math.round(span / 240));
-  for (let i = 1; i <= steps; i++) {
-    const t = i / steps;
-    const y = startY + bend + span * t;
-    const sway = Math.sin(t * Math.PI * 3.2) * (width >= 1024 ? 9 : 2.5);
-    points.push([clamp(gutterX + sway, 6, width - 6), y]);
+
+  let currentSide = gutterX;
+  let currentY = startY + bend;
+  const boundaries = ["work", "experience", "approach", "about", "contact"]
+    .map((id) => document.getElementById(id))
+    .filter((element): element is HTMLElement => element !== null)
+    .map((element) => element.getBoundingClientRect().top + scrollY - mainTop)
+    .filter((y) => y > currentY + crossBand + 80 && y < endY - crossBand - 80)
+    .sort((a, b) => a - b);
+
+  for (const boundaryY of boundaries) {
+    pushGutter(points, currentSide, currentY, boundaryY - crossBand, width);
+    const oppositeSide = width >= 1024 ? width - currentSide : gutterX;
+    const targetSide = oppositeSide === currentSide ? currentSide : oppositeSide;
+    points.push([width / 2, boundaryY], [targetSide, boundaryY + crossBand]);
+    currentSide = targetSide;
+    currentY = boundaryY + crossBand;
   }
+  pushGutter(points, currentSide, currentY, endY, width);
+  points.push([currentSide, endY]);
+
   const d = smoothPath(points);
   riverSvg.setAttribute("viewBox", `0 0 ${width} ${height}`);
-  riverBed.setAttribute("d", d);
-  riverCurrent.setAttribute("d", d);
+  riverPaths.forEach((path) => path.setAttribute("d", d));
   riverRoot.style.height = `${height}px`;
   riverEnd = endY;
-  riverDocTop = mainRect.top + scrollY;
+  riverDocTop = mainTop;
 }
 
 function measure() {
@@ -111,7 +141,7 @@ function render() {
     range.el.dispatchEvent(new CustomEvent("sceneprogress", { detail: p }));
   }
   if (riverRoot && riverEnd > 0) {
-    const reveal = reducedMotion.matches ? 1 : clamp((y + innerHeight * 0.92 - riverDocTop) / riverEnd, 0, 1);
+    const reveal = reducedMotion.matches ? 1 : clamp((y + innerHeight * 1.18 - riverDocTop) / riverEnd, 0, 1);
     riverRoot.style.setProperty("--river", reveal.toFixed(4));
   }
   const next = chapters.filter((c) => c.top <= y + innerHeight * 0.36 || y >= end - 1).pop()?.link;

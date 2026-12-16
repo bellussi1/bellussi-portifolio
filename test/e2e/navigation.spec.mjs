@@ -51,12 +51,9 @@ for (const [locale, path] of [
       await expect(page).toHaveURL(path + "#atlas");
       await page.goBack();
       await expect(page).toHaveURL(path + "#main");
-      const tabs = page.locator("[data-atlas-tabs] [role=tab]");
-      await tabs.first().press("ArrowRight");
-      await expect(tabs.nth(1)).toHaveAttribute("aria-selected", "true");
-      const node = page.locator("[data-node]").nth(1);
-      await node.press("Enter");
-      await expect(node).toHaveAttribute("aria-pressed", "true");
+      const atlasImage = page.locator("#atlas img").first();
+      await atlasImage.scrollIntoViewIfNeeded();
+      await expect.poll(() => atlasImage.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
       await openProject(page, false);
       await page.locator("[data-theme-toggle]:visible").first().click();
       await page.locator("[data-lang-switch]:visible").first().click();
@@ -95,9 +92,6 @@ for (const [locale, path] of [
         await page.locator("[data-menu-open]").tap();
         await page.locator('[data-mobile-drawer] a[href="#atlas"]').tap();
         await expect(page).toHaveURL(path + "#atlas");
-        const tab = page.locator("[data-atlas-tabs] [role=tab]").nth(1);
-        await tab.tap();
-        await expect(tab).toHaveAttribute("aria-selected", "true");
         await openProject(page, true);
       });
     });

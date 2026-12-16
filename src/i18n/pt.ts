@@ -35,11 +35,11 @@ export const pt: Dictionary = {
     call: "Construo interfaces com Angular e TypeScript, da arquitetura à produção.",
   },
   atlas: {
-    fullImage: "Ver em tamanho real",
-    tourOpen: "Abrir no ATLAS:",
-    title: "Como construí o ATLAS",
-    chaptersTitle: "Perguntas técnicas",
-    chaptersLead: "Modelo de dados, arquitetura, uso de IA e limites do acervo.",
+    title: "ATLAS",
+    systemTitle: "Como o acervo se organiza",
+    systemLead: "Um modelo de dados único conecta fontes, registros, relações, leituras e mapas.",
+    decisionsTitle: "Decisões do projeto",
+    decisionsLead: "Modelo de dados, arquitetura, uso de IA e limites do acervo.",
   },
   experience: {
     confidentiality: "O código e os sistemas citados são de uso interno.",

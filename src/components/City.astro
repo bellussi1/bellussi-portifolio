@@ -6,6 +6,32 @@ const footprint = wave + "l72 -43 C327 -177 232 67 72 -43Z";
 // Shared oblique projection with Copan: X is horizontal, Y is vertical and
 // depth advances along (72, -43), i.e. -43/72 vertically per horizontal unit.
 const DEPTH = 43 / 72;
+const depth = (dx: number) => +(dx * DEPTH).toFixed(2);
+const px = (value: number) => +value.toFixed(1);
+
+function wavePoint(t: number) {
+  const u = 1 - t;
+  const x = 3 * u * u * t * 160 + 3 * u * t * t * 255 + t * t * t * 496;
+  const y = 3 * u * u * t * 110 + 3 * u * t * t * -134 + t * t * t * -34;
+  return [x, y] as const;
+}
+
+function prism(x: number, y: number, width: number, height: number, d: number) {
+  const dd = depth(d);
+  const x0 = px(x);
+  const x1 = px(x + width);
+  const y0 = px(y);
+  const yt = px(y - height);
+  const bx0 = px(x + d);
+  const bx1 = px(x + width + d);
+  const byt = px(y - height - dd);
+  const byb = px(y - dd);
+  return {
+    front: `M${x0} ${yt}H${x1}V${y0}H${x0}Z`,
+    side: `M${x1} ${yt}L${bx1} ${byt}V${byb}L${x1} ${y0}Z`,
+    top: `M${x0} ${yt}H${x1}L${bx1} ${byt}H${bx0}Z`,
+  };
+}
 
 const towers = [
   [540, 470, 55, 118, 20],
@@ -20,7 +46,7 @@ const towers = [
 ] as const;
 
 const blocks = towers.map(([x, y, w, h, d]) => {
-  const dd = +(d * DEPTH).toFixed(1);
+  const dd = depth(d);
   const rows = range(Math.floor(h / 9));
   return {
     tx: x,
@@ -30,8 +56,19 @@ const blocks = towers.map(([x, y, w, h, d]) => {
     top: `M0 0h${w}l${d} ${-dd}h${-w}Z`,
     lines: rows.map((i) => `M0 ${(i + 1) * 9}H${w}`).join(""),
     sideLines: rows.map((i) => `M${w} ${(i + 1) * 9}l${d} ${-dd}`).join(""),
-    mullions: `M${+(w * 0.33).toFixed(1)} 0V${h}M${+(w * 0.66).toFixed(1)} 0V${h}`,
+    mullions: `M${px(w * 0.33)} 0V${h}M${px(w * 0.66)} 0V${h}`,
   };
+});
+
+const roofs = [
+  { t: 0.14, w: 24, h: 14, d: 12 },
+  { t: 0.3, w: 19, h: 11, d: 10 },
+  { t: 0.46, w: 28, h: 16, d: 13 },
+  { t: 0.62, w: 21, h: 12, d: 11 },
+  { t: 0.78, w: 24, h: 15, d: 12 },
+].map(({ t, w, h, d }) => {
+  const [wx, wy] = wavePoint(t);
+  return prism(wx - w / 2, wy, w, h, d);
 });
 
 // MASP: suspended glass box held by two red portals, drawn on the same axes.
@@ -40,12 +77,29 @@ const masp = {
   top: 20,
   bottom: 86,
   dx: 86,
-  dy: 52,
+  dy: depth(86),
   ground: 150,
-  beam: 6,
 };
+const maspPlaza = `M-30 ${masp.ground}H${masp.w}L${masp.w + masp.dx} ${px(masp.ground - masp.dy)}H${masp.dx}Z`;
+const maspFrame = `M-10 ${masp.ground}V6H${masp.w + 10}V${masp.ground}`;
+const maspTop = `M0 ${masp.top}H${masp.w}L${masp.w + masp.dx} ${px(masp.top - masp.dy)}H${masp.dx}Z`;
+const maspSide = `M${masp.w} ${masp.top}L${masp.w + masp.dx} ${px(masp.top - masp.dy)}V${px(masp.bottom - masp.dy)}L${masp.w} ${masp.bottom}Z`;
+const maspFront = `M0 ${masp.top}H${masp.w}V${masp.bottom}H0Z`;
+const maspMullions = range(19)
+  .map((i) => `M${12 + i * 12} ${masp.top + 2}v${masp.bottom - masp.top - 4}`)
+  .join("");
+const maspSideMullions = [0.34, 0.68]
+  .map((f) => `M${px(masp.w + masp.dx * f)} ${px(masp.top - masp.dy * f)}v${masp.bottom - masp.top}`)
+  .join("");
 
+const farolDx = 28;
+const farolDy = depth(farolDx);
 const farol = "M0 420V58h10V30h10V10h9V0h22v10h9v20h10v28h10v362Z";
+
+const trees = range(17).map((i) => ({
+  x: px(780 + i * 32.5),
+  y: px(642 + Math.sin(i * 1.37) * 3),
+}));
 ---
 
 <svg class="city" viewBox="0 0 1440 820" fill="none" stroke="var(--ink)" stroke-width="1" aria-hidden="true">
@@ -101,7 +155,13 @@ const farol = "M0 420V58h10V30h10V10h9V0h22v10h9v20h10v28h10v362Z";
   </g>
   <g transform="translate(1240 150)" stroke-width="1.4">
     <path d="M40 0V-70M36 -7l4 -42 4 42" />
-    <path d={farol} transform="translate(28 -16.7)" fill="var(--face)" stroke="var(--muted)" stroke-width="1" />
+    <path
+      d={farol}
+      transform={`translate(${farolDx} ${-farolDy})`}
+      fill="var(--face)"
+      stroke="var(--muted)"
+      stroke-width="1"
+    />
     <path d={farol} fill="var(--paper)" />
     <path fill="var(--glass)" d="M13 400V72H67V400ZM25 60V28h30v32Z" />
     <path d="M23 72v328M34 72v328M45 72v328M56 72v328" stroke="var(--paper)" stroke-width="4" />
@@ -125,51 +185,35 @@ const farol = "M0 420V58h10V30h10V10h9V0h22v10h9v20h10v28h10v362Z";
     <g class="floor" style="--rise:-350px;--cut:-41px">
       <path d={footprint} fill="var(--paper)" stroke-width="2" />
       <path d={wave} transform="translate(23,-14)" stroke-width="2" />
-      {range(5).map((i) => (
-        <path
-          transform={`translate(${91 + 80 * i} ${-9 - 16 * i + 12 * Math.sin(i * 1.8)})`}
-          d="M0 0v-17l19 -10 27 6v17L27 6Z M0 -17l27 6 19 -10M27 -11V6"
-          fill="var(--face)"
-        />
+      {roofs.map((roof) => (
+        <g stroke-width="1.1" stroke-linejoin="round">
+          <path d={roof.front} fill="var(--face)" />
+          <path d={roof.side} fill="var(--line)" />
+          <path d={roof.top} fill="var(--paper)" />
+        </g>
       ))}
     </g>
   </g>
   <g transform="translate(360 592)" stroke-linejoin="round">
     <g class="museum">
+      <path d={maspPlaza} fill="var(--face)" stroke="var(--line)" stroke-width="1" />
+      <path d={maspFrame} stroke="var(--red)" stroke-width="12" transform={`translate(${masp.dx} ${-masp.dy})`} />
+      <path d={maspTop} fill="var(--paper)" />
+      <path d={maspSide} fill="var(--muted)" />
+      <path d={maspFront} fill="var(--glass)" />
+      <path d={maspMullions} stroke="var(--face)" stroke-width="2" />
+      <path d={maspSideMullions} stroke="var(--face)" stroke-width="2" />
+      <path d={maspFront} stroke-width="1.5" />
+      <path d={maspTop} stroke-width="1.5" />
       <path
-        d={`M-30 ${masp.ground}H${masp.w}L${masp.w + masp.dx} ${masp.ground - masp.dy}H${masp.dx}Z`}
-        fill="var(--face)"
-        stroke="none"
-      />
-      <path
-        d="M-10 150V6H250V150"
-        stroke="var(--red)"
-        stroke-width="12"
-        transform={`translate(${masp.dx} ${-masp.dy})`}
-      />
-      <path d={`M0 ${masp.top}H${masp.w}L${masp.w + masp.dx} ${masp.top - masp.dy}H${masp.dx}Z`} fill="var(--paper)" />
-      <path
-        d={`M${masp.w} ${masp.top}L${masp.w + masp.dx} ${masp.top - masp.dy}V${masp.bottom - masp.dy}L${masp.w} ${masp.bottom}Z`}
-        fill="var(--muted)"
-      />
-      <path d={`M0 ${masp.top}H${masp.w}V${masp.bottom}H0Z`} fill="var(--glass)" />
-      <path
-        d={range(20)
-          .map((i) => `M${12 + i * 12} ${masp.top + 2}v${masp.bottom - masp.top - 4}`)
-          .join("")}
-        stroke="var(--face)"
-        stroke-width="2"
-      />
-      <path d={`M0 ${masp.top}H${masp.w}V${masp.bottom}H0Z`} stroke-width="1.5" />
-      <path
-        d={`M0 ${masp.top}L${masp.dx} ${masp.top - masp.dy}M${masp.w} ${masp.top}L${masp.w + masp.dx} ${masp.top - masp.dy}`}
+        d={`M0 ${masp.top}L${masp.dx} ${px(masp.top - masp.dy)}M${masp.w} ${masp.top}L${masp.w + masp.dx} ${px(masp.top - masp.dy)}`}
         stroke-width="1.5"
       />
-      <path d="M-10 150V6H250V150" stroke="var(--red)" stroke-width="12" />
+      <path d={maspFrame} stroke="var(--red)" stroke-width="12" />
     </g>
   </g>
-  {range(17).map((i) => (
-    <use href="#city-tree" x={780 + i * 33} y={638 - i * 3 + Math.sin(i) * 7} />
+  {trees.map(({ x, y }) => (
+    <use href="#city-tree" x={x} y={y} />
   ))}
   <path d="M1480 524L990 738L816 676L720 720V840" stroke="var(--paper)" stroke-width="13" />
   <path class="route" d="M1480 524L990 738L816 676L720 720V840" stroke="var(--blue)" stroke-width="5" pathLength="1" />
