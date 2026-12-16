@@ -26,7 +26,7 @@
 - **Banco do Brasil** (Oct. 2022 – Aug. 2024): Front-end Software Engineer Intern. Refactored legacy internal portal for the International Business Unit in Vue.js, maintained internal Design System, and integrated Node.js microservices.
 
 ## Flagship Case Study
-- **ATLAS** (v0.24.0): Open-source visual encyclopedia built on a typed knowledge graph (1,510 records, 186 readings, 2,232 chapters, 2,016 sources, 4,339 typed relations). Built with Angular 21, TypeScript, Zod, Cloudflare R2, Playwright, and axe. Live at https://atlas.bellussi.dev
+- **ATLAS** (v0.28.0): Open-source visual encyclopedia built on a typed knowledge graph (1,510 records, 235 readings, 2,820 chapters, 2,024 sources, 5,677 typed relations). Built with Angular 21, TypeScript, Zod, Cloudflare R2, Playwright, and axe. Live at https://atlas.bellussi.dev
 
 ## Project sources
 

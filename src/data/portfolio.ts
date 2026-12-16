@@ -57,7 +57,8 @@ export interface WorkItem {
   primaryHref: string;
   primaryAriaLabel: LocalizedText;
   links: LinkItem[];
-  status?: LocalizedText;
+  status: LocalizedText;
+  metricsNote?: LocalizedText;
   headline: LocalizedText;
   description: LocalizedText;
   metrics?: MetricItem[];
@@ -84,12 +85,54 @@ export const profile = {
   year: 2026,
 };
 
-const atlasVersion = "0.24.0";
+const atlasVersion = "0.28.0";
 
 export const flagship = {
   id: "atlas",
   name: "ATLAS",
   version: atlasVersion,
+  release: `https://github.com/bellussi1/ATLAS/releases/tag/v${atlasVersion}`,
+  graph: {
+    title: { pt: "Quem leu Keynes?", en: "Who read Keynes?" },
+    credit: { pt: "Adaptação do grafo do ATLAS", en: "Adapted from the ATLAS graph" },
+    hint: {
+      pt: "Abra uma conexão para conferir como o ATLAS a classifica e qual fonte a sustenta.",
+      en: "Open a connection to see how ATLAS classifies it and check the source.",
+    },
+    sourceLabel: { pt: "Consultar a fonte", en: "Check the source" },
+    target: "John Maynard Keynes",
+    edges: [
+      {
+        name: "Friedrich Hayek",
+        relation: { pt: "Análise", en: "Analysis" },
+        body: {
+          pt: "Em 1931, Hayek analisou a teoria monetária de Keynes na revista Economica. O grafo registra uma associação documentada. A análise, por si só, não implica concordância.",
+          en: "In 1931, Hayek examined Keynes’s monetary theory in Economica. The graph records a documented association. Analysis alone doesn’t imply agreement.",
+        },
+        href: "https://doi.org/10.2307/2548035",
+      },
+      {
+        name: "Mr. Keynes and the ‘Classics’",
+        relation: { pt: "Interpretação", en: "Interpretation" },
+        body: {
+          pt: "O artigo de John Hicks, de 1937, interpreta Keynes à luz da economia clássica. Aqui, a conexão documentada parte de uma obra, e o autor tem seu próprio registro.",
+          en: "John Hicks’s 1937 paper interprets Keynes in light of classical economics. This documented connection starts from a work. The author has a separate record.",
+        },
+        href: "https://public.econ.duke.edu/~kdh9/Courses/Graduate%20Macro%20History/Readings-1/Hicks_Mr.%20Keynes%20and%20the%20Classics.pdf",
+        format: "PDF",
+      },
+      {
+        name: "Hyman Minsky",
+        relation: { pt: "Influência", en: "Influence" },
+        body: {
+          pt: "O registro biográfico aponta Keynes como influência na formação de Minsky. A direção importa. Inverter a ligação mudaria o sentido da afirmação.",
+          en: "The biographical entry identifies Keynes as an influence on Minsky’s thinking. Direction matters. Reversing this link would change the claim.",
+        },
+        href: "https://pt.wikipedia.org/wiki/Hyman_Minsky",
+        format: "PT",
+      },
+    ],
+  },
   category: "OPEN KNOWLEDGE · KNOWLEDGE GRAPH",
   technologies: ["Angular 21", "TypeScript", "Zod", "Cloudflare R2", "Playwright", "axe"],
   links: [
@@ -192,14 +235,14 @@ export const flagship = {
   ] satisfies TourView[],
   metricsLabel: { pt: "ATLAS em números", en: "ATLAS in numbers" },
   metricsNote: {
-    pt: `Dados do ATLAS v${atlasVersion}, lançado em 29 de novembro de 2026.`,
-    en: `Figures from ATLAS v${atlasVersion}, released on Nov 29, 2026.`,
+    pt: `Acervo compilado · ATLAS v${atlasVersion} · 15 de dezembro de 2026`,
+    en: `Compiled collection · ATLAS v${atlasVersion} · Dec 15, 2026`,
   },
   metrics: [
     { href: "https://atlas.bellussi.dev/acervo/entidades", value: { en: "1,510", pt: "1.510" }, label: { en: "catalogue records", pt: "registros no acervo" } },
-    { href: "https://atlas.bellussi.dev/leituras", value: { en: "186", pt: "186" }, label: { en: "continuous readings", pt: "leituras contínuas" } },
-    { href: "https://atlas.bellussi.dev/acervo/fontes", value: { en: "2,016", pt: "2.016" }, label: { en: "sources", pt: "fontes" } },
-    { href: "https://atlas.bellussi.dev/grafos", value: { en: "4,339", pt: "4.339" }, label: { en: "typed relations", pt: "relações tipadas" } },
+    { href: "https://atlas.bellussi.dev/leituras", value: { en: "235", pt: "235" }, label: { en: "reading packages", pt: "pacotes de leitura" } },
+    { href: "https://atlas.bellussi.dev/acervo/fontes", value: { en: "2,024", pt: "2.024" }, label: { en: "sources", pt: "fontes" } },
+    { href: "https://atlas.bellussi.dev/grafos", value: { en: "5,677", pt: "5.677" }, label: { en: "typed relations", pt: "relações tipadas" } },
   ] satisfies MetricItem[],
   chapters: [
     {
@@ -255,11 +298,19 @@ export const flagship = {
       },
     },
     {
+      label: { pt: "RESULTADO", en: "OUTCOME" },
+      title: { pt: "O que mudou para quem explora o mapa?", en: "What changed for readers exploring the map?" },
+      body: {
+        pt: "Na versão 0.28.0, o mapa passou a abrir sem baixar o pacote de leituras. Separar os dados reduz o tráfego inicial para quem só quer explorar o mapa. Quem decide ler um capítulo pode precisar aguardar outra requisição.",
+        en: "As of version 0.28.0, the map opens without downloading the reading bundle. Splitting the data saves bandwidth for people who only want the map. Opening a chapter can mean waiting for another request.",
+      },
+    },
+    {
       label: { pt: "LIMITES", en: "LIMITS" },
       title: { pt: "Onde a cobertura ainda é desigual?", en: "Where is coverage still uneven?" },
       body: {
-        pt: "Algumas tradições têm mais material no acervo do que outras. A interface está disponível em português e inglês, e o texto das leituras em inglês carrega sob demanda.",
-        en: "Some traditions have more material in the collection than others. The interface is available in Portuguese and English, and English reading texts load on demand.",
+        pt: "Algumas tradições têm mais material do que outras. Na versão 0.28.0, 58 relações ainda não tinham evidência vinculada. Mesmo quando existe uma fonte, a validação automática não garante que a interpretação esteja correta.",
+        en: "Some traditions have more material than others. In version 0.28.0, 58 relationships still lacked linked evidence. Even with a source, automated validation can’t establish that an interpretation is correct.",
       },
     },
   ] satisfies ChapterItem[],
@@ -272,7 +323,7 @@ export const experiences: ExperienceItem[] = [
     technologies: ["Angular", "React", "TypeScript", "Tailwind CSS", "Sass", "AWS S3", "GitLab CI/CD"],
     period: { pt: "Ago. 2024 – atual", en: "Aug. 2024 – present" },
     context: { pt: "Consultoria · varejo, cosméticos e setor automotivo", en: "Consulting · retail, cosmetics and automotive" },
-    role: { pt: "Engenheiro front-end pleno", en: "Mid-level front-end engineer" },
+    role: { pt: "Engenheiro front-end pleno", en: "Mid-level Front-End Software Engineer" },
     title: { pt: "Responsabilidade técnica em projetos de indústria e meios de pagamento", en: "Technical ownership of manufacturing and digital payments projects" },
     description: {
       pt: "Cuido da arquitetura front-end, da manutenção das aplicações e das entregas em produção.",
@@ -322,11 +373,16 @@ export const otherWork: WorkItem[] = [
   {
     id: "acervo-usp",
     name: "Acervo USP",
+    status: { pt: "Publicado · 25 a 29 de novembro de 2026", en: "Published · Nov 25–29, 2026" },
+    metricsNote: {
+      pt: "As visualizações incluem navegação interna. O registro de exportações começou na noite do primeiro dia.",
+      en: "Page views include in-app navigation. Tracking for PDF exports started on the first evening.",
+    },
     featured: true,
     technologies: ["React 19", "TypeScript", "Vite", "jsPDF", "Cloudflare Pages"],
     primaryHref: "https://acervousp.bellussi.dev",
     primaryAriaLabel: { pt: "Acervo USP: Abrir o catálogo", en: "Acervo USP: Open the catalogue" },
-    links: [{ href: "https://github.com/bellussi1/acervo-usp", label: { pt: "Código", en: "Code" } }],
+    links: [{ href: "https://github.com/bellussi1/acervo-usp#readme", label: { pt: "Código e relatório da feira", en: "Code and fair report" } }],
     metrics: [
       { value: { en: "~65,000", pt: "~65 mil" }, label: { en: "visits in 5 days", pt: "visitas em 5 dias" } },
       { value: { en: "822,000", pt: "822 mil" }, label: { en: "page views", pt: "visualizações de página" } },
@@ -338,8 +394,42 @@ export const otherWork: WorkItem[] = [
       en: "A searchable catalogue for the 28th USP Book Fair.",
     },
     description: {
-      pt: "Reuni as listas das editoras em um catálogo que roda no navegador. Na feira, dá para comparar edições, montar uma lista pelo celular e compartilhar a seleção por link ou PDF.",
-      en: "I brought the publishers’ lists together in a browser-based catalogue. At the fair, visitors can compare editions, build a list on their phones and share it as a link or PDF.",
+      pt: "Antes da feira, o leitor precisava abrir dezenas de PDFs para comparar preços. Reuni as listas das editoras em um catálogo com busca por título, autor ou ISBN no navegador. Pelo celular, dá para comparar edições, montar uma lista e compartilhar por link ou PDF.",
+      en: "Planning a visit meant comparing prices across dozens of PDFs. I combined the publishers’ lists into a catalogue that searches by title, author or ISBN in the browser. Visitors could compare editions on their phones and share a shortlist by link or PDF.",
+    },
+  },
+  {
+    id: "koreader-ecosystem",
+    name: "KOReader Ecosystem",
+    status: { pt: "Experimental · Windows", en: "Experimental · Windows" },
+    technologies: ["Python", "TypeScript", "Calibre", "Hardcover"],
+    primaryHref: "https://github.com/bellussi1/koreader-ecosystem",
+    primaryAriaLabel: { pt: "KOReader Ecosystem no GitHub", en: "KOReader Ecosystem on GitHub" },
+    links: [{ href: "https://github.com/bellussi1/koreader-ecosystem/releases/latest", label: { pt: "Versão mais recente", en: "Latest release" } }],
+    headline: {
+      pt: "Da minha biblioteca no Calibre ao Kindle.",
+      en: "From my Calibre library to my Kindle.",
+    },
+    description: {
+      pt: "Criei um aplicativo que mantém os livros no computador, permite editar metadados e verifica transferências por USB. Um plugin envia o progresso da leitura ao Hardcover por Wi-Fi. Ainda falta validar o ciclo completo em um Kindle físico.",
+      en: "I built a local-first app to edit metadata and verify USB transfers while keeping books on my computer. A plugin sends reading progress to Hardcover over Wi-Fi. The full sync cycle still needs testing on a physical Kindle.",
+    },
+  },
+  {
+    id: "racho",
+    name: "Rachô",
+    status: { pt: "Publicado", en: "Published" },
+    technologies: ["Angular", "TypeScript", "IndexedDB", "PWA"],
+    primaryHref: "https://racho.bellussi.dev",
+    primaryAriaLabel: { pt: "Abrir o Rachô", en: "Open Rachô" },
+    links: [{ href: "https://github.com/bellussi1/Racho", label: { pt: "Código", en: "Code" } }],
+    headline: {
+      pt: "Divisão de despesas em grupo, mesmo sem conexão.",
+      en: "Split group expenses, even offline.",
+    },
+    description: {
+      pt: "Calculo os saldos em centavos inteiros para evitar erros de arredondamento. O histórico fica no navegador, e o grupo pode exportar uma cópia para levar a outro dispositivo.",
+      en: "I calculate balances in whole cents to avoid rounding errors. History stays in the browser, and groups can export a backup to move it to another device.",
     },
   },
   {
@@ -362,6 +452,7 @@ export const otherWork: WorkItem[] = [
   {
     id: "developer-clis",
     name: "Developer CLIs",
+    status: { pt: "Código publicado", en: "Source published" },
     technologies: ["TypeScript", "Node.js", "Docker Compose", "SQLite", "GitHub Actions"],
     primaryHref: "https://github.com/bellussi1/deploy-preflight",
     primaryAriaLabel: { pt: "Developer CLIs: Deploy Preflight", en: "Developer CLIs: Deploy Preflight" },
@@ -404,6 +495,7 @@ export const otherWork: WorkItem[] = [
   {
     id: "dalibre-ecosystem",
     name: "Dalibre & Plugins",
+    status: { pt: "Contribuição externa e plugins autorais", en: "External contribution and original plugins" },
     technologies: ["Go", "JavaScript", "SQLite", "GraphQL", "ICU MessageFormat"],
     primaryHref: "https://github.com/bellussi1/dalibre",
     primaryAriaLabel: { pt: "Dalibre & Plugins: Ver o fork", en: "Dalibre & Plugins: View the fork" },
