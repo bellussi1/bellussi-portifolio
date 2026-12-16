@@ -28,7 +28,6 @@ export const pt: Dictionary = {
     experience: "Experiência",
     work: "Projetos",
     approach: "Abordagem",
-    about: "Sobre",
     contact: "Contato",
   },
   hero: {

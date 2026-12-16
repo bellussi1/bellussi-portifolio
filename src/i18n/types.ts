@@ -27,7 +27,6 @@ export interface Dictionary {
     experience: string;
     work: string;
     approach: string;
-    about: string;
     contact: string;
   };
   hero: {

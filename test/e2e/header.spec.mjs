@@ -1,5 +1,8 @@
 import { expect, test } from "@playwright/test";
 
+const sections = ["atlas", "work", "experience", "approach", "contact"];
+const destinations = ["#home", ...sections.map((id) => "#" + id)];
+
 for (const [path, alternate] of [
   ["/", "/en/"],
   ["/en/", "/"],
@@ -53,6 +56,64 @@ for (const [path, alternate] of [
     }
   });
 
+  test(`${path} every destination remains reachable and lands in view`, async ({ page }) => {
+    for (const [width, height] of [
+      [1440, 900],
+      [390, 844],
+    ]) {
+      await page.setViewportSize({ width, height });
+      await page.goto(path);
+
+      const header = page.locator("header");
+      const mobile = width < 400;
+      const panel = mobile ? page.locator("[data-mobile-drawer]") : header;
+      if (mobile) await header.locator("[data-menu-open]").press("Enter");
+      const expected = mobile ? destinations.slice(1) : destinations;
+      const links = panel.locator('a[href^="#"]:visible');
+      expect(await links.evaluateAll((items) => items.map((item) => item.getAttribute("href")))).toEqual(expected);
+
+      for (const id of [...sections, "home"]) {
+        if (mobile && id !== "home" && id !== sections[0]) {
+          await header.locator("[data-menu-open]").press("Enter");
+        }
+        const link = (id === "home" ? header : panel).locator(`a[href="#${id}"]`);
+        await link.press("Enter");
+        await expect(page).toHaveURL(path + "#" + id);
+        const section = page.locator("#" + id);
+        await expect(section).toBeFocused();
+        await expect(link).toHaveAttribute("aria-current", "location");
+        await expect
+          .poll(() =>
+            section.evaluate((target) => {
+              const top = target.getBoundingClientRect().top;
+              const headerBottom = document.querySelector("header").getBoundingClientRect().bottom;
+              const desiredTop = target.id === "home" ? 0 : headerBottom + 20;
+              const root = document.scrollingElement;
+              const maxScroll = root.scrollHeight - root.clientHeight;
+              // The final section cannot open more space than the footer leaves.
+              const expectedScroll = Math.min(window.scrollY + top - desiredTop, maxScroll);
+              return Math.abs(window.scrollY - expectedScroll);
+            }),
+          )
+          .toBeLessThanOrEqual(1);
+        await expect(section.locator(id === "home" ? "h1" : "h2").first()).toBeInViewport({ ratio: 1 });
+      }
+    }
+  });
+
+  test(`${path} the actual language link preserves the current fragment`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(path + "#work");
+    const language = page.locator("[data-lang-switch]");
+    await expect(language).toHaveAttribute("href", alternate + "#work");
+    await page.locator("#work [data-stop='racho']").press("Enter");
+    await expect(language).toHaveAttribute("href", alternate + "#racho");
+    await page.goBack();
+    await expect(language).toHaveAttribute("href", alternate + "#work");
+    await page.locator('header a[href="#contact"]').click();
+    await expect(language).toHaveAttribute("href", alternate + "#contact");
+  });
+
   test.describe(`${path} narrow header`, () => {
     test.use({ viewport: { width: 320, height: 720 } });
 
@@ -89,11 +150,27 @@ for (const [path, alternate] of [
 
       test("mobile destinations remain in the header", async ({ page }) => {
         await page.goto(path);
-        await page.locator("header summary").click();
-        const contact = page.locator('header a[href="#contact"]:visible');
-        await expect(contact).toBeVisible();
-        await contact.click();
-        await expect(page).toHaveURL(path + "#contact");
+        await page.locator("header summary").press("Enter");
+        const links = page.locator('header a[href^="#"]:visible');
+        expect(await links.evaluateAll((items) => items.map((item) => item.getAttribute("href")))).toEqual(
+          destinations,
+        );
+
+        for (const id of sections) {
+          await page.goto(path);
+          await page.locator("header summary").press("Enter");
+          await page.locator(`header a[href="#${id}"]:visible`).press("Enter");
+          await expect(page).toHaveURL(path + "#" + id);
+          await expect(
+            page
+              .locator("#" + id)
+              .locator("h2")
+              .first(),
+          ).toBeInViewport({ ratio: 0.75 });
+        }
+        await page.goto(path + "#contact");
+        await page.locator('header a[href="#home"]').press("Enter");
+        await expect(page).toHaveURL(path + "#home");
       });
     });
   });

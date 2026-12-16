@@ -104,7 +104,7 @@ for (const [locale, path] of [
         await page.goto(path);
         await expect(page.locator("h1")).toContainText(/Enzo\s*Bellussi/i);
         await expect(page.locator(`a[href="/curriculo-${locale}.pdf"]:visible`).first()).toBeVisible();
-        for (const id of ["atlas", "experience", "work", "approach", "about", "contact"]) {
+        for (const id of ["atlas", "experience", "work", "approach", "contact"]) {
           await expect(page.locator("#" + id)).toBeVisible();
         }
       });
