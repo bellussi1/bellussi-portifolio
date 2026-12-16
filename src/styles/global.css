@@ -52,6 +52,9 @@ html {
 
   /* Layout guides: the hero is full-bleed; body sections use the reading rail. */
   --hero-gutter: 5vw;
+  --masthead-min-height: 56px;
+  --masthead-height: var(--masthead-min-height);
+  --section-anchor-gap: 20px;
   --reading-rail-gutter: max(6vw, calc(50% - 44rem));
 
   /* Typography */
@@ -402,7 +405,10 @@ details[open]::details-content {
   }
 }
 
-section[id],
+main > section[id] {
+  scroll-margin-top: calc(var(--masthead-height) + var(--section-anchor-gap));
+}
+
 main :is(article, button, ul)[id] {
   scroll-margin-top: 6.5rem;
 }

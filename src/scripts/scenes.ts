@@ -3,6 +3,7 @@ const desktop = matchMedia("(min-width:64rem) and (min-height:681px) and (prefer
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const nav = [...document.querySelectorAll<HTMLAnchorElement>("[data-nav-target]")];
 const root = document.documentElement;
+const masthead = document.querySelector<HTMLElement>(".masthead");
 const hero = document.querySelector<HTMLElement>("#home");
 const caption = hero?.querySelector<HTMLElement>(".caption");
 const drawing = hero?.querySelector<HTMLElement>(".drawing");
@@ -17,9 +18,15 @@ let invalid = true;
 let ranges: { el: HTMLElement; start: number; span: number; last: number }[] = [];
 let chapters: { id: string; top: number }[] = [];
 let active: string | undefined;
-let chapterOffset = 104;
+let chapterOffset = 0;
+let mastheadHeight = 0;
 function measure() {
   const height = innerHeight;
+  const currentMastheadHeight = masthead?.getBoundingClientRect().height ?? 0;
+  if (currentMastheadHeight > 0 && currentMastheadHeight !== mastheadHeight) {
+    mastheadHeight = currentMastheadHeight;
+    root.style.setProperty("--masthead-height", mastheadHeight + "px");
+  }
   // No extra scroll space at large text sizes or if the controls cannot fit.
   hero?.toggleAttribute("data-tour", desktop.matches && !!caption && caption.offsetHeight + 40 < height);
   const end = root.scrollHeight - height;
@@ -39,7 +46,7 @@ function measure() {
     .sort((a, b) => a.top - b.top);
   const firstSection = document.getElementById("atlas");
   const anchorOffset = firstSection ? Number.parseFloat(getComputedStyle(firstSection).scrollMarginTop) : 0;
-  chapterOffset = Math.max(anchorOffset || 0, 56) + 12;
+  chapterOffset = Math.max(anchorOffset || 0, mastheadHeight) + 12;
 
   invalid = false;
 }
@@ -120,6 +127,7 @@ function configure() {
 }
 const observer = new ResizeObserver(refresh);
 observer.observe(document.body);
+if (masthead) observer.observe(masthead, { box: "border-box" });
 if (caption) observer.observe(caption);
 desktop.addEventListener("change", configure);
 reducedMotion.addEventListener("change", refresh);
