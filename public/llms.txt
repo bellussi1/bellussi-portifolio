@@ -8,7 +8,7 @@
 - [Portfolio in English](https://bellussi.dev/en/): English version of the same portfolio.
 - [ATLAS case study and technical FAQ](https://bellussi.dev/en/#atlas-faq): Answers on the knowledge graph, content pipeline, AI-assisted extraction and testing.
 - [Professional experience](https://bellussi.dev/en/#experience): Front-end work at MarketData and Banco do Brasil.
-- [Selected projects](https://bellussi.dev/en/#work): Acervo USP, Black Market, developer CLIs and Dalibre contributions.
+- [Selected projects](https://bellussi.dev/en/#work): Acervo USP, KOReader Ecosystem, Rachô, developer CLIs and Dalibre contributions.
 
 ## Profile
 - Name: Enzo Bellussi
@@ -32,7 +32,7 @@
 
 - [ATLAS](https://atlas.bellussi.dev/): Live encyclopedia. [Source repository](https://github.com/bellussi1/ATLAS).
 - [Acervo USP](https://acervousp.bellussi.dev/): Searchable catalogue for the 28th USP Book Fair, with 37,197 books from 187 publishers and about 65,000 visits in five days.
-- [Black Market](https://github.com/bellussi1/Black-Market): Full-stack TypeScript monorepo with Angular SSR, NestJS, PostgreSQL, Drizzle and Docker.
+- [KOReader Ecosystem](https://github.com/bellussi1/koreader-ecosystem): Experimental Windows tools for local reading libraries.
 - [Deploy Preflight](https://github.com/bellussi1/deploy-preflight): Deployment checks for environment variables, artifacts and endpoints.
 - [Dalibre](https://github.com/bellussi1/dalibre): Go core contributions, Brazilian Portuguese localization and metadata plugins.
 

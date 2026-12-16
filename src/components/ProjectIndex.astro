@@ -10,7 +10,7 @@ const { locale } = Astro.props;
     <a href={`#${id}`}>
       <svg viewBox="0 0 90 48" preserveAspectRatio="none" aria-hidden="true">
         {Array.from({length: 7}, (_, j) => (
-          <path d={`M0 ${(3-i)*48} C40 ${(3-i)*48 + j*4} ${30 + j*6} 24 90 24`}/>
+          <path d={`M0 ${(otherWork.length / 2 - i) * 48} C40 ${(otherWork.length / 2 - i) * 48 + j*4} ${30 + j*6} 24 90 24`}/>
         ))}
       </svg>
       {name}

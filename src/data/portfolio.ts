@@ -433,23 +433,6 @@ export const otherWork: WorkItem[] = [
     },
   },
   {
-    id: "black-market",
-    name: "Black Market",
-    technologies: ["Angular SSR", "NestJS", "PostgreSQL", "Drizzle", "Docker"],
-    primaryHref: "https://github.com/bellussi1/Black-Market",
-    primaryAriaLabel: { pt: "Black Market: Código", en: "Black Market: Code" },
-    links: [],
-    status: { pt: "Em desenvolvimento", en: "In development" },
-    headline: {
-      pt: "Planejador de receitas, produção e mercado para Black Desert Online.",
-      en: "Recipe, production and market planner for Black Desert Online.",
-    },
-    description: {
-      pt: "Modelei receitas com várias etapas de produção. O navegador e a API compartilham as regras de cálculo de custos.",
-      en: "I modeled recipes with multiple production steps. The browser and the API share the cost calculation rules.",
-    },
-  },
-  {
     id: "developer-clis",
     name: "Developer CLIs",
     status: { pt: "Código publicado", en: "Source published" },
