@@ -1,414 +1,444 @@
 ---
 import NumericText from "./NumericText.astro";
-import { getDict, type Locale } from "../i18n";
+import type { Locale } from "../i18n";
 import { flagship } from "../data/portfolio";
+import { atlasShowcase as copy } from "../data/atlas-showcase";
+import { maspPreviewStyle } from "../data/atlas-masp";
 import AtlasBackdrop from "./AtlasBackdrop.astro";
-import AtlasGraph from "./AtlasGraph.astro";
+import MapCredit from "./MapCredit.astro";
 
 interface Props {
   locale: Locale;
 }
-
 const { locale } = Astro.props;
-const t = getDict(locale);
-const preview = flagship.preview;
+const { preview } = flagship;
 const previewBase = preview.src.slice(0, -".webp".length);
 const previewSrcset = `${previewBase}-640.webp 640w, ${previewBase}-960.webp 960w, ${preview.src} ${preview.width}w`;
+const [project, source] = flagship.links;
+const numbers = new Intl.NumberFormat(locale === "pt" ? "pt-BR" : "en-US");
 ---
 
-<section id="atlas" class="atlas" aria-labelledby="atlas-title" data-scene>
-  <div class="atlas-intro">
-    <div class="intro-copy">
-      <h2 id="atlas-title">{t.atlas.title}</h2>
-      <p class="headline">{flagship.headline[locale]}</p>
-      <p class="description">
-        <NumericText text={flagship.description[locale]} />
-      </p>
-      <p class="stack">{flagship.technologies.join(" · ")}</p>
-      <div class="links">
-        {flagship.links.map((link, index) => (
-          <a
-            href={link.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            class:list={["ui-btn", index === 0 ? "ui-btn--primary" : "ui-btn--ghost"]}
-          >
-            <span>{link.label[locale]}</span>
-            <span data-arrow="ne" aria-hidden="true">
-              ↗
-            </span>
-          </a>
-        ))}
-      </div>
-    </div>
-    <figure class="preview">
-      <div class="preview-stage">
-        <AtlasBackdrop />
-        <div class="preview-frame">
-          <img
-            src={preview.src}
-            srcset={previewSrcset}
-            sizes="(min-width: 64rem) 36rem, (min-width: 48rem) 70vw, calc(100vw - 3rem)"
-            alt={preview.alt[locale]}
-            width={preview.width}
-            height={preview.height}
-            loading="lazy"
-            decoding="async"
-          />
+<section id="atlas" class="atlas" aria-labelledby="atlas-title">
+  <div class="district" aria-hidden="true"></div>
+  <div class="atlas-shell">
+    <div class="atlas-intro">
+      <div class="intro-copy">
+        <h2 id="atlas-title">{flagship.name}</h2>
+        <p class="headline">{copy.headline[locale]}</p>
+        <a
+          class="ui-btn ui-btn--primary atlas-link"
+          href={new URL(project!.href).href}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span>{copy.action[locale]}</span>
+          <span data-arrow="ne" aria-hidden="true">
+            ↗
+          </span>
+        </a>
+
+        <div class="layer-map" aria-labelledby="atlas-layers">
+          <h3 id="atlas-layers">{copy.layersTitle[locale]}</h3>
+          {copy.layers.map((layer) => (
+            <details class="layer">
+              <summary>
+                <strong>{layer.name[locale]}</strong>
+                <span>{layer.subject[locale]}</span>
+              </summary>
+              <div class="layer-body">
+                <p>{layer.detail[locale]}</p>
+                <a href={layer.href} target="_blank" rel="noopener noreferrer">
+                  {layer.link[locale]} <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </details>
+          ))}
         </div>
       </div>
-      <figcaption>{preview.caption[locale]}</figcaption>
-    </figure>
-  </div>
-
-  <div class="atlas-body">
-    <section class="atlas-block" aria-labelledby="atlas-system-title">
-      <div class="block-head">
-        <h3 id="atlas-system-title" class="block-title">
-          {t.atlas.systemTitle}
-        </h3>
-        <p class="block-lead">{t.atlas.systemLead}</p>
-      </div>
-      <AtlasGraph locale={locale} />
-    </section>
-
-    <section class="atlas-block" aria-labelledby="atlas-metrics-title">
-      <div class="block-head">
-        <h3 id="atlas-metrics-title" class="block-title">
-          {flagship.metricsLabel[locale]}
-        </h3>
-        <p class="block-meta">{flagship.metricsNote[locale]}</p>
-      </div>
-      <dl aria-label={flagship.metricsLabel[locale]} class="metrics-grid">
-        {flagship.metrics.map((metric) => (
-          <div class="metric">
-            <dt>{metric.label[locale]}</dt>
-            <dd class="numeric-metric">
-              {metric.href ? (
-                <a href={metric.href} target="_blank" rel="noopener noreferrer" class="metric-link">
-                  <span>{metric.value[locale]}</span>
-                  <span data-arrow="ne" class="metric-arrow" aria-hidden="true">
-                    ↗
-                  </span>
-                </a>
-              ) : (
-                metric.value[locale]
-              )}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </section>
-
-    <section id="atlas-faq" class="decisions" aria-labelledby="atlas-faq-title">
-      <div class="decisions-head">
-        <h3 id="atlas-faq-title">{t.atlas.decisionsTitle}</h3>
-        <p>{t.atlas.decisionsLead}</p>
-      </div>
-      <div class="decisions-list">
-        {flagship.chapters.map((chapter) => (
-          <article class="decision" data-atlas-chapter>
-            <p class="decision-label">{chapter.label[locale]}</p>
-            <h4>{chapter.title[locale]}</h4>
-            <div class="decision-copy" data-atlas-copy>
-              <p>
-                <NumericText text={chapter.body[locale]} />
-              </p>
-              {chapter.points && (
-                <ul>
-                  {chapter.points[locale].map((point) => (
-                    <li>
-                      <NumericText text={point} />
-                    </li>
-                  ))}
-                </ul>
-              )}
+      <div class="art-column">
+        <figure class="preview">
+          <div class="preview-stage">
+            <AtlasBackdrop />
+            <div class="preview-frame" style={maspPreviewStyle}>
+              <img
+                src={preview.src}
+                srcset={previewSrcset}
+                sizes="(min-width: 60rem) 20rem, (min-width: 44rem) 30vw, 42vw"
+                alt={preview.alt[locale]}
+                width={preview.width}
+                height={preview.height}
+                loading="lazy"
+                decoding="async"
+              />
             </div>
-          </article>
-        ))}
+          </div>
+          <figcaption>{copy.caption[locale]}</figcaption>
+        </figure>
+        <div class="stats">
+          <dl>
+            {copy.snapshot.metrics.map((metric) => (
+              <div>
+                <dt>{metric.label[locale]}</dt>
+                <dd>{numbers.format(metric.value)}</dd>
+              </div>
+            ))}
+          </dl>
+          <a class="snapshot" href={copy.snapshot.href} target="_blank" rel="noopener noreferrer">
+            <time datetime={copy.snapshot.date}>{copy.snapshot.label[locale]}</time>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
       </div>
-    </section>
+    </div>
+
+    <div class="atlas-meta">
+      <details id="atlas-faq" class="technical">
+        <summary>{copy.disclosure[locale]}</summary>
+        <div class="technical-body">
+          <p>{flagship.description[locale]}</p>
+          <p class="stack">{flagship.technologies.join(" · ")}</p>
+          <a href={source!.href} target="_blank" rel="noopener noreferrer">
+            {source!.label[locale]} <span aria-hidden="true">↗</span>
+          </a>
+          <h3>{copy.techniques[locale]}</h3>
+          <div class="technical-grid">
+            {flagship.chapters.map((chapter) => (
+              <article data-atlas-chapter>
+                <h4>{chapter.title[locale]}</h4>
+                <div data-atlas-copy>
+                  <p>
+                    <NumericText text={chapter.body[locale]} />
+                  </p>
+                  {chapter.points && (
+                    <ul>
+                      {chapter.points[locale].map((point) => (
+                        <li>
+                          <NumericText text={point} />
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </details>
+      <MapCredit locale={locale} place="paulista-masp" />
+    </div>
   </div>
 </section>
 
 <style>
   .atlas {
-    width: min(90%, 80rem);
-    margin: auto;
-    padding-block: clamp(6rem, 13vh, 9rem) clamp(5rem, 9vw, 9rem);
+    position: relative;
+    isolation: isolate;
     overflow-wrap: anywhere;
+    background: var(--paper);
+  }
+  .district {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: url("/maps/paulista-masp.svg") center 52% / cover no-repeat;
+    opacity: 0.095;
+    mask-image: linear-gradient(transparent 2%, black 18%, black 74%, transparent 97%);
+  }
+  :global(html[data-theme="light"]) .district {
+    opacity: 0.12;
+  }
+  .atlas-shell {
+    width: min(90%, 88rem);
+    margin: auto;
+    padding-block: clamp(2.7rem, 7svh, 5rem) clamp(2.5rem, 5svh, 4rem);
   }
   .atlas-intro {
     display: grid;
-    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
-    gap: clamp(2rem, 5vw, 5rem);
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(1.4rem, 4vw, 3.8rem);
     align-items: center;
   }
   h2 {
-    font: 800 clamp(4.2rem, 9.6vw, 8.5rem) / 0.82 var(--font-display);
-    letter-spacing: -0.055em;
-    margin-left: -0.04em;
+    font: 800 clamp(4.1rem, 8.5vw, 8rem) / 0.82 var(--font-display);
+    letter-spacing: -0.075em;
+    margin-inline-start: -0.035em;
   }
   .headline {
-    font-size: clamp(1.35rem, 2vw, 1.85rem);
-    line-height: 1.22;
-    font-weight: 650;
-    letter-spacing: -0.025em;
-    margin-top: 1.3rem;
-    max-width: 22ch;
-    text-wrap: balance;
+    font: 700 clamp(1.16rem, 2.17vw, 2.04rem) / 1.15 var(--font-display);
+    letter-spacing: -0.023em;
+    margin-block: 1.12rem 1.35rem;
+    max-inline-size: 25ch;
+    text-wrap: pretty;
   }
-  .description {
-    color: var(--muted);
-    line-height: 1.65;
-    margin-top: 1rem;
-    max-width: 52ch;
-    font-size: clamp(1rem, 1.15vw, 1.12rem);
+  .atlas-link {
+    max-inline-size: 100%;
+    min-inline-size: 0;
+    border-radius: 0.3rem;
+    line-height: 1.2;
+    white-space: normal;
   }
-  .stack {
+  .atlas-link > :first-child {
+    min-inline-size: 0;
+  }
+  .atlas-link > [data-arrow] {
+    flex: none;
+  }
+  .layer-map {
+    margin-block-start: clamp(1.35rem, 3.3vh, 2.3rem);
+    max-inline-size: 37rem;
+  }
+  .layer-map h3 {
     color: var(--muted);
     font-size: 0.84rem;
-    margin-top: 1.1rem;
+    margin-block-end: 0.4rem;
+    font-weight: 600;
   }
-  .links {
-    display: flex;
-    flex-wrap: wrap;
+  .layer-map .layer {
+    position: relative;
+    border-block-start: 1px solid var(--line);
+    padding-inline-start: 1.16rem;
+  }
+  .layer-map .layer:last-child {
+    border-block-end: 1px solid var(--line);
+  }
+  .layer-map .layer::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0.22rem;
+    inline-size: 1px;
+    background: var(--muted);
+    opacity: 0.52;
+  }
+  .layer summary {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(5.6rem, 0.42fr) minmax(0, 1fr) auto;
+    align-items: center;
+    min-block-size: 44px;
     gap: 0.55rem;
-    margin-top: 1.5rem;
+    color: var(--muted);
+    font-size: 0.92rem;
+    line-height: 1.3;
+  }
+  .layer summary::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: -1.16rem;
+    background: var(--paper);
+    border: 1px solid var(--muted);
+    inline-size: 0.48rem;
+    block-size: 0.48rem;
+    transform: rotate(45deg);
+  }
+  .layer[open] summary::before {
+    background: var(--red);
+    border-color: var(--red);
+  }
+  .layer summary strong,
+  .technical summary {
+    color: var(--ink);
+    font-weight: 650;
+  }
+  summary {
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .layer summary::after,
+  .technical summary::before {
+    content: "";
+    inline-size: 0.48rem;
+    block-size: 0.48rem;
+    border-inline-end: 1px solid currentColor;
+    border-block-end: 1px solid currentColor;
+    transform: rotate(45deg) translateY(-0.11em);
+  }
+  details[open] > summary::after,
+  .technical[open] > summary::before {
+    transform: rotate(225deg);
+  }
+  summary:hover strong,
+  .technical summary:hover {
+    color: var(--red);
+  }
+  .layer-body {
+    padding-block: 0 0.75rem;
+    font-size: 0.9rem;
+  }
+  .layer-body p {
+    color: var(--muted);
+    max-inline-size: 42ch;
+  }
+  .layer-body a,
+  .technical-body a,
+  .snapshot {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .layer-body a:hover,
+  .technical-body a:hover,
+  .snapshot:hover {
+    color: var(--red);
   }
   .preview {
     margin: 0;
   }
   .preview-stage {
     position: relative;
-    padding-top: 1.15rem;
-    padding-bottom: 5.5rem;
+    aspect-ratio: 920/526;
   }
   .preview-frame {
-    position: relative;
-    z-index: 1;
-    border-radius: 1.5rem;
+    position: absolute;
+    inset-block-start: var(--plate-y);
+    inset-inline-start: var(--plate-x);
+    inline-size: var(--plate-w);
+    block-size: var(--plate-h);
     overflow: hidden;
-    border: 1px solid var(--line);
-    background: var(--face);
-    box-shadow: var(--shadow-card);
+    clip-path: var(--plate-clip);
+    transform: skewY(var(--plate-skew));
+    transform-origin: top left;
+    background: var(--glass);
   }
-  .preview img {
+  .preview-frame img {
     display: block;
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 28%;
   }
-  .preview figcaption {
-    margin-top: 0.85rem;
+  figcaption {
     color: var(--muted);
-    font-size: 0.88rem;
+    font-size: 0.8rem;
     line-height: 1.5;
-    max-width: 52ch;
+    margin-block-start: 0.2rem;
   }
-  .atlas-body {
+  .stats {
+    margin-block-start: 0.85rem;
+    padding-block-start: 0.78rem;
+    border-block-start: 1px solid var(--line);
     display: flex;
-    flex-direction: column;
-    gap: clamp(3.5rem, 7vw, 6.5rem);
-    margin-top: clamp(3.5rem, 8vw, 6.5rem);
-  }
-  .block-head {
-    display: flex;
-    align-items: flex-end;
     justify-content: space-between;
-    gap: 0.6rem 2rem;
+    align-items: flex-end;
     flex-wrap: wrap;
-    margin-bottom: 1.5rem;
-    padding-top: 1.1rem;
-    border-top: 1px solid var(--line);
+    gap: 0.7rem 1.25rem;
   }
-  .block-title {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: clamp(1.7rem, 2.6vw, 2.5rem);
-    line-height: 1;
-    letter-spacing: -0.04em;
+  .stats dl {
+    display: flex;
+    gap: clamp(1.35rem, 4vw, 3.3rem);
+    flex-wrap: wrap;
   }
-  .block-lead {
-    color: var(--muted);
-    max-width: 48ch;
-    line-height: 1.5;
-    font-size: 0.95rem;
-  }
-  .block-meta {
-    color: var(--muted);
-    font-size: 0.84rem;
-    font-variant-numeric: tabular-nums;
-  }
-  .metrics-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 0;
-    margin: 0;
-  }
-  .metric {
+  .stats dl div {
     display: flex;
     flex-direction: column-reverse;
-    padding: 0 clamp(0.75rem, 2vw, 1.75rem);
-    border-left: 1px solid var(--line);
+    gap: 0.27rem;
   }
-  .metric:first-child {
-    padding-left: 0;
-    border-left: 0;
-  }
-  .metric dt {
-    margin-top: 0.65rem;
+  .stats dt {
     color: var(--muted);
     font-size: 0.86rem;
-    line-height: 1.35;
-    max-width: 17ch;
-  }
-  .metric dd {
-    margin: 0;
-    font-family: var(--font-display);
-    letter-spacing: -0.045em;
-  }
-  .metric-link {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.12em;
-    color: inherit;
-    text-decoration: none;
-    border-bottom: 2px solid transparent;
-    transition:
-      border-color 180ms var(--ease-out-expo),
-      color 180ms var(--ease-out-expo);
-  }
-  .metric-link:hover {
-    border-color: var(--accent);
-  }
-  .metric-arrow {
-    font-family: var(--font-sans);
-    font-size: 0.42em;
-    color: var(--accent);
-    transition: transform 180ms var(--ease-out-expo);
-  }
-  .metric-link:hover .metric-arrow {
-    transform: translate3d(2px, -2px, 0);
-  }
-  .decisions {
-    display: grid;
-    grid-template-columns: minmax(0, 0.32fr) minmax(0, 0.68fr);
-    gap: clamp(1.5rem, 4vw, 4rem);
-    align-items: start;
-    padding-top: 1.1rem;
-    border-top: 1px solid var(--line);
-  }
-  .decisions-head {
-    position: sticky;
-    top: 7.5rem;
-  }
-  .decisions-head h3 {
-    font-family: var(--font-display);
-    font-weight: 800;
-    font-size: clamp(1.9rem, 3vw, 2.8rem);
-    line-height: 1;
-    letter-spacing: -0.04em;
-    text-wrap: balance;
-  }
-  .decisions-head p {
-    margin-top: 0.85rem;
-    color: var(--muted);
-    line-height: 1.55;
-    max-width: 26ch;
-    font-size: 0.95rem;
-  }
-  .decisions-list {
-    display: flex;
-    flex-direction: column;
-  }
-  .decision {
-    padding: 1.25rem 0 1.5rem;
-    border-top: 1px solid var(--line);
-  }
-  .decision:first-child {
-    border-top: 0;
-    padding-top: 0;
-  }
-  .decision-label {
-    color: var(--blue);
-    font-size: 0.68rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
     line-height: 1.2;
   }
-  .decision h4 {
-    font-size: clamp(1.12rem, 1.5vw, 1.38rem);
-    font-weight: 650;
-    line-height: 1.28;
-    letter-spacing: -0.015em;
-    margin: 0.3rem 0 0.55rem;
+  .stats dd {
+    color: var(--ink);
+    font: 800 clamp(1.9rem, 3.25vw, 3.45rem) / 0.85 var(--font-display);
+    letter-spacing: -0.05em;
+    font-variant-numeric: tabular-nums;
   }
-  .decision-copy {
+  .snapshot {
     color: var(--muted);
-    line-height: 1.65;
-    max-width: 64ch;
+    font-size: 0.78rem;
   }
-  .decision-copy p {
-    margin: 0;
+  .atlas-meta {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+    gap: clamp(1.4rem, 4vw, 3.8rem);
+    align-items: start;
+    margin-block-start: clamp(0.65rem, 2vw, 1.55rem);
   }
-  .decision-copy ul {
+  .technical > summary {
     display: flex;
-    flex-direction: column;
-    gap: 0.45rem;
-    margin-top: 0.85rem;
-    padding-left: 1.15rem;
+    align-items: center;
+    gap: 0.66rem;
+    min-block-size: 44px;
+    width: fit-content;
+  }
+  .technical[open] {
+    grid-column: 1 / -1;
+    border-block: 1px solid var(--line);
+  }
+  .technical-body {
+    padding-block: 0.3rem 1.6rem;
+  }
+  .technical-body > p {
+    max-inline-size: 66ch;
+    color: var(--muted);
+  }
+  .stack {
+    font-size: 0.87rem;
+    margin-block: 0.4rem;
+  }
+  .technical-body h3 {
+    font: 800 1.5rem/1.2 var(--font-display);
+    margin-block: 1.45rem 0.8rem;
+  }
+  .technical-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.35rem;
+  }
+  .technical-grid article {
+    padding-block-start: 0.65rem;
+    border-block-start: 1px solid var(--line);
+  }
+  .technical-grid h4 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-block-end: 0.35rem;
+  }
+  [data-atlas-copy] {
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  [data-atlas-copy] ul {
+    margin-block-start: 0.55rem;
     list-style: disc;
+    padding-inline-start: 1.24em;
   }
-  .decision-copy li::marker {
-    color: var(--accent);
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .metric-link,
-    .metric-arrow {
-      transition: none;
+  @media (max-width: 60rem) {
+    .atlas-shell {
+      padding-block-start: 2.2rem;
     }
-  }
-  @media (max-width: 56rem) {
-    .atlas {
-      padding-block: 4.5rem 5rem;
-    }
-    .atlas-intro {
+    .atlas-intro,
+    .atlas-meta {
       grid-template-columns: minmax(0, 1fr);
-      gap: 2rem;
     }
-    h2 {
-      font-size: clamp(4rem, 18vw, 7rem);
+    .atlas-meta {
+      gap: 0.1rem;
     }
     .headline {
-      max-width: none;
+      max-inline-size: 38ch;
     }
-    .atlas-body {
-      margin-top: 3.5rem;
-      gap: 3.5rem;
+    .art-column {
+      max-inline-size: 45rem;
     }
-    .decisions {
-      grid-template-columns: minmax(0, 1fr);
-      gap: 1.4rem;
-    }
-    .decisions-head {
-      position: static;
-    }
-    .decisions-head p {
-      max-width: 42ch;
+    .district {
+      opacity: 0.09;
     }
   }
-  @media (max-width: 44rem) {
-    .metrics-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.4rem 1.1rem;
+  @media (max-width: 37rem) {
+    .technical-grid {
+      grid-template-columns: minmax(0, 1fr);
     }
-    .metric {
-      padding: 0;
-      border-left: 0;
+    .layer summary {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      gap: 0.45rem;
     }
-    .metric:nth-child(n + 3) {
-      padding-top: 1.1rem;
-      border-top: 1px solid var(--line);
+    .layer-map {
+      margin-block-start: 1.2rem;
     }
   }
 </style>

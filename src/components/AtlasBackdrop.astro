@@ -1,66 +1,293 @@
 ---
-import { cityPrism, citySideLines, cityWindows } from "../lib/city";
+import { glass, line, maspView, plateRim, polygon, projectMasp } from "../data/atlas-masp";
 
-const towers = [
-  [8, 438, 36, 64, 10],
-  [48, 442, 28, 46, 9],
-  [80, 438, 42, 80, 12],
-  [128, 444, 26, 44, 8],
-  [160, 438, 38, 68, 10],
-  [204, 442, 32, 54, 9],
-  [360, 438, 44, 86, 12],
-  [412, 444, 30, 56, 9],
-  [448, 438, 38, 74, 11],
-  [494, 442, 34, 58, 10],
-  [536, 438, 46, 88, 12],
-].map(([x, y, w, h, d]) => {
-  const prism = cityPrism(x!, y!, w!, h!, d!);
-  return {
-    ...prism,
-    windows: cityWindows(x!, y! - h!, w!, h!, 8),
-    sideLines: citySideLines(x!, y! - h!, w!, h!, d!, 8),
-  };
+// Built from one point of view; reference, not a traced image:
+// https://assets.masp.org.br/uploads/about-governance-items/xQaW8MkXhXG1zVkmowwghoxNJARJiuNE.pdf#page=92
+const range = (n: number) => Array.from({ length: n }, (_, i) => i);
+const { left, right, upper, lower, front, back } = glass;
+const nearPortal = 5.45;
+const farPortal = 24.7;
+const portalDepth = 3.75;
+const portalTop = 22.25;
+const beamBase = 17.55;
+const support = 4.6;
+const span = 84;
+const roofY = 16.9;
+const deckY = 8.02;
+const roofRibs = range(25).map((i) => 7 + i * 2.84);
+const closed = (points: string) => "M" + points.replaceAll(" ", "L") + "Z";
+const quadFront = (a: number, b: number, hi: number, lo: number) =>
+  polygon([a, hi, front], [b, hi, front], [b, lo, front], [a, lo, front]);
+const quadSide = (a: number, b: number, hi: number, lo: number) =>
+  polygon([right, hi, a], [right, hi, b], [right, lo, b], [right, lo, a]);
+const horizontal = (a: number, b: number, z0: number, z1: number, y: number) =>
+  polygon([a, y, z0], [b, y, z0], [b, y, z1], [a, y, z1]);
+const rightSide = (x: number, y0: number, y1: number, z0: number, z1: number) =>
+  polygon([x, y1, z0], [x, y1, z1], [x, y0, z1], [x, y0, z0]);
+const portalFace = (z: number) =>
+  polygon(
+    [0, 0, z],
+    [0, portalTop, z],
+    [span, portalTop, z],
+    [span, 0, z],
+    [span - support, 0, z],
+    [span - support, beamBase, z],
+    [support, beamBase, z],
+    [support, 0, z],
+  );
+const glassColumns = range(36).map((i) => left + (i / 35) * (right - left));
+const sideColumns = range(15).map((i) => front + (i / 14) * (back - front));
+const plaza = { left: -4, right: 88, front: -9, back: 35 };
+
+const people = [
+  { x: 13, z: 15, h: 1.66 },
+  { x: 19, z: 20, h: 1.56 },
+  { x: 32, z: 10, h: 1.75 },
+  { x: 41, z: 9, h: 1.57 },
+  { x: 43.1, z: 8.4, h: 1.34 },
+  { x: 64, z: 16, h: 1.67 },
+  { x: 70, z: 4.1, h: 1.81 },
+  { x: 9, z: -3.4, h: 1.72 },
+].map(({ x, z, h }) => {
+  const foot = projectMasp([x, 0, z]);
+  const head = projectMasp([x, h, z]);
+  const height = foot[1] - head[1];
+  return { x: foot[0].toFixed(2), y: foot[1].toFixed(2), scale: (height / 21).toFixed(3) };
 });
 ---
 
-<svg class="atlas-backdrop" viewBox="0 0 600 460" preserveAspectRatio="none" fill="none" aria-hidden="true">
+<svg
+  class="museum"
+  viewBox={"0 0 " + maspView.width + " " + maspView.height}
+  fill="none"
+  stroke-linejoin="round"
+  aria-hidden="true"
+>
   <defs>
-    <pattern
-      id="atlas-ground-grid"
-      width="72"
-      height="46"
-      patternUnits="userSpaceOnUse"
-      patternTransform="matrix(1 0 1 -0.5972 0 0)"
-    >
-      <path d="M2 2H70V44H2ZM25 2V44M2 22H70M49 22V44" stroke="var(--line)" stroke-width="1" fill="none" />
-    </pattern>
+    <linearGradient id="atlas-masp-curtain" x1="0" x2=".08" y1="0" y2="1">
+      <stop stop-color="var(--masp-glass-low)" />
+      <stop offset=".27" stop-color="var(--masp-glass-mid)" />
+      <stop offset=".58" stop-color="var(--masp-glass-high)" />
+      <stop offset="1" stop-color="var(--masp-glass-low)" />
+    </linearGradient>
+    <g id="atlas-masp-person" fill="currentColor" stroke="currentColor" stroke-linecap="round">
+      <circle cy="-18.7" r="1.9" />
+      <path d="M-2-15.7h4l1 8h-6Z" />
+      <path d="M-1.4-8-3.2 0M1.3-8 3.6-.3M-2-15.2-4.5-10.3M2-15.2 4.6-10.8" stroke-width="1.35" />
+    </g>
   </defs>
-  <circle cx="486" cy="48" r="78" fill="var(--red)" />
-  <path d="M0 374L600 342V460H0Z" fill="var(--face)" opacity=".38" />
-  <path d="M0 374L600 342V460H0Z" fill="url(#atlas-ground-grid)" />
-  <path d="M-20 418H620" stroke="var(--paper)" stroke-width="10" />
-  <path d="M-20 418H620" stroke="var(--muted)" stroke-width="2" stroke-dasharray="8 6" />
-  <g stroke="var(--muted)" stroke-width="1">
-    {towers.map((tower) => (
-      <g>
-        <path d={tower.front} fill="var(--paper)" />
-        <path d={tower.side} fill="var(--face)" />
-        <path d={tower.top} fill="var(--paper)" />
-        <path d={tower.windows} stroke="var(--line)" stroke-width=".7" />
-        <path d={tower.sideLines} stroke="var(--line)" stroke-width=".7" />
-      </g>
+
+  <!-- The belvedere and its steps. Its grid shares the building's vanishing points. -->
+  <polygon points={rightSide(plaza.right, -0.72, 0, plaza.front, plaza.back)} fill="var(--masp-edge)" />
+  <polygon
+    points={polygon(
+      [plaza.left, 0, plaza.front],
+      [plaza.right, 0, plaza.front],
+      [plaza.right, -0.72, plaza.front],
+      [plaza.left, -0.72, plaza.front],
+    )}
+    fill="var(--masp-edge)"
+  />
+  <polygon
+    data-masp-face="plaza"
+    points={horizontal(plaza.left, plaza.right, plaza.front, plaza.back, 0)}
+    fill="var(--masp-paving)"
+    stroke="var(--masp-edge)"
+  />
+  <polygon points={horizontal(0, 86, -1.1, 29.8, 0.012)} fill="var(--masp-shadow)" opacity=".77" />
+  <polygon points={horizontal(6, 83, 5, 22, 0.018)} fill="var(--masp-shadow)" opacity=".39" />
+  <path
+    d={range(12)
+      .map((i) => line([2 + 7.1 * i, 0.025, plaza.front], [2 + 7.1 * i, 0.025, plaza.back]))
+      .concat([-6, -2, 2, 7, 12, 17, 22, 27, 32].map((z) => line([plaza.left, 0.025, z], [plaza.right, 0.025, z])))
+      .join("")}
+    stroke="var(--masp-joint)"
+    stroke-width=".75"
+    opacity=".52"
+  />
+  <path
+    d={
+      line([plaza.left, -0.18, plaza.front], [plaza.right, -0.18, plaza.front]) +
+      line([plaza.right, -0.18, plaza.front], [plaza.right, -0.18, plaza.back])
+    }
+    stroke="var(--masp-joint)"
+    opacity=".68"
+  />
+
+  <!-- Far portal: one continuous lintel and two piers, not four unrelated posts. -->
+  <polygon points={portalFace(farPortal)} fill="var(--masp-red-shade)" />
+  <polygon points={rightSide(span, 0, portalTop, farPortal, farPortal + portalDepth)} fill="var(--masp-red-edge)" />
+  <polygon points={rightSide(support, 0, beamBase, farPortal, farPortal + portalDepth)} fill="var(--masp-red-edge)" />
+  <polygon points={horizontal(0, span, farPortal, farPortal + portalDepth, portalTop)} fill="var(--masp-red-top)" />
+  <path
+    d={line([0, portalTop, farPortal], [span, portalTop, farPortal])}
+    stroke="var(--masp-red-highlight)"
+    opacity=".65"
+  />
+
+  <!-- Dark right return and continuous roof under visible transverse concrete fins. -->
+  <polygon
+    data-masp-face="side"
+    points={quadSide(front, back, upper, lower)}
+    fill="var(--masp-side)"
+    stroke="var(--masp-frame)"
+  />
+  <polygon points={quadSide(front, back, lower, deckY)} fill="var(--masp-edge)" />
+  <polygon points={horizontal(left, right, front, back, roofY)} fill="var(--masp-roof)" stroke="var(--masp-frame)" />
+  <polygon points={horizontal(left, right, 12.6, 21.2, roofY + 0.02)} fill="var(--masp-roof-channel)" />
+  <path
+    d={line([left, roofY, 0], [right, roofY, 0]) + line([left, roofY + 0.05, 30], [right, roofY + 0.05, 30])}
+    stroke="var(--masp-roof-light)"
+    stroke-width="1.45"
+  />
+  <path
+    d={roofRibs.map((x) => closed(horizontal(x, x + 0.49, nearPortal, 29.55, roofY + 0.62))).join("")}
+    fill="var(--masp-roof-light)"
+  />
+  <path
+    d={sideColumns.map((z) => line([right, upper, z], [right, lower, z])).join("")}
+    stroke="var(--masp-frame)"
+    opacity=".88"
+  />
+  <path
+    d={[15.78, 11.76, 10.45].map((y) => line([right, y, front], [right, y, back])).join("")}
+    stroke="var(--masp-reflection)"
+    opacity=".35"
+  />
+
+  <!-- Front pórtico. The glazing below is drawn in front of its axis. -->
+  <polygon points={rightSide(support, 0, beamBase, nearPortal, nearPortal + portalDepth)} fill="var(--masp-red-edge)" />
+  <polygon points={portalFace(nearPortal)} fill="var(--masp-red)" />
+  <polygon points={rightSide(span, 0, portalTop, nearPortal, nearPortal + portalDepth)} fill="var(--masp-red-shade)" />
+  <polygon points={horizontal(0, span, nearPortal, nearPortal + portalDepth, portalTop)} fill="var(--masp-red-top)" />
+  <path
+    d={
+      line([0, portalTop, nearPortal], [span, portalTop, nearPortal]) +
+      line([0.35, 0.18, nearPortal], [0.35, portalTop - 0.34, nearPortal])
+    }
+    stroke="var(--masp-red-highlight)"
+    opacity=".65"
+  />
+  <path
+    d={
+      [24.4, 50.8, 72.9]
+        .map((x) => line([x, beamBase + 0.15, nearPortal], [x, portalTop - 0.13, nearPortal]))
+        .join("") + line([0.6, beamBase + 0.56, nearPortal], [83.4, beamBase + 0.56, nearPortal])
+    }
+    stroke="var(--masp-red-edge)"
+    stroke-width=".8"
+    opacity=".52"
+  />
+
+  <!-- Roof ribs stay visible ahead of the concrete; draw the front tips over it. -->
+  <path
+    d={roofRibs.map((x) => closed(horizontal(x, x + 0.49, 0.35, nearPortal, roofY + 0.62))).join("")}
+    fill="var(--masp-roof-light)"
+  />
+  <polygon
+    data-masp-face="front"
+    points={quadFront(left, right, upper, lower)}
+    fill="url(#atlas-masp-curtain)"
+    stroke="var(--masp-frame)"
+  />
+  <polygon points={quadFront(left, right, lower, deckY)} fill="var(--masp-edge)" stroke="var(--masp-frame)" />
+  <polygon points={quadSide(0, nearPortal, upper, lower)} fill="var(--masp-side)" />
+  <path
+    d={[
+      [6, 12],
+      [16.2, 20.4],
+      [34.8, 43.1],
+      [53.5, 57.6],
+      [63.8, 68],
+      [72.1, 74.2],
+    ]
+      .map(([a, b]) => closed(quadFront(a!, b!, upper - 0.28, lower + 0.15)))
+      .join("")}
+    fill="var(--masp-reflection)"
+    opacity=".13"
+  />
+  <polygon points={quadFront(left, right, 12.67, 12.05)} fill="var(--masp-edge)" opacity=".44" />
+  <path
+    d={glassColumns.map((x) => line([x, upper - 0.05, 0], [x, lower, 0])).join("")}
+    stroke="var(--masp-frame)"
+    stroke-width="1.15"
+  />
+  <path
+    d={[16.65, 12.7, 12.1, 9.19].map((y) => line([left, y, 0], [right, y, 0])).join("")}
+    stroke="var(--masp-frame)"
+    stroke-width="1.35"
+  />
+  <path
+    d={line([left, 16.4, 0], [right, 16.4, 0]) + line([left, 8.16, 0], [right, 8.16, 0])}
+    stroke="var(--masp-reflection)"
+    opacity=".48"
+  />
+  <path
+    d={sideColumns
+      .filter((z) => z < nearPortal)
+      .map((z) => line([right, upper, z], [right, lower, z]))
+      .join("")}
+    stroke="var(--masp-frame)"
+  />
+  <path
+    d={[15.78, 11.76, 10.45].map((y) => line([right, y, front], [right, y, nearPortal])).join("")}
+    stroke="var(--masp-reflection)"
+    opacity=".35"
+  />
+
+  <!-- This dark bezel shares its plane with the HTML ATLAS capture. -->
+  <polygon points={plateRim} fill="var(--masp-frame)" stroke="var(--masp-roof-light)" stroke-width="1.6" />
+  <g color="var(--masp-people)">
+    {people.map(({ x, y, scale }) => (
+      <use href="#atlas-masp-person" transform={"translate(" + x + " " + y + ") scale(" + scale + ")"} />
     ))}
   </g>
-  <path d="M-10 450C110 428 190 462 310 442S500 420 610 440" stroke="var(--paper)" stroke-width="9" />
-  <path d="M-10 450C110 428 190 462 310 442S500 420 610 440" stroke="var(--blue)" stroke-width="4" />
 </svg>
 <style>
-  .atlas-backdrop {
+  .museum {
     position: absolute;
     inset: 0;
-    z-index: 0;
     width: 100%;
     height: 100%;
     pointer-events: none;
+    --masp-red: #c14a3e;
+    --masp-red-shade: #9d382d;
+    --masp-red-top: #d47760;
+    --masp-red-edge: #762b29;
+    --masp-red-highlight: #e79676;
+    --masp-glass-high: #607984;
+    --masp-glass-mid: #3f5967;
+    --masp-glass-low: #263c47;
+    --masp-reflection: #acccd0;
+    --masp-frame: #243b45;
+    --masp-side: #47636d;
+    --masp-roof: #596a73;
+    --masp-roof-light: #a3aea9;
+    --masp-roof-channel: #3b4d55;
+    --masp-paving: #3e4a4e;
+    --masp-joint: #8b999b;
+    --masp-shadow: #202b2e;
+    --masp-edge: #43545a;
+    --masp-people: #b9c7c7;
+  }
+  :global(html[data-theme="light"]) .museum {
+    --masp-red: #bc4639;
+    --masp-red-shade: #963328;
+    --masp-red-top: #d47159;
+    --masp-red-edge: #742b26;
+    --masp-glass-high: #8aa2a8;
+    --masp-glass-mid: #647f8a;
+    --masp-glass-low: #405d67;
+    --masp-reflection: #ddf3ef;
+    --masp-frame: #354c53;
+    --masp-side: #6a8790;
+    --masp-roof: #9aabae;
+    --masp-roof-light: #c9cfc8;
+    --masp-roof-channel: #71828a;
+    --masp-paving: #d5d0c6;
+    --masp-joint: #888781;
+    --masp-shadow: #a6a39a;
+    --masp-edge: #78878a;
+    --masp-people: #435559;
   }
 </style>

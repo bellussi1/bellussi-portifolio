@@ -43,30 +43,6 @@ test("pinned scene progress follows native scrolling in both directions", async 
   }
 });
 
-test("atlas graph morphs with scroll", async ({ page }) => {
-  await page.goto("/");
-  await page.evaluate(() => document.fonts.ready);
-  const poses = new Set();
-  for (const progress of [0, 0.5, 1]) {
-    await page.evaluate((value) => {
-      const el = document.querySelector("#atlas");
-      const top = el.getBoundingClientRect().top + scrollY;
-      const start = top - innerHeight * 0.88;
-      const finish = top + el.offsetHeight - innerHeight * 0.58;
-      scrollTo({ top: start + (finish - start) * value, behavior: "instant" });
-    }, progress);
-    await expect
-      .poll(() => page.locator("#atlas").evaluate((el) => parseFloat(getComputedStyle(el).getPropertyValue("--p"))))
-      .toBeCloseTo(progress, 1);
-    poses.add(
-      await page
-        .locator("#atlas [data-node]")
-        .evaluateAll((nodes) => nodes.map((node) => `${node.style.left}/${node.style.top}`).join(";")),
-    );
-  }
-  expect(poses.size).toBe(3);
-});
-
 test("page-spanning decorative river is absent", async ({ page }) => {
   for (const path of ["/", "/en/"]) {
     await page.goto(path);
