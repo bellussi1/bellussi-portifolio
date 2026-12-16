@@ -32,7 +32,10 @@ export const pt: Dictionary = {
     contact: "Contato",
   },
   hero: {
-    call: "Construo interfaces com Angular e TypeScript, da arquitetura à produção.",
+    role: "Engenheiro de software",
+    call: "Construo software para explorar grandes acervos e descobrir conexões.",
+    projects: "Explorar projetos",
+    resume: "Ver currículo",
   },
   atlas: {
     title: "ATLAS",

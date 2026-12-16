@@ -279,3 +279,48 @@ test("the reading window does not invalidate the Copan SVG while the user keeps 
   });
   expect(before).toEqual([]);
 });
+
+test("hero presents software engineering and puts projects first in both languages", async ({ page }) => {
+  for (const [path, role, cta, cv, lang] of [
+    ["/", "Engenheiro de software", "Explorar projetos", "Ver currículo", "pt"],
+    ["/en/", "Software Engineer", "Explore projects", "View résumé", "en"],
+  ]) {
+    await page.goto(path);
+    const home = page.locator("#home");
+    await expect(home.getByRole("heading", { level: 1 })).toHaveText(/Enzo\s+Bellussi/);
+    await expect(home.locator(".role")).toHaveText(role);
+    await expect(home.locator(".call")).not.toContainText(/Angular|TypeScript/i);
+    await expect(home.getByRole("link", { name: cta })).toHaveClass(/ui-btn--primary/);
+    await expect(home.getByRole("link", { name: cv })).toHaveAttribute("href", "/curriculo-" + lang + ".pdf");
+    for (const [width, height, scale] of [
+      [1366, 768, 100],
+      [1440, 900, 100],
+      [1920, 1080, 100],
+      [1366, 768, 200],
+      [320, 720, 200],
+    ]) {
+      await page.setViewportSize({ width, height });
+      await page.evaluate((scale) => (document.documentElement.style.fontSize = scale + "%"), scale);
+      await page.evaluate(() => document.fonts.ready);
+      const area = await home.locator("h1").evaluate((el) => {
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const word = range.getBoundingClientRect();
+        const art = el.closest("#home").querySelector("[data-pilotis]").getBoundingClientRect();
+        return {
+          right: word.right,
+          art: art.left,
+          layers: getComputedStyle(el).fontSize,
+          length: el.textContent.trim().length,
+        };
+      });
+      expect(area.right).toBeLessThan(width - 4);
+      if (width >= 1366 && scale === 100) {
+        expect(area.right).toBeLessThan(area.art - 5);
+        expect(parseFloat(area.layers)).toBeGreaterThan(137);
+        await expect(home.getByRole("link", { name: cta })).toBeInViewport();
+      }
+    }
+    await page.setViewportSize({ width: 1440, height: 900 });
+  }
+});

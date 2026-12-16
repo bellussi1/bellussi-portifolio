@@ -33,7 +33,10 @@ export const en: Dictionary = {
     contact: "Contact",
   },
   hero: {
-    call: "I build Angular and TypeScript interfaces, from architecture to production.",
+    role: "Software Engineer",
+    call: "I build software to explore large collections and uncover connections.",
+    projects: "Explore projects",
+    resume: "View résumé",
   },
   atlas: {
     title: "ATLAS",

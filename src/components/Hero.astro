@@ -1,12 +1,14 @@
 ---
 import City from "./City.astro";
 import { getDict, type Locale } from "../i18n";
-import { profile, experiences } from "../data/portfolio";
+import { profile } from "../data/portfolio";
 interface Props {
   locale: Locale;
 }
 const { locale } = Astro.props;
 const t = getDict(locale);
+const [given, ...names] = profile.name.split(" ");
+const family = names.join(" ");
 ---
 
 <section id="home" data-lenis-prevent-wheel data-scene data-pin aria-labelledby="hero-title">
@@ -28,29 +30,26 @@ const t = getDict(locale);
       </span>
     </div>
     <div class="caption">
-      <h1 id="hero-title">{profile.name}</h1>
-      <p class="role">{experiences[0]?.role[locale]}</p>
+      <h1 id="hero-title">
+        <span class="given">{given}</span> <span class="family">{family}</span>
+      </h1>
+      <p class="role">{t.hero.role}</p>
       <p class="call">{t.hero.call}</p>
-      <p class="meta">
-        <span>{t.about.location}</span>
-        <span class="sep" aria-hidden="true">
-          ·
-        </span>
-        <span class="skills">
-          Angular · TypeScript · {locale === "pt" ? "Arquitetura de software" : "Software architecture"}
-        </span>
-      </p>
+      <p class="meta">{t.about.location}</p>
       <div class="actions">
-        <a class="ui-btn ui-btn--primary" href={profile.resumes[locale]} download>
-          <span>{t.contact.resume}</span>
+        <a class="ui-btn ui-btn--primary" href="#work">
+          <span>{t.hero.projects}</span>
           <span data-arrow="down" aria-hidden="true">
             ↓
           </span>
         </a>
-        <a class="ui-btn ui-btn--ghost" href="#work">
-          {t.nav.work}
+        <a class="ui-btn ui-btn--ghost" href={profile.resumes[locale]} target="_blank" rel="noopener noreferrer">
+          <span>{t.hero.resume}</span>
+          <span data-arrow="ne" aria-hidden="true">
+            ↗
+          </span>
         </a>
-        <a class="ui-btn ui-btn--ghost" href="#contact">
+        <a class="ui-btn ui-btn--quiet contact-link" href="#contact">
           {t.nav.contact}
         </a>
       </div>
@@ -136,17 +135,28 @@ const t = getDict(locale);
     padding-inline-start: 0.8em;
   }
   .caption {
-    padding: clamp(6.5rem, 17vh, 14rem) 0 0 var(--hero-gutter);
+    padding: clamp(6.3rem, 14.5vh, 13rem) 0 0 var(--hero-gutter);
     width: fit-content;
+    max-width: 44vw;
     font-size: clamp(1rem, 1.22vw, 1.25rem);
   }
   h1 {
-    font: 800 clamp(4rem, min(7.2vw, 11.6vh), 8.5rem)/1 var(--font-display);
-    letter-spacing: -0.035em;
+    font: 800 clamp(4.6rem, min(11.7vw, 19svh), 11.75rem) / 0.82 var(--font-display);
+    letter-spacing: -0.067em;
+    overflow-wrap: anywhere;
+  }
+  .given,
+  .family {
+    display: block;
+  }
+  .given {
+    font-size: 0.73em;
+    line-height: calc(0.66em - 3.5px);
+    letter-spacing: -0.061em;
   }
   .role {
     font-size: clamp(1.4rem, 2vw, 2.3rem);
-    margin-top: 1.1rem;
+    margin-top: 1.42rem;
     font-weight: 600;
     letter-spacing: -0.03em;
   }
@@ -154,34 +164,26 @@ const t = getDict(locale);
     font-size: clamp(1.08rem, 1.42vw, 1.42rem);
     line-height: 1.34;
     margin-top: 0.85rem;
-    max-width: 23ch;
-    color: var(--ink);
-    text-wrap: balance;
+    max-width: 31ch;
+    color: var(--muted);
+    text-wrap: pretty;
   }
   .meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.15rem 0.65rem;
-    margin-top: 1.35rem;
+    margin-top: 1.12rem;
     color: var(--muted);
     font-size: 0.94rem;
-  }
-  .meta .sep {
-    color: var(--red);
-  }
-  .meta .skills {
-    color: var(--ink);
-    font-weight: 500;
   }
   .actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.55rem 0.65rem;
-    margin-top: 1.9rem;
+    margin-top: 1.5rem;
   }
   .actions .ui-btn {
     border-radius: 0.3rem;
+  }
+  .contact-link {
+    padding-inline: 0.55rem;
   }
   @media (max-width: 63.99rem), (max-height: 680px) {
     .stage {
@@ -195,7 +197,15 @@ const t = getDict(locale);
       max-width: 100%;
     }
     h1 {
-      font-size: clamp(2.6rem, 11vw, 6rem);
+      line-height: 0.96;
+      font-size: clamp(2.6rem, 11.4vw, 6.4rem);
+    }
+    .given,
+    .family {
+      display: inline;
+      font-size: inherit;
+      line-height: inherit;
+      letter-spacing: inherit;
     }
     .call {
       max-width: 30ch;
@@ -209,14 +219,6 @@ const t = getDict(locale);
       width: 172%;
       left: 16%;
       margin-top: -7%;
-    }
-    .meta {
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.1rem;
-    }
-    .meta .sep {
-      display: none;
     }
     .actions {
       margin-top: 1.2rem;

@@ -31,7 +31,10 @@ export interface Dictionary {
     contact: string;
   };
   hero: {
+    role: string;
     call: string;
+    projects: string;
+    resume: string;
   };
   atlas: {
     title: string;
