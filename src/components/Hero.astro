@@ -1,83 +1,259 @@
 ---
+import City from "./City.astro";
 import { getDict, type Locale } from "../i18n";
 import { profile } from "../data/portfolio";
-import heroBgSkyline from "../assets/svg/hero-bg-skyline.svg?raw";
-import heroSpPlate from "../assets/svg/hero-sp-plate.svg?raw";
-
 interface Props {
   locale: Locale;
 }
-
 const { locale } = Astro.props;
 const t = getDict(locale);
+const [given, ...names] = profile.name.split(" ");
+const family = names.join(" ");
 ---
 
-<section id="home" aria-labelledby="hero-title" class="sp-section sp-hero">
-  <div class="sp-section__backdrop sp-section__backdrop--drift sp-hero__backdrop" aria-hidden="true" set:html={heroBgSkyline} />
-
-  <div class="sp-section__content mx-auto w-full max-w-6xl px-5 pt-24 pb-12 sm:px-8">
-    <div class="sp-hero__body">
-      <div class="min-w-0">
-        <h1
-          id="hero-title"
-          class="sp-hero__title font-display leading-[1.02] tracking-[-0.035em] text-[var(--text-primary)]"
-        >
-          <span class="block font-normal">{t.hero.titleFirst}</span>
-          <span class="block">
-            <span class="font-normal">{t.hero.titleSecond.trim()}</span>{"\u00A0"}<span class="sp-hero__accent font-extrabold">{t.hero.titleAccent}</span>
+<section id="home" data-lenis-prevent-wheel data-scene data-pin aria-labelledby="hero-title">
+  <div class="stage">
+    <div class="drawing">
+      <button
+        class="solar"
+        type="button"
+        data-theme-toggle
+        data-label-dark={t.a11y.themeToggleDark}
+        data-label-light={t.a11y.themeToggleLight}
+        aria-label={t.a11y.themeToggleDark}
+        hidden
+      ></button>
+      <City locale={locale} />
+      <span class="legend" aria-hidden="true">
+        Copan
+        <span>{locale === "pt" ? "Corte axonométrico" : "Axonometric section"}</span>
+      </span>
+    </div>
+    <div class="caption">
+      <h1 id="hero-title">
+        <span class="given">{given}</span>
+        <span class="family">
+          {family === "Bellussi" ? (
+            <>
+              <span class="surname-kern">Bel</span>lussi
+            </>
+          ) : (
+            family
+          )}
+        </span>
+      </h1>
+      <p class="role">{t.hero.role}</p>
+      <p class="call">{t.hero.call}</p>
+      <p class="meta">{t.about.location}</p>
+      <div class="actions">
+        <a class="ui-btn ui-btn--primary" href="#work">
+          <span>{t.hero.projects}</span>
+          <span data-arrow="down" aria-hidden="true">
+            ↓
           </span>
-        </h1>
-
-        <p
-          class="sp-hero__description mt-5 max-w-[56ch] text-[clamp(1rem,1.25vw,1.15rem)] leading-relaxed"
-        >
-          {t.hero.description}
-        </p>
-
-        <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 sm:mt-6">
-          <a
-            href="#contact"
-            class="btn-editorial link-editorial inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-2.5 text-sm font-semibold text-[var(--on-accent)] hover:bg-[var(--accent-hover)]"
-          >
-            <span>{t.hero.cta}</span>
-            <span data-arrow="se" aria-hidden="true">↘</span>
-          </a>
-          <div class="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 sm:gap-x-4">
-            <a
-              href="#atlas"
-              class="link-editorial inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent)]"
-            >
-              <span>{t.hero.caseStudy}</span>
-              <span data-arrow="se" aria-hidden="true">↘</span>
-            </a>
-            <a
-              href={profile.resumes[locale]}
-              download
-              class="link-editorial inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
-            >
-              <span>{t.contact.resume}</span>
-              <span data-arrow="down" aria-hidden="true">↓</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="sp-hero__artwork">
-        <div role="img" aria-label={t.hero.artworkLabel}>
-          <div aria-hidden="true" set:html={heroSpPlate} />
-        </div>
-        <button
-          type="button"
-          class="sp-hero__sun"
-          data-theme-toggle
-          data-theme-origin
-          data-label-dark={t.a11y.themeToggleDark}
-          data-label-light={t.a11y.themeToggleLight}
-          aria-label={t.a11y.themeToggleDark}
-          aria-pressed="false"
-          hidden
-        ></button>
+        </a>
+        <a class="ui-btn ui-btn--ghost" href={profile.resumes[locale]} target="_blank" rel="noopener noreferrer">
+          <span>{t.hero.resume}</span>
+          <span data-arrow="ne" aria-hidden="true">
+            ↗
+          </span>
+        </a>
+        <a class="ui-btn ui-btn--quiet contact-link" href="#contact">
+          {t.nav.contact}
+        </a>
       </div>
     </div>
   </div>
 </section>
+<style>
+  :global(html.scroll-scenes) #home[data-tour]::after {
+    height: 219svh;
+  }
+  :global(html.scroll-scenes) #home:not([data-tour])::after {
+    display: none;
+  }
+  :global(html.scroll-scenes) #home:not([data-tour]) > .stage {
+    position: relative;
+  }
+  #home:not([data-annotated]) .legend {
+    display: none;
+  }
+  #home[data-tour] .drawing {
+    will-change: transform;
+  }
+
+  .stage {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    min-height: 100svh;
+  }
+  .drawing {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: min(100%, 173svh);
+    transform: translate(-50%, calc(-12px * var(--handoff, 0)));
+    z-index: 0;
+  }
+  .caption {
+    position: relative;
+    z-index: 1;
+  }
+  .drawing > :global(svg) {
+    position: relative;
+    pointer-events: none;
+  }
+  .solar:not([hidden]) {
+    position: absolute;
+    left: 75%;
+    top: 19.9%;
+    display: block;
+    width: 12%;
+    aspect-ratio: 1;
+    border: 1px solid light-dark(#a1352c, #ffa38b);
+    border-radius: 50%;
+    background: light-dark(#b74a37, #ef785f);
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+  }
+  .solar:hover {
+    filter: brightness(1.09);
+  }
+  .solar:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 5px;
+  }
+  .legend {
+    position: absolute;
+    bottom: 7%;
+    left: 5.25%;
+    display: flex;
+    gap: 0.8em;
+    align-items: center;
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--paper);
+    padding: 0.2rem 0.5rem 0.2rem 0;
+  }
+  .legend span {
+    font-size: 0.86em;
+    font-weight: 400;
+    color: var(--muted);
+    border-inline-start: 1px solid var(--muted);
+    padding-inline-start: 0.8em;
+  }
+  .caption {
+    padding: clamp(6.3rem, 14.5vh, 13rem) 0 0 var(--hero-gutter);
+    width: fit-content;
+    max-width: 44vw;
+    font-size: clamp(1rem, 1.22vw, 1.25rem);
+  }
+  h1 {
+    font: 800 clamp(4.6rem, min(11.7vw, 19svh), 11.75rem) / 0.82 var(--font-display);
+    letter-spacing: -0.067em;
+    overflow-wrap: anywhere;
+  }
+  .given,
+  .family {
+    display: block;
+  }
+  .surname-kern {
+    margin-inline-end: 0.035em;
+  }
+  .given {
+    font-size: 0.73em;
+    line-height: calc(0.66em - 3.5px);
+    letter-spacing: -0.061em;
+  }
+  .role {
+    font-size: clamp(1.4rem, 2vw, 2.3rem);
+    margin-top: 1.42rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+  .call {
+    font-size: clamp(1.08rem, 1.42vw, 1.42rem);
+    line-height: 1.34;
+    margin-top: 0.85rem;
+    max-width: 31ch;
+    color: var(--muted);
+    text-wrap: pretty;
+  }
+  .meta {
+    margin-top: 1.12rem;
+    color: var(--muted);
+    font-size: 0.94rem;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem 0.65rem;
+    margin-top: 1.5rem;
+  }
+  .actions .ui-btn {
+    border-radius: 0.3rem;
+  }
+  .contact-link {
+    padding-inline: 0.55rem;
+  }
+  @media (max-width: 63.99rem), (max-height: 680px) {
+    .stage {
+      display: flex;
+      flex-direction: column-reverse;
+      justify-content: flex-end;
+      min-height: 0;
+    }
+    .caption {
+      padding: 6rem var(--hero-gutter) 1rem;
+      max-width: 100%;
+    }
+    h1 {
+      line-height: 0.96;
+      font-size: clamp(2.6rem, 11.4vw, 6.4rem);
+    }
+    .given,
+    .family {
+      display: inline;
+      font-size: inherit;
+      line-height: inherit;
+      letter-spacing: inherit;
+    }
+    .call {
+      max-width: 30ch;
+    }
+    .solar:not([hidden]),
+    .legend {
+      display: none;
+    }
+    .drawing {
+      position: relative;
+      width: 172%;
+      left: 16%;
+      margin-top: -7%;
+    }
+    .actions {
+      margin-top: 1.2rem;
+    }
+  }
+  @media (max-width: 32rem) {
+    .actions {
+      gap: 0.55rem;
+    }
+    .actions .ui-btn {
+      flex: 1 1 auto;
+      min-inline-size: 0;
+      max-inline-size: 100%;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      line-height: 1.2;
+      text-align: center;
+    }
+    .actions .ui-btn--primary {
+      flex-basis: 100%;
+    }
+    .actions [data-arrow] {
+      flex: none;
+    }
+  }
+</style>

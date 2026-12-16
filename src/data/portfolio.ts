@@ -13,13 +13,10 @@ export interface MetricItem {
   label: LocalizedText;
 }
 
-export interface TourView {
-  key: "home" | "reading" | "itineraries" | "graph" | "map";
-  href: string;
+export interface PreviewImage {
   src: string;
   width: number;
   height: number;
-  name: LocalizedText;
   caption: LocalizedText;
   alt: LocalizedText;
 }
@@ -52,7 +49,7 @@ export interface WorkSubItem {
 export interface WorkItem {
   id: string;
   name: string;
-  featured?: boolean;
+  preview?: { src: LocalizedText; alt: LocalizedText; width: number; height: number };
   technologies: string[];
   primaryHref: string;
   primaryAriaLabel: LocalizedText;
@@ -84,7 +81,7 @@ export const profile = {
   year: 2026,
 };
 
-const atlasVersion = "0.24.0";
+const atlasVersion = "0.28.0";
 
 export const flagship = {
   id: "atlas",
@@ -104,102 +101,45 @@ export const flagship = {
     pt: "Modelei o acervo como um grafo de conhecimento. As mesmas fontes e relações aparecem em leituras, verbetes, linhas do tempo e redes interativas.",
     en: "I modeled the collection as a knowledge graph. Readings, entries, timelines and interactive networks draw on the same sources and relationships.",
   },
-  tourLabel: {
-    pt: "Telas do ATLAS",
-    en: "ATLAS screens",
-  },
-  tour: [
-    {
-      key: "home",
-      href: "https://atlas.bellussi.dev",
-      src: "/atlas-home.webp",
-      width: 1440,
-      height: 900,
-      name: { pt: "Início", en: "Home" },
-      caption: {
-        pt: "Busque no acervo ou comece pelas leituras, pelos itinerários, pelo grafo ou pelo mapa.",
-        en: "Search the collection or start with a reading, an itinerary, the graph or the map.",
-      },
-      alt: {
-        pt: "Página inicial do ATLAS com busca e atalhos para explorar o acervo.",
-        en: "ATLAS home page with search and shortcuts to explore the collection.",
-      },
+  preview: {
+    src: "/atlas-home.webp",
+    width: 1440,
+    height: 900,
+    caption: {
+      pt: "Busque no acervo ou comece pelas leituras, pelos itinerários, pelo grafo ou pelo mapa.",
+      en: "Search the collection or start with a reading, an itinerary, the graph or the map.",
     },
-    {
-      key: "reading",
-      href: "https://atlas.bellussi.dev/leituras",
-      src: "/atlas-reading.webp",
-      width: 1440,
-      height: 900,
-      name: { pt: "Leituras", en: "Readings" },
-      caption: {
-        pt: "Índice de leituras com filtros por tema e acesso aos capítulos.",
-        en: "Browse readings by theme and open their chapters.",
-      },
-      alt: {
-        pt: "ATLAS. índice de leituras contínuas, com trilhas temáticas, filtros e acesso aos capítulos.",
-        en: "ATLAS reading index with themed tracks, filters and links to chapters.",
-      },
+    alt: {
+      pt: "Página inicial do ATLAS com busca e atalhos para explorar o acervo.",
+      en: "ATLAS home page with search and shortcuts to explore the collection.",
     },
-    {
-      key: "itineraries",
-      href: "https://atlas.bellussi.dev/itinerarios",
-      src: "/atlas-itineraries.webp",
-      width: 1440,
-      height: 900,
-      name: { pt: "Itinerários", en: "Itineraries" },
-      caption: {
-        pt: "Siga roteiros temáticos que conectam leituras, verbetes e o grafo.",
-        en: "Follow themed routes through readings, entries and the graph.",
-      },
-      alt: {
-        pt: "Página de itinerários do ATLAS com filtros por tipo e cartões em forma de selo.",
-        en: "ATLAS itineraries with filters by type and stamp-shaped cards.",
-      },
-    },
-    {
-      key: "graph",
-      href: "https://atlas.bellussi.dev/grafos",
-      src: "/atlas-graph.webp",
-      width: 1440,
-      height: 900,
-      name: { pt: "Grafo", en: "Graph" },
-      caption: {
-        pt: "Rede de verbetes com filtros, busca e caminhos entre nós.",
-        en: "A network of entries with filters, search and paths between nodes.",
-      },
-      alt: {
-        pt: "Grafo do ATLAS com painel de tipos de nó e sugestões de por onde começar.",
-        en: "ATLAS graph with a panel of node types and suggested starting points.",
-      },
-    },
-    {
-      key: "map",
-      href: "https://atlas.bellussi.dev/mapa",
-      src: "/atlas-map.webp",
-      width: 1440,
-      height: 900,
-      name: { pt: "Mapa", en: "Map" },
-      caption: {
-        pt: "Globo interativo com filtros por território e uma linha do tempo.",
-        en: "An interactive globe with territory filters and a timeline.",
-      },
-      alt: {
-        pt: "Globo do ATLAS com conexões históricas e linha do tempo.",
-        en: "ATLAS globe showing historical connections alongside a timeline.",
-      },
-    },
-  ] satisfies TourView[],
+  } satisfies PreviewImage,
   metricsLabel: { pt: "ATLAS em números", en: "ATLAS in numbers" },
   metricsNote: {
-    pt: `Dados do ATLAS v${atlasVersion}, lançado em 29 de novembro de 2026.`,
-    en: `Figures from ATLAS v${atlasVersion}, released on Nov 29, 2026.`,
+    pt: `Acervo compilado do ATLAS v${atlasVersion} em 15 de dezembro de 2026.`,
+    en: `Compiled collection for ATLAS v${atlasVersion}, Dec 15, 2026.`,
   },
   metrics: [
-    { href: "https://atlas.bellussi.dev/acervo/entidades", value: { en: "1,510", pt: "1.510" }, label: { en: "catalogue records", pt: "registros no acervo" } },
-    { href: "https://atlas.bellussi.dev/leituras", value: { en: "186", pt: "186" }, label: { en: "continuous readings", pt: "leituras contínuas" } },
-    { href: "https://atlas.bellussi.dev/acervo/fontes", value: { en: "2,016", pt: "2.016" }, label: { en: "sources", pt: "fontes" } },
-    { href: "https://atlas.bellussi.dev/grafos", value: { en: "4,339", pt: "4.339" }, label: { en: "typed relations", pt: "relações tipadas" } },
+    {
+      href: "https://atlas.bellussi.dev/acervo/entidades",
+      value: { en: "1,510", pt: "1.510" },
+      label: { en: "catalogue records", pt: "registros no acervo" },
+    },
+    {
+      href: "https://atlas.bellussi.dev/leituras",
+      value: { en: "235", pt: "235" },
+      label: { en: "reading packages", pt: "pacotes de leitura" },
+    },
+    {
+      href: "https://atlas.bellussi.dev/acervo/fontes",
+      value: { en: "2,024", pt: "2.024" },
+      label: { en: "sources", pt: "fontes" },
+    },
+    {
+      href: "https://atlas.bellussi.dev/grafos",
+      value: { en: "5,677", pt: "5.677" },
+      label: { en: "typed relations", pt: "relações tipadas" },
+    },
   ] satisfies MetricItem[],
   chapters: [
     {
@@ -271,9 +211,15 @@ export const experiences: ExperienceItem[] = [
     name: "MarketData",
     technologies: ["Angular", "React", "TypeScript", "Tailwind CSS", "Sass", "AWS S3", "GitLab CI/CD"],
     period: { pt: "Ago. 2024 – atual", en: "Aug. 2024 – present" },
-    context: { pt: "Consultoria · varejo, cosméticos e setor automotivo", en: "Consulting · retail, cosmetics and automotive" },
-    role: { pt: "Engenheiro front-end pleno", en: "Mid-level front-end engineer" },
-    title: { pt: "Responsabilidade técnica em projetos de indústria e meios de pagamento", en: "Technical ownership of manufacturing and digital payments projects" },
+    context: {
+      pt: "Consultoria · varejo, cosméticos e setor automotivo",
+      en: "Consulting · retail, cosmetics and automotive",
+    },
+    role: { pt: "Engenheiro front-end", en: "Front-end engineer" },
+    title: {
+      pt: "Responsabilidade técnica em projetos de indústria e meios de pagamento",
+      en: "Technical ownership of manufacturing and digital payments projects",
+    },
     description: {
       pt: "Cuido da arquitetura front-end, da manutenção das aplicações e das entregas em produção.",
       en: "I work across front-end architecture, ongoing maintenance and production releases.",
@@ -298,7 +244,10 @@ export const experiences: ExperienceItem[] = [
     period: { pt: "Out. 2022 – ago. 2024", en: "Oct. 2022 – Aug. 2024" },
     context: { pt: "Unidade de Negócios Internacionais", en: "International Business Unit" },
     role: { pt: "Estagiário em engenharia front-end", en: "Front-end engineering intern" },
-    title: { pt: "Refatoração do portal de operações internacionais", en: "Refactoring the international operations portal" },
+    title: {
+      pt: "Refatoração do portal de operações internacionais",
+      en: "Refactoring the international operations portal",
+    },
     description: {
       pt: "Ajudei a reorganizar o portal interno em Vue.js para facilitar a manutenção e o reaproveitamento dos componentes.",
       en: "I helped refactor the internal Vue.js portal so the team could maintain it and reuse its components more easily.",
@@ -322,11 +271,25 @@ export const otherWork: WorkItem[] = [
   {
     id: "acervo-usp",
     name: "Acervo USP",
-    featured: true,
+    status: { pt: "Publicado · 25 a 29 nov. 2026", en: "Published · Nov 25–29, 2026" },
+    preview: {
+      src: { pt: "/acervousp.webp", en: "/acervousp.webp" },
+      alt: {
+        pt: "Busca e filtros do catálogo da Festa do Livro da USP.",
+        en: "Search and filters in the USP Book Fair catalogue.",
+      },
+      width: 1280,
+      height: 800,
+    },
     technologies: ["React 19", "TypeScript", "Vite", "jsPDF", "Cloudflare Pages"],
     primaryHref: "https://acervousp.bellussi.dev",
     primaryAriaLabel: { pt: "Acervo USP: Abrir o catálogo", en: "Acervo USP: Open the catalogue" },
-    links: [{ href: "https://github.com/bellussi1/acervo-usp", label: { pt: "Código", en: "Code" } }],
+    links: [
+      {
+        href: "https://github.com/bellussi1/acervo-usp#readme",
+        label: { pt: "Código e balanço", en: "Code and report" },
+      },
+    ],
     metrics: [
       { value: { en: "~65,000", pt: "~65 mil" }, label: { en: "visits in 5 days", pt: "visitas em 5 dias" } },
       { value: { en: "822,000", pt: "822 mil" }, label: { en: "page views", pt: "visualizações de página" } },
@@ -338,25 +301,56 @@ export const otherWork: WorkItem[] = [
       en: "A searchable catalogue for the 28th USP Book Fair.",
     },
     description: {
-      pt: "Reuni as listas das editoras em um catálogo que roda no navegador. Na feira, dá para comparar edições, montar uma lista pelo celular e compartilhar a seleção por link ou PDF.",
-      en: "I brought the publishers’ lists together in a browser-based catalogue. At the fair, visitors can compare editions, build a list on their phones and share it as a link or PDF.",
+      pt: "Reuni os PDFs das editoras em uma busca por título, autor e ISBN. Na feira, os leitores compararam edições no celular e compartilharam listas por link ou PDF.",
+      en: "I combined publishers’ PDFs into one catalogue searchable by title, author and ISBN. Visitors compared editions on their phones and shared lists by link or PDF.",
     },
   },
   {
-    id: "black-market",
-    name: "Black Market",
-    technologies: ["Angular SSR", "NestJS", "PostgreSQL", "Drizzle", "Docker"],
-    primaryHref: "https://github.com/bellussi1/Black-Market",
-    primaryAriaLabel: { pt: "Black Market: Código", en: "Black Market: Code" },
-    links: [],
-    status: { pt: "Em desenvolvimento", en: "In development" },
+    id: "koreader",
+    name: "KOReader Ecosystem",
+    technologies: ["Python", "TypeScript", "Calibre", "Hardcover"],
+    primaryHref: "https://github.com/bellussi1/koreader-ecosystem",
+    primaryAriaLabel: { pt: "KOReader Ecosystem no GitHub", en: "KOReader Ecosystem on GitHub" },
+    links: [
+      {
+        href: "https://github.com/bellussi1/koreader-ecosystem/releases/latest",
+        label: { pt: "Versão atual", en: "Latest release" },
+      },
+    ],
+    status: { pt: "Experimental · Windows", en: "Experimental · Windows" },
+    preview: {
+      src: { pt: "/koreader-library-pt.webp", en: "/koreader-library-en.webp" },
+      alt: { pt: "Biblioteca do KOReader Ecosystem.", en: "Library in KOReader Ecosystem." },
+      width: 1200,
+      height: 1179,
+    },
     headline: {
-      pt: "Planejador de receitas, produção e mercado para Black Desert Online.",
-      en: "Recipe, production and market planner for Black Desert Online.",
+      pt: "Da biblioteca no Calibre ao Kindle.",
+      en: "From the Calibre library to Kindle.",
     },
     description: {
-      pt: "Modelei receitas com várias etapas de produção. O navegador e a API compartilham as regras de cálculo de custos.",
-      en: "I modeled recipes with multiple production steps. The browser and the API share the cost calculation rules.",
+      pt: "Criei um aplicativo para editar metadados e verificar transferências por USB. Um plugin envia o progresso da leitura ao Hardcover por Wi-Fi. Ainda falta validar o ciclo completo no Kindle.",
+      en: "I built a local-first app to edit metadata and verify USB transfers. A plugin sends reading progress to Hardcover over Wi-Fi. The full sync cycle still needs testing on Kindle.",
+    },
+  },
+  {
+    id: "racho",
+    name: "Rachô",
+    technologies: ["Angular", "TypeScript", "IndexedDB", "PWA"],
+    primaryHref: "https://racho.bellussi.dev",
+    primaryAriaLabel: { pt: "Abrir o Rachô", en: "Open Rachô" },
+    links: [{ href: "https://github.com/bellussi1/Racho", label: { pt: "Código", en: "Code" } }],
+    status: { pt: "Publicado", en: "Published" },
+    preview: {
+      src: { pt: "/racho.webp", en: "/racho.webp" },
+      alt: { pt: "Calculadora de divisão de despesas no Rachô.", en: "Expense splitting calculator on Rachô." },
+      width: 1280,
+      height: 800,
+    },
+    headline: { pt: "Divisão de despesas em grupo, mesmo sem conexão.", en: "Shared expenses, even offline." },
+    description: {
+      pt: "Calculo saldos em centavos inteiros para evitar erros de arredondamento. O histórico fica no navegador, e o grupo pode exportar uma cópia para levar a outro dispositivo.",
+      en: "I calculate balances in whole cents to avoid rounding errors. History stays in the browser, and groups can export a backup to move it to another device.",
     },
   },
   {
@@ -411,7 +405,10 @@ export const otherWork: WorkItem[] = [
       { href: "https://github.com/bellussi1/dalibre-hardcover", label: { pt: "Hardcover", en: "Hardcover" } },
       { href: "https://github.com/bellussi1/dalibre-isbn-brasil", label: { pt: "ISBN Brasil", en: "ISBN Brasil" } },
       { href: "https://github.com/bellussi1/dalibre-openlibrary", label: { pt: "Open Library", en: "Open Library" } },
-      { href: "https://github.com/bellussi1/dalibre-plugin-template", label: { pt: "Template SDK", en: "Plugin template" } },
+      {
+        href: "https://github.com/bellussi1/dalibre-plugin-template",
+        label: { pt: "Template SDK", en: "Plugin template" },
+      },
     ],
     headline: {
       pt: "Contribuições ao núcleo em Go e três plugins de metadados sem dependências.",

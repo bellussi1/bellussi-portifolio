@@ -8,13 +8,13 @@
 - [Portfolio in English](https://bellussi.dev/en/): English version of the same portfolio.
 - [ATLAS case study and technical FAQ](https://bellussi.dev/en/#atlas-faq): Answers on the knowledge graph, content pipeline, AI-assisted extraction and testing.
 - [Professional experience](https://bellussi.dev/en/#experience): Front-end work at MarketData and Banco do Brasil.
-- [Selected projects](https://bellussi.dev/en/#work): Acervo USP, Black Market, developer CLIs and Dalibre contributions.
+- [Selected projects](https://bellussi.dev/en/#work): Acervo USP, KOReader Ecosystem, Rachô, developer CLIs and Dalibre contributions.
 
 ## Profile
 - Name: Enzo Bellussi
-- Role: Mid-level Software Engineer (Front-end)
+- Role: Software Engineer (Front-end)
 - Location: São Paulo, SP, Brazil
-- Education: B.Sc. in Computer Science, Universidade FAM (2022–2025)
+- Education: B.Sc. in Computer Science, Centro Universitário das Américas (2022–2025)
 - Languages: Native Portuguese, English B2 for speaking and C1 for reading, writing and listening
 - Core Stack: Angular, React, TypeScript, Astro, Tailwind CSS, Node.js, REST APIs
 - Contact: enzobellussi3@gmail.com
@@ -22,17 +22,18 @@
 - LinkedIn: https://www.linkedin.com/in/enzo-bellussi/
 
 ## Production Experience
-- **MarketData** (Aug. 2024 – present): Mid-level Front-end Software Engineer. Technical ownership of enterprise projects in manufacturing and digital payments using Angular, React, TypeScript, REST APIs, AWS S3, and GitLab CI/CD.
+- **MarketData** (Aug. 2024 – present): Front-end Software Engineer. Technical ownership of enterprise projects in manufacturing and digital payments using Angular, React, TypeScript, REST APIs, AWS S3, and GitLab CI/CD.
 - **Banco do Brasil** (Oct. 2022 – Aug. 2024): Front-end Software Engineer Intern. Refactored legacy internal portal for the International Business Unit in Vue.js, maintained internal Design System, and integrated Node.js microservices.
 
 ## Flagship Case Study
-- **ATLAS** (v0.24.0): Open-source visual encyclopedia built on a typed knowledge graph (1,510 records, 186 readings, 2,232 chapters, 2,016 sources, 4,339 typed relations). Built with Angular 21, TypeScript, Zod, Cloudflare R2, Playwright, and axe. Live at https://atlas.bellussi.dev
+- **ATLAS** ([v0.28.0](https://github.com/bellussi1/ATLAS/releases/tag/v0.28.0), Dec 15, 2026): Open-source visual encyclopedia built on a typed knowledge graph (1,510 records, 235 compiled reading packages, 2,820 chapters, 2,024 sources, 5,677 typed relations). Built with Angular 21, TypeScript, Zod, Cloudflare R2, Playwright, and axe. Live at https://atlas.bellussi.dev
 
 ## Project sources
 
 - [ATLAS](https://atlas.bellussi.dev/): Live encyclopedia. [Source repository](https://github.com/bellussi1/ATLAS).
 - [Acervo USP](https://acervousp.bellussi.dev/): Searchable catalogue for the 28th USP Book Fair, with 37,197 books from 187 publishers and about 65,000 visits in five days.
-- [Black Market](https://github.com/bellussi1/Black-Market): Full-stack TypeScript monorepo with Angular SSR, NestJS, PostgreSQL, Drizzle and Docker.
+- [KOReader Ecosystem](https://github.com/bellussi1/koreader-ecosystem): Experimental local-first Windows companion for Calibre, Kindle, KOReader and Hardcover.
+- [Rachô](https://racho.bellussi.dev): Offline expense splitting using Angular and IndexedDB.
 - [Deploy Preflight](https://github.com/bellussi1/deploy-preflight): Deployment checks for environment variables, artifacts and endpoints.
 - [Dalibre](https://github.com/bellussi1/dalibre): Go core contributions, Brazilian Portuguese localization and metadata plugins.
 

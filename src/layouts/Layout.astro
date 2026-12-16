@@ -41,15 +41,18 @@ const jsonLd = {
       url: canonicalUrl,
       name: t.meta.title,
       description: t.meta.description,
-      dateModified: "2026-12-02",
-      primaryImageOfPage: { "@type": "ImageObject", url: openGraphImage, width: 1200, height: 630, caption: t.meta.ogAlt },
+      dateModified: "2026-12-16",
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: openGraphImage,
+        width: 1200,
+        height: 630,
+        caption: t.meta.ogAlt,
+      },
       inLanguage: t.meta.langTag,
       isPartOf: { "@id": `${profile.siteUrl}#website` },
       mainEntity: { "@id": `${profile.siteUrl}#person` },
-      mentions: [
-        { "@id": `${profile.siteUrl}#atlas` },
-        { "@id": `${profile.siteUrl}#acervo-usp` },
-      ],
+      mentions: [{ "@id": `${profile.siteUrl}#atlas` }, { "@id": `${profile.siteUrl}#acervo-usp` }],
     },
     {
       "@type": "Person",
@@ -66,7 +69,7 @@ const jsonLd = {
       },
       knowsLanguage: ["pt-BR", "en"],
       worksFor: { "@type": "Organization", name: "MarketData" },
-      alumniOf: { "@type": "CollegeOrUniversity", name: "Universidade FAM" },
+      alumniOf: { "@type": "CollegeOrUniversity", name: "Centro Universitário das Américas" },
       knowsAbout: [
         "Front-end engineering",
         "Angular",
@@ -123,9 +126,19 @@ const jsonLd = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#141311" data-theme-color />
+    <meta name="theme-color" content="#12181c" data-theme-color />
     <script is:inline>
       (() => {
+        if (location.hash) {
+          // Let the browser resolve the initial fragment against the settled layout.
+          const root = document.documentElement;
+          root.dataset.fragmentEntry = "";
+          window.addEventListener(
+            "load",
+            () => requestAnimationFrame(() => requestAnimationFrame(() => delete root.dataset.fragmentEntry)),
+            { once: true },
+          );
+        }
         let theme = "dark";
         try {
           const saved = localStorage.getItem("portfolio-theme");
@@ -138,7 +151,7 @@ const jsonLd = {
         document.documentElement.dataset.theme = theme;
         const meta = document.querySelector("[data-theme-color]");
         if (meta) {
-          meta.setAttribute("content", theme === "light" ? "#f4efe3" : "#141311");
+          meta.setAttribute("content", theme === "light" ? "#f2f1eb" : "#12181c");
         }
         try {
           const savedScroll = sessionStorage.getItem("portfolio-scroll-y");
@@ -180,7 +193,8 @@ const jsonLd = {
     <link rel="alternate" hreflang="en" href={`${profile.siteUrl}en/`} />
     <link rel="alternate" hreflang="x-default" href={profile.siteUrl} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
-    <link rel="preload" href="/fonts/dm-sans-400-800-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/bricolage-grotesque-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/bricolage-grotesque-800-latin.woff2" as="font" type="font/woff2" crossorigin />
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll("<", "\\u003c")} />
   </head>
   <body class="relative min-h-screen antialiased selection:bg-[var(--accent)] selection:text-[var(--on-accent)]">
@@ -190,9 +204,6 @@ const jsonLd = {
     >
       {t.a11y.skipToContent}
     </a>
-
-    <!-- Atmospheric layers -->
-    <div class="bg-arch-grid" aria-hidden="true"></div>
 
     <div class="relative z-10">
       <slot />

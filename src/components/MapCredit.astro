@@ -1,0 +1,41 @@
+---
+import type { Locale } from "../i18n";
+interface Props {
+  locale: Locale;
+  place: "centro-republica-copan" | "paulista-masp" | "tiete-pinheiros";
+}
+const { locale, place } = Astro.props;
+const captions = {
+  "centro-republica-copan": "República · Av. Ipiranga",
+  "paulista-masp": "Av. Paulista",
+  "tiete-pinheiros": "Tietê + Pinheiros",
+};
+---
+
+<small class="credit">
+  <strong>{captions[place]}</strong> · {locale === "pt" ? "Recorte simplificado" : "Simplified extract"} ·
+  <a href="https://geosampa.prefeitura.sp.gov.br/" rel="noopener noreferrer" target="_blank">
+    GeoSampa / Prefeitura de São Paulo
+  </a>{" "}
+  ·
+  <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener noreferrer" target="_blank">
+    CC BY-SA 4.0
+  </a>
+</small>
+<style>
+  .credit {
+    display: block;
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.55;
+    margin-top: 0.65rem;
+    text-wrap: pretty;
+  }
+  a {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  a:hover {
+    color: var(--ink);
+  }
+</style>

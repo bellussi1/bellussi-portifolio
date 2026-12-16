@@ -8,6 +8,7 @@ interface Props {
 
 const { variant = "wordmark" } = Astro.props;
 ---
+
 <span
   class:list={["brand-svg", variant === "monogram" ? "h-6" : "h-[19px] sm:h-6"]}
   aria-hidden="true"

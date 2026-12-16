@@ -1,0 +1,246 @@
+---
+import type { WorkItem } from "../data/portfolio";
+import type { Locale } from "../i18n";
+
+interface Props {
+  projects: WorkItem[];
+  locale: Locale;
+}
+const { projects, locale } = Astro.props;
+const stops = [
+  [135, 135],
+  [365, 265],
+  [574, 387],
+] as const;
+const rail =
+  "M65 -15V48Q65 65 77 77L135 135H214Q235 135 250 150L365 265H431Q452 265 467 280L574 387V412Q574 433 559 448L492 515";
+const railSegments = [
+  "M65 -15V48Q65 65 77 77L135 135",
+  "M135 135H214Q235 135 250 150L365 265",
+  "M365 265H431Q452 265 467 280L574 387",
+];
+const river = "M-12 348Q83 301 176 324T322 302T485 174T748 109";
+const roads =
+  "M0 44L226 270L380 424V510M0 202H195L396 0M0 425L216 209L450 443H720M160 0V202M217 0V202M320 0V73L586 339H720M720 219H570L410 59V0M0 86H310M40 510L307 243M470 510L720 260M720 466H467L311 310M506 0V85L630 209V510M720 170H473L172 471V510";
+---
+
+<nav class="project-map" aria-label={locale === "pt" ? "Mapa esquemático dos projetos" : "Schematic project map"}>
+  <div class="map-frame">
+    <svg viewBox="0 0 720 500" fill="none" aria-hidden="true" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="lots" width="96" height="72" patternUnits="userSpaceOnUse">
+          <path d="M0 0H96V72H0ZM0 39H96M42 0V72M76 39V72" stroke="var(--muted)" stroke-width="1.5" />
+          <path
+            d="M6 5H21V32H6ZM26 5H36V21H26ZM48 6H89V13H63V31H48ZM6 46H35V65H20V58H6ZM48 45H70V66H48Z"
+            fill="var(--line)"
+          />
+        </pattern>
+        <pattern id="east" href="#lots" patternTransform="rotate(45) scale(.76)" />
+        <pattern id="west" href="#lots" patternTransform="rotate(-24) scale(.88)" />
+        <pattern id="south" href="#lots" patternTransform="rotate(17) scale(1.24)" />
+      </defs>
+      <g opacity=".68">
+        <path d="M0 0H396L195 202H0Z" fill="url(#west)" />
+        <path d="M396 0H720V260L470 510L195 202Z" fill="url(#east)" />
+        <path d="M0 202H195L470 510H0Z" fill="url(#lots)" />
+        <path d="M470 510L720 260V510Z" fill="url(#south)" />
+      </g>
+      <path d={river} stroke="var(--paper)" stroke-width="38" />
+      <path d={river} stroke="var(--blue)" stroke-width="30" opacity=".68" />
+      <path d={river} stroke="var(--paper)" stroke-width="7" />
+      <path d={roads} stroke="var(--paper)" stroke-width="10" />
+      <path d={roads} stroke="var(--muted)" stroke-width="2" />
+      <path d="M-10 452H95Q115 452 130 437L550 17Q567 0 587 0H730" stroke="var(--ink)" stroke-width="5" />
+      <path d={rail} stroke="var(--paper)" stroke-width="17" />
+      <path d={rail} stroke="var(--line)" stroke-width="8" />
+      {railSegments.map((segment, i) => (
+        <path
+          d={segment}
+          class="rail-seg"
+          data-rail-step={i}
+          pathLength="1"
+          stroke="var(--red)"
+          stroke-width="8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      ))}
+      {stops.map(([x, y], i) => (
+        <circle
+          class="stop-ring"
+          data-ring={i}
+          cx={x}
+          cy={y}
+          r="35"
+          stroke="var(--red)"
+          stroke-width="3"
+          style={`--step:${i}`}
+        />
+      ))}
+    </svg>
+    {projects.map(({ id, name }, i) => (
+      <a href={`#${id}`} data-stop={id} style={`left:${stops[i]![0] / 7.2}%;top:${stops[i]![1] / 5}%`}>
+        <b aria-hidden="true">0{i + 1}</b>
+        <span>{name}</span>
+      </a>
+    ))}
+  </div>
+</nav>
+<style>
+  .project-map {
+    position: relative;
+  }
+  .map-frame {
+    position: relative;
+    overflow: hidden;
+    background: var(--paper);
+    border-radius: 2.6rem 5.5rem 2.8rem 4.5rem / 3.4rem 2.4rem 5rem 2.8rem;
+    box-shadow: var(--shadow-card);
+    transform: rotate(-1.15deg);
+    transform-origin: 50% 45%;
+  }
+  .map-frame::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    border-radius: inherit;
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--ink) 12%, transparent),
+      inset 0 0 42px 12px var(--paper);
+  }
+  svg {
+    width: 100%;
+    display: block;
+    aspect-ratio: 720/500;
+  }
+  .rail-seg {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 460ms var(--ease-out-expo);
+  }
+  .rail-seg.is-active {
+    stroke-dashoffset: 0;
+  }
+  .stop-ring {
+    opacity: 0.7;
+    transition:
+      opacity 220ms ease,
+      fill 220ms ease,
+      stroke-width 220ms ease;
+  }
+  .stop-ring.is-active {
+    opacity: 1;
+    stroke-width: 4.5;
+    fill: color-mix(in srgb, var(--red) 16%, transparent);
+  }
+  circle {
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(clamp(0.1, var(--p, 1) * 5 - var(--step) * 0.9, 1));
+  }
+  a {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    text-decoration: none;
+  }
+  b,
+  span {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  b {
+    display: grid;
+    place-items: center;
+    width: 2.4rem;
+    aspect-ratio: 1;
+    border: 3px solid var(--paper);
+    border-radius: 50%;
+    font-size: 0.8rem;
+    font-variant-numeric: tabular-nums;
+    box-shadow: 0 8px 18px -10px rgb(0 0 0 /0.65);
+    transition:
+      background-color 180ms var(--ease-out-expo),
+      color 180ms var(--ease-out-expo),
+      transform 200ms var(--ease-out-expo);
+  }
+  span {
+    position: absolute;
+    bottom: calc(100% - 0.15rem);
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 0.28rem 0.62rem;
+    border-radius: 999px;
+    font-size: clamp(0.78rem, 1vw, 0.92rem);
+    white-space: nowrap;
+    font-weight: 650;
+    line-height: 1.3;
+    box-shadow: 0 8px 18px -12px rgb(0 0 0 /0.55);
+    transition:
+      background-color 180ms var(--ease-out-expo),
+      color 180ms var(--ease-out-expo);
+  }
+  a:is([aria-current], :hover, :focus-visible) b {
+    background: var(--red);
+    transform: scale(1.08);
+  }
+  a:is([aria-current], :hover, :focus-visible) span {
+    background: var(--red);
+    color: var(--paper);
+  }
+  a:focus-visible {
+    outline: none;
+  }
+  a:focus-visible b {
+    box-shadow:
+      0 0 0 3px var(--paper),
+      0 0 0 6px var(--blue);
+  }
+  @media (max-width: 35rem) {
+    .map-frame {
+      border-radius: 1.8rem 3rem 2rem 2.8rem / 2rem 1.7rem 2.6rem 2rem;
+      transform: none;
+    }
+    span {
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    a[aria-current] span {
+      width: auto;
+      height: auto;
+      margin: 0;
+      padding: 0.28rem 0.62rem;
+      overflow: visible;
+      clip-path: none;
+      white-space: nowrap;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    circle {
+      transform: none;
+    }
+    .rail-seg,
+    .stop-ring,
+    b,
+    span {
+      transition: none;
+    }
+    .rail-seg {
+      stroke-dashoffset: 0;
+      opacity: 0.45;
+    }
+    .rail-seg.is-active {
+      opacity: 1;
+    }
+  }
+</style>

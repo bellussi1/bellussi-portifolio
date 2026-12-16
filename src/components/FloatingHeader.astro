@@ -13,151 +13,406 @@ const nextLocale: Locale = locale === "pt" ? "en" : "pt";
 const toggleHref = nextLocale === "pt" ? "/" : "/en/";
 
 const navItems = [
-  { href: "#atlas", label: t.nav.atlas, id: "atlas" },
-  { href: "#experience", label: t.nav.experience, id: "experience" },
-  { href: "#work", label: t.nav.work, id: "work" },
-  { href: "#approach", label: t.nav.approach, id: "approach" },
-  { href: "#about", label: t.nav.about, id: "about" },
-  { href: "#contact", label: t.nav.contact, id: "contact" },
+  { id: "atlas", label: t.nav.atlas },
+  { id: "work", label: t.nav.work },
+  { id: "experience", label: t.nav.experience },
+  { id: "approach", label: t.nav.approach },
+  { id: "contact", label: t.nav.contact },
 ];
 ---
 
-<div data-header-scroll-boundary class="pointer-events-none absolute inset-x-0 top-0 h-6" aria-hidden="true"></div>
-<header
-  class="island-header fixed top-3 left-1/2 z-50 w-[calc(100%-1rem)] max-w-5xl -translate-x-1/2 overflow-hidden rounded-full px-2.5 py-1.5 sm:top-4 lg:top-6 lg:w-auto lg:px-4 lg:py-2"
-  data-island-header
->
-  <div class="flex items-center justify-between gap-1 sm:gap-3 md:gap-5">
-    <a
-      href="#home"
-      aria-label={t.a11y.brandHome}
-      class="pill-interactive inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center rounded-full px-1 whitespace-nowrap sm:px-2 text-[var(--text-primary)] hover:text-[var(--accent)]"
-    >
-      <BrandLogo />
-    </a>
-
-    <nav aria-label={t.a11y.mainNav} class="hidden items-center gap-1 lg:flex" data-desktop-nav>
-      {
-        navItems.map((item) => (
-          <a
-            href={item.href}
-            data-nav-target={item.id}
-            class:list={[
-              "nav-pill pill-interactive inline-flex min-h-9 items-center rounded-full px-3 py-1.5 text-xs font-medium tracking-wide whitespace-nowrap hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)] data-[active=true]:bg-[var(--bg-elevated)] data-[active=true]:text-[var(--accent)]",
-              item.id === "contact" ? "text-[var(--text-primary)] underline decoration-[var(--accent)] underline-offset-4" : "text-[var(--text-secondary)]",
-            ]}
-          >
-            {item.label}
-          </a>
-        ))
-      }
-    </nav>
-
-    <div class="flex items-center gap-1 sm:gap-1.5">
-      <a
-        href={toggleHref}
-        data-lang-switch={nextLocale}
-        aria-label={`PT EN · ${nextLocale === "en" ? t.a11y.switchToEn : t.a11y.switchToPt}`}
-        class="inline-flex min-h-11 items-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/70 p-0.5 text-xs font-medium transition-colors hover:border-[var(--border-strong)]"
-      >
-        <span
-          aria-hidden="true"
-          class:list={[
-            "inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-full px-1 sm:px-2.5",
-            locale === "pt"
-              ? "bg-[var(--accent)] font-semibold text-[var(--on-accent)]"
-              : "text-[var(--text-secondary)]",
-          ]}
-        >
-          PT
-        </span>
-        <span
-          aria-hidden="true"
-          class:list={[
-            "inline-flex min-h-[36px] min-w-[36px] items-center justify-center rounded-full px-1 sm:px-2.5",
-            locale === "en"
-              ? "bg-[var(--accent)] font-semibold text-[var(--on-accent)]"
-              : "text-[var(--text-secondary)]",
-          ]}
-        >
-          EN
-        </span>
+<header class="masthead">
+  <div class="masthead-grid" data-header-grid>
+    <div class="masthead-row">
+      <a href="#home" aria-label={t.a11y.brandHome} data-nav-target="home" class="masthead-brand">
+        <BrandLogo />
       </a>
 
-      <button
-        type="button"
-        data-theme-toggle
-        data-label-dark={t.a11y.themeToggleDark}
-        data-label-light={t.a11y.themeToggleLight}
-        aria-label={t.a11y.themeToggleDark}
-        aria-pressed="false"
-        class="pill-interactive inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/70 text-[var(--text-primary)] hover:border-[var(--border-strong)] hover:text-[var(--accent)]"
-      >
-        <svg class="h-4 w-4 [[data-theme='light']_&]:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <circle cx="12" cy="12" r="3.5" />
-          <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
-        </svg>
-        <svg class="hidden h-4 w-4 [[data-theme='light']_&]:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <path d="M19.5 15.5A8 8 0 0 1 8.5 4.5a8.2 8.2 0 1 0 11 11Z" />
-          <path d="M16 3v4m-2-2h4" />
-        </svg>
-      </button>
+      <nav aria-label={t.a11y.mainNav} class="masthead-nav">
+        <ul>
+          {navItems.map(({ id, label }) => (
+            <li>
+              <a href={`#${id}`} data-nav-target={id}>
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
-      <button
-        type="button"
-        data-menu-open
-        hidden
-        aria-controls="mobile-drawer"
-        aria-expanded="false"
-        aria-label={t.a11y.openMenu}
-        class="inline-flex min-h-[44px] min-w-[44px] flex-col items-center justify-center gap-1.5 rounded-full border border-[var(--border-hairline)] bg-[var(--bg-canvas)]/70 text-[var(--text-primary)] lg:hidden"
-      >
-        <span class="h-0.5 w-4 rounded-full bg-current"></span>
-        <span class="h-0.5 w-4 rounded-full bg-current"></span>
-      </button>
+      <div class="masthead-tools">
+        <a
+          href={toggleHref}
+          hreflang={nextLocale === "pt" ? "pt-BR" : "en"}
+          data-lang-switch={nextLocale}
+          aria-label={["PT EN", nextLocale === "en" ? t.a11y.switchToEn : t.a11y.switchToPt].join(" · ")}
+          class="language"
+        >
+          <span aria-hidden="true" class:list={[{ "chosen-language": locale === "pt" }]}>
+            PT
+          </span>
+          <span aria-hidden="true" class="language-divider"></span>
+          <span aria-hidden="true" class:list={[{ "chosen-language": locale === "en" }]}>
+            EN
+          </span>
+        </a>
+
+        <button
+          type="button"
+          data-theme-toggle
+          data-label-dark={t.a11y.themeToggleDark}
+          data-label-light={t.a11y.themeToggleLight}
+          aria-label={t.a11y.themeToggleDark}
+          aria-pressed="false"
+          class="tool-button"
+          hidden
+        >
+          <svg
+            class="sun-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="3.5" />
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+          </svg>
+          <svg
+            class="moon-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            aria-hidden="true"
+          >
+            <path d="M19.5 15.5A8.05 8.05 0 0 1 8.5 4.5a8.25 8.25 0 1 0 11 11Z" />
+            <path d="M16 3v4m-2-2h4" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          data-menu-open
+          hidden
+          aria-controls="mobile-drawer"
+          aria-expanded="false"
+          aria-label={t.a11y.openMenu}
+          class="tool-button menu-button"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M3 6h18M3 12h18M3 18h11" />
+          </svg>
+        </button>
+
+        <noscript>
+          <details class="static-menu">
+            <summary class="tool-button" aria-label={t.a11y.openMenu}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path d="M3 6h18M3 12h18M3 18h11" />
+              </svg>
+            </summary>
+            <nav aria-label={t.a11y.mainNav} class="static-panel">
+              <ul>
+                {navItems.map(({ id, label }) => (
+                  <li>
+                    <a href={`#${id}`}>{label}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </details>
+        </noscript>
+      </div>
     </div>
   </div>
-  <div class="island-progress pointer-events-none absolute right-4 bottom-0 left-4 h-[2px] rounded-full" aria-hidden="true"></div>
 </header>
 
-<!-- Mobile Drawer -->
-<dialog
-  id="mobile-drawer"
-  data-mobile-drawer
-  aria-label={t.a11y.mobileNav}
-  class="fixed inset-0 h-dvh max-h-none w-full max-w-none flex-col justify-between gap-6 overflow-y-auto bg-[var(--bg-canvas)]/95 p-6 text-[var(--text-primary)] backdrop-blur-[3px]"
->
-  <div class="flex items-center justify-between">
-    <BrandLogo variant="monogram" />
+<dialog id="mobile-drawer" data-mobile-drawer aria-label={t.a11y.mobileNav} class="route-drawer">
+  <div class="drawer-heading">
+    <BrandLogo />
     <form method="dialog">
-      <button
-        type="submit"
-        data-menu-close
-        aria-label={t.a11y.closeMenu}
-        class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full border border-[var(--border-strong)] text-lg text-[var(--text-primary)]"
-      >
-        ×
+      <button type="submit" data-menu-close aria-label={t.a11y.closeMenu} class="tool-button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+          <path d="m5 5 14 14M19 5 5 19" />
+        </svg>
       </button>
     </form>
   </div>
-  <nav class="flex flex-col gap-3">
-    {
-      navItems.map((item) => (
-        <a
-          href={item.href}
-          data-drawer-link
-          class="flex min-h-12 items-center justify-between border-b border-[var(--border-hairline)] py-2 text-2xl font-medium text-[var(--text-primary)] transition-colors hover:text-[var(--accent)]"
-        >
-          <span>{item.label}</span>
-          <span aria-hidden="true" class="font-mono-tech text-xs text-[var(--text-secondary)]">↘</span>
-        </a>
-      ))
-    }
+  <nav aria-label={t.a11y.mainNav} class="drawer-nav">
+    <ul>
+      {navItems.map(({ id, label }) => (
+        <li>
+          <a href={`#${id}`} data-nav-target={id} data-drawer-link>
+            <span>{label}</span>
+            <span aria-hidden="true">↘</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   </nav>
-  <div class="flex flex-wrap items-center justify-between gap-x-4 text-xs text-[var(--text-secondary)]">
-    <span>{t.about.location}</span>
-    <a href={profile.resumes[locale]} download class="inline-flex min-h-[44px] items-center font-semibold text-[var(--accent)] underline underline-offset-4">
-      {t.contact.resume} ↓
-    </a>
-  </div>
+  <a href={profile.resumes[locale]} download class="drawer-resume">
+    <span>{t.contact.resume}</span>
+    <span aria-hidden="true">↓</span>
+  </a>
 </dialog>
+
+<style>
+  .masthead {
+    position: fixed;
+    z-index: 50;
+    inset-block-start: 0;
+    inset-inline: 0;
+    background: var(--paper);
+  }
+
+  /* Name on the hero axis, utilities on the reading rail used below it. */
+  .masthead-grid {
+    position: relative;
+    container: masthead / inline-size;
+    margin-inline: var(--hero-gutter) max(var(--hero-gutter), var(--reading-rail-gutter));
+  }
+
+  .masthead-row {
+    min-block-size: var(--masthead-min-height);
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: clamp(0.4rem, 1.5vw, 1.6rem);
+    border-block-end: 1px solid var(--line);
+  }
+
+  .masthead-brand,
+  .language,
+  .tool-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 44px;
+    min-inline-size: 44px;
+    color: var(--ink);
+  }
+
+  .masthead-brand {
+    --wordmark-width: clamp(84px, 28vw, 114px);
+    position: relative;
+    justify-content: flex-start;
+    flex-shrink: 0;
+    /* The first outline starts at x=4 in the unmodified 314-unit wordmark. */
+    margin-inline-start: calc(-4 / 314 * var(--wordmark-width));
+  }
+
+  .masthead-brand :global(.brand-svg) {
+    inline-size: var(--wordmark-width);
+    block-size: auto;
+  }
+
+  .masthead-brand:hover {
+    --color-light: var(--red);
+  }
+
+  .masthead-nav {
+    display: none;
+    flex: 1;
+  }
+
+  .masthead-nav ul {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: clamp(0.5rem, 1.45cqi, 1.55rem);
+    flex: 1;
+  }
+
+  .masthead-nav li {
+    display: flex;
+  }
+
+  .masthead-nav a {
+    display: flex;
+    position: relative;
+    align-items: center;
+    min-block-size: 44px;
+    padding-inline: 0.2em;
+    color: var(--ink);
+    font-size: 0.94rem;
+    font-weight: var(--weight-regular);
+    white-space: nowrap;
+  }
+
+  .masthead-nav a:hover,
+  .language:hover,
+  .tool-button:hover {
+    color: var(--red);
+  }
+
+  /* One punched mark in the edge of the canopy. Not a page progress bar. */
+  .masthead-brand::after,
+  .masthead-nav a::after {
+    content: "";
+    position: absolute;
+    inset-block-end: -5px;
+    inset-inline-start: 50%;
+    translate: -50% 0;
+    inline-size: 16px;
+    block-size: 8px;
+    background: var(--red);
+    clip-path: polygon(0 0, 100% 0, 100% 32%, 50% 100%, 0 32%);
+    transition: opacity 120ms ease-out;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .masthead-nav a[aria-current]::after,
+  .masthead-brand[aria-current]::after {
+    opacity: 1;
+  }
+
+  .masthead-tools {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .language {
+    gap: 0.4em;
+    font-size: 0.75rem;
+    font-weight: var(--weight-strong);
+    padding-inline: 0.2em;
+  }
+
+  .language-divider {
+    inline-size: 1px;
+    block-size: 0.72em;
+    background: var(--muted);
+    transform: skewX(-16deg);
+  }
+
+  .language span:not(.chosen-language, .language-divider) {
+    color: var(--muted);
+  }
+
+  .language .chosen-language {
+    text-decoration: underline;
+    text-underline-offset: 0.23em;
+  }
+
+  .tool-button svg {
+    inline-size: 19px;
+    block-size: 19px;
+  }
+
+  .moon-icon,
+  :global(html[data-theme="light"]) .sun-icon {
+    display: none;
+  }
+
+  :global(html[data-theme="light"]) .moon-icon {
+    display: block;
+  }
+
+  @container masthead (min-width: 52em) {
+    .masthead-row {
+      display: grid;
+      grid-template-columns: minmax(7.2rem, 1fr) minmax(max-content, 2fr) max-content;
+    }
+
+    .masthead-brand {
+      justify-self: start;
+    }
+
+    .masthead-nav {
+      display: flex;
+    }
+
+    .masthead-nav ul {
+      justify-content: space-between;
+    }
+
+    .masthead-tools {
+      padding-inline-start: 0.8em;
+      border-inline-start: 1px solid var(--line);
+    }
+
+    .masthead-tools .menu-button,
+    .static-menu {
+      display: none;
+    }
+  }
+
+  .route-drawer {
+    position: fixed;
+    inset: 0 0 0 auto;
+    margin: 0;
+    inline-size: min(100%, 30rem);
+    max-inline-size: none;
+    block-size: 100dvh;
+    max-block-size: none;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding-block: 0.6rem 1.5rem;
+    padding-inline: clamp(16px, 5vw, 32px);
+    border-inline-start: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .route-drawer::backdrop {
+    background: rgb(0 0 0 / 0.58);
+  }
+
+  .drawer-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-block-end: 0.5rem;
+    border-block-end: 1px solid var(--muted);
+  }
+
+  :is(.drawer-nav, .static-panel) a,
+  .drawer-resume {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5em;
+    min-block-size: 50px;
+    padding-block: 0.4em;
+    border-block-end: 1px solid var(--line);
+    font-size: 1.16rem;
+    font-weight: var(--weight-regular);
+  }
+
+  .drawer-nav a[aria-current] {
+    border-inline-start: 3px solid var(--red);
+    padding-inline-start: 0.5em;
+  }
+
+  :is(.drawer-nav, .static-panel) a:hover,
+  .drawer-resume:hover {
+    color: var(--red);
+  }
+
+  .drawer-resume {
+    margin-block-start: 1.5em;
+    font-size: 0.95rem;
+  }
+
+  /* With scripting off, let the open disclosure travel away with the page
+     so it does not cover the section reached by its native link. */
+  .masthead:has(.static-menu[open]) {
+    position: absolute;
+  }
+
+  .static-panel {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 100%;
+    padding: 0.5rem 0.85rem;
+    border: 1px solid var(--line);
+    max-block-size: calc(100dvh - 60px);
+    overflow: auto;
+    background: var(--paper);
+  }
+</style>

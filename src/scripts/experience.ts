@@ -1,0 +1,102 @@
+const experience = document.querySelector<HTMLElement>("#experience");
+const wayfinding = experience?.querySelector<HTMLElement>("[data-experience-wayfinding]");
+const illustration = wayfinding?.querySelector<SVGSVGElement>(".luz");
+
+if (experience && wayfinding && illustration) {
+  const links = [...wayfinding.querySelectorAll<HTMLAnchorElement>("[data-station]")];
+  const stops = [...experience.querySelectorAll<HTMLElement>("[data-experience-stop]")];
+  const motion = matchMedia("(min-width: 62em) and (min-height: 46em) and (prefers-reduced-motion: no-preference)");
+  const sticky = matchMedia("(min-width: 62em) and (min-height: 46em)");
+  const masthead = document.querySelector<HTMLElement>(".masthead");
+  let near = false;
+  let frame = 0;
+  let current = -1;
+
+  function setup() {
+    if (!wayfinding || !stops[0]) return;
+    const inset = parseFloat(getComputedStyle(stops[0]).scrollMarginTop) || 0;
+    const fits = wayfinding.offsetHeight + inset + 24 < innerHeight;
+    wayfinding.toggleAttribute("data-sticky", sticky.matches && fits);
+    schedule();
+  }
+
+  function render() {
+    frame = 0;
+    if (!illustration || !stops[0] || !stops.at(-1)) return;
+    const inset = (masthead?.offsetHeight ?? 56) + 24;
+    const bounds = stops.map((stop) => stop.getBoundingClientRect());
+    const readingLine = Math.max(inset + 3, innerHeight * 0.28);
+    const next = near
+      ? Math.max(
+          0,
+          bounds.findLastIndex((stop) => stop.top <= readingLine),
+        )
+      : -1;
+
+    if (current !== next) {
+      if (current >= 0) {
+        links[current]?.removeAttribute("aria-current");
+        stops[current]?.removeAttribute("data-active");
+      }
+      if (next >= 0) {
+        links[next]?.setAttribute("aria-current", "location");
+        stops[next]?.setAttribute("data-active", "");
+      }
+      current = next;
+    }
+
+    if (near && motion.matches && wayfinding?.hasAttribute("data-sticky") && bounds.length > 1) {
+      const start = bounds[0]!.top;
+      const end = bounds.at(-1)!.top;
+      const journey = Math.max(1, end - start);
+      const progress = Math.max(0, Math.min(1, (readingLine - start) / journey)).toFixed(3);
+      if (illustration.style.getPropertyValue("--train-progress") !== progress) {
+        illustration.style.setProperty("--train-progress", progress);
+      }
+    } else {
+      illustration.style.removeProperty("--train-progress");
+    }
+  }
+
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(render);
+  }
+
+  const visibility = new IntersectionObserver(([entry]) => {
+    near = entry?.isIntersecting ?? false;
+    schedule();
+  });
+  visibility.observe(experience);
+
+  const sizing = new ResizeObserver(setup);
+  sizing.observe(wayfinding);
+  if (masthead) sizing.observe(masthead);
+  window.addEventListener("resize", setup);
+  window.addEventListener("pageshow", setup);
+  window.addEventListener("hashchange", schedule);
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (near) schedule();
+    },
+    { passive: true },
+  );
+  motion.addEventListener("change", setup);
+  setup();
+
+  for (const [index, link] of links.entries()) {
+    link.addEventListener("keydown", (event) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      const step = ["ArrowDown", "ArrowRight"].includes(event.key)
+        ? 1
+        : ["ArrowUp", "ArrowLeft"].includes(event.key)
+          ? -1
+          : 0;
+      if (!step) return;
+      const next = links[(index + step + links.length) % links.length];
+      if (!next) return;
+      event.preventDefault();
+      next.focus();
+    });
+  }
+}

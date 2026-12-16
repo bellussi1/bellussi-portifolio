@@ -1,0 +1,273 @@
+---
+import { cityPrism, cityWindows, range } from "../lib/city";
+
+type Point = readonly [number, number];
+type Cubic = readonly [Point, Point, Point, Point];
+
+// The X-shaped mast and crossing decks reference São Paulo's municipal description:
+// https://prefeitura.sp.gov.br/web/habitacao/w/noticias/3804
+// Original perspective, simplified stays and skyline; this is not an engineering drawing.
+const decks = {
+  rear: [
+    [-25, 293],
+    [364, 262],
+    [963, 395],
+    [1465, 461],
+  ],
+  front: [
+    [-25, 465],
+    [402, 513],
+    [986, 426],
+    [1465, 208],
+  ],
+} as const satisfies Record<string, Cubic>;
+
+const deckPath = ([p, a, b, q]: Cubic) => `M${p.join(" ")}C${a.join(" ")} ${b.join(" ")} ${q.join(" ")}`;
+function anchor([p, a, b, q]: Cubic, t: number) {
+  const u = 1 - t;
+  return [0, 1]
+    .map((j) => {
+      const k = j as 0 | 1;
+      return (u ** 3 * p[k] + 3 * u ** 2 * t * a[k] + 3 * u * t ** 2 * b[k] + t ** 3 * q[k]).toFixed(1);
+    })
+    .join(" ");
+}
+
+const stays = {
+  rear: range(15).map((i) => {
+    const mast = `${911 - i * 3.1} ${55 + i * 6.8}`;
+    return {
+      low: `M${mast}L${anchor(decks.rear, 0.045 + i * 0.028)}`,
+      high: `M${mast}L${anchor(decks.rear, 0.99 - i * 0.022)}`,
+      delay: `${370 + i * 23}ms`,
+    };
+  }),
+  front: range(16).map((i) => {
+    const mast = `${697 + i * 3.0} ${63 + i * 7.1}`;
+    return {
+      low: `M${mast}L${anchor(decks.front, 0.04 + i * 0.023)}`,
+      high: `M${mast}L${anchor(decks.front, 0.96 - i * 0.021)}`,
+      delay: `${515 + i * 24}ms`,
+    };
+  }),
+};
+
+const skyline = [
+  [5, 28, 70],
+  [46, 45, 91],
+  [96, 28, 54],
+  [147, 61, 111],
+  [218, 38, 75],
+  [271, 37, 97],
+  [316, 58, 151],
+  [384, 35, 105],
+  [432, 54, 128],
+  [496, 37, 64],
+  [560, 31, 92],
+  [596, 52, 117],
+  [1250, 52, 131],
+  [1325, 37, 92],
+  [1381, 46, 166],
+].map(([x, w, h]) => ({
+  ...cityPrism(x!, 371, w!, h!, 17),
+  windows: cityWindows(x!, 371 - h!, w!, h!, 6),
+}));
+---
+
+<svg class="bridge-plate" viewBox="0 0 1440 540" aria-hidden="true" focusable="false" fill="none">
+  <defs>
+    <linearGradient id="closing-horizon" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="var(--face)" stop-opacity="0" />
+      <stop offset="1" stop-color="var(--face)" stop-opacity=".65" />
+    </linearGradient>
+    <linearGradient id="closing-concrete" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="var(--concrete-light)" />
+      <stop offset="1" stop-color="var(--concrete-dark)" />
+    </linearGradient>
+    <linearGradient id="closing-front-stay" x1="0" x2="0" y1="0" y2="1">
+      <stop stop-color="var(--stay-light)" />
+      <stop offset="1" stop-color="var(--stay-shadow)" />
+    </linearGradient>
+  </defs>
+
+  <circle cx="1057" cy="151" r="105" class="dusk" />
+  <path d="M0 371H1440V526H0Z" fill="url(#closing-horizon)" />
+  <g class="skyline">
+    {skyline.map((tower) => (
+      <g>
+        <path d={tower.front} fill="var(--paper)" />
+        <path d={tower.side} fill="var(--face)" />
+        <path d={tower.top} fill="var(--face)" />
+        <path d={tower.windows} stroke="var(--muted)" stroke-width=".55" opacity=".55" />
+      </g>
+    ))}
+  </g>
+  <path d="M0 371H1440M0 386H1440" class="banks" />
+
+  <g data-bridge-mast>
+    <path class="concrete-face" d="M676 476 891 34h23L725 478Z" />
+    <path class="concrete-shade" d="M725 478 914 34l16 12-190 438Z" />
+    <path class="mast-edge" d="m692 474 208-436" />
+  </g>
+
+  <g data-bridge-deck="rear">
+    <path d={deckPath(decks.rear)} class="deck-casing rear-casing" />
+    <path d={deckPath(decks.rear)} class="deck-surface rear-surface" />
+    <path d={deckPath(decks.rear)} class="deck-lane" />
+  </g>
+  <g class="rear-stays">
+    {stays.rear.map(({ low, high, delay }) => (
+      <g style={`--stay-delay:${delay}`}>
+        <path class="bridge-cable" d={low} pathLength="1" />
+        <path class="bridge-cable" d={high} pathLength="1" />
+      </g>
+    ))}
+  </g>
+
+  <g data-bridge-mast>
+    <path class="concrete-face" d="M678 32h27l198 446h-49Z" />
+    <path class="concrete-shade" d="M705 32l15 12 200 429-17 5Z" />
+    <path class="mast-edge" d="m688 37 181 437" />
+    <path d="M661 477h256l17 22H643Z" fill="var(--face)" stroke="var(--muted)" />
+    <path d="M643 499h291v9H643Z" fill="var(--concrete-dark)" />
+  </g>
+
+  <g data-bridge-deck="front">
+    <path d={deckPath(decks.front)} class="deck-casing" />
+    <path d={deckPath(decks.front)} class="deck-surface" />
+    <path d={deckPath(decks.front)} class="deck-lane" />
+  </g>
+  <g class="front-stays">
+    {stays.front.map(({ low, high, delay }) => (
+      <g style={`--stay-delay:${delay}`}>
+        <path class="bridge-cable" d={low} pathLength="1" />
+        <path class="bridge-cable" d={high} pathLength="1" />
+      </g>
+    ))}
+  </g>
+  <path class="flow" data-bridge-completion d={deckPath(decks.front)} pathLength="1" />
+</svg>
+
+<script>
+  import "../scripts/closing";
+</script>
+
+<style>
+  .bridge-plate {
+    --concrete-light: color-mix(in srgb, var(--ink) 64%, var(--face));
+    --concrete-dark: color-mix(in srgb, var(--ink) 26%, var(--face));
+    --stay-light: color-mix(in srgb, var(--window) 68%, var(--ink));
+    --stay-shadow: color-mix(in srgb, var(--window) 42%, var(--muted));
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .dusk {
+    fill: var(--red);
+    opacity: 0.48;
+  }
+  .skyline {
+    stroke: var(--line);
+    opacity: 0.68;
+  }
+  .banks {
+    stroke: var(--line);
+  }
+  .concrete-face {
+    fill: url(#closing-concrete);
+    stroke: var(--concrete-light);
+    stroke-width: 1.2;
+  }
+  .concrete-shade {
+    fill: var(--concrete-dark);
+    stroke: var(--muted);
+    stroke-width: 1.15;
+  }
+  .mast-edge {
+    stroke: var(--ink);
+    stroke-width: 0.8;
+    opacity: 0.65;
+  }
+  .deck-casing {
+    stroke: var(--ink);
+    stroke-width: 24;
+  }
+  .rear-casing {
+    stroke: var(--muted);
+    stroke-width: 21;
+  }
+  .deck-surface {
+    stroke: var(--concrete-dark);
+    stroke-width: 19;
+  }
+  .rear-surface {
+    stroke-width: 16;
+  }
+  .deck-lane {
+    stroke: var(--ink);
+    stroke-width: 1;
+    stroke-dasharray: 14 9;
+    opacity: 0.56;
+  }
+  .front-stays {
+    stroke: url(#closing-front-stay);
+    stroke-width: 1.65;
+  }
+  .rear-stays {
+    stroke: var(--stay-shadow);
+    stroke-width: 1.25;
+  }
+  .bridge-cable {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 0;
+  }
+  .flow {
+    stroke: var(--accent);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-dasharray: 0.041 1;
+    stroke-dashoffset: -0.92;
+    opacity: 0;
+  }
+  @media (min-width: 48em) and (prefers-reduced-motion: no-preference) {
+    :global([data-bridge-state="assembling"]) [data-bridge-mast] {
+      animation: lift 620ms var(--ease-out-expo) both;
+    }
+    :global([data-bridge-state="assembling"]) .bridge-cable {
+      animation: tension 610ms cubic-bezier(0.24, 0.7, 0.38, 1) var(--stay-delay) both;
+    }
+    :global([data-bridge-state="assembling"]) .flow {
+      animation: crossing 930ms ease-in-out 1040ms both;
+    }
+  }
+  @keyframes lift {
+    from {
+      clip-path: inset(100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @keyframes tension {
+    from {
+      stroke-dashoffset: 1;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes crossing {
+    0% {
+      opacity: 0;
+      stroke-dashoffset: -0.02;
+    }
+    13%,
+    84% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      stroke-dashoffset: -0.92;
+    }
+  }
+</style>

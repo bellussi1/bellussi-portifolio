@@ -1,3 +1,7 @@
+import "./scenes";
+
+// 0. Weighted wheel scroll (fine pointers, motion allowed). Native scroll stays
+// the source of truth for anchors, keyboard, touch and scene progress.
 const smoothWheel = window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)");
 let stopSmoothWheel: (() => void) | undefined;
 let loadingSmoothWheel = false;
@@ -15,7 +19,8 @@ const updateSmoothWheel = async () => {
   if (!module || !smoothWheel.matches) return;
 
   const lenis = new module.default({
-    lerp: 0.11,
+    lerp: 0.085,
+    wheelMultiplier: 0.95,
     prevent: (node) => node.hasAttribute("data-mobile-drawer"),
   });
   let frame = 0;
@@ -29,14 +34,18 @@ const updateSmoothWheel = async () => {
     frame = requestAnimationFrame(tick);
   });
   const navigationEvents = new AbortController();
-  document.addEventListener("click", (event) => {
-    if (lenis.isScrolling !== "smooth" || !(event.target instanceof Element)) return;
-    if (!event.target.closest('a[href^="#"], [data-atlas-question], [data-menu-open]')) return;
+  document.addEventListener(
+    "click",
+    (event) => {
+      if (lenis.isScrolling !== "smooth" || !(event.target instanceof Element)) return;
+      if (!event.target.closest('a[href^="#"], [data-menu-open]')) return;
 
-    // End wheel inertia before native navigation or a modal takes focus.
-    lenis.stop();
-    lenis.start();
-  }, { capture: true, signal: navigationEvents.signal });
+      // End wheel inertia before native navigation or a modal takes focus.
+      lenis.stop();
+      lenis.start();
+    },
+    { capture: true, signal: navigationEvents.signal },
+  );
   stopSmoothWheel = () => {
     cancelAnimationFrame(frame);
     navigationEvents.abort();
@@ -46,43 +55,25 @@ const updateSmoothWheel = async () => {
 smoothWheel.addEventListener("change", updateSmoothWheel);
 void updateSmoothWheel();
 
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const isPrimaryClick = (event: MouseEvent) =>
+  !event.defaultPrevented && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
 
-// 1. Floating Dynamic Island: reading progress + active section
-const island = document.querySelector<HTMLElement>("[data-island-header]");
-const headerBoundary = document.querySelector("[data-header-scroll-boundary]");
-if (island && headerBoundary) {
-  const headerObserver = new IntersectionObserver(([entry]) => {
-    if (entry) island.dataset.scrolled = String(!entry.isIntersecting);
-  });
-  headerObserver.observe(headerBoundary);
-}
-
-const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>("[data-nav-target]"));
-const sections = [document.getElementById("home"), ...navLinks.map((link) =>
-  document.getElementById(link.dataset.navTarget ?? "")
-)].filter((section): section is HTMLElement => section !== null);
-if (sections.length > 0) {
-  const navObs = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        for (const link of navLinks) {
-          const active = link.dataset.navTarget === entry.target.id;
-          link.dataset.active = String(active);
-          active ? link.setAttribute("aria-current", "location") : link.removeAttribute("aria-current");
-        }
-      }
-    },
-    { rootMargin: "-35% 0px -55% 0px" }
-  );
-  sections.forEach((s) => navObs.observe(s));
-}
-
-// 2. Mobile drawer
+// Section anchors own the URL, history and scrolling. Supply focus without
+// moving the viewport before the anchor's native action.
 const drawer = document.querySelector<HTMLDialogElement>("[data-mobile-drawer]");
 const openBtn = document.querySelector<HTMLButtonElement>("[data-menu-open]");
-if (drawer && openBtn) {
+document.querySelectorAll<HTMLAnchorElement>("[data-nav-target]").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    if (!isPrimaryClick(event)) return;
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) return;
+    if (link.hasAttribute("data-drawer-link")) drawer?.close();
+    if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+  });
+});
+
+if (drawer && openBtn && typeof drawer.showModal === "function") {
   openBtn.hidden = false;
   openBtn.addEventListener("click", () => {
     if (drawer.open) return;
@@ -93,26 +84,23 @@ if (drawer && openBtn) {
   drawer.addEventListener("close", () => {
     if (!drawer.open) openBtn.setAttribute("aria-expanded", "false");
   });
-  drawer.querySelectorAll("[data-drawer-link]").forEach((link) => {
-    link.addEventListener("click", () => drawer.close());
-  });
-  const desktop = window.matchMedia("(min-width: 64rem)");
-  desktop.addEventListener("change", () => {
-    if (desktop.matches && drawer.open) drawer.close();
+  window.addEventListener("resize", () => {
+    if (drawer.open && openBtn.getClientRects().length === 0) drawer.close();
   });
 }
 
-// 3. Theme toggle with a radial reveal from the solar disc.
+// 3. Theme toggle with a radial reveal from the triggering control.
 const themeButtons = document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]");
-const themeOrigin = document.querySelector("[data-theme-origin]");
 const themeMeta = document.querySelector<HTMLMetaElement>("[data-theme-color]");
 let theme = document.documentElement.dataset.theme === "light" ? "light" : "dark";
 let themeTransition: ViewTransition | undefined;
 
 const applyTheme = () => {
   document.documentElement.dataset.theme = theme;
-  try { localStorage.setItem("portfolio-theme", theme); } catch {}
-  themeMeta?.setAttribute("content", theme === "light" ? "#f4efe3" : "#141311");
+  try {
+    localStorage.setItem("portfolio-theme", theme);
+  } catch {}
+  themeMeta?.setAttribute("content", theme === "light" ? "#f2f1eb" : "#12181c");
   themeButtons.forEach((button) => {
     button.setAttribute("aria-pressed", String(theme === "light"));
     const label = theme === "dark" ? button.dataset.labelDark : button.dataset.labelLight;
@@ -125,30 +113,45 @@ themeButtons.forEach((button) => {
   button.hidden = false;
   button.addEventListener("click", () => {
     theme = theme === "light" ? "dark" : "light";
-    if (!window.matchMedia("(prefers-reduced-motion: no-preference)").matches ||
-        typeof document.startViewTransition !== "function") {
+    if (
+      !window.matchMedia("(prefers-reduced-motion: no-preference)").matches ||
+      typeof document.startViewTransition !== "function"
+    ) {
       applyTheme();
       return;
     }
 
-    const sun = themeOrigin?.getBoundingClientRect();
-    const sunX = sun ? sun.left + sun.width / 2 : -1;
-    const sunY = sun ? sun.top + sun.height / 2 : -1;
-    const sunVisible = sunX > 0 && sunX < window.innerWidth && sunY > 0 && sunY < window.innerHeight;
     const trigger = button.getBoundingClientRect();
-    const x = sunVisible ? sunX : trigger.left + trigger.width / 2;
-    const y = sunVisible ? sunY : trigger.top + trigger.height / 2;
+    const x = trigger.left + trigger.width / 2;
+    const y = trigger.top + trigger.height / 2;
     document.documentElement.style.setProperty("--vt-x", `${x}px`);
     document.documentElement.style.setProperty("--vt-y", `${y}px`);
-    document.documentElement.style.setProperty("--vt-r", `${Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y))}px`);
+    document.documentElement.style.setProperty(
+      "--vt-r",
+      `${Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y))}px`,
+    );
     themeTransition?.skipTransition();
     themeTransition = document.startViewTransition(applyTheme);
   });
 });
 
-// 4. Language switcher scrollY persistence + ATLAS tabs + reveal + copy email
+// 4. Language switcher scrollY persistence + prefetch
 const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-lang-switch]")) {
+const languageLinks = document.querySelectorAll<HTMLAnchorElement>("[data-lang-switch]");
+const currentFragment = () => (document.getElementById(location.hash.slice(1)) ? location.hash : "");
+const setLanguageHash = (link: HTMLAnchorElement, hash: string) => {
+  link.setAttribute("href", link.pathname + link.search + hash);
+};
+const syncLanguageHref = () => {
+  const hash = currentFragment();
+  languageLinks.forEach((link) => setLanguageHash(link, hash));
+};
+syncLanguageHref();
+for (const event of ["hashchange", "popstate", "pageshow", "portfolio:fragmentchange"]) {
+  window.addEventListener(event, syncLanguageHref);
+}
+
+for (const link of languageLinks) {
   let prefetchTimer = 0;
   let prefetched = false;
   link.addEventListener("pointerenter", (event) => {
@@ -163,84 +166,17 @@ for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-lang-swit
   });
   link.addEventListener("pointerleave", () => clearTimeout(prefetchTimer));
   link.addEventListener("click", (event) => {
-    if (event.defaultPrevented || event.button !== 0 ||
-        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    try { sessionStorage.setItem("portfolio-scroll-y", String(window.scrollY)); } catch {}
+    if (!isPrimaryClick(event)) return;
+    const hash = currentFragment();
+    setLanguageHash(link, hash);
+    try {
+      if (hash) sessionStorage.removeItem("portfolio-scroll-y");
+      else sessionStorage.setItem("portfolio-scroll-y", String(window.scrollY));
+    } catch {}
   });
 }
 
-const tabRoot = document.querySelector<HTMLElement>("[data-atlas-tabs]");
-if (tabRoot) {
-  const tabs = Array.from(tabRoot.querySelectorAll<HTMLButtonElement>('[role="tab"]'));
-  const panels = Array.from(tabRoot.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
-  const activate = (target: HTMLButtonElement) => {
-    const id = target.getAttribute("aria-controls");
-    tabs.forEach((t) => { t.setAttribute("aria-selected", String(t === target)); t.tabIndex = t === target ? 0 : -1; });
-    panels.forEach((panel) => {
-      const active = panel.id === id;
-      panel.dataset.active = String(active);
-      panel.setAttribute("aria-hidden", String(!active));
-      panel.inert = !active;
-
-      const image = active ? panel.querySelector<HTMLImageElement>("img[data-src]") : null;
-      if (image?.dataset.src) {
-        if (image.dataset.srcset) image.srcset = image.dataset.srcset;
-        image.src = image.dataset.src;
-        delete image.dataset.src;
-        delete image.dataset.srcset;
-      }
-    });
-  };
-  tabs.forEach((tab, i) => {
-    tab.addEventListener("click", () => activate(tab));
-    tab.addEventListener("keydown", (e) => {
-      const idx = e.key === "ArrowRight" ? (i + 1) % tabs.length : e.key === "ArrowLeft" ? (i - 1 + tabs.length) % tabs.length : e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : -1;
-      if (idx >= 0 && tabs[idx]) { e.preventDefault(); activate(tabs[idx]); tabs[idx].focus(); }
-    });
-  });
-}
-
-const atlasAnswer = document.querySelector<HTMLDialogElement>("#atlas-answer");
-const answerHeading = atlasAnswer?.querySelector<HTMLElement>("#atlas-answer-title");
-const answerBody = atlasAnswer?.querySelector<HTMLElement>(".atlas-answer__body");
-if (atlasAnswer && answerHeading && answerBody) {
-  document.querySelectorAll<HTMLDetailsElement>("[data-atlas-chapter]").forEach((chapter) => {
-    const summary = chapter.querySelector("summary");
-    const title = summary?.firstElementChild?.textContent?.trim();
-    const copy = chapter.querySelector("[data-atlas-copy]");
-    if (!summary || !title || !copy) return;
-
-    const question = document.createElement("button");
-    question.type = "button";
-    question.className = summary.className;
-    question.setAttribute("aria-haspopup", "dialog");
-    question.setAttribute("aria-controls", atlasAnswer.id);
-    question.setAttribute("data-atlas-question", "");
-    question.append(...Array.from(summary.childNodes, (node) => node.cloneNode(true)));
-    question.addEventListener("click", () => {
-      if (atlasAnswer.open) return;
-      answerHeading.textContent = title;
-      answerBody.replaceChildren(...Array.from(copy.childNodes, (node) => node.cloneNode(true)));
-      atlasAnswer.toggleAttribute("data-reserve-scrollbar", window.innerWidth > document.documentElement.clientWidth);
-      atlasAnswer.showModal();
-      answerBody.scrollTop = 0;
-      answerHeading.focus({ preventScroll: true });
-    });
-    chapter.after(question);
-    chapter.hidden = true;
-  });
-}
-
-const revealEls = document.querySelectorAll<HTMLElement>("[data-reveal]");
-if (!reducedMotion && "IntersectionObserver" in window) {
-  const revObs = new IntersectionObserver(
-    (entries, obs) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-visible"); obs.unobserve(e.target); } }),
-    { threshold: 0.04, rootMargin: "0px 0px -10px 0px" }
-  );
-  revealEls.forEach((el) => revObs.observe(el));
-  document.documentElement.dataset.revealReady = "";
-}
-
+// 5. Copy e-mail with status feedback
 const copyBtn = document.querySelector<HTMLButtonElement>("[data-copy-email]");
 const copyStatus = document.querySelector<HTMLElement>("[data-copy-status]");
 copyBtn?.addEventListener("click", async () => {
@@ -252,25 +188,3 @@ copyBtn?.addEventListener("click", async () => {
     window.setTimeout(() => delete copyBtn.dataset.copied, 1800);
   } catch {}
 });
-
-if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-  let spotlightFrame = 0;
-  let latestPointer: { card: HTMLElement; x: number; y: number };
-  document.addEventListener("pointermove", (event) => {
-    const card = event.target instanceof Element
-      ? event.target.closest<HTMLElement>(".spotlight-card")
-      : null;
-    if (!card) return;
-
-    latestPointer = { card, x: event.clientX, y: event.clientY };
-    if (spotlightFrame) return;
-
-    spotlightFrame = requestAnimationFrame(() => {
-      spotlightFrame = 0;
-      const { card, x, y } = latestPointer;
-      const bounds = card.getBoundingClientRect();
-      card.style.setProperty("--mouse-x", `${x - bounds.left}px`);
-      card.style.setProperty("--mouse-y", `${y - bounds.top}px`);
-    });
-  }, { passive: true });
-}

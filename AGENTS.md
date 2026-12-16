@@ -1,30 +1,11 @@
-# AGENTS.md
+# Portfolio
 
-Read `docs/ACTIVE_CONTEXT.md` before starting and update it when you stop.
-
-## Project
-
-Enzo Bellussi’s editorial portfolio uses Astro 5 static output, Tailwind CSS v4, strict TypeScript, and Node.js 24. Portuguese is at `/` and English at `/en/`. The São Paulo redesign is on `develop`. The Cloudflare Pages deployment workflow publishes from `main`.
-
-ATLAS is the flagship case study. The typography is self-hosted, and the supplied São Paulo SVGs are inlined from `src/assets/svg/`. Preserve their markup, IDs, masks, and native aspect ratios.
-
-## Commands
-
-```sh
-npm ci
-npm run dev
-npm run check
-npm test
-npm run build
-npm run preview
-```
-
-## Rules
-
-- Keep `src/i18n/pt.ts`, `src/i18n/en.ts`, and `src/i18n/types.ts` synchronized. Keep dated project figures in `src/data/portfolio.ts` grounded in the documented release.
-- Preserve semantic HTML, keyboard navigation, visible focus, the skip link, both themes, and reduced motion. Verify at 320 px and 200% text.
-- Keep screenshots in WebP or AVIF with explicit dimensions. Keep fonts locally hosted and subsetted.
-- Keep the Lighthouse target at 100 in all four categories on mobile and desktop. Measure and document any performance tradeoffs.
-- Finish each feature or fix with atomic local commits before handing it back. Give each commit one responsibility and include its directly related tests or documentation. Keep each commit buildable, review the staged diff, and run the relevant checks before committing.
-- Never push or deploy without explicit authorization.
-- Report exactly which checks ran and their results.
+- Node 24. Run npm ci, npm run dev, npm run check, npm test, npm run build, npm run test:indexing and npm run preview.
+- Maintain PT and EN, light and dark themes, anchored navigation, structured data and both résumé PDFs.
+- Cite dated figures. Keep employer and client data private.
+- Use semantic HTML, visible focus, keyboard and touch controls, reduced motion and useful static fallbacks.
+- Inspect desktop motion in both directions. Verify 320px, 200% text, intermediate frames and performance.
+- Code style: ESLint 10 + typescript-eslint + eslint-plugin-astro for lint; Prettier 3 + prettier-plugin-astro for formatting (2 spaces, double quotes, semicolons, trailing commas, printWidth 120). Run `npm run lint`, `npm run format:check` and `npm run check` before committing.
+- Keep Astro components semantic and small; put client behavior in `src/scripts` with strict TypeScript and no `any`. Reuse the UI primitives in `src/styles/global.css` instead of ad-hoc button/link styles.
+- Web UI/HTML/CSS/JS guidance lives in `.agents/skills/modern-web-guidance`; consult it before changing interactive UI patterns.
+- Review staged changes and make atomic local commits. No push or deployment without explicit authorization.

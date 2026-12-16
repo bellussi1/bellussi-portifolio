@@ -27,23 +27,20 @@ export interface Dictionary {
     experience: string;
     work: string;
     approach: string;
-    about: string;
     contact: string;
   };
   hero: {
-    artworkLabel: string;
-    titleFirst: string;
-    titleSecond: string;
-    titleAccent: string;
-    description: string;
-    cta: string;
-    caseStudy: string;
+    role: string;
+    call: string;
+    projects: string;
+    resume: string;
   };
   atlas: {
-    fullImage: string;
-    closeAnswer: string;
-    tourOpen: string;
     title: string;
+    systemTitle: string;
+    systemLead: string;
+    decisionsTitle: string;
+    decisionsLead: string;
   };
   experience: {
     confidentiality: string;
@@ -51,6 +48,7 @@ export interface Dictionary {
   };
   work: {
     title: string;
+    lead: string;
   };
   approach: {
     title: string;
@@ -79,5 +77,10 @@ export interface Dictionary {
   footer: {
     cvPt: string;
     cvEn: string;
+    top: string;
+    navLabel: string;
+    navigation: string;
+    social: string;
+    resumes: string;
   };
 }

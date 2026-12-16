@@ -1,0 +1,258 @@
+---
+import type { Locale } from "../i18n";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const pt = locale === "pt";
+const labels = pt
+  ? ["Fontes", "Registros", "Relações", "Leituras", "Mapas"]
+  : ["Sources", "Records", "Relations", "Readings", "Maps"];
+const explanations = pt
+  ? [
+      "Uma afirmação remete às fontes usadas para sustentá-la.",
+      "Cada pessoa, obra ou acontecimento tem um identificador que pode ser usado em mais de uma leitura.",
+      "Uma relação liga dois registros e identifica o tipo de vínculo entre eles.",
+      "O texto reúne registros em uma sequência de capítulos com referências.",
+      "O mapa situa os registros no espaço e permite voltar ao contexto da leitura.",
+    ]
+  : [
+      "Claims link back to their supporting sources.",
+      "Each person, work or event has an identifier that can be reused across readings.",
+      "A typed relation connects two records and describes their link.",
+      "A reading brings records together in a sequence of chapters with references.",
+      "The map places records in space and links back to the reading.",
+    ];
+const entries = labels.map((label, index) => ({
+  label,
+  explanation: explanations[index]!,
+}));
+
+const nodes = [
+  { start: [128, 170], end: [122, 245] },
+  { start: [365, 170], end: [318, 84] },
+  { start: [590, 170], end: [575, 136] },
+  { start: [365, 372], end: [340, 298] },
+  { start: [590, 372], end: [555, 410] },
+] as const;
+const edges = [
+  [0, 1],
+  [1, 2],
+  [2, 4],
+  [4, 3],
+  [3, 1],
+  [0, 3],
+  [3, 2],
+] as const;
+const river = "M-15 350Q80 310 170 332T340 320T520 200T735 150";
+const roads =
+  "M0 58L196 254L380 438V480M0 190H170L390 0M0 400L204 196L430 422H720M150 0V190M210 0V190M320 0V110L570 360H720M720 230H560L400 70V0M0 110H290M58 480L294 244M458 480L720 218M720 444H460L300 284M510 0V118L640 248V480M720 160H470L150 480";
+const avenue = "M-10 70H90Q106 70 120 84L540 420Q554 434 574 434H730";
+const method = (value: number, size: number) => `${((value / size) * 100).toFixed(2)}%`;
+---
+
+<div class="atlas-graph" data-atlas-graph>
+  <div class="graph-stage" aria-hidden="true">
+    <svg viewBox="0 0 720 480" preserveAspectRatio="none" fill="none">
+      <defs>
+        <pattern id="atlas-lots" width="84" height="60" patternUnits="userSpaceOnUse">
+          <path d="M0 0H84V60H0ZM0 30H84M36 0V60" stroke="var(--line)" stroke-width="1.2" />
+          <path
+            d="M6 5H26V22H6ZM32 5H50V13H32ZM58 6H77V24H58ZM6 36H32V54H6ZM40 36H58V52H40ZM64 36H77V53H64Z"
+            fill="var(--face)"
+          />
+        </pattern>
+        <pattern id="atlas-east" href="#atlas-lots" patternTransform="rotate(38) scale(.78)" />
+        <pattern id="atlas-west" href="#atlas-lots" patternTransform="rotate(-22) scale(.9)" />
+        <pattern id="atlas-south" href="#atlas-lots" patternTransform="rotate(14) scale(1.18)" />
+      </defs>
+      <g class="districts">
+        <path d="M0 0H360L250 210H0Z" fill="url(#atlas-west)" />
+        <path d="M360 0H720V280L540 480L250 210Z" fill="url(#atlas-east)" />
+        <path d="M0 210H250L540 480H0Z" fill="url(#atlas-lots)" />
+        <path d="M540 480L720 280V480Z" fill="url(#atlas-south)" />
+      </g>
+      <path d={river} stroke="var(--paper)" stroke-width="32" />
+      <path d={river} stroke="var(--blue)" stroke-width="24" opacity=".62" />
+      <path d={river} stroke="var(--paper)" stroke-width="6" />
+      <path d={roads} stroke="var(--paper)" stroke-width="9" />
+      <path d={roads} stroke="var(--muted)" stroke-width="1.8" />
+      <path d={avenue} stroke="var(--ink)" stroke-width="4.5" />
+      <g class="edges">
+        {edges.map(([a, b]) => (
+          <line
+            data-edge={a + "," + b}
+            x1={nodes[a]!.end[0]}
+            y1={nodes[a]!.end[1]}
+            x2={nodes[b]!.end[0]}
+            y2={nodes[b]!.end[1]}
+            stroke="var(--blue)"
+            stroke-width="2.4"
+            stroke-linecap="round"
+          />
+        ))}
+      </g>
+    </svg>
+    {labels.map((label, i) => (
+      <span
+        class="graph-node"
+        data-node
+        data-start={nodes[i]!.start.join(",")}
+        data-end={nodes[i]!.end.join(",")}
+        style={`left:${method(nodes[i]!.end[0], 720)};top:${method(nodes[i]!.end[1], 480)}`}
+      >
+        {label}
+      </span>
+    ))}
+  </div>
+  <ol class="graph-legend">
+    {entries.map(({ label, explanation }) => (
+      <li>
+        <strong>{label}</strong>
+        <span>{explanation}</span>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<script>
+  const graph = document.querySelector<HTMLElement>("[data-atlas-graph]");
+  if (graph) {
+    const nodes = [...graph.querySelectorAll<HTMLElement>("[data-node]")];
+    const edges = [...graph.querySelectorAll<SVGLineElement>("[data-edge]")];
+    const coords = nodes.map((node) => ({
+      start: node.dataset.start!.split(",").map(Number),
+      end: node.dataset.end!.split(",").map(Number),
+    }));
+    const pairs = edges.map((edge) => edge.dataset.edge!.split(",").map(Number));
+
+    function pose(progress: number) {
+      const positions = coords.map(({ start, end }) =>
+        end.map((value, index) => value * progress + start[index]! * (1 - progress)),
+      );
+      nodes.forEach((node, index) => {
+        node.style.left = `${((positions[index]![0]! / 720) * 100).toFixed(2)}%`;
+        node.style.top = `${((positions[index]![1]! / 480) * 100).toFixed(2)}%`;
+      });
+      edges.forEach((edge, index) =>
+        pairs[index]!.forEach((node, end) => {
+          edge.setAttribute(`x${end + 1}`, String(positions[node]![0]));
+          edge.setAttribute(`y${end + 1}`, String(positions[node]![1]));
+        }),
+      );
+    }
+
+    const scene = graph.closest<HTMLElement>("[data-scene]");
+    if (scene) {
+      scene.addEventListener("sceneprogress", (event) => pose((event as CustomEvent<number>).detail));
+      pose(Number(scene.style.getPropertyValue("--p") || 1));
+    }
+  }
+</script>
+
+<style>
+  .atlas-graph {
+    display: grid;
+    grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+    gap: clamp(1.5rem, 4vw, 4rem);
+    align-items: center;
+  }
+  .graph-stage {
+    position: relative;
+    aspect-ratio: 1.5;
+    width: 100%;
+    max-height: 42vh;
+    overflow: hidden;
+    border-radius: 2rem 3.5rem 2rem 3rem / 2.4rem 2rem 3.2rem 2.4rem;
+    background: var(--paper);
+    box-shadow: var(--shadow-soft);
+  }
+  .graph-stage svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .districts {
+    opacity: calc(0.8 - 0.3 * var(--p, 1));
+  }
+  .edges {
+    stroke-dasharray: 4 3;
+  }
+  .graph-node {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.42rem;
+    padding: 0.42rem 0.92rem;
+    border: 1.5px solid var(--blue);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink);
+    font-weight: 650;
+    font-size: 0.9rem;
+    line-height: 1.2;
+    white-space: nowrap;
+    box-shadow: var(--shadow-soft);
+  }
+  .graph-node::before {
+    content: "";
+    width: 0.42rem;
+    height: 0.42rem;
+    border-radius: 50%;
+    background: var(--red);
+    flex-shrink: 0;
+  }
+  .graph-legend {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px solid var(--line);
+  }
+  .graph-legend li {
+    display: grid;
+    grid-template-columns: minmax(7.5rem, 0.32fr) minmax(0, 0.68fr);
+    gap: 1rem;
+    padding: 0.92rem 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .graph-legend strong {
+    color: var(--ink);
+    font-weight: 650;
+    font-size: 0.98rem;
+    line-height: 1.35;
+  }
+  .graph-legend span {
+    color: var(--muted);
+    font-size: 0.93rem;
+    line-height: 1.5;
+  }
+  @media (max-width: 56rem) {
+    .atlas-graph {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.5rem;
+    }
+    .graph-stage {
+      aspect-ratio: 1.3;
+      max-height: none;
+    }
+    .graph-legend li {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.2rem;
+      padding: 0.8rem 0;
+    }
+  }
+  @media (max-width: 30rem) {
+    .graph-stage {
+      aspect-ratio: 1.08;
+    }
+    .graph-node {
+      padding: 0.28rem 0.6rem;
+      gap: 0.3rem;
+      font-size: 0.76rem;
+    }
+  }
+</style>

@@ -1,0 +1,84 @@
+---
+// Continuous river/route that leaves the Hero skyline and travels through the
+// whole page. The path is measured from the real sections in scenes.ts.
+---
+
+<div class="river-thread" data-river aria-hidden="true">
+  <svg fill="none">
+    <path class="river-glow" data-river-path />
+    <path class="river-bed" data-river-path />
+    <path class="river-current" data-river-path pathLength="1" />
+    <path class="river-flow" data-river-path />
+  </svg>
+</div>
+<style>
+  .river-thread {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .river-thread svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .river-glow,
+  .river-bed,
+  .river-current,
+  .river-flow {
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .river-glow {
+    stroke: var(--blue);
+    stroke-width: clamp(14px, 1.6vw, 24px);
+    opacity: 0.12;
+  }
+  .river-bed {
+    stroke: var(--paper);
+    stroke-width: clamp(10px, 0.95vw, 17px);
+    opacity: 0.96;
+  }
+  .river-current {
+    stroke: var(--blue);
+    stroke-width: clamp(4.6px, 0.36vw, 6.5px);
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - var(--river, 1));
+    opacity: 0.94;
+  }
+  .river-flow {
+    stroke: var(--paper);
+    stroke-width: 1.7px;
+    stroke-dasharray: 2 26;
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .river-flow {
+      opacity: 0.78;
+      animation: river-flow 3.2s linear infinite;
+    }
+    @keyframes river-flow {
+      to {
+        stroke-dashoffset: -28;
+      }
+    }
+  }
+  @media (max-width: 63.99rem) {
+    .river-glow {
+      stroke-width: 9px;
+    }
+    .river-bed {
+      stroke-width: 4.8px;
+    }
+    .river-current {
+      stroke-width: 1.9px;
+    }
+    .river-flow {
+      display: none;
+    }
+  }
+</style>
