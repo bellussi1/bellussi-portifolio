@@ -226,12 +226,22 @@ const family = names.join(" ");
   }
   @media (max-width: 32rem) {
     .actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
       gap: 0.55rem;
     }
+    .actions .ui-btn {
+      flex: 1 1 auto;
+      min-inline-size: 0;
+      max-inline-size: 100%;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      line-height: 1.2;
+      text-align: center;
+    }
     .actions .ui-btn--primary {
-      grid-column: 1/-1;
+      flex-basis: 100%;
+    }
+    .actions [data-arrow] {
+      flex: none;
     }
   }
 </style>
