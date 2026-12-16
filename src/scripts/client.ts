@@ -55,32 +55,25 @@ const updateSmoothWheel = async () => {
 smoothWheel.addEventListener("change", updateSmoothWheel);
 void updateSmoothWheel();
 
-// 1. Floating header: scrolled state + reading progress
-const island = document.querySelector<HTMLElement>("[data-island-header]");
-const islandProgress = island?.querySelector<HTMLElement>(".island-progress");
-let headerFrame = 0;
-const renderHeader = () => {
-  headerFrame = 0;
-  const max = document.documentElement.scrollHeight - window.innerHeight;
-  const y = window.scrollY;
-  if (island) island.dataset.scrolled = String(y > 16);
-  if (islandProgress) {
-    const progress = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
-    islandProgress.style.setProperty("--scroll-progress", progress.toFixed(4));
-  }
-};
-const scheduleHeader = () => {
-  if (!headerFrame) headerFrame = requestAnimationFrame(renderHeader);
-};
-window.addEventListener("scroll", scheduleHeader, { passive: true });
-window.addEventListener("resize", scheduleHeader);
-new ResizeObserver(scheduleHeader).observe(document.body);
-renderHeader();
+const isPrimaryClick = (event: MouseEvent) =>
+  !event.defaultPrevented && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
 
-// 2. Mobile drawer
+// Section anchors own the URL, history and scrolling. Supply focus without
+// moving the viewport before the anchor's native action.
 const drawer = document.querySelector<HTMLDialogElement>("[data-mobile-drawer]");
 const openBtn = document.querySelector<HTMLButtonElement>("[data-menu-open]");
-if (drawer && openBtn) {
+document.querySelectorAll<HTMLAnchorElement>("[data-nav-target]").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    if (!isPrimaryClick(event)) return;
+    const target = document.getElementById(link.hash.slice(1));
+    if (!target) return;
+    if (link.hasAttribute("data-drawer-link")) drawer?.close();
+    if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+  });
+});
+
+if (drawer && openBtn && typeof drawer.showModal === "function") {
   openBtn.hidden = false;
   openBtn.addEventListener("click", () => {
     if (drawer.open) return;
@@ -91,12 +84,8 @@ if (drawer && openBtn) {
   drawer.addEventListener("close", () => {
     if (!drawer.open) openBtn.setAttribute("aria-expanded", "false");
   });
-  drawer.querySelectorAll("[data-drawer-link]").forEach((link) => {
-    link.addEventListener("click", () => drawer.close());
-  });
-  const desktop = window.matchMedia("(min-width: 64rem)");
-  desktop.addEventListener("change", () => {
-    if (desktop.matches && drawer.open) drawer.close();
+  window.addEventListener("resize", () => {
+    if (drawer.open && openBtn.getClientRects().length === 0) drawer.close();
   });
 }
 
@@ -168,17 +157,12 @@ for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-lang-swit
   });
   link.addEventListener("pointerleave", () => clearTimeout(prefetchTimer));
   link.addEventListener("click", (event) => {
-    if (
-      event.defaultPrevented ||
-      event.button !== 0 ||
-      event.metaKey ||
-      event.ctrlKey ||
-      event.shiftKey ||
-      event.altKey
-    )
-      return;
+    if (!isPrimaryClick(event)) return;
+    const hash = document.getElementById(location.hash.slice(1)) ? location.hash : "";
+    link.hash = hash;
     try {
-      sessionStorage.setItem("portfolio-scroll-y", String(window.scrollY));
+      if (hash) sessionStorage.removeItem("portfolio-scroll-y");
+      else sessionStorage.setItem("portfolio-scroll-y", String(window.scrollY));
     } catch {}
   });
 }

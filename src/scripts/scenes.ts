@@ -6,8 +6,9 @@ const root = document.documentElement;
 let frame = 0;
 let invalid = true;
 let ranges: { el: HTMLElement; start: number; span: number; last: number }[] = [];
-let chapters: { link: HTMLAnchorElement; top: number }[] = [];
-let active: HTMLAnchorElement | undefined;
+let chapters: { id: string; top: number }[] = [];
+let active: string | undefined;
+let chapterOffset = 104;
 function measure() {
   const height = innerHeight;
   const end = root.scrollHeight - height;
@@ -18,12 +19,17 @@ function measure() {
     const finish = Math.min(end, top + el.offsetHeight - height * (pinned ? 1 : 0.58));
     return { el, start, span: Math.max(1, finish - start), last: -1 };
   });
-  chapters = nav
-    .map((link) => ({
-      link,
-      top: (document.getElementById(link.hash.slice(1))?.getBoundingClientRect().top ?? Infinity) + scrollY,
-    }))
+  const ids = new Set(nav.map((link) => link.hash.slice(1)));
+  chapters = [...ids]
+    .flatMap((id) => {
+      const target = document.getElementById(id);
+      return target ? [{ id, top: target.getBoundingClientRect().top + scrollY }] : [];
+    })
     .sort((a, b) => a.top - b.top);
+  const firstSection = document.getElementById("atlas");
+  const anchorOffset = firstSection ? Number.parseFloat(getComputedStyle(firstSection).scrollMarginTop) : 0;
+  chapterOffset = Math.max(anchorOffset || 0, 56) + 12;
+
   invalid = false;
 }
 function render() {
@@ -38,13 +44,16 @@ function render() {
     range.el.style.setProperty("--p", p.toFixed(4));
     range.el.dispatchEvent(new CustomEvent("sceneprogress", { detail: p }));
   }
-  const next = chapters.filter((c) => c.top <= y + innerHeight * 0.36 || y >= end - 1).pop()?.link;
+  const next = chapters.findLast((chapter) => chapter.top <= y + chapterOffset || y >= end - 1)?.id;
   if (next !== active) {
-    active?.removeAttribute("aria-current");
     active = next;
-    active?.setAttribute("aria-current", "location");
+    for (const link of nav) {
+      if (link.hash === "#" + active) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
   }
 }
+
 function schedule() {
   if (!frame) frame = requestAnimationFrame(render);
 }
@@ -61,6 +70,7 @@ desktop.addEventListener("change", configure);
 reducedMotion.addEventListener("change", refresh);
 window.addEventListener("resize", refresh);
 window.addEventListener("pageshow", refresh);
+window.addEventListener("hashchange", schedule);
 window.addEventListener("load", refresh);
 window.addEventListener("scroll", schedule, { passive: true });
 configure();

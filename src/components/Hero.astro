@@ -97,7 +97,7 @@ const t = getDict(locale);
     outline-offset: 5px;
   }
   .caption {
-    padding: clamp(6.5rem, 17vh, 14rem) 0 0 max(5vw, calc(50vw - 80svh));
+    padding: clamp(6.5rem, 17vh, 14rem) 0 0 var(--hero-gutter);
     width: fit-content;
     font-size: clamp(1rem, 1.22vw, 1.25rem);
   }
@@ -149,7 +149,7 @@ const t = getDict(locale);
       min-height: 0;
     }
     .caption {
-      padding: 6rem 5vw 1rem;
+      padding: 6rem var(--hero-gutter) 1rem;
     }
     h1 {
       font-size: clamp(2.6rem, 11vw, 6rem);
