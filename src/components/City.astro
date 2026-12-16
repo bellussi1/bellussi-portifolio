@@ -1,259 +1,315 @@
 ---
-const range = (n: number) => Array.from({ length: n }, (_, i) => i);
-const wave = "M0 0 C160 110 255 -134 496 -34";
-const footprint = wave + "l72 -43 C327 -177 232 67 72 -43Z";
+import { point, projectHeight, range, pitch, floors, sections, deck, face, endWall, sweep, posts } from "../lib/copan";
 
-// Shared oblique projection with Copan: X is horizontal, Y is vertical and
-// depth advances along (72, -43), i.e. -43/72 vertically per horizontal unit.
-const DEPTH = 43 / 72;
-const depth = (dx: number) => +(dx * DEPTH).toFixed(2);
-const px = (value: number) => +value.toFixed(1);
-
-function wavePoint(t: number) {
-  const u = 1 - t;
-  const x = 3 * u * u * t * 160 + 3 * u * t * t * 255 + t * t * t * 496;
-  const y = 3 * u * u * t * 110 + 3 * u * t * t * -134 + t * t * t * -34;
-  return [x, y] as const;
+import type { Locale } from "../i18n";
+interface Props {
+  locale: Locale;
 }
-
-function prism(x: number, y: number, width: number, height: number, d: number) {
-  const dd = depth(d);
-  const x0 = px(x);
-  const x1 = px(x + width);
-  const y0 = px(y);
-  const yt = px(y - height);
-  const bx0 = px(x + d);
-  const bx1 = px(x + width + d);
-  const byt = px(y - height - dd);
-  const byb = px(y - dd);
-  return {
-    front: `M${x0} ${yt}H${x1}V${y0}H${x0}Z`,
-    side: `M${x1} ${yt}L${bx1} ${byt}V${byb}L${x1} ${y0}Z`,
-    top: `M${x0} ${yt}H${x1}L${bx1} ${byt}H${bx0}Z`,
-  };
-}
-
-const towers = [
-  [540, 470, 55, 118, 20],
-  [599, 450, 42, 192, 22],
-  [648, 446, 65, 126, 20],
-  [730, 440, 50, 258, 24],
-  [820, 466, 96, 217, 30],
-  [1090, 405, 55, 223, 22],
-  [1175, 431, 91, 285, 28],
-  [1368, 492, 68, 205, 22],
+const pt = Astro.props.locale === "pt";
+const arcade = projectHeight(58);
+const lift = (dy: number) => `translate(0 ${-dy})`;
+const vents = [
+  [1, 3, -32, 14, 16],
+  [5.5, 7, -42, -11, 13],
+  [9, 11, -30, 7, 18],
+  [15, 16, -18, 38, 12],
+  [18, 20, -40, 8, 21],
+  [21.5, 23, -22, 24, 13],
 ] as const;
-
-const blocks = towers.map(([x, y, w, h, d]) => {
-  const dd = depth(d);
-  const rows = range(Math.floor(h / 9));
-  return {
-    tx: x,
-    ty: y - h,
-    front: `M0 0h${w}v${h}H0Z`,
-    side: `M${w} 0l${d} ${-dd}v${h}l${-d} ${dd}Z`,
-    top: `M0 0h${w}l${d} ${-dd}h${-w}Z`,
-    lines: rows.map((i) => `M0 ${(i + 1) * 9}H${w}`).join(""),
-    sideLines: rows.map((i) => `M${w} ${(i + 1) * 9}l${d} ${-dd}`).join(""),
-    mullions: `M${px(w * 0.33)} 0V${h}M${px(w * 0.66)} 0V${h}`,
-  };
-});
-
-const roofs = [
-  { t: 0.14, w: 24, h: 14, d: 12 },
-  { t: 0.3, w: 19, h: 11, d: 10 },
-  { t: 0.46, w: 28, h: 16, d: 13 },
-  { t: 0.62, w: 21, h: 12, d: 11 },
-  { t: 0.78, w: 24, h: 15, d: 12 },
-].map(({ t, w, h, d }) => {
-  const [wx, wy] = wavePoint(t);
-  return prism(wx - w / 2, wy, w, h, d);
-});
-
-// MASP: suspended glass box held by two red portals, drawn on the same axes.
-const masp = {
-  w: 240,
-  top: 20,
-  bottom: 86,
-  dx: 86,
-  dy: depth(86),
-  ground: 150,
-};
-const maspPlaza = `M-30 ${masp.ground}H${masp.w}L${masp.w + masp.dx} ${px(masp.ground - masp.dy)}H${masp.dx}Z`;
-const maspFrame = `M-10 ${masp.ground}V6H${masp.w + 10}V${masp.ground}`;
-const maspTop = `M0 ${masp.top}H${masp.w}L${masp.w + masp.dx} ${px(masp.top - masp.dy)}H${masp.dx}Z`;
-const maspSide = `M${masp.w} ${masp.top}L${masp.w + masp.dx} ${px(masp.top - masp.dy)}V${px(masp.bottom - masp.dy)}L${masp.w} ${masp.bottom}Z`;
-const maspFront = `M0 ${masp.top}H${masp.w}V${masp.bottom}H0Z`;
-const maspMullions = range(19)
-  .map((i) => `M${12 + i * 12} ${masp.top + 2}v${masp.bottom - masp.top - 4}`)
+const shops = [0, 2, 4, 7, 9, 11, 14, 16, 18, 21, 23];
+const stairs = range(9)
+  .map((i) => endWall(0, -40 + i * 7, -32 + i * 7, 2.5, 20 - i * 2.25))
   .join("");
-const maspSideMullions = [0.34, 0.68]
-  .map((f) => `M${px(masp.w + masp.dx * f)} ${px(masp.top - masp.dy * f)}v${masp.bottom - masp.top}`)
-  .join("");
-
-const farolDx = 28;
-const farolDy = depth(farolDx);
-const farol = "M0 420V58h10V30h10V10h9V0h22v10h9v20h10v28h10v362Z";
-
-const trees = range(14).map((i) => ({
-  x: px(780 + i * 32.3),
-  y: px(642 + Math.sin(i * 1.37) * 2.5),
-}));
 ---
 
-<svg class="city" viewBox="0 0 1440 820" fill="none" stroke="var(--ink)" stroke-width="1" aria-hidden="true">
+<svg class="city" viewBox="0 0 1440 820" fill="none" stroke-linejoin="round" aria-hidden="true">
   <defs>
-    <clipPath id="city-ground">
-      <path d="M-180 870L812 348 1600 425V950H-180Z" />
-    </clipPath>
-    <pattern
-      id="city-grid"
-      width="106"
-      height="74"
-      patternUnits="userSpaceOnUse"
-      patternTransform="matrix(1 0 1 -0.5972 0 0)"
-    >
-      <path d="M3 3H101V69H3ZM39 3V69M3 35H101M74 35V69" stroke="var(--line)" fill="var(--paper)" />
+    <linearGradient id="cp-concrete" gradientUnits="userSpaceOnUse" x1="733" x2="1399">
+      <stop stop-color="var(--concrete)" />
+      <stop offset=".18" stop-color="var(--sunlit)" />
+      <stop offset=".4" stop-color="var(--shade)" />
+      <stop offset=".65" stop-color="var(--shade)" />
+      <stop offset=".86" stop-color="var(--sunlit)" />
+      <stop offset="1" stop-color="var(--concrete)" />
+    </linearGradient>
+    <linearGradient id="cp-glazing" gradientUnits="userSpaceOnUse" x1="733" x2="1399">
+      <stop stop-color="var(--frame)" />
+      <stop offset=".14" stop-color="var(--reflection)" />
+      <stop offset=".38" stop-color="var(--frame)" />
+      <stop offset=".56" stop-color="var(--frame)" />
+      <stop offset=".75" stop-color="var(--reflection)" />
+      <stop offset="1" stop-color="var(--frame)" />
+    </linearGradient>
+    <pattern id="cp-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(48)">
+      <path d="M0 0V5" stroke="var(--muted)" opacity=".6" />
     </pattern>
-    <pattern id="city-windows" width="27" height="36" patternUnits="userSpaceOnUse">
-      <path d="M3 0V36M12 0V36M21 0V36M0 12H27M0 24H27" stroke="var(--muted)" stroke-width=".7" />
-      <path d="M4 2h7v7H4zM13 25h7v8h-7z" fill="var(--window)" stroke="none" />
-    </pattern>
-    <g id="city-floor">
-      <path d={footprint} fill="var(--face)" />
-      <path d={wave + "v14 C255 -120 160 124 0 14Z"} fill="var(--glass)" />
-      <path d={wave + "v14 C255 -120 160 124 0 14Z"} fill="url(#city-windows)" />
-      <path d="M496 -34l72 -43v14l-72 43Z" fill="var(--line)" />
-      <path d={wave} stroke="var(--paper)" stroke-width="4" />
-      <path d={wave} transform="translate(0,4)" stroke="var(--ink)" stroke-width="1.5" />
-      <path d={wave} transform="translate(0,7)" stroke="var(--face)" stroke-width="2" />
+    <g id="cp-end" fill="var(--wall)">
+      <path d={endWall(0, -64, 58, 20)} />
+      <path d={endWall(0, -40, -7, 6.5, 8) + endWall(0, -4, 12, 6.5, 8)} fill="var(--frame)" />
+      <path d={endWall(0, -39, -8, 4.5, 9)} fill="currentColor" />
+      <path d={endWall(0, 51, 61, 20)} fill="var(--frame)" />
     </g>
-    <g id="city-stack">
-      {range(4).map((i) => (
-        <use href="#city-floor" y={-14 * i} />
-      ))}
+    <g id="cp-stairs">
+      <path d={stairs} fill="var(--warm)" stroke-width=".55" />
+      <path d={`M${point(0, -40, 29)}L${point(0, 23, 9)}v-8`} stroke="var(--warm)" />
     </g>
-    <g id="city-tree">
-      <ellipse cx="4" cy="1" rx="10" ry="3" fill="var(--line)" stroke="none" opacity=".55" />
-      <path d="M0 0v-18" stroke-width="2" />
-      <path d="M0 -7Q-11 -8 -7 -19Q0 -41 7 -19Q12 -9 0 -7" fill="var(--face)" />
-      <path d="M0 -7V-22L5 -12" />
-    </g>
+    {sections.map(({ a, b, units }) => (
+      <g>
+        <g id={`cp-fin-${a}`}>
+          <path d={face(a, b, 64, 1.45)} fill="var(--shade)" />
+          <path d={deck(a, b, 53, 64, 1.45)} fill="url(#cp-concrete)" />
+          <path d={sweep(a, b, 64, 1.45)} stroke="var(--rim)" stroke-width=".58" />
+        </g>
+        <g class="plan" id={`cp-storey-${a}`}>
+          <path d={face(a, b, 53, 20)} fill="url(#cp-glazing)" />
+          <path
+            d={face(a + 1.25, a + 1.875, 53, 18) + face(a + 2, a + 2.25, 53, 18)}
+            fill="currentColor"
+            stroke="none"
+          />
+          <path d={posts(a, b, 53, 20, 0.25)} stroke="var(--concrete)" stroke-opacity=".44" stroke-width=".64" />
+          <use href={`#cp-fin-${a}`} />
+          <use href={`#cp-fin-${a}`} y={-pitch / 2} />
+          <path d={posts(a, b, 63, 20)} stroke="var(--frame)" stroke-width="1.15" />
+          {a === 0 && <use href="#cp-end" />}
+        </g>
+        <g id={`cp-apartments-${a}`}>
+          <path d={deck(a, b, -64, 64)} fill="var(--slab)" />
+          <path d={face(a, b, 64, 2, -2)} fill="var(--concrete)" />
+          <path d={face(a, b, -24, 16)} fill="var(--wall)" />
+          {units.map((t) => (
+            <g>
+              <path d={face(t + 0.125, t + 0.375, -24, 12)} fill="var(--warm)" />
+              <path d={deck(t + 0.5, t + 0.875, 17, 44)} fill="var(--shade)" />
+              <path d={face(t + 0.55, t + 0.875, 29, 8)} fill="var(--concrete)" />
+              <path d={endWall(t + 0.5, -22, 5, 12) + endWall(t, -24, 60, 16)} fill="var(--concrete)" />
+              <path d={endWall(t, 6, 16, 11)} fill="var(--frame)" />
+            </g>
+          ))}
+        </g>
+      </g>
+    ))}
   </defs>
-  <path d="M-180 870L812 348 1600 425V950H-180Z" fill="url(#city-grid)" stroke="none" />
-  <g clip-path="url(#city-ground)">
-    <path d="M-120 792H1560M-120 980L1500 12" stroke="var(--paper)" stroke-width="19" />
-    <path d="M-120 792H1560M-120 980L1500 12" stroke="var(--muted)" stroke-dasharray="8 6" />
+
+  <!-- The plinth, arcade, apartments and roof share a single projection. -->
+  <g class="plan">
+    <path d={deck(0, 24, -92, 102)} transform="translate(-80 13)" fill="url(#cp-hatch)" />
+    <g stroke="var(--line)" stroke-width="1">
+      <path d={deck(0, 24, -92, 102)} fill="var(--face)" />
+      <path d={sweep(0, 24, 114) + sweep(0, 24, 128)} />
+      <path d={sweep(0, 24, 121)} stroke-dasharray="12 7" />
+    </g>
   </g>
-  <circle data-theme-origin cx="1085" cy="239" r="148" fill="var(--red)" stroke="none" />
-  <g stroke="var(--muted)" stroke-width="1">
-    {blocks.map((block) => (
-      <g transform={`translate(${block.tx} ${block.ty})`}>
-        <path d={block.front} fill="var(--paper)" />
-        <path d={block.side} fill="var(--face)" />
-        <path d={block.top} fill="var(--paper)" />
-        <path d={block.lines} stroke-width=".65" />
-        <path d={block.sideLines} stroke-width=".65" />
-        <path d={block.mullions} stroke-width=".65" />
-      </g>
-    ))}
+  <g stroke="var(--line)">
+    <path d="M-20 659 594 745 920 788M-20 676 588 759 869 797M-20 744 460 810M531 737 400 839M121 696 -60 806M388 733 229 832M1451 571 1187 844" />
   </g>
-  <g transform="translate(1240 150)" stroke-width="1.4">
-    <path d="M40 0V-70M36 -7l4 -42 4 42" />
-    <path
-      d={farol}
-      transform={`translate(${farolDx} ${-farolDy})`}
-      fill="var(--face)"
-      stroke="var(--line)"
-      stroke-width="1"
-    />
-    <path d={farol} fill="var(--paper)" />
-    <path fill="var(--glass)" d="M13 400V72H67V400ZM25 60V28h30v32Z" />
-    <path d="M23 72v328M34 72v328M45 72v328M56 72v328" stroke="var(--line)" stroke-width="4" />
-    <path d="M0 62H80M10 38H70M20 18H60" stroke-width="4" />
-  </g>
-  <g transform="translate(668,556)">
-    <path d={footprint} fill="var(--face)" stroke-width="3" />
-    <path d="M0 0V-398M496 -34V-444M568 -77V-460M72 -43V-440" stroke-dasharray="5 6" stroke="var(--muted)" />
-    {range(6).map((i) => (
-      <g transform-origin="0 0" class="floor" style={`--rise:${-56 * i - 28}px;--cut:${i >= 4 ? -41 : 0}px`}>
-        <use href="#city-stack" />
-        {i === 3 && (
-          <g transform="translate(0,-42)" stroke="var(--red)">
-            <path d={footprint} fill="var(--paper)" stroke-width="2" />
-            <path d="M34 16l72 -43M98 22l72 -43M164 9l72 -43M240 -19l72 -43M314 -43l72 -43M390 -57l72 -43M450 -47l72 -43" />
-            <path d={wave} transform="translate(34,-22)" />
+  <g data-copan stroke="var(--frame)" stroke-width=".78" color="var(--reflection)">
+    <g data-pilotis class="plan">
+      <path d={face(0, 24, -25, 56)} fill="var(--core)" />
+      <path d={deck(0, 24, -25, 58)} fill="var(--wall)" />
+      <path d={sweep(0, 24, 23, 3)} stroke="var(--sunlit)" stroke-width="3" />
+      {shops.map((a, i) => {
+        const b = a === 23 ? 24 : a + 1.9;
+        const rise = i * 0.5;
+        return (
+          <g>
+            <path d={face(a, b, 40, 39, rise)} fill="url(#cp-glazing)" />
+            <path
+              d={face(a + 0.18, b - 0.125, 40, 24, 3 + rise)}
+              fill={i % 3 === 1 ? "var(--sunlit)" : "var(--warm)"}
+              opacity={i % 3 === 0 ? ".52" : ".9"}
+            />
+            <path d={face(a + 0.25, a + 0.5, 41, 24, rise)} fill="var(--frame)" />
+            <path d={posts(a, b, 41, 33, 0.25, rise)} stroke-width="1.3" />
+            <path d={face(a, b, 42, 4, 30 + rise)} fill="var(--warm)" />
+            <path d={deck(a, b, 40, 58, 35 + rise)} fill="var(--shade)" />
+            <path d={face(a, b, 58, 3, 33 + rise)} fill="var(--sunlit)" />
           </g>
-        )}
+        );
+      })}
+      <path d={endWall(0, -56, 41, 56)} fill="var(--shade)" />
+      <path d={endWall(0, -51, -20, 29, 5) + endWall(0, -10, 36, 29, 5)} fill="var(--warm)" />
+      <path d={endWall(0, -44, -31, 30)} fill="var(--frame)" />
+      <path d={posts(0, 24, 55, 58)} stroke-width="7" />
+      <path d={posts(0, 24, 56, 58)} stroke-width="4" stroke="var(--wall)" />
+      {[6, 13, 20].map((a) => (
+        <path d={deck(a, a + 0.75, 30, 102, 1)} fill="var(--concrete)" />
+      ))}
+      <path d={deck(0, 24, -64, 66, 58)} fill="var(--shade)" />
+      <path d={face(0, 24, 66, 4, 54)} fill="var(--concrete)" />
+      <path d={endWall(0, -64, 66, 4, 54)} fill="var(--wall)" />
+    </g>
+    <g transform={lift(arcade)}>
+      <!-- A continuous recessed spine is visible only inside the stepped section. -->
+      <g data-interior fill="var(--core)">
+        <path d={face(0, 24, -42, 345)} />
+        <path d={endWall(0, -64, -42, 345)} />
+        <path d={posts(0, 24, -42, 345, 2)} stroke="var(--frame)" stroke-width="2" />
+        {sections.map(({ a, b, cut, units }) => (
+          <g transform={lift(cut * pitch)}>
+            {range(5).map((i) => (
+              <g transform={lift(i * pitch)}>
+                <g class="plan">
+                  <path d={face(a, b, -42, 2)} fill="var(--wall)" />
+                  <path d={units.map((u) => face(u + 0.25, u + 0.5, -42, 13)).join("")} fill="var(--warm)" />
+                  <path d={deck(a, b, -42, -20)} fill="var(--wall)" />
+                </g>
+              </g>
+            ))}
+            {a === 0 && range(5).map((i) => <use href="#cp-stairs" y={-i * pitch} />)}
+          </g>
+        ))}
       </g>
-    ))}
-    <g class="floor" style="--rise:-350px;--cut:-41px">
-      <path d={footprint} fill="var(--paper)" stroke-width="2" />
-      <path d={wave} transform="translate(23,-14)" stroke-width="2" />
-      {roofs.map((roof) => (
-        <g stroke-width="1.1" stroke-linejoin="round">
-          <path d={roof.front} fill="var(--face)" />
-          <path d={roof.side} fill="var(--line)" />
-          <path d={roof.top} fill="var(--paper)" />
+      {sections.map(({ a, b, cut }) => (
+        <g>
+          {range(cut).map((i) => (
+            <use href={`#cp-storey-${a}`} y={-i * pitch} class:list={{ lit: (i * 7 + a * 5) % 13 === 2 }} />
+          ))}
+          <g data-interior transform={lift(cut * pitch)}>
+            <g class="plan">
+              {a > 0 && <path d={endWall(a, -42, 53, 40, -40)} fill="var(--wall)" />}
+              <use href={`#cp-apartments-${a}`} />
+              {b === 24 && <path d={endWall(b, -42, 48, 107)} fill="var(--shade)" />}
+              <path d={posts(a, b, 48, 106, 2)} stroke="var(--concrete)" stroke-width="2" />
+            </g>
+          </g>
+          <g data-cladding transform={lift(cut * pitch)}>
+            {range(3).map((i) => (
+              <use href={`#cp-storey-${a}`} y={-i * pitch} />
+            ))}
+          </g>
         </g>
       ))}
+      <g class="floor upper">
+        {sections.map(({ a, b, cut }) => (
+          <g transform={lift((cut + 3) * pitch)}>
+            <path data-interior class="plan" d={deck(a, b, -64, 53)} fill="var(--shade)" />
+            {range(floors - cut - 3).map((i) => (
+              <use href={`#cp-storey-${a}`} y={-i * pitch} class:list={{ lit: (i * 7 + a * 3) % 13 === 1 }} />
+            ))}
+          </g>
+        ))}
+        <g transform={lift(floors * pitch)}>
+          <g data-terrace class="plan">
+            <path d={deck(0, 24, -64, 69)} fill="var(--slab)" />
+            <path d={face(0, 24, 69, 3)} fill="url(#cp-concrete)" />
+            <path d={posts(0, 24, 69, 11, 0.25) + sweep(0, 24, 69, 11)} stroke="var(--shade)" stroke-width=".7" />
+            <path
+              d={posts(0, 24, 69, 53, 4) + posts(0, 24, -64, 53, 4)}
+              class="guides"
+              stroke-dasharray="4 4"
+              stroke="var(--muted)"
+            />
+            <path d={face(0, 24, -47, 12)} fill="var(--concrete)" />
+            {vents.map(([a, b, d, f, h]) => (
+              <g>
+                <path d={face(a, b, f, h)} fill="var(--wall)" />
+                <path d={endWall(a, d, f, h)} fill="var(--shade)" />
+                <path d={deck(a, b, d, f, h)} fill="var(--sunlit)" />
+                <path d={face(a + 0.25, a + 0.5, f, 10)} fill="var(--frame)" />
+              </g>
+            ))}
+          </g>
+          <g class="floor roof plan" data-roof>
+            <path d={endWall(0, -66, 70, 4)} fill="var(--shade)" />
+            <path d={face(0, 24, 70, 4)} fill="var(--wall)" />
+            <path d={deck(0, 24, -66, 70, 4)} fill="var(--slab)" />
+            <path
+              d={sweep(0, 24, 28, 4) + sweep(0, 24, -25, 4) + posts(0, 24, 66, 4)}
+              stroke="var(--shade)"
+              stroke-width=".65"
+            />
+            <path d={face(4, 19, 21, 10, 4)} fill="var(--wall)" />
+            <path d={deck(4, 19, -18, 21, 14)} fill="var(--concrete)" />
+            <path d={face(4, 19, 21, 2, 12)} fill="var(--warm)" />
+            <path d={deck(1, 3, -39, 24, 4) + deck(20, 23, -34, 32, 4)} fill="url(#cp-hatch)" />
+          </g>
+        </g>
+      </g>
     </g>
   </g>
-  <g transform="translate(360 592)" stroke-linejoin="miter">
-    <g class="museum">
-      <path d={maspPlaza} fill="var(--face)" stroke="var(--line)" stroke-width="1" />
-      <path d={maspFrame} stroke="var(--red)" stroke-width="12" transform={`translate(${masp.dx} ${-masp.dy})`} />
-      <path d={maspTop} fill="var(--face)" />
-      <path d={maspSide} fill="var(--line)" />
-      <path d={maspFront} fill="var(--glass)" />
-      <path d={maspMullions} stroke="var(--face)" stroke-width="2" />
-      <path d={maspSideMullions} stroke="var(--glass)" stroke-width="2" />
-      <path d={maspFront} stroke-width="1.5" />
-      <path d={maspTop} stroke-width="1.5" />
-      <path
-        d={`M0 ${masp.top}L${masp.dx} ${px(masp.top - masp.dy)}M${masp.w} ${masp.top}L${masp.w + masp.dx} ${px(masp.top - masp.dy)}`}
-        stroke-width="1.5"
-      />
-      <path d={maspFrame} stroke="var(--red)" stroke-width="12" />
+  <g class="annotations">
+    <g stroke="var(--muted)" stroke-width="1.25">
+      <path d="M722 120H758L795 174M483 483H582L658 524M1010 751H936L905 637" />
+    </g>
+    <g fill="var(--red)" stroke="var(--paper)" stroke-width="1.5">
+      <circle cx="795" cy="174" r="4" />
+      <circle cx="658" cy="524" r="4" />
+      <circle cx="905" cy="637" r="4" />
+    </g>
+    <g fill="var(--ink)" stroke="var(--paper)" stroke-width="6" paint-order="stroke" font-size="17" font-weight="550">
+      <text x="722" y="111">
+        {pt ? "Cobertura" : "Roof"}
+      </text>
+      <text x="483" y="475">
+        {pt ? "Apartamentos" : "Apartments"}
+      </text>
+      <text x="1022" y="757">
+        {pt ? "Galeria comercial" : "Shopping arcade"}
+      </text>
     </g>
   </g>
-  {trees.map(({ x, y }) => (
-    <use href="#city-tree" x={x} y={y} />
-  ))}
-  <path d="M1480 524L990 738L816 676L720 720V840" stroke="var(--paper)" stroke-width="13" />
-  <path class="route" d="M1480 524L990 738L816 676L720 720V840" stroke="var(--blue)" stroke-width="5" pathLength="1" />
 </svg>
 <style>
   .city {
     display: block;
     width: 100%;
     overflow: visible;
+    --frame: #1b2530;
+    --core: #253344;
+    --reflection: #475e71;
+    --wall: #738aa0;
+    --shade: #798b9d;
+    --concrete: #bfccd5;
+    --slab: #96aabc;
+    --sunlit: #ecddcb;
+    --warm: #ff996d;
+    --rim: #f2ebdf;
   }
-  .floor {
-    --build: clamp(0.62, 0.62 + 0.54 * var(--p, 1), 1);
-    translate: 0 calc(var(--rise) * var(--build) + var(--cut) * clamp(0, var(--p, 1) * 4 - 3, 1));
+  :global([data-theme="light"]) .city {
+    --frame: #25333e;
+    --core: #435063;
+    --reflection: #607486;
+    --wall: #9eafbd;
+    --shade: #788998;
+    --concrete: #e0e4e6;
+    --slab: #c0cdd5;
+    --sunlit: #fff7ed;
+    --warm: #ca4b2e;
+    --rim: #fcf9f3;
   }
-  .museum {
-    translate: 0 calc((1 - var(--p, 1)) * 24px);
+  .lit {
+    color: var(--warm);
   }
-  .route {
-    stroke-dasharray: 1;
-    stroke-dashoffset: calc(1 - var(--p, 1));
+  .guides {
+    opacity: clamp(0, (var(--unseal, 0) - 0.9) * 7, 0.7);
   }
-  @media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
-    .city {
-      animation: survey 0.65s ease-out;
+  .annotations {
+    display: none;
+  }
+  @media (min-width: 74rem) and (min-height: 690px) {
+    :global(#home[data-annotated]) .annotations {
+      display: block;
     }
-    .route {
-      transition: stroke-width 160ms;
+  }
+  :global(#home:not([data-show-rooms])) [data-interior],
+  :global(#home:not([data-show-roof])) [data-terrace],
+  :global(#home[data-unclad]) [data-cladding] {
+    display: none;
+  }
+  .upper {
+    translate: calc(4px * var(--section, 0)) calc(-52px * var(--section, 0));
+  }
+  /* Undo the orthographic foreshortening, turn the plan about the arcade
+     and project it again. Elevations live outside this transform, so the
+     roof, section and foundation turn on the same vertical axis. */
+  @media (min-width: 64rem) and (min-height: 681px) and (prefers-reduced-motion: no-preference) {
+    .plan {
+      transform-origin: 1000px 654px;
+      transform: scaleY(0.475) rotate(calc(3.6deg * var(--turn, 0))) scaleY(2.105263);
     }
-    .city:hover .route {
-      stroke-width: 7;
-    }
-    @keyframes survey {
-      from {
-        translate: 0 12px;
-      }
-    }
+  }
+  .roof {
+    translate: calc(3px * var(--unseal, 0)) calc(-61px * var(--unseal, 0));
   }
 </style>

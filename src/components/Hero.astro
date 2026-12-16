@@ -9,18 +9,23 @@ const { locale } = Astro.props;
 const t = getDict(locale);
 ---
 
-<section id="home" data-scene data-pin aria-labelledby="hero-title">
+<section id="home" data-lenis-prevent-wheel data-scene data-pin aria-labelledby="hero-title">
   <div class="stage">
     <div class="drawing">
-      <City />
       <button
         class="solar"
-        hidden
+        type="button"
         data-theme-toggle
         data-label-dark={t.a11y.themeToggleDark}
         data-label-light={t.a11y.themeToggleLight}
         aria-label={t.a11y.themeToggleDark}
+        hidden
       ></button>
+      <City locale={locale} />
+      <span class="legend" aria-hidden="true">
+        Copan
+        <span>{locale === "pt" ? "Corte axonométrico" : "Axonometric section"}</span>
+      </span>
     </div>
     <div class="caption">
       <h1 id="hero-title">{profile.name}</h1>
@@ -53,6 +58,22 @@ const t = getDict(locale);
   </div>
 </section>
 <style>
+  :global(html.scroll-scenes) #home[data-tour]::after {
+    height: 219svh;
+  }
+  :global(html.scroll-scenes) #home:not([data-tour])::after {
+    display: none;
+  }
+  :global(html.scroll-scenes) #home:not([data-tour]) > .stage {
+    position: relative;
+  }
+  #home:not([data-annotated]) .legend {
+    display: none;
+  }
+  #home[data-tour] .drawing {
+    will-change: transform;
+  }
+
   .stage {
     position: relative;
     isolation: isolate;
@@ -64,37 +85,55 @@ const t = getDict(locale);
     left: 50%;
     bottom: 0;
     width: min(100%, 173svh);
-    transform: translateX(-50%);
+    transform: translate(-50%, calc(-12px * var(--handoff, 0)));
     z-index: 0;
   }
   .caption {
     position: relative;
     z-index: 1;
   }
-  /* Exact overlay of the solar disc in City.astro (cx 1085, cy 239, r 148 of 1440x820). */
-  .solar {
+  .drawing > :global(svg) {
+    position: relative;
+    pointer-events: none;
+  }
+  .solar:not([hidden]) {
     position: absolute;
-    left: 75.3472%;
-    top: 29.1463%;
-    width: 20.5556%;
+    left: 75%;
+    top: 19.9%;
+    display: block;
+    width: 12%;
     aspect-ratio: 1;
-    padding: 0;
-    border: 0;
+    border: 1px solid light-dark(#a1352c, #ffa38b);
     border-radius: 50%;
-    background: transparent;
+    background: light-dark(#b74a37, #ef785f);
     transform: translate(-50%, -50%);
-    outline: 2px solid transparent;
-    outline-offset: 5px;
-    transition:
-      outline-color var(--dur-fast) var(--ease-out-expo),
-      background-color var(--dur-fast) var(--ease-out-expo);
+    cursor: pointer;
   }
   .solar:hover {
-    outline-color: var(--ink);
+    filter: brightness(1.09);
   }
   .solar:focus-visible {
     outline: 3px solid var(--ink);
     outline-offset: 5px;
+  }
+  .legend {
+    position: absolute;
+    bottom: 7%;
+    left: 5.25%;
+    display: flex;
+    gap: 0.8em;
+    align-items: center;
+    font-weight: 700;
+    color: var(--ink);
+    background: var(--paper);
+    padding: 0.2rem 0.5rem 0.2rem 0;
+  }
+  .legend span {
+    font-size: 0.86em;
+    font-weight: 400;
+    color: var(--muted);
+    border-inline-start: 1px solid var(--muted);
+    padding-inline-start: 0.8em;
   }
   .caption {
     padding: clamp(6.5rem, 17vh, 14rem) 0 0 var(--hero-gutter);
@@ -141,6 +180,9 @@ const t = getDict(locale);
     gap: 0.55rem 0.65rem;
     margin-top: 1.9rem;
   }
+  .actions .ui-btn {
+    border-radius: 0.3rem;
+  }
   @media (max-width: 63.99rem), (max-height: 680px) {
     .stage {
       display: flex;
@@ -150,6 +192,7 @@ const t = getDict(locale);
     }
     .caption {
       padding: 6rem var(--hero-gutter) 1rem;
+      max-width: 100%;
     }
     h1 {
       font-size: clamp(2.6rem, 11vw, 6rem);
@@ -157,14 +200,15 @@ const t = getDict(locale);
     .call {
       max-width: 30ch;
     }
-    .solar {
+    .solar:not([hidden]),
+    .legend {
       display: none;
     }
     .drawing {
       position: relative;
-      width: 127%;
-      left: 32%;
-      margin-top: 0;
+      width: 172%;
+      left: 16%;
+      margin-top: -7%;
     }
     .meta {
       flex-direction: column;

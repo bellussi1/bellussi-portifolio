@@ -89,9 +89,8 @@ if (drawer && openBtn && typeof drawer.showModal === "function") {
   });
 }
 
-// 3. Theme toggle with a radial reveal from the solar disc.
+// 3. Theme toggle with a radial reveal from the triggering control.
 const themeButtons = document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]");
-const themeOrigin = document.querySelector("[data-theme-origin]");
 const themeMeta = document.querySelector<HTMLMetaElement>("[data-theme-color]");
 let theme = document.documentElement.dataset.theme === "light" ? "light" : "dark";
 let themeTransition: ViewTransition | undefined;
@@ -122,13 +121,9 @@ themeButtons.forEach((button) => {
       return;
     }
 
-    const sun = themeOrigin?.getBoundingClientRect();
-    const sunX = sun ? sun.left + sun.width / 2 : -1;
-    const sunY = sun ? sun.top + sun.height / 2 : -1;
-    const sunVisible = sunX > 0 && sunX < window.innerWidth && sunY > 0 && sunY < window.innerHeight;
     const trigger = button.getBoundingClientRect();
-    const x = sunVisible ? sunX : trigger.left + trigger.width / 2;
-    const y = sunVisible ? sunY : trigger.top + trigger.height / 2;
+    const x = trigger.left + trigger.width / 2;
+    const y = trigger.top + trigger.height / 2;
     document.documentElement.style.setProperty("--vt-x", `${x}px`);
     document.documentElement.style.setProperty("--vt-y", `${y}px`);
     document.documentElement.style.setProperty(
