@@ -33,7 +33,7 @@ test("pinned scene progress follows native scrolling in both directions", async 
   }
 });
 
-test("atlas graph morphs with scroll and the river path stays continuous", async ({ page }) => {
+test("atlas graph morphs with scroll", async ({ page }) => {
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
   const poses = new Set();
@@ -55,16 +55,11 @@ test("atlas graph morphs with scroll and the river path stays continuous", async
     );
   }
   expect(poses.size).toBe(3);
+});
 
-  const river = await page.evaluate(() => {
-    const paths = [...document.querySelectorAll("[data-river-path]")];
-    return {
-      count: paths.length,
-      samePath: paths.every((path) => path.getAttribute("d") === paths[0]?.getAttribute("d")),
-      d: paths[0]?.getAttribute("d") ?? "",
-    };
-  });
-  expect(river.count).toBeGreaterThanOrEqual(3);
-  expect(river.samePath).toBe(true);
-  expect(river.d.length).toBeGreaterThan(200);
+test("page-spanning decorative river is absent", async ({ page }) => {
+  for (const path of ["/", "/en/"]) {
+    await page.goto(path);
+    await expect(page.locator("[data-river], [data-river-path]")).toHaveCount(0);
+  }
 });
