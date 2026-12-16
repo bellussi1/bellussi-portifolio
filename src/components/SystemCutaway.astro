@@ -2,43 +2,67 @@
 import { getDict, type Locale } from "../i18n";
 import { approaches, profile } from "../data/portfolio";
 
-interface Props { locale: Locale }
+interface Props {
+  locale: Locale;
+}
 const { locale } = Astro.props;
 const t = getDict(locale);
 const pt = locale === "pt";
 const layers = [
-  { label: "Interface", project: "acervo-usp", description: pt
+  {
+    label: "Interface",
+    project: "acervo-usp",
+    description: pt
       ? "No Acervo USP, a busca, os filtros e a lista de livros dividem o espaço de uma tela de celular. A seleção acompanha o leitor até a exportação em PDF."
-      : "In Acervo USP, search, filters and the book list share a phone screen. Readers can take their selection with them as a PDF." },
+      : "In Acervo USP, search, filters and the book list share a phone screen. Readers can take their selection with them as a PDF.",
+  },
   { label: pt ? "Estado" : "State", project: "ATLAS", description: approaches[0]!.description[locale] },
   { label: pt ? "Dados" : "Data", project: "ATLAS", description: approaches[2]!.description[locale] },
-  { label: pt ? "Infraestrutura" : "Infrastructure", project: "ATLAS", description: pt
+  {
+    label: pt ? "Infraestrutura" : "Infrastructure",
+    project: "ATLAS",
+    description: pt
       ? "No ATLAS, separo o conteúdo versionado da aplicação. O navegador busca os arquivos no Cloudflare R2 conforme o leitor explora o acervo."
-      : "In ATLAS, I separate versioned content from the application. The browser fetches files from Cloudflare R2 as the reader explores the collection." },
-  { label: pt ? "Qualidade" : "Quality", project: "bellussi-portifolio", description: approaches[1]!.description[locale] },
+      : "In ATLAS, I separate versioned content from the application. The browser fetches files from Cloudflare R2 as the reader explores the collection.",
+  },
+  {
+    label: pt ? "Qualidade" : "Quality",
+    project: "bellussi-portifolio",
+    description: approaches[1]!.description[locale],
+  },
 ];
-const rows = (n: number) => Array.from({length:n},(_,i)=>i);
+const rows = (n: number) => Array.from({ length: n }, (_, i) => i);
 ---
+
 <section id="approach" data-scene data-pin aria-labelledby="approach-title">
   <div class="stage">
     <div class="assembly">
       <div class="copy">
         <h2 id="approach-title">{t.approach.title}</h2>
         <div class="switches" role="group" aria-label={pt ? "Camadas do sistema" : "System layers"}>
-          {layers.map(({label},i) => (
+          {layers.map(({ label }, i) => (
             <button type="button" data-level={i} aria-controls={`level-${i}`} aria-pressed={i === 0 ? "true" : "false"}>
               {label}
             </button>
           ))}
         </div>
         <div class="explanations" aria-live="polite">
-          {layers.map(({label,description,project},i) => (
+          {layers.map(({ label, description, project }, i) => (
             <article id={`level-${i}`} data-level-panel={i}>
               <h3>{label}</h3>
               <p>{description}</p>
-              <a class="ui-btn ui-btn--ghost ui-btn--small" href={`${profile.github}/${project}`} target="_blank" rel="noopener noreferrer">
-                <span>{pt ? "Código" : "Source"} · {project}</span>
-                <span data-arrow="ne" aria-hidden="true">↗</span>
+              <a
+                class="ui-btn ui-btn--ghost ui-btn--small"
+                href={`${profile.github}/${project}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>
+                  {pt ? "Código" : "Source"} · {project}
+                </span>
+                <span data-arrow="ne" aria-hidden="true">
+                  ↗
+                </span>
               </a>
             </article>
           ))}
@@ -47,57 +71,86 @@ const rows = (n: number) => Array.from({length:n},(_,i)=>i);
       <svg viewBox="0 68 620 715" aria-hidden="true" fill="none" stroke="var(--ink)" stroke-linejoin="round">
         <defs>
           <pattern id="floor-grid" width="20" height="20" patternUnits="userSpaceOnUse">
-            <path d="M0 20V0H20" stroke="var(--muted)" stroke-width=".75"/>
+            <path d="M0 20V0H20" stroke="var(--muted)" stroke-width=".75" />
           </pattern>
           <g id="server-block">
-            <path fill="var(--paper)" d="M0 0v-34l28-12 54 23v34L54 23Z"/>
-            <path fill="var(--face)" d="M0-34l54 23v34L0 0z"/>
-            <path fill="var(--line)" d="M54-11l28-12v34L54 23z"/>
-            {rows(5).map(j=><path d={`M5 ${j*5-28}l36 15`} />)}
-            <path stroke="var(--red)" stroke-width="4" d="M46-8v5"/>
+            <path fill="var(--paper)" d="M0 0v-34l28-12 54 23v34L54 23Z" />
+            <path fill="var(--face)" d="M0-34l54 23v34L0 0z" />
+            <path fill="var(--line)" d="M54-11l28-12v34L54 23z" />
+            {rows(5).map((j) => (
+              <path d={`M5 ${j * 5 - 28}l36 15`} />
+            ))}
+            <path stroke="var(--red)" stroke-width="4" d="M46-8v5" />
           </g>
         </defs>
         <g stroke="var(--muted)" stroke-dasharray="4 5" class="projections">
-          {[44,246,374,576].map((x,j)=><path d={`M${x} ${[174,88,315,229][j]}v440`} />)}
+          {[44, 246, 374, 576].map((x, j) => (
+            <path d={`M${x} ${[174, 88, 315, 229][j]}v440`} />
+          ))}
         </g>
-        {layers.map((_,i)=>(
-          <g data-floor={i} style={`--lift:${(i-2)*68}px`} transform={`translate(0 ${224+i*42})`}>
-            <g class="slab">
-              <g class="slab-focus">
-                <path fill="var(--line)" d="M44 95l330 141 202-86v-10L246 0 44 86Z"/>
-                <path fill="var(--face)" d="M44 86l330 141v10L44 96Z"/>
-                <path fill="var(--paper)" d="M44 86L246 0l330 141-202 86z"/>
-                <g transform="matrix(1 .427 -1 .427 246 0)">
-                  <rect width="330" height="202" fill="url(#floor-grid)"/>
-                  {i===0 && <>
-                    <path fill="var(--face)" d="M12 14H318V188H12Z"/>
-                    <path fill="var(--blue)" d="M12 14H318V40H12Z"/>
-                    <path fill="var(--paper)" d="M28 54h76v120H28zM120 54h184v120H120Z"/>
-                    {rows(5).map(j=><path stroke-width="4" d={`M38 ${68+j*21}h${j===0?36:52}`}/>)}
-                    <path stroke="var(--red)" stroke-width="5" d="M136 142l35-44 25 14 28-39 26 36 35-19"/>
-                    <path d="M136 68v88h152"/>
-                  </>}
-                  {i===1 && <>
-                    <path stroke="var(--blue)" stroke-width="4" d="M44 46h126v112h116V46H170M44 46v112h126"/>
-                    {[44,170,286].map(x=>[46,158].map(y=><circle cx={x} cy={y} r="23" fill="var(--face)" stroke-width="3"/>))}
-                    <circle cx="170" cy="46" r="13" fill="var(--red)"/>
-                  </>}
-                  {i===2 && rows(8).map(j=><g transform={`translate(${14+j*38} 20)`}>
-                    <rect width="30" height="160" fill="var(--face)" />
-                    <path fill={j===3?"var(--red)":"var(--blue)"} d="M0 0h30v22H0z"/>
-                    {rows(6).map(k=><path d={`M5 ${33+k*21}h20`} />)}
-                  </g>)}
-                  {i===4 && rows(6).map(j=><g transform={`translate(${j%3*104+14} ${j<3?14:110})`}>
-                    <rect width="94" height="78" fill="var(--face)" />
-                    <path stroke="var(--blue)" stroke-width="6" d="M20 38l18 18 35-36"/>
-                  </g>)}
+        {layers
+          .map((_, i) => (
+            <g data-floor={i} style={`--lift:${(i - 2) * 68}px`} transform={`translate(0 ${224 + i * 42})`}>
+              <g class="slab">
+                <g class="slab-focus">
+                  <path fill="var(--line)" d="M44 95l330 141 202-86v-10L246 0 44 86Z" />
+                  <path fill="var(--face)" d="M44 86l330 141v10L44 96Z" />
+                  <path fill="var(--paper)" d="M44 86L246 0l330 141-202 86z" />
+                  <g transform="matrix(1 .427 -1 .427 246 0)">
+                    <rect width="330" height="202" fill="url(#floor-grid)" />
+                    {i === 0 && (
+                      <>
+                        <path fill="var(--face)" d="M12 14H318V188H12Z" />
+                        <path fill="var(--blue)" d="M12 14H318V40H12Z" />
+                        <path fill="var(--paper)" d="M28 54h76v120H28zM120 54h184v120H120Z" />
+                        {rows(5).map((j) => (
+                          <path stroke-width="4" d={`M38 ${68 + j * 21}h${j === 0 ? 36 : 52}`} />
+                        ))}
+                        <path stroke="var(--red)" stroke-width="5" d="M136 142l35-44 25 14 28-39 26 36 35-19" />
+                        <path d="M136 68v88h152" />
+                      </>
+                    )}
+                    {i === 1 && (
+                      <>
+                        <path stroke="var(--blue)" stroke-width="4" d="M44 46h126v112h116V46H170M44 46v112h126" />
+                        {[44, 170, 286].map((x) =>
+                          [46, 158].map((y) => <circle cx={x} cy={y} r="23" fill="var(--face)" stroke-width="3" />),
+                        )}
+                        <circle cx="170" cy="46" r="13" fill="var(--red)" />
+                      </>
+                    )}
+                    {i === 2 &&
+                      rows(8).map((j) => (
+                        <g transform={`translate(${14 + j * 38} 20)`}>
+                          <rect width="30" height="160" fill="var(--face)" />
+                          <path fill={j === 3 ? "var(--red)" : "var(--blue)"} d="M0 0h30v22H0z" />
+                          {rows(6).map((k) => (
+                            <path d={`M5 ${33 + k * 21}h20`} />
+                          ))}
+                        </g>
+                      ))}
+                    {i === 4 &&
+                      rows(6).map((j) => (
+                        <g transform={`translate(${(j % 3) * 104 + 14} ${j < 3 ? 14 : 110})`}>
+                          <rect width="94" height="78" fill="var(--face)" />
+                          <path stroke="var(--blue)" stroke-width="6" d="M20 38l18 18 35-36" />
+                        </g>
+                      ))}
+                  </g>
+                  {i === 3 &&
+                    rows(8).map((j) => (
+                      <use
+                        href="#server-block"
+                        x={205 + (j % 4) * 72 - (j < 4 ? 0 : 86)}
+                        y={55 + (j % 4) * 31 + (j < 4 ? 0 : 37)}
+                      />
+                    ))}
+                  <path class="edge" stroke-width="5" d="M44 91l330 141 202-86" />
                 </g>
-                {i===3 && rows(8).map(j=><use href="#server-block" x={205+j%4*72-(j<4?0:86)} y={55+j%4*31+(j<4?0:37)} />)}
-                <path class="edge" stroke-width="5" d="M44 91l330 141 202-86"/>
               </g>
             </g>
-          </g>
-        )).reverse()}
+          ))
+          .reverse()}
       </svg>
     </div>
   </div>
@@ -111,7 +164,7 @@ const rows = (n: number) => Array.from({length:n},(_,i)=>i);
     let selected = 0;
     function show(index: number) {
       selected = index;
-      floors.forEach(floor => floor.classList.toggle("active", Number(floor.dataset.floor) === index));
+      floors.forEach((floor) => floor.classList.toggle("active", Number(floor.dataset.floor) === index));
       articles.forEach((article, i) => {
         const active = i === index;
         article.toggleAttribute("inert", !active);
@@ -122,18 +175,26 @@ const rows = (n: number) => Array.from({length:n},(_,i)=>i);
     buttons.forEach((button, i) => {
       button.addEventListener("click", () => show(i));
       button.addEventListener("keydown", (event) => {
-        const step = ["ArrowRight", "ArrowDown"].includes(event.key) ? 1
-          : ["ArrowLeft", "ArrowUp"].includes(event.key) ? -1 : 0;
-        const target = event.key === "Home" ? 0
-          : event.key === "End" ? buttons.length - 1
-          : step ? (i + step + buttons.length) % buttons.length : -1;
+        const step = ["ArrowRight", "ArrowDown"].includes(event.key)
+          ? 1
+          : ["ArrowLeft", "ArrowUp"].includes(event.key)
+            ? -1
+            : 0;
+        const target =
+          event.key === "Home"
+            ? 0
+            : event.key === "End"
+              ? buttons.length - 1
+              : step
+                ? (i + step + buttons.length) % buttons.length
+                : -1;
         if (target < 0) return;
         event.preventDefault();
         show(target);
         buttons[target]?.focus();
       });
     });
-    floors.forEach(floor => {
+    floors.forEach((floor) => {
       const index = Number(floor.dataset.floor);
       floor.addEventListener("click", () => show(index));
     });
@@ -142,40 +203,175 @@ const rows = (n: number) => Array.from({length:n},(_,i)=>i);
   }
 </script>
 <style>
-  .stage {display:grid;align-items:center;padding-block:5rem 1rem}
-  .assembly {width:min(88%,88rem);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr);gap:5%;align-items:center;margin:auto;overflow-wrap:anywhere}
-  h2 {font:800 clamp(2.15rem,4.4vw,5rem)/1 var(--font-display);letter-spacing:-.045em}
-  .switches {display:none;flex-wrap:wrap;gap:.3rem;width:fit-content;max-width:100%;margin:1.9rem 0 1.7rem;padding:.32rem;border:1px solid var(--border-hairline);border-radius:1.75rem;background:color-mix(in srgb,var(--face) 52%,transparent)}
-  .interactive .switches {display:flex}
-  .switches button {display:inline-flex;align-items:center;min-height:42px;padding:.45rem .82rem;border:1px solid transparent;border-radius:999px;background:transparent;color:var(--text-secondary);font-weight:600;font-size:.88rem;line-height:1.1;transition:background-color 180ms var(--ease-out-expo),color 180ms var(--ease-out-expo),transform 180ms var(--ease-out-expo)}
-  .switches button:hover {color:var(--text-primary);background:color-mix(in srgb,var(--ink) 8%,transparent)}
-  .switches button:active {transform:scale(.96)}
-  .switches button[aria-pressed=true] {background:var(--accent);color:var(--on-accent);box-shadow:var(--shadow-soft)}
-  h3 {font-size:1.5rem;font-weight:650;letter-spacing:-.015em}
-  p {line-height:1.6;color:var(--muted);margin:.75rem 0 1.1rem;max-width:46ch;font-size:clamp(1rem,1.24vw,1.18rem)}
-  .explanations {display:block}
-  .interactive .explanations {display:grid}
-  .interactive article {grid-area:1/1;opacity:0;visibility:hidden;transform:translate3d(0,10px,0);pointer-events:none;transition:opacity 180ms ease,transform 260ms var(--ease-out-expo),visibility 0s linear 180ms}
-  .interactive article:not([inert]) {opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity 260ms ease 50ms,transform 360ms var(--ease-out-expo) 50ms,visibility 0s}
-  .interactive article + article {border-top:0}
-  svg {width:100%;max-height:80svh;overflow:visible}
-  .slab {transform:translateY(calc(var(--lift) * clamp(0, (var(--p,1) - .07)*1.32, 1)))}
-  .slab-focus {transform-box:fill-box;transform-origin:center;transition:transform 420ms var(--ease-out-expo)}
-  .interactive [data-floor] {cursor:pointer;opacity:0.46;transition:opacity 260ms ease}
-  .interactive [data-floor] .edge {stroke:var(--muted);transition:stroke 220ms ease,stroke-width 220ms ease}
-  .interactive [data-floor]:hover {opacity:.78}
-  .interactive [data-floor]:hover:not(.active) .slab-focus {transform:translateY(-5px)}
-  .interactive [data-floor].active {opacity:1}
-  .interactive [data-floor].active .slab-focus {transform:translateY(-14px) scale(1.012)}
-  .interactive [data-floor].active .edge {stroke:var(--red);stroke-width:8}
-  @media(prefers-reduced-motion:reduce){
-    .slab-focus,.switches button,.interactive [data-floor],.interactive article{transition:none}
-    .interactive [data-floor].active .slab-focus{transform:none}
+  .stage {
+    display: grid;
+    align-items: center;
+    padding-block: 5rem 1rem;
   }
-  @media(max-width:900px) {
-    .assembly {grid-template-columns:minmax(0,1fr);gap:1.6rem;padding-block:3rem 3.5rem}
-    .copy {display:block}
-    svg {max-height:48svh}
-    .switches {margin:1.25rem 0 1.3rem}
+  .assembly {
+    width: min(88%, 88rem);
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+    gap: 5%;
+    align-items: center;
+    margin: auto;
+    overflow-wrap: anywhere;
+  }
+  h2 {
+    font: 800 clamp(2.15rem, 4.4vw, 5rem)/1 var(--font-display);
+    letter-spacing: -0.045em;
+  }
+  .switches {
+    display: none;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    width: fit-content;
+    max-width: 100%;
+    margin: 1.9rem 0 1.7rem;
+    padding: 0.32rem;
+    border: 1px solid var(--border-hairline);
+    border-radius: 1.75rem;
+    background: color-mix(in srgb, var(--face) 52%, transparent);
+  }
+  .interactive .switches {
+    display: flex;
+  }
+  .switches button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding: 0.45rem 0.82rem;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.88rem;
+    line-height: 1.1;
+    transition:
+      background-color 180ms var(--ease-out-expo),
+      color 180ms var(--ease-out-expo),
+      transform 180ms var(--ease-out-expo);
+  }
+  .switches button:hover {
+    color: var(--text-primary);
+    background: color-mix(in srgb, var(--ink) 8%, transparent);
+  }
+  .switches button:active {
+    transform: scale(0.96);
+  }
+  .switches button[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--on-accent);
+    box-shadow: var(--shadow-soft);
+  }
+  h3 {
+    font-size: 1.5rem;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+  }
+  p {
+    line-height: 1.6;
+    color: var(--muted);
+    margin: 0.75rem 0 1.1rem;
+    max-width: 46ch;
+    font-size: clamp(1rem, 1.24vw, 1.18rem);
+  }
+  .explanations {
+    display: block;
+  }
+  .interactive .explanations {
+    display: grid;
+  }
+  .interactive article {
+    grid-area: 1/1;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate3d(0, 10px, 0);
+    pointer-events: none;
+    transition:
+      opacity 180ms ease,
+      transform 260ms var(--ease-out-expo),
+      visibility 0s linear 180ms;
+  }
+  .interactive article:not([inert]) {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    pointer-events: auto;
+    transition:
+      opacity 260ms ease 50ms,
+      transform 360ms var(--ease-out-expo) 50ms,
+      visibility 0s;
+  }
+  .interactive article + article {
+    border-top: 0;
+  }
+  svg {
+    width: 100%;
+    max-height: 80svh;
+    overflow: visible;
+  }
+  .slab {
+    transform: translateY(calc(var(--lift) * clamp(0, (var(--p, 1) - 0.07) * 1.32, 1)));
+  }
+  .slab-focus {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 420ms var(--ease-out-expo);
+  }
+  .interactive [data-floor] {
+    cursor: pointer;
+    opacity: 0.46;
+    transition: opacity 260ms ease;
+  }
+  .interactive [data-floor] .edge {
+    stroke: var(--muted);
+    transition:
+      stroke 220ms ease,
+      stroke-width 220ms ease;
+  }
+  .interactive [data-floor]:hover {
+    opacity: 0.78;
+  }
+  .interactive [data-floor]:hover:not(.active) .slab-focus {
+    transform: translateY(-5px);
+  }
+  .interactive [data-floor].active {
+    opacity: 1;
+  }
+  .interactive [data-floor].active .slab-focus {
+    transform: translateY(-14px) scale(1.012);
+  }
+  .interactive [data-floor].active .edge {
+    stroke: var(--red);
+    stroke-width: 8;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .slab-focus,
+    .switches button,
+    .interactive [data-floor],
+    .interactive article {
+      transition: none;
+    }
+    .interactive [data-floor].active .slab-focus {
+      transform: none;
+    }
+  }
+  @media (max-width: 900px) {
+    .assembly {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.6rem;
+      padding-block: 3rem 3.5rem;
+    }
+    .copy {
+      display: block;
+    }
+    svg {
+      max-height: 48svh;
+    }
+    .switches {
+      margin: 1.25rem 0 1.3rem;
+    }
   }
 </style>

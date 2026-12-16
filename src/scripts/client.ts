@@ -34,14 +34,18 @@ const updateSmoothWheel = async () => {
     frame = requestAnimationFrame(tick);
   });
   const navigationEvents = new AbortController();
-  document.addEventListener("click", (event) => {
-    if (lenis.isScrolling !== "smooth" || !(event.target instanceof Element)) return;
-    if (!event.target.closest('a[href^="#"], [data-menu-open]')) return;
+  document.addEventListener(
+    "click",
+    (event) => {
+      if (lenis.isScrolling !== "smooth" || !(event.target instanceof Element)) return;
+      if (!event.target.closest('a[href^="#"], [data-menu-open]')) return;
 
-    // End wheel inertia before native navigation or a modal takes focus.
-    lenis.stop();
-    lenis.start();
-  }, { capture: true, signal: navigationEvents.signal });
+      // End wheel inertia before native navigation or a modal takes focus.
+      lenis.stop();
+      lenis.start();
+    },
+    { capture: true, signal: navigationEvents.signal },
+  );
   stopSmoothWheel = () => {
     cancelAnimationFrame(frame);
     navigationEvents.abort();
@@ -105,7 +109,9 @@ let themeTransition: ViewTransition | undefined;
 
 const applyTheme = () => {
   document.documentElement.dataset.theme = theme;
-  try { localStorage.setItem("portfolio-theme", theme); } catch {}
+  try {
+    localStorage.setItem("portfolio-theme", theme);
+  } catch {}
   themeMeta?.setAttribute("content", theme === "light" ? "#f2f1eb" : "#12181c");
   themeButtons.forEach((button) => {
     button.setAttribute("aria-pressed", String(theme === "light"));
@@ -119,8 +125,10 @@ themeButtons.forEach((button) => {
   button.hidden = false;
   button.addEventListener("click", () => {
     theme = theme === "light" ? "dark" : "light";
-    if (!window.matchMedia("(prefers-reduced-motion: no-preference)").matches ||
-        typeof document.startViewTransition !== "function") {
+    if (
+      !window.matchMedia("(prefers-reduced-motion: no-preference)").matches ||
+      typeof document.startViewTransition !== "function"
+    ) {
       applyTheme();
       return;
     }
@@ -134,7 +142,10 @@ themeButtons.forEach((button) => {
     const y = sunVisible ? sunY : trigger.top + trigger.height / 2;
     document.documentElement.style.setProperty("--vt-x", `${x}px`);
     document.documentElement.style.setProperty("--vt-y", `${y}px`);
-    document.documentElement.style.setProperty("--vt-r", `${Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y))}px`);
+    document.documentElement.style.setProperty(
+      "--vt-r",
+      `${Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y))}px`,
+    );
     themeTransition?.skipTransition();
     themeTransition = document.startViewTransition(applyTheme);
   });
@@ -157,9 +168,18 @@ for (const link of document.querySelectorAll<HTMLAnchorElement>("[data-lang-swit
   });
   link.addEventListener("pointerleave", () => clearTimeout(prefetchTimer));
   link.addEventListener("click", (event) => {
-    if (event.defaultPrevented || event.button !== 0 ||
-        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    try { sessionStorage.setItem("portfolio-scroll-y", String(window.scrollY)); } catch {}
+    if (
+      event.defaultPrevented ||
+      event.button !== 0 ||
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey
+    )
+      return;
+    try {
+      sessionStorage.setItem("portfolio-scroll-y", String(window.scrollY));
+    } catch {}
   });
 }
 
@@ -170,7 +190,10 @@ if (tabRoot) {
   const panels = Array.from(tabRoot.querySelectorAll<HTMLElement>('[role="tabpanel"]'));
   const activate = (target: HTMLButtonElement) => {
     const id = target.getAttribute("aria-controls");
-    tabs.forEach((t) => { t.setAttribute("aria-selected", String(t === target)); t.tabIndex = t === target ? 0 : -1; });
+    tabs.forEach((t) => {
+      t.setAttribute("aria-selected", String(t === target));
+      t.tabIndex = t === target ? 0 : -1;
+    });
     panels.forEach((panel) => {
       const active = panel.id === id;
       panel.dataset.active = String(active);
@@ -189,11 +212,21 @@ if (tabRoot) {
   tabs.forEach((tab, i) => {
     tab.addEventListener("click", () => activate(tab));
     tab.addEventListener("keydown", (e) => {
-      const idx = e.key === "ArrowRight" || e.key === "ArrowDown" ? (i + 1) % tabs.length
-        : e.key === "ArrowLeft" || e.key === "ArrowUp" ? (i - 1 + tabs.length) % tabs.length
-        : e.key === "Home" ? 0
-        : e.key === "End" ? tabs.length - 1 : -1;
-      if (idx >= 0 && tabs[idx]) { e.preventDefault(); activate(tabs[idx]); tabs[idx].focus(); }
+      const idx =
+        e.key === "ArrowRight" || e.key === "ArrowDown"
+          ? (i + 1) % tabs.length
+          : e.key === "ArrowLeft" || e.key === "ArrowUp"
+            ? (i - 1 + tabs.length) % tabs.length
+            : e.key === "Home"
+              ? 0
+              : e.key === "End"
+                ? tabs.length - 1
+                : -1;
+      if (idx >= 0 && tabs[idx]) {
+        e.preventDefault();
+        activate(tabs[idx]);
+        tabs[idx].focus();
+      }
     });
   });
 }

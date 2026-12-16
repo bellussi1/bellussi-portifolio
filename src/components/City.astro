@@ -1,5 +1,5 @@
 ---
-const range = (n:number) => Array.from({length:n}, (_,i)=>i);
+const range = (n: number) => Array.from({ length: n }, (_, i) => i);
 const wave = "M0 0 C160 110 255 -134 496 -34";
 const footprint = wave + "l72 -43 C327 -177 232 67 72 -43Z";
 
@@ -8,15 +8,15 @@ const footprint = wave + "l72 -43 C327 -177 232 67 72 -43Z";
 const DEPTH = 43 / 72;
 
 const towers = [
-  [540,470,55,118,20],
-  [599,450,42,192,22],
-  [648,446,65,126,20],
-  [730,440,50,258,24],
-  [820,466,96,217,30],
-  [1090,405,55,223,22],
-  [1175,431,91,285,28],
-  [1320,490,86,250,24],
-  [1430,457,55,148,20],
+  [540, 470, 55, 118, 20],
+  [599, 450, 42, 192, 22],
+  [648, 446, 65, 126, 20],
+  [730, 440, 50, 258, 24],
+  [820, 466, 96, 217, 30],
+  [1090, 405, 55, 223, 22],
+  [1175, 431, 91, 285, 28],
+  [1320, 490, 86, 250, 24],
+  [1430, 457, 55, 148, 20],
 ] as const;
 
 const blocks = towers.map(([x, y, w, h, d]) => {
@@ -28,8 +28,8 @@ const blocks = towers.map(([x, y, w, h, d]) => {
     front: `M0 0h${w}v${h}H0Z`,
     side: `M${w} 0l${d} ${-dd}v${h}l${-d} ${dd}Z`,
     top: `M0 0h${w}l${d} ${-dd}h${-w}Z`,
-    lines: rows.map(i => `M0 ${(i + 1) * 9}H${w}`).join(""),
-    sideLines: rows.map(i => `M${w} ${(i + 1) * 9}l${d} ${-dd}`).join(""),
+    lines: rows.map((i) => `M0 ${(i + 1) * 9}H${w}`).join(""),
+    sideLines: rows.map((i) => `M${w} ${(i + 1) * 9}l${d} ${-dd}`).join(""),
     mullions: `M${+(w * 0.33).toFixed(1)} 0V${h}M${+(w * 0.66).toFixed(1)} 0V${h}`,
   };
 });
@@ -50,101 +50,164 @@ const farol = "M0 420V58h10V30h10V10h9V0h22v10h9v20h10v28h10v362Z";
 
 <svg class="city" viewBox="0 0 1440 820" fill="none" stroke="var(--ink)" stroke-width="1" aria-hidden="true">
   <defs>
-    <pattern id="city-grid" width="106" height="74" patternUnits="userSpaceOnUse" patternTransform="matrix(1 0 1 -0.5972 0 0)">
+    <pattern
+      id="city-grid"
+      width="106"
+      height="74"
+      patternUnits="userSpaceOnUse"
+      patternTransform="matrix(1 0 1 -0.5972 0 0)"
+    >
       <path d="M3 3H101V69H3ZM39 3V69M3 35H101M74 35V69" stroke="var(--line)" fill="var(--paper)" />
     </pattern>
     <pattern id="city-windows" width="27" height="36" patternUnits="userSpaceOnUse">
-      <path d="M3 0V36M12 0V36M21 0V36M0 12H27M0 24H27" stroke="var(--muted)" stroke-width=".7"/>
-      <path d="M4 2h7v7H4zM13 25h7v8h-7z" fill="var(--window)" stroke="none"/>
+      <path d="M3 0V36M12 0V36M21 0V36M0 12H27M0 24H27" stroke="var(--muted)" stroke-width=".7" />
+      <path d="M4 2h7v7H4zM13 25h7v8h-7z" fill="var(--window)" stroke="none" />
     </pattern>
     <g id="city-floor">
-      <path d={footprint} fill="var(--face)"/>
-      <path d={wave + "v14 C255 -120 160 124 0 14Z"} fill="var(--glass)"/>
-      <path d={wave + "v14 C255 -120 160 124 0 14Z"} fill="url(#city-windows)"/>
+      <path d={footprint} fill="var(--face)" />
+      <path d={wave + "v14 C255 -120 160 124 0 14Z"} fill="var(--glass)" />
+      <path d={wave + "v14 C255 -120 160 124 0 14Z"} fill="url(#city-windows)" />
       <path d="M496 -34l72 -43v14l-72 43Z" fill="var(--muted)" />
-      <path d={wave} stroke="var(--paper)" stroke-width="4"/>
-      <path d={wave} transform="translate(0,4)" stroke="var(--ink)" stroke-width="1.5"/>
-      <path d={wave} transform="translate(0,7)" stroke="var(--face)" stroke-width="2"/>
+      <path d={wave} stroke="var(--paper)" stroke-width="4" />
+      <path d={wave} transform="translate(0,4)" stroke="var(--ink)" stroke-width="1.5" />
+      <path d={wave} transform="translate(0,7)" stroke="var(--face)" stroke-width="2" />
     </g>
-    <g id="city-stack">{range(4).map(i=><use href="#city-floor" y={-14*i}/>)}</g>
+    <g id="city-stack">
+      {range(4).map((i) => (
+        <use href="#city-floor" y={-14 * i} />
+      ))}
+    </g>
     <g id="city-tree">
-      <path d="M0 0v-18" stroke-width="2"/><path d="M0 -7Q-11 -8 -7 -19Q0 -41 7 -19Q12 -9 0 -7" fill="var(--face)"/>
+      <path d="M0 0v-18" stroke-width="2" />
+      <path d="M0 -7Q-11 -8 -7 -19Q0 -41 7 -19Q12 -9 0 -7" fill="var(--face)" />
       <path d="M0 -7V-22L5 -12" />
     </g>
   </defs>
-  <path d="M-180 870L812 348 1600 425V950H-180Z" fill="url(#city-grid)" stroke="none"/>
-  <path d="M-80 846L764 467 1540 726M70 900L1400 345M479 891L1560 441" stroke="var(--paper)" stroke-width="19"/>
-  <path d="M-80 846L764 467 1540 726M70 900L1400 345M479 891L1560 441" stroke="var(--muted)" stroke-dasharray="8 6"/>
-  <circle data-theme-origin cx="1085" cy="239" r="148" fill="var(--red)" stroke="none"/>
+  <path d="M-180 870L812 348 1600 425V950H-180Z" fill="url(#city-grid)" stroke="none" />
+  <path d="M-80 846L764 467 1540 726M70 900L1400 345M479 891L1560 441" stroke="var(--paper)" stroke-width="19" />
+  <path d="M-80 846L764 467 1540 726M70 900L1400 345M479 891L1560 441" stroke="var(--muted)" stroke-dasharray="8 6" />
+  <circle data-theme-origin cx="1085" cy="239" r="148" fill="var(--red)" stroke="none" />
   <g stroke="var(--muted)" stroke-width="1">
-    {blocks.map(block => (
+    {blocks.map((block) => (
       <g transform={`translate(${block.tx} ${block.ty})`}>
-        <path d={block.front} fill="var(--paper)"/>
-        <path d={block.side} fill="var(--face)"/>
-        <path d={block.top} fill="var(--paper)"/>
-        <path d={block.lines} stroke-width=".65"/>
-        <path d={block.sideLines} stroke-width=".65"/>
-        <path d={block.mullions} stroke-width=".65"/>
+        <path d={block.front} fill="var(--paper)" />
+        <path d={block.side} fill="var(--face)" />
+        <path d={block.top} fill="var(--paper)" />
+        <path d={block.lines} stroke-width=".65" />
+        <path d={block.sideLines} stroke-width=".65" />
+        <path d={block.mullions} stroke-width=".65" />
       </g>
     ))}
   </g>
   <g transform="translate(1240 150)" stroke-width="1.4">
     <path d="M40 0V-70M36 -7l4 -42 4 42" />
-    <path d={farol} transform="translate(28 -16.7)" fill="var(--face)" stroke="var(--muted)" stroke-width="1"/>
-    <path d={farol} fill="var(--paper)"/>
-    <path fill="var(--glass)" d="M13 400V72H67V400ZM25 60V28h30v32Z"/>
-    <path d="M23 72v328M34 72v328M45 72v328M56 72v328" stroke="var(--paper)" stroke-width="4"/>
-    <path d="M0 62H80M10 38H70M20 18H60" stroke-width="4"/>
+    <path d={farol} transform="translate(28 -16.7)" fill="var(--face)" stroke="var(--muted)" stroke-width="1" />
+    <path d={farol} fill="var(--paper)" />
+    <path fill="var(--glass)" d="M13 400V72H67V400ZM25 60V28h30v32Z" />
+    <path d="M23 72v328M34 72v328M45 72v328M56 72v328" stroke="var(--paper)" stroke-width="4" />
+    <path d="M0 62H80M10 38H70M20 18H60" stroke-width="4" />
   </g>
   <g transform="translate(668,556)">
-    <path d={footprint} fill="var(--face)" stroke-width="3"/>
-    <path d="M0 0V-398M496 -34V-444M568 -77V-460M72 -43V-440" stroke-dasharray="5 6" stroke="var(--muted)"/>
-    {range(6).map(i=>
-      <g transform-origin="0 0" class="floor" style={`--rise:${-56*i-28}px;--cut:${i>=4?-41:0}px`}>
+    <path d={footprint} fill="var(--face)" stroke-width="3" />
+    <path d="M0 0V-398M496 -34V-444M568 -77V-460M72 -43V-440" stroke-dasharray="5 6" stroke="var(--muted)" />
+    {range(6).map((i) => (
+      <g transform-origin="0 0" class="floor" style={`--rise:${-56 * i - 28}px;--cut:${i >= 4 ? -41 : 0}px`}>
         <use href="#city-stack" />
-        {i===3 && <g transform="translate(0,-42)" stroke="var(--red)">
-          <path d={footprint} fill="var(--paper)" stroke-width="2"/>
-          <path d="M34 16l72 -43M98 22l72 -43M164 9l72 -43M240 -19l72 -43M314 -43l72 -43M390 -57l72 -43M450 -47l72 -43"/>
-          <path d={wave} transform="translate(34,-22)"/>
-        </g>}
-      </g>)}
+        {i === 3 && (
+          <g transform="translate(0,-42)" stroke="var(--red)">
+            <path d={footprint} fill="var(--paper)" stroke-width="2" />
+            <path d="M34 16l72 -43M98 22l72 -43M164 9l72 -43M240 -19l72 -43M314 -43l72 -43M390 -57l72 -43M450 -47l72 -43" />
+            <path d={wave} transform="translate(34,-22)" />
+          </g>
+        )}
+      </g>
+    ))}
     <g class="floor" style="--rise:-350px;--cut:-41px">
-      <path d={footprint} fill="var(--paper)" stroke-width="2"/>
-      <path d={wave} transform="translate(23,-14)" stroke-width="2"/>
-      {range(5).map(i=><path transform={`translate(${91+80*i} ${-9-16*i+12*Math.sin(i*1.8)})`} d="M0 0v-17l19 -10 27 6v17L27 6Z M0 -17l27 6 19 -10M27 -11V6" fill="var(--face)"/>)}
+      <path d={footprint} fill="var(--paper)" stroke-width="2" />
+      <path d={wave} transform="translate(23,-14)" stroke-width="2" />
+      {range(5).map((i) => (
+        <path
+          transform={`translate(${91 + 80 * i} ${-9 - 16 * i + 12 * Math.sin(i * 1.8)})`}
+          d="M0 0v-17l19 -10 27 6v17L27 6Z M0 -17l27 6 19 -10M27 -11V6"
+          fill="var(--face)"
+        />
+      ))}
     </g>
   </g>
   <g transform="translate(360 592)" stroke-linejoin="round">
     <g class="museum">
-      <path d={`M-30 ${masp.ground}H${masp.w}L${masp.w + masp.dx} ${masp.ground - masp.dy}H${masp.dx}Z`} fill="var(--face)" stroke="none"/>
-      <path d="M-10 150V6H250V150" stroke="var(--red)" stroke-width="12" transform={`translate(${masp.dx} ${-masp.dy})`}/>
-      <path d={`M0 ${masp.top}H${masp.w}L${masp.w + masp.dx} ${masp.top - masp.dy}H${masp.dx}Z`} fill="var(--paper)"/>
-      <path d={`M${masp.w} ${masp.top}L${masp.w + masp.dx} ${masp.top - masp.dy}V${masp.bottom - masp.dy}L${masp.w} ${masp.bottom}Z`} fill="var(--muted)"/>
-      <path d={`M0 ${masp.top}H${masp.w}V${masp.bottom}H0Z`} fill="var(--glass)"/>
-      <path d={range(20).map(i=>`M${12+i*12} ${masp.top + 2}v${masp.bottom - masp.top - 4}`).join("")} stroke="var(--face)" stroke-width="2"/>
-      <path d={`M0 ${masp.top}H${masp.w}V${masp.bottom}H0Z`} stroke-width="1.5"/>
-      <path d={`M0 ${masp.top}L${masp.dx} ${masp.top - masp.dy}M${masp.w} ${masp.top}L${masp.w + masp.dx} ${masp.top - masp.dy}`} stroke-width="1.5"/>
-      <path d="M-10 150V6H250V150" stroke="var(--red)" stroke-width="12"/>
+      <path
+        d={`M-30 ${masp.ground}H${masp.w}L${masp.w + masp.dx} ${masp.ground - masp.dy}H${masp.dx}Z`}
+        fill="var(--face)"
+        stroke="none"
+      />
+      <path
+        d="M-10 150V6H250V150"
+        stroke="var(--red)"
+        stroke-width="12"
+        transform={`translate(${masp.dx} ${-masp.dy})`}
+      />
+      <path d={`M0 ${masp.top}H${masp.w}L${masp.w + masp.dx} ${masp.top - masp.dy}H${masp.dx}Z`} fill="var(--paper)" />
+      <path
+        d={`M${masp.w} ${masp.top}L${masp.w + masp.dx} ${masp.top - masp.dy}V${masp.bottom - masp.dy}L${masp.w} ${masp.bottom}Z`}
+        fill="var(--muted)"
+      />
+      <path d={`M0 ${masp.top}H${masp.w}V${masp.bottom}H0Z`} fill="var(--glass)" />
+      <path
+        d={range(20)
+          .map((i) => `M${12 + i * 12} ${masp.top + 2}v${masp.bottom - masp.top - 4}`)
+          .join("")}
+        stroke="var(--face)"
+        stroke-width="2"
+      />
+      <path d={`M0 ${masp.top}H${masp.w}V${masp.bottom}H0Z`} stroke-width="1.5" />
+      <path
+        d={`M0 ${masp.top}L${masp.dx} ${masp.top - masp.dy}M${masp.w} ${masp.top}L${masp.w + masp.dx} ${masp.top - masp.dy}`}
+        stroke-width="1.5"
+      />
+      <path d="M-10 150V6H250V150" stroke="var(--red)" stroke-width="12" />
     </g>
   </g>
-  {range(17).map(i=><use href="#city-tree" x={780+i*33} y={638-i*3+Math.sin(i)*7}/>)}
-  <path d="M1480 524L990 738L816 676L720 720V840" stroke="var(--paper)" stroke-width="13"/>
-  <path class="route" d="M1480 524L990 738L816 676L720 720V840" stroke="var(--blue)" stroke-width="5" pathLength="1"/>
+  {range(17).map((i) => (
+    <use href="#city-tree" x={780 + i * 33} y={638 - i * 3 + Math.sin(i) * 7} />
+  ))}
+  <path d="M1480 524L990 738L816 676L720 720V840" stroke="var(--paper)" stroke-width="13" />
+  <path class="route" d="M1480 524L990 738L816 676L720 720V840" stroke="var(--blue)" stroke-width="5" pathLength="1" />
 </svg>
 <style>
- .city{display:block;width:100%;overflow:visible}
- .floor{
-   --build:clamp(.55,.55 + .6 * var(--p,1),1);
-   translate:0 calc(var(--rise) * var(--build) + var(--cut) * clamp(0, var(--p,1)*4 - 3, 1));
-   scale:1 var(--build);
-   transform-origin:0 0;
- }
- .museum{scale:1 calc(.75 + var(--p,1)*.25);transform-origin:0 125px}
- .route{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p,1))}
- @media(prefers-reduced-motion:no-preference) and (min-width:64rem){
-   .city{animation:survey .65s ease-out}
-   .route{transition:stroke-width 160ms}
-   .city:hover .route{stroke-width:7}
-   @keyframes survey{from{translate:0 12px}}
- }
+  .city {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+  .floor {
+    --build: clamp(0.55, 0.55 + 0.6 * var(--p, 1), 1);
+    translate: 0 calc(var(--rise) * var(--build) + var(--cut) * clamp(0, var(--p, 1) * 4 - 3, 1));
+    scale: 1 var(--build);
+    transform-origin: 0 0;
+  }
+  .museum {
+    scale: 1 calc(0.75 + var(--p, 1) * 0.25);
+    transform-origin: 0 125px;
+  }
+  .route {
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - var(--p, 1));
+  }
+  @media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
+    .city {
+      animation: survey 0.65s ease-out;
+    }
+    .route {
+      transition: stroke-width 160ms;
+    }
+    .city:hover .route {
+      stroke-width: 7;
+    }
+    @keyframes survey {
+      from {
+        translate: 0 12px;
+      }
+    }
+  }
 </style>

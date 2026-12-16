@@ -3,7 +3,8 @@ import type { Dictionary } from "./types";
 export const pt: Dictionary = {
   meta: {
     title: "Enzo Bellussi — Engenheiro front-end",
-    description: "Portfólio de Enzo Bellussi, engenheiro front-end em São Paulo. Experiência com Angular e TypeScript, estudo de caso do ATLAS e projetos de código aberto.",
+    description:
+      "Portfólio de Enzo Bellussi, engenheiro front-end em São Paulo. Experiência com Angular e TypeScript, estudo de caso do ATLAS e projetos de código aberto.",
     ogAlt: "Enzo Bellussi, engenheiro front-end com Angular e TypeScript, ao lado de uma gravura de São Paulo.",
     langTag: "pt-BR",
     ogLocale: "pt_BR",
@@ -53,8 +54,10 @@ export const pt: Dictionary = {
   about: {
     location: "São Paulo, Brasil",
     lead: "Trabalho com front-end desde 2022. Acompanho as mudanças da primeira decisão de interface até a entrega em produção.",
-    career: "Comecei no Banco do Brasil, onde ajudei a refatorar um portal interno. Na MarketData, cuido da arquitetura e da evolução de aplicações corporativas.",
-    independentWork: "Fora do trabalho, mantenho projetos de código aberto. Costumo partir de um problema meu, como organizar uma ida à feira do livro ou conferir se uma aplicação está pronta para ir ao ar.",
+    career:
+      "Comecei no Banco do Brasil, onde ajudei a refatorar um portal interno. Na MarketData, cuido da arquitetura e da evolução de aplicações corporativas.",
+    independentWork:
+      "Fora do trabalho, mantenho projetos de código aberto. Costumo partir de um problema meu, como organizar uma ida à feira do livro ou conferir se uma aplicação está pronta para ir ao ar.",
     educationLabel: "Formação",
     educationTitle: "Bacharelado em Ciência da Computação",
     educationDetails: "Centro Universitário das Américas · 2022–2025",
@@ -66,7 +69,8 @@ export const pt: Dictionary = {
   },
   contact: {
     title: "Vamos conversar?",
-    description: "Tenho interesse em vagas de front-end com Angular e TypeScript. Se você está montando ou ampliando uma equipe nessa área, me conte sobre a oportunidade.",
+    description:
+      "Tenho interesse em vagas de front-end com Angular e TypeScript. Se você está montando ou ampliando uma equipe nessa área, me conte sobre a oportunidade.",
     emailCta: "Enviar e-mail",
     resume: "Baixar currículo",
     copyEmail: "Copiar e-mail",

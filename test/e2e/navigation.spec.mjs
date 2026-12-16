@@ -1,8 +1,13 @@
 import { expect, test } from "@playwright/test";
 
 const sizes = [
-  [1366, 768], [1440, 900], [1920, 1080], [2560, 1440],
-  [768, 1024], [390, 844], [320, 720],
+  [1366, 768],
+  [1440, 900],
+  [1920, 1080],
+  [2560, 1440],
+  [768, 1024],
+  [390, 844],
+  [320, 720],
 ];
 
 async function openProject(page, touch) {
@@ -17,7 +22,10 @@ async function openProject(page, touch) {
   await expect.poll(() => image.evaluate((el) => el.naturalWidth)).toBeGreaterThan(0);
 }
 
-for (const [locale, path] of [["pt", "/"], ["en", "/en/"]]) {
+for (const [locale, path] of [
+  ["pt", "/"],
+  ["en", "/en/"],
+]) {
   test.describe(locale, () => {
     test("native navigation, language and keyboard preview", async ({ page, browserName, request }) => {
       const errors = [];
@@ -34,8 +42,7 @@ for (const [locale, path] of [["pt", "/"], ["en", "/en/"]]) {
       await expect(skip).toBeFocused();
       await page.keyboard.press("Enter");
       await expect(page.locator("#main")).toBeFocused();
-      const links = await page.locator("a[href]").evaluateAll((anchors) =>
-        anchors.map((a) => a.getAttribute("href")));
+      const links = await page.locator("a[href]").evaluateAll((anchors) => anchors.map((a) => a.getAttribute("href")));
       for (const link of new Set(links)) {
         if (link.startsWith("#")) await expect(page.locator(link)).toHaveCount(1);
         if (link.startsWith("/")) expect((await request.get(link)).ok(), link).toBeTruthy();
@@ -67,8 +74,11 @@ for (const [locale, path] of [["pt", "/"], ["en", "/en/"]]) {
           await page.evaluate((size) => {
             document.documentElement.style.fontSize = size + "%";
           }, scale);
-          await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth),
-            { message: `${width}px at ${scale}% root font size` }).toBeLessThanOrEqual(width);
+          await expect
+            .poll(() => page.evaluate(() => document.documentElement.scrollWidth), {
+              message: `${width}px at ${scale}% root font size`,
+            })
+            .toBeLessThanOrEqual(width);
           if (width >= 1366 && scale === 100) {
             for (const selector of ["h1", 'a[href="#contact"]', 'a[href$=".pdf"]']) {
               await expect(page.locator("#home " + selector).first()).toBeInViewport({ ratio: 1 });

@@ -196,10 +196,26 @@ export const flagship = {
     en: `Compiled collection for ATLAS v${atlasVersion}, Dec 15, 2026.`,
   },
   metrics: [
-    { href: "https://atlas.bellussi.dev/acervo/entidades", value: { en: "1,510", pt: "1.510" }, label: { en: "catalogue records", pt: "registros no acervo" } },
-    { href: "https://atlas.bellussi.dev/leituras", value: { en: "235", pt: "235" }, label: { en: "reading packages", pt: "pacotes de leitura" } },
-    { href: "https://atlas.bellussi.dev/acervo/fontes", value: { en: "2,024", pt: "2.024" }, label: { en: "sources", pt: "fontes" } },
-    { href: "https://atlas.bellussi.dev/grafos", value: { en: "5,677", pt: "5.677" }, label: { en: "typed relations", pt: "relações tipadas" } },
+    {
+      href: "https://atlas.bellussi.dev/acervo/entidades",
+      value: { en: "1,510", pt: "1.510" },
+      label: { en: "catalogue records", pt: "registros no acervo" },
+    },
+    {
+      href: "https://atlas.bellussi.dev/leituras",
+      value: { en: "235", pt: "235" },
+      label: { en: "reading packages", pt: "pacotes de leitura" },
+    },
+    {
+      href: "https://atlas.bellussi.dev/acervo/fontes",
+      value: { en: "2,024", pt: "2.024" },
+      label: { en: "sources", pt: "fontes" },
+    },
+    {
+      href: "https://atlas.bellussi.dev/grafos",
+      value: { en: "5,677", pt: "5.677" },
+      label: { en: "typed relations", pt: "relações tipadas" },
+    },
   ] satisfies MetricItem[],
   chapters: [
     {
@@ -271,9 +287,15 @@ export const experiences: ExperienceItem[] = [
     name: "MarketData",
     technologies: ["Angular", "React", "TypeScript", "Tailwind CSS", "Sass", "AWS S3", "GitLab CI/CD"],
     period: { pt: "Ago. 2024 – atual", en: "Aug. 2024 – present" },
-    context: { pt: "Consultoria · varejo, cosméticos e setor automotivo", en: "Consulting · retail, cosmetics and automotive" },
+    context: {
+      pt: "Consultoria · varejo, cosméticos e setor automotivo",
+      en: "Consulting · retail, cosmetics and automotive",
+    },
     role: { pt: "Engenheiro front-end", en: "Front-end engineer" },
-    title: { pt: "Responsabilidade técnica em projetos de indústria e meios de pagamento", en: "Technical ownership of manufacturing and digital payments projects" },
+    title: {
+      pt: "Responsabilidade técnica em projetos de indústria e meios de pagamento",
+      en: "Technical ownership of manufacturing and digital payments projects",
+    },
     description: {
       pt: "Cuido da arquitetura front-end, da manutenção das aplicações e das entregas em produção.",
       en: "I work across front-end architecture, ongoing maintenance and production releases.",
@@ -298,7 +320,10 @@ export const experiences: ExperienceItem[] = [
     period: { pt: "Out. 2022 – ago. 2024", en: "Oct. 2022 – Aug. 2024" },
     context: { pt: "Unidade de Negócios Internacionais", en: "International Business Unit" },
     role: { pt: "Estagiário em engenharia front-end", en: "Front-end engineering intern" },
-    title: { pt: "Refatoração do portal de operações internacionais", en: "Refactoring the international operations portal" },
+    title: {
+      pt: "Refatoração do portal de operações internacionais",
+      en: "Refactoring the international operations portal",
+    },
     description: {
       pt: "Ajudei a reorganizar o portal interno em Vue.js para facilitar a manutenção e o reaproveitamento dos componentes.",
       en: "I helped refactor the internal Vue.js portal so the team could maintain it and reuse its components more easily.",
@@ -325,14 +350,22 @@ export const otherWork: WorkItem[] = [
     status: { pt: "Publicado · 25 a 29 nov. 2026", en: "Published · Nov 25–29, 2026" },
     preview: {
       src: { pt: "/acervousp.webp", en: "/acervousp.webp" },
-      alt: { pt: "Busca e filtros do catálogo da Festa do Livro da USP.", en: "Search and filters in the USP Book Fair catalogue." },
+      alt: {
+        pt: "Busca e filtros do catálogo da Festa do Livro da USP.",
+        en: "Search and filters in the USP Book Fair catalogue.",
+      },
       width: 1280,
       height: 800,
     },
     technologies: ["React 19", "TypeScript", "Vite", "jsPDF", "Cloudflare Pages"],
     primaryHref: "https://acervousp.bellussi.dev",
     primaryAriaLabel: { pt: "Acervo USP: Abrir o catálogo", en: "Acervo USP: Open the catalogue" },
-    links: [{ href: "https://github.com/bellussi1/acervo-usp#readme", label: { pt: "Código e balanço", en: "Code and report" } }],
+    links: [
+      {
+        href: "https://github.com/bellussi1/acervo-usp#readme",
+        label: { pt: "Código e balanço", en: "Code and report" },
+      },
+    ],
     metrics: [
       { value: { en: "~65,000", pt: "~65 mil" }, label: { en: "visits in 5 days", pt: "visitas em 5 dias" } },
       { value: { en: "822,000", pt: "822 mil" }, label: { en: "page views", pt: "visualizações de página" } },
@@ -354,7 +387,12 @@ export const otherWork: WorkItem[] = [
     technologies: ["Python", "TypeScript", "Calibre", "Hardcover"],
     primaryHref: "https://github.com/bellussi1/koreader-ecosystem",
     primaryAriaLabel: { pt: "KOReader Ecosystem no GitHub", en: "KOReader Ecosystem on GitHub" },
-    links: [{ href: "https://github.com/bellussi1/koreader-ecosystem/releases/latest", label: { pt: "Versão atual", en: "Latest release" } }],
+    links: [
+      {
+        href: "https://github.com/bellussi1/koreader-ecosystem/releases/latest",
+        label: { pt: "Versão atual", en: "Latest release" },
+      },
+    ],
     status: { pt: "Experimental · Windows", en: "Experimental · Windows" },
     preview: {
       src: { pt: "/koreader-library-pt.webp", en: "/koreader-library-en.webp" },
@@ -443,7 +481,10 @@ export const otherWork: WorkItem[] = [
       { href: "https://github.com/bellussi1/dalibre-hardcover", label: { pt: "Hardcover", en: "Hardcover" } },
       { href: "https://github.com/bellussi1/dalibre-isbn-brasil", label: { pt: "ISBN Brasil", en: "ISBN Brasil" } },
       { href: "https://github.com/bellussi1/dalibre-openlibrary", label: { pt: "Open Library", en: "Open Library" } },
-      { href: "https://github.com/bellussi1/dalibre-plugin-template", label: { pt: "Template SDK", en: "Plugin template" } },
+      {
+        href: "https://github.com/bellussi1/dalibre-plugin-template",
+        label: { pt: "Template SDK", en: "Plugin template" },
+      },
     ],
     headline: {
       pt: "Contribuições ao núcleo em Go e três plugins de metadados sem dependências.",

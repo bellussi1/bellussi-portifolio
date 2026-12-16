@@ -36,17 +36,15 @@ const navItems = [
     </a>
 
     <nav aria-label={t.a11y.mainNav} class="hidden items-center gap-0.5 lg:flex" data-desktop-nav>
-      {
-        navItems.map((item) => (
-          <a
-            href={item.href}
-            data-nav-target={item.id}
-            class="nav-pill pill-interactive inline-flex min-h-9 items-center rounded-full px-3 py-1.5 text-[0.84rem] font-medium whitespace-nowrap text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
-          >
-            {item.label}
-          </a>
-        ))
-      }
+      {navItems.map((item) => (
+        <a
+          href={item.href}
+          data-nav-target={item.id}
+          class="nav-pill pill-interactive inline-flex min-h-9 items-center rounded-full px-3 py-1.5 text-[0.84rem] font-medium whitespace-nowrap text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
+        >
+          {item.label}
+        </a>
+      ))}
     </nav>
 
     <div class="flex items-center gap-1 sm:gap-1.5">
@@ -89,11 +87,27 @@ const navItems = [
         aria-pressed="false"
         class="ui-icon-btn"
       >
-        <svg class="h-[18px] w-[18px] [[data-theme='light']_&]:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <svg
+          class="h-[18px] w-[18px] [[data-theme='light']_&]:hidden"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
           <circle cx="12" cy="12" r="3.5" />
           <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
         </svg>
-        <svg class="hidden h-[18px] w-[18px] [[data-theme='light']_&]:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <svg
+          class="hidden h-[18px] w-[18px] [[data-theme='light']_&]:block"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.8"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
           <path d="M19.5 15.5A8 8 0 0 1 8.5 4.5a8.2 8.2 0 1 0 11 11Z" />
           <path d="M16 3v4m-2-2h4" />
         </svg>
@@ -115,7 +129,10 @@ const navItems = [
       </button>
     </div>
   </div>
-  <span class="island-progress pointer-events-none absolute inset-x-4 bottom-0 h-[2px] rounded-full" aria-hidden="true"></span>
+  <span
+    class="island-progress pointer-events-none absolute inset-x-4 bottom-0 h-[2px] rounded-full"
+    aria-hidden="true"
+  ></span>
 </header>
 
 <!-- Mobile Drawer -->
@@ -128,35 +145,32 @@ const navItems = [
   <div class="flex items-center justify-between">
     <BrandLogo variant="monogram" />
     <form method="dialog">
-      <button
-        type="submit"
-        data-menu-close
-        aria-label={t.a11y.closeMenu}
-        class="ui-icon-btn text-lg"
-      >
+      <button type="submit" data-menu-close aria-label={t.a11y.closeMenu} class="ui-icon-btn text-lg">
         ×
       </button>
     </form>
   </div>
   <nav class="flex flex-col gap-2">
-    {
-      navItems.map((item, i) => (
-        <a
-          href={item.href}
-          data-drawer-link
-          class="pill-interactive flex min-h-14 items-center justify-between rounded-2xl border border-transparent px-4 py-2 text-2xl font-medium text-[var(--text-primary)] hover:border-[var(--border-hairline)] hover:bg-[var(--bg-elevated)] hover:text-[var(--accent)]"
-        >
-          <span>{item.label}</span>
-          <span aria-hidden="true" class="font-mono-tech text-xs text-[var(--text-secondary)]">0{i + 1} ↘</span>
-        </a>
-      ))
-    }
+    {navItems.map((item, i) => (
+      <a
+        href={item.href}
+        data-drawer-link
+        class="pill-interactive flex min-h-14 items-center justify-between rounded-2xl border border-transparent px-4 py-2 text-2xl font-medium text-[var(--text-primary)] hover:border-[var(--border-hairline)] hover:bg-[var(--bg-elevated)] hover:text-[var(--accent)]"
+      >
+        <span>{item.label}</span>
+        <span aria-hidden="true" class="font-mono-tech text-xs text-[var(--text-secondary)]">
+          0{i + 1} ↘
+        </span>
+      </a>
+    ))}
   </nav>
   <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--border-hairline)] p-4 text-xs text-[var(--text-secondary)]">
     <span>{t.about.location}</span>
     <a href={profile.resumes[locale]} download class="ui-btn ui-btn--primary ui-btn--small">
       <span>{t.contact.resume}</span>
-      <span data-arrow="down" aria-hidden="true">↓</span>
+      <span data-arrow="down" aria-hidden="true">
+        ↓
+      </span>
     </a>
   </div>
 </dialog>

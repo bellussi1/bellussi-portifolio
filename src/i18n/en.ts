@@ -3,8 +3,10 @@ import type { Dictionary } from "./types";
 export const en: Dictionary = {
   meta: {
     title: "Enzo Bellussi — Front-end engineer",
-    description: "Enzo Bellussi’s portfolio. Front-end engineer in São Paulo working with Angular and TypeScript. Read the ATLAS case study and explore my open-source projects.",
-    ogAlt: "Enzo Bellussi, a front-end engineer working with Angular and TypeScript, beside an illustration of São Paulo.",
+    description:
+      "Enzo Bellussi’s portfolio. Front-end engineer in São Paulo working with Angular and TypeScript. Read the ATLAS case study and explore my open-source projects.",
+    ogAlt:
+      "Enzo Bellussi, a front-end engineer working with Angular and TypeScript, beside an illustration of São Paulo.",
     langTag: "en",
     ogLocale: "en_US",
     ogLocaleAlternate: "pt_BR",
@@ -53,8 +55,10 @@ export const en: Dictionary = {
   about: {
     location: "São Paulo, Brazil",
     lead: "I’ve worked in front-end development since 2022. I follow changes from the first interface decision through to production.",
-    career: "I started at Banco do Brasil, where I helped refactor an internal portal. At MarketData, I work on the architecture and ongoing development of enterprise applications.",
-    independentWork: "Outside work, I maintain open-source projects. They usually start with a problem of my own, like planning a book fair visit or checking whether an app is ready to deploy.",
+    career:
+      "I started at Banco do Brasil, where I helped refactor an internal portal. At MarketData, I work on the architecture and ongoing development of enterprise applications.",
+    independentWork:
+      "Outside work, I maintain open-source projects. They usually start with a problem of my own, like planning a book fair visit or checking whether an app is ready to deploy.",
     educationLabel: "Education",
     educationTitle: "BSc in Computer Science",
     educationDetails: "Centro Universitário das Américas · 2022–2025",
@@ -66,7 +70,8 @@ export const en: Dictionary = {
   },
   contact: {
     title: "Let’s talk.",
-    description: "I’m open to front-end roles with Angular and TypeScript. If you’re building or growing a team in that area, I’d like to hear about the role.",
+    description:
+      "I’m open to front-end roles with Angular and TypeScript. If you’re building or growing a team in that area, I’d like to hear about the role.",
     emailCta: "Send an email",
     resume: "Download resume",
     copyEmail: "Copy email",

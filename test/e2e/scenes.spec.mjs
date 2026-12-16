@@ -9,14 +9,16 @@ test("pinned scene progress follows native scrolling in both directions", async 
   expect(await pinned.count()).toBeGreaterThanOrEqual(3);
   for (const scene of await pinned.all()) {
     const [top, span] = await scene.evaluate((el) => [
-      el.getBoundingClientRect().top + scrollY, el.offsetHeight - innerHeight,
+      el.getBoundingClientRect().top + scrollY,
+      el.offsetHeight - innerHeight,
     ]);
     expect(span).toBeGreaterThan(0);
     const geometry = new Map();
     for (const progress of [0, 0.25, 0.5, 0.75, 1, 0.5, 0]) {
       await page.evaluate((y) => scrollTo({ top: y, behavior: "instant" }), top + progress * span);
-      await expect.poll(() => scene.evaluate((el) =>
-        parseFloat(getComputedStyle(el).getPropertyValue("--p")))).toBeCloseTo(progress, 1);
+      await expect
+        .poll(() => scene.evaluate((el) => parseFloat(getComputedStyle(el).getPropertyValue("--p"))))
+        .toBeCloseTo(progress, 1);
       const pose = await scene.evaluate((el) => {
         const parts = el.querySelectorAll(".floor, .slab, [data-node]");
         return Array.from(parts, (part) => {

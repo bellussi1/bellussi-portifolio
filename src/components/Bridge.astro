@@ -1,58 +1,92 @@
 ---
-const range = (n:number) => Array.from({length:n},(_,i)=>i);
-const skyline = range(36).map(i=>({x: i*38-34,y: 222 - 24*Math.sin(i/3) - (i*29%87),w: 22+(i*11%19)}));
+const range = (n: number) => Array.from({ length: n }, (_, i) => i);
+const skyline = range(36).map((i) => ({
+  x: i * 38 - 34,
+  y: 222 - 24 * Math.sin(i / 3) - ((i * 29) % 87),
+  w: 22 + ((i * 11) % 19),
+}));
 const road = "M-10 377C312 260 966 350 1260 220";
 // Both fans terminate on the same Bézier curves used to draw their decks.
 function anchor(t: number, rear: boolean) {
   const u = 1 - t;
-  const cubic = (a:number,b:number,c:number,d:number) =>
-    (u*u*u*a + 3*u*u*t*b + 3*u*t*t*c + t*t*t*d).toFixed(1);
+  const cubic = (a: number, b: number, c: number, d: number) =>
+    (u * u * u * a + 3 * u * u * t * b + 3 * u * t * t * c + t * t * t * d).toFixed(1);
   return rear
-    ? `${cubic(-10,202,901,1210)} ${cubic(232,257,300,362)}`
-    : `${cubic(-10,312,966,1260)} ${cubic(377,260,350,220)}`;
+    ? `${cubic(-10, 202, 901, 1210)} ${cubic(232, 257, 300, 362)}`
+    : `${cubic(-10, 312, 966, 1260)} ${cubic(377, 260, 350, 220)}`;
 }
 ---
+
 <svg viewBox="0 0 1200 480" aria-hidden="true" fill="none" stroke="var(--ink)" stroke-linejoin="round">
   <defs>
     <pattern id="pinheiros-windows" width="8" height="10" patternUnits="userSpaceOnUse">
-      <path stroke="var(--muted)" stroke-width="2" d="M2 5h4"/>
+      <path stroke="var(--muted)" stroke-width="2" d="M2 5h4" />
     </pattern>
   </defs>
   <g stroke="var(--line)">
-    {skyline.map(({x,y,w})=><g>
-      <rect x={x} y={y} width={w} height={350-y} fill="var(--paper)"/>
-      <rect x={x+3} y={y+5} width={w-6} height={335-y} fill="url(#pinheiros-windows)" opacity=".5"/>
-      <path d={`M${x+7} ${y}v-7h8v7`} />
-    </g>)}
+    {skyline.map(({ x, y, w }) => (
+      <g>
+        <rect x={x} y={y} width={w} height={350 - y} fill="var(--paper)" />
+        <rect x={x + 3} y={y + 5} width={w - 6} height={335 - y} fill="url(#pinheiros-windows)" opacity=".5" />
+        <path d={`M${x + 7} ${y}v-7h8v7`} />
+      </g>
+    ))}
   </g>
-  <path fill="var(--face)" stroke="var(--line)" d="M0 335h1200v145H0Z"/>
+  <path fill="var(--face)" stroke="var(--line)" d="M0 335h1200v145H0Z" />
   <g stroke="var(--muted)">
-    {range(75).map(i=><path d={`M${(i*167)%1180} ${344+i*17%120}h${12+i*31%57}`} opacity={.2+i%3*.1} />)}
+    {range(75).map((i) => (
+      <path
+        d={`M${(i * 167) % 1180} ${344 + ((i * 17) % 120)}h${12 + ((i * 31) % 57)}`}
+        opacity={0.2 + (i % 3) * 0.1}
+      />
+    ))}
   </g>
   <g fill="var(--line)">
-    {[78,275,917,1107].map((x,i)=><path d={`M${x} 301v${65+i*2}h21v-93h-21Z`} />)}
+    {[78, 275, 917, 1107].map((x, i) => (
+      <path d={`M${x} 301v${65 + i * 2}h21v-93h-21Z`} />
+    ))}
     <path d="M506 409L688 24h17L544 409Z" />
-    <path d="M544 409L705 24l7 12-149 379-19-6" fill="var(--muted)"/>
+    <path d="M544 409L705 24l7 12-149 379-19-6" fill="var(--muted)" />
   </g>
   <g class="cables" stroke="var(--blue)">
-    {range(17).map(i=><path pathLength="1" d={`M${anchor(.06+i*.027,true)}L${696-i*2} ${32+i*5}L${anchor(.96-i*.021,true)}`}/>)}
+    {range(17).map((i) => (
+      <path
+        pathLength="1"
+        d={`M${anchor(0.06 + i * 0.027, true)}L${696 - i * 2} ${32 + i * 5}L${anchor(0.96 - i * 0.021, true)}`}
+      />
+    ))}
   </g>
-  <path d="M-10 232C202 257 901 300 1210 362" stroke="var(--ink)" stroke-width="17"/>
-  <path d="M-10 229C202 254 901 297 1210 359" stroke="var(--face)" stroke-width="8"/>
-  <path d="M489 24L656 409h39L509 24Z" fill="var(--paper)" stroke-width="2"/>
-  <path d="M509 24L695 409l14-6L519 35Z" fill="var(--muted)"/>
-  <path d="M492 401h228l11 21H479Z" fill="var(--line)"/>
-  <path d="M478 422h254v10H478Z" fill="var(--muted)"/>
+  <path d="M-10 232C202 257 901 300 1210 362" stroke="var(--ink)" stroke-width="17" />
+  <path d="M-10 229C202 254 901 297 1210 359" stroke="var(--face)" stroke-width="8" />
+  <path d="M489 24L656 409h39L509 24Z" fill="var(--paper)" stroke-width="2" />
+  <path d="M509 24L695 409l14-6L519 35Z" fill="var(--muted)" />
+  <path d="M492 401h228l11 21H479Z" fill="var(--line)" />
+  <path d="M478 422h254v10H478Z" fill="var(--muted)" />
   <g class="cables" stroke-width="1.5">
-    {range(17).map(i=><path pathLength="1" d={`M${anchor(.04+i*.022,false)}L${500+i*2.2} ${34+i*5}L${anchor(.92-i*.025,false)}`}/>)}
+    {range(17).map((i) => (
+      <path
+        pathLength="1"
+        d={`M${anchor(0.04 + i * 0.022, false)}L${500 + i * 2.2} ${34 + i * 5}L${anchor(0.92 - i * 0.025, false)}`}
+      />
+    ))}
   </g>
   <path d={road} stroke-width="22" />
   <path d={road} stroke="var(--paper)" stroke-width="13" />
   <path d={road} stroke-width="1.5" stroke-dasharray="17 6" />
-  <path d={road} class="flow" stroke="var(--red)" stroke-width="10" stroke-linecap="round" pathLength="1"/>
+  <path d={road} class="flow" stroke="var(--red)" stroke-width="10" stroke-linecap="round" pathLength="1" />
 </svg>
 <style>
-  svg {display:block;width:100%;height:auto}
-  .cables {stroke-dasharray:1;stroke-dashoffset:calc(1 - clamp(0, var(--p,1) * 1.7, 1))}
-  .flow {stroke-dasharray:.032 1;stroke-dashoffset:calc(-.9 * clamp(0, (var(--p,1) - .12) * 1.42, 1))}
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .cables {
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - clamp(0, var(--p, 1) * 1.7, 1));
+  }
+  .flow {
+    stroke-dasharray: 0.032 1;
+    stroke-dashoffset: calc(-0.9 * clamp(0, (var(--p, 1) - 0.12) * 1.42, 1));
+  }
 </style>

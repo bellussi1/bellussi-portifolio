@@ -13,11 +13,16 @@ for (const path of ["/", "/en/"]) {
           const { violations } = await new AxeBuilder({ page })
             .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
             .analyze();
-          expect.soft(violations.map(({ id, nodes }) => ({
-            id,
-            targets: nodes.map((node) => node.target),
-            reason: nodes[0].failureSummary,
-          })), theme).toEqual([]);
+          expect
+            .soft(
+              violations.map(({ id, nodes }) => ({
+                id,
+                targets: nodes.map((node) => node.target),
+                reason: nodes[0].failureSummary,
+              })),
+              theme,
+            )
+            .toEqual([]);
           if (theme === "dark") {
             const button = page.locator("[data-theme-toggle]:visible").first();
             if (width === 320) await button.tap();

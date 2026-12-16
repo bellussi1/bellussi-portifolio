@@ -42,14 +42,17 @@ const jsonLd = {
       name: t.meta.title,
       description: t.meta.description,
       dateModified: "2026-12-16",
-      primaryImageOfPage: { "@type": "ImageObject", url: openGraphImage, width: 1200, height: 630, caption: t.meta.ogAlt },
+      primaryImageOfPage: {
+        "@type": "ImageObject",
+        url: openGraphImage,
+        width: 1200,
+        height: 630,
+        caption: t.meta.ogAlt,
+      },
       inLanguage: t.meta.langTag,
       isPartOf: { "@id": `${profile.siteUrl}#website` },
       mainEntity: { "@id": `${profile.siteUrl}#person` },
-      mentions: [
-        { "@id": `${profile.siteUrl}#atlas` },
-        { "@id": `${profile.siteUrl}#acervo-usp` },
-      ],
+      mentions: [{ "@id": `${profile.siteUrl}#atlas` }, { "@id": `${profile.siteUrl}#acervo-usp` }],
     },
     {
       "@type": "Person",

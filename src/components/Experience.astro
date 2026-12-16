@@ -3,7 +3,9 @@ import NumericText from "./NumericText.astro";
 import { getDict, type Locale } from "../i18n";
 import { experiences, profile } from "../data/portfolio";
 
-interface Props { locale: Locale }
+interface Props {
+  locale: Locale;
+}
 const { locale } = Astro.props;
 const t = getDict(locale);
 const stops = [
@@ -12,6 +14,7 @@ const stops = [
 ];
 const route = "M54 44V75Q54 85 62 93L146 177Q154 185 154 194V225Q154 235 146 243L98 291Q90 299 90 309V324";
 ---
+
 <section id="experience" data-scene aria-labelledby="experience-title">
   <div class="journey">
     <div class="directory">
@@ -19,26 +22,34 @@ const route = "M54 44V75Q54 85 62 93L146 177Q154 185 154 194V225Q154 235 146 243
       <nav aria-label={t.experience.title}>
         <svg viewBox="0 0 420 370" aria-hidden="true" fill="none">
           <g stroke="var(--line)" stroke-width="1.4">
-            {Array.from({length: 10},(_,i) => <path d={`M${i*16} 155l80 80v40l-83 83 M${i*17+100} 16v72l45 45h140`} />)}
+            {Array.from({ length: 10 }, (_, i) => (
+              <path d={`M${i * 16} 155l80 80v40l-83 83 M${i * 17 + 100} 16v72l45 45h140`} />
+            ))}
             <path d="M16 15v160l48 48v123M26 15v173l46 46h336M26 57h359M20 250h376M40 270h335" />
           </g>
-          <path d="M8 194H250q9 0 18-9l84-84q9-9 18-9h38" stroke="var(--blue)" stroke-width="5"/>
-          <path d="M54 44V18M90 324v28" stroke="var(--muted)" stroke-width="8"/>
-          <path d={route} stroke="var(--face)" stroke-width="13"/>
-          <path d={route} class="trace" stroke="var(--red)" stroke-width="9" pathLength="1"/>
-          {stops.map(({x,y})=><circle cx={x} cy={y} r="11" fill="var(--paper)" stroke="var(--ink)" stroke-width="4"/>)}
+          <path d="M8 194H250q9 0 18-9l84-84q9-9 18-9h38" stroke="var(--blue)" stroke-width="5" />
+          <path d="M54 44V18M90 324v28" stroke="var(--muted)" stroke-width="8" />
+          <path d={route} stroke="var(--face)" stroke-width="13" />
+          <path d={route} class="trace" stroke="var(--red)" stroke-width="9" pathLength="1" />
+          {stops.map(({ x, y }) => (
+            <circle cx={x} cy={y} r="11" fill="var(--paper)" stroke="var(--ink)" stroke-width="4" />
+          ))}
           <circle class="train" r="8" fill="var(--red)" stroke="var(--paper)" stroke-width="3" />
         </svg>
-        {stops.map(({id,name,x,y},i) => (
-          <a href={`#${id}`} style={`left:${(x+16)/4.2}%;top:${y/3.7}%`} data-station={i}>
+        {stops.map(({ id, name, x, y }, i) => (
+          <a href={`#${id}`} style={`left:${(x + 16) / 4.2}%;top:${y / 3.7}%`} data-station={i}>
             <span>{name}</span>
-            <span class="station-arrow" aria-hidden="true">↘</span>
+            <span class="station-arrow" aria-hidden="true">
+              ↘
+            </span>
           </a>
         ))}
       </nav>
       <a class="ui-btn ui-btn--ghost ui-btn--small cv" href={profile.resumes[locale]} download>
         <span>{t.contact.resume}</span>
-        <span data-arrow="down" aria-hidden="true">↓</span>
+        <span data-arrow="down" aria-hidden="true">
+          ↓
+        </span>
       </a>
     </div>
     <div>
@@ -46,7 +57,7 @@ const route = "M54 44V75Q54 85 62 93L146 177Q154 185 154 194V225Q154 235 146 243
         <p>{t.about.educationDetails}</p>
         <h3 id="education-name">{t.about.educationTitle}</h3>
       </article>
-      {[...experiences].reverse().map(exp => (
+      {[...experiences].reverse().map((exp) => (
         <article id={exp.id} aria-labelledby={`experience-${exp.id}-name`}>
           <p>{exp.period[locale]}</p>
           <h3 id={`experience-${exp.id}-name`}>{exp.name}</h3>
@@ -54,7 +65,13 @@ const route = "M54 44V75Q54 85 62 93L146 177Q154 185 154 194V225Q154 235 146 243
           <p class="context">{exp.context[locale]}</p>
           <h4>{exp.title[locale]}</h4>
           <p>{exp.description[locale]}</p>
-          <ul>{exp.bullets[locale].map(bullet => <li><NumericText text={bullet} /></li>)}</ul>
+          <ul>
+            {exp.bullets[locale].map((bullet) => (
+              <li>
+                <NumericText text={bullet} />
+              </li>
+            ))}
+          </ul>
           <small>{exp.technologies.join(" · ")}</small>
         </article>
       ))}
@@ -67,18 +84,21 @@ const route = "M54 44V75Q54 85 62 93L146 177Q154 185 154 194V225Q154 235 146 243
   const stops = journey?.querySelectorAll<HTMLAnchorElement>("[data-station]");
   if (journey && stops) {
     let current = -1;
-    journey.addEventListener("sceneprogress", event => {
+    journey.addEventListener("sceneprogress", (event) => {
       const p = (event as CustomEvent<number>).detail;
-      const next = p < .50 ? 0 : p < .68 ? 1 : 2;
+      const next = p < 0.5 ? 0 : p < 0.68 ? 1 : 2;
       if (current === next) return;
       stops[current]?.removeAttribute("aria-current");
       stops[next]?.setAttribute("aria-current", "step");
       current = next;
     });
     stops.forEach((stop, index) => {
-      stop.addEventListener("keydown", event => {
-        const step = ["ArrowDown", "ArrowRight"].includes(event.key) ? 1
-          : ["ArrowUp", "ArrowLeft"].includes(event.key) ? -1 : 0;
+      stop.addEventListener("keydown", (event) => {
+        const step = ["ArrowDown", "ArrowRight"].includes(event.key)
+          ? 1
+          : ["ArrowUp", "ArrowLeft"].includes(event.key)
+            ? -1
+            : 0;
         if (!step) return;
         event.preventDefault();
         stops[(index + step + stops.length) % stops.length]?.focus();
@@ -88,58 +108,180 @@ const route = "M54 44V75Q54 85 62 93L146 177Q154 185 154 194V225Q154 235 146 243
 </script>
 <style>
   .journey {
-    --trip: clamp(0, (var(--p,1) - .38) * 2.56, 1);
-    margin:auto; width:min(88%,88rem); display:grid; grid-template-columns:minmax(0,4fr) minmax(0,5fr);
-    gap:8%; align-items:start; padding-block:clamp(4rem,9vw,10rem); overflow-wrap:anywhere;
+    --trip: clamp(0, (var(--p, 1) - 0.38) * 2.56, 1);
+    margin: auto;
+    width: min(88%, 88rem);
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+    gap: 8%;
+    align-items: start;
+    padding-block: clamp(4rem, 9vw, 10rem);
+    overflow-wrap: anywhere;
   }
-  @media (min-width: 901px) and (min-height:740px) and (prefers-reduced-motion:no-preference) {
-    .directory {position:sticky;top:13vh}
+  @media (min-width: 901px) and (min-height: 740px) and (prefers-reduced-motion: no-preference) {
+    .directory {
+      position: sticky;
+      top: 13vh;
+    }
   }
-  .directory {container-type:inline-size}
-  h2 {font:800 min(14cqw,clamp(2.1rem,4.25vw,4.75rem))/1 var(--font-display);letter-spacing:-.045em}
-  nav {position:relative;max-width:min(28rem,52vh);margin-block:2rem 1.25rem}
-  svg {display:block;width:100%;overflow:visible}
-  .trace {stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--trip))}
-  .train {offset-path:path("M54 44V75Q54 85 62 93L146 177Q154 185 154 194V225Q154 235 146 243L98 291Q90 299 90 309V324"); offset-distance:calc(100% * var(--trip))}
+  .directory {
+    container-type: inline-size;
+  }
+  h2 {
+    font: 800 min(14cqw, clamp(2.1rem, 4.25vw, 4.75rem))/1 var(--font-display);
+    letter-spacing: -0.045em;
+  }
+  nav {
+    position: relative;
+    max-width: min(28rem, 52vh);
+    margin-block: 2rem 1.25rem;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    overflow: visible;
+  }
+  .trace {
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - var(--trip));
+  }
+  .train {
+    offset-path: path("M54 44V75Q54 85 62 93L146 177Q154 185 154 194V225Q154 235 146 243L98 291Q90 299 90 309V324");
+    offset-distance: calc(100% * var(--trip));
+  }
   nav a {
-    position:absolute;
-    transform:translateY(-50%);
-    display:inline-flex;
-    align-items:center;
-    gap:.35em;
-    min-height:44px;
-    max-width:72%;
-    padding:.35em .55em;
-    border-radius:.55rem;
-    background:var(--paper);
-    color:var(--ink);
-    font-weight:650;
-    font-size:clamp(.86rem,1.32vw,1.2rem);
-    line-height:1.12;
-    text-decoration:none;
-    transition:background-color 160ms var(--ease-out-expo),color 160ms var(--ease-out-expo);
+    position: absolute;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    min-height: 44px;
+    max-width: 72%;
+    padding: 0.35em 0.55em;
+    border-radius: 0.55rem;
+    background: var(--paper);
+    color: var(--ink);
+    font-weight: 650;
+    font-size: clamp(0.86rem, 1.32vw, 1.2rem);
+    line-height: 1.12;
+    text-decoration: none;
+    transition:
+      background-color 160ms var(--ease-out-expo),
+      color 160ms var(--ease-out-expo);
   }
-  nav a span:first-child {min-width:0;overflow-wrap:anywhere}
-  .station-arrow {color:var(--red);flex-shrink:0;transition:transform 160ms var(--ease-out-expo)}
-  nav a[aria-current] {color:var(--red);background:color-mix(in srgb,var(--accent) 12%,var(--paper))}
-  nav a:is(:hover,:focus-visible) {color:var(--red);background:color-mix(in srgb,var(--accent) 10%,var(--paper))}
-  nav a:is(:hover,:focus-visible) .station-arrow {transform:translate3d(2px,2px,0)}
-  .cv {margin-top:.25rem}
-  article {border-top:1px solid var(--line);padding-block:2rem 3.5rem;scroll-margin-top:7rem}
-  article:first-child {padding-block:1.5rem 2.5rem}
-  h3 {font-size:clamp(1.55rem,2.5vw,2.9rem);font-weight:650;line-height:1.12;margin:.35rem 0 .4rem;letter-spacing:-.03em}
-  article > p {color:var(--muted);line-height:1.6}
-  article > p:first-child {color:var(--blue);font-weight:600;font-variant-numeric:tabular-nums}
-  article strong {font-weight:650;font-size:1.02rem}
-  .context {margin-top:.15rem}
-  h4 {font-weight:650;font-size:1.2rem;line-height:1.3;margin:1.3rem 0 .6rem}
-  ul {padding-left:1em;list-style:square;margin-block:.5rem 1rem;color:var(--muted);line-height:1.6}
-  li + li {margin-top:.4rem}
-  li::marker {color:var(--red)}
-  small {font-size:.88rem;color:var(--muted)}
-  .confidentiality {color:var(--muted);line-height:1.6;margin-top:.5rem}
-  @media(max-width:900px){.journey{grid-template-columns:minmax(0,1fr);gap:1.4rem}nav{max-width:25rem}}
-  @media(max-width:30rem){nav a {font-size:.84rem;padding:.25rem .35rem}}
-  @container(max-width:16.5rem){nav {display:grid;gap:.2rem}nav a {position:static;transform:none;border-left:4px solid var(--red);max-width:none}}
-  @media(prefers-reduced-motion:reduce){nav a,.station-arrow{transition:none}}
+  nav a span:first-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .station-arrow {
+    color: var(--red);
+    flex-shrink: 0;
+    transition: transform 160ms var(--ease-out-expo);
+  }
+  nav a[aria-current] {
+    color: var(--red);
+    background: color-mix(in srgb, var(--accent) 12%, var(--paper));
+  }
+  nav a:is(:hover, :focus-visible) {
+    color: var(--red);
+    background: color-mix(in srgb, var(--accent) 10%, var(--paper));
+  }
+  nav a:is(:hover, :focus-visible) .station-arrow {
+    transform: translate3d(2px, 2px, 0);
+  }
+  .cv {
+    margin-top: 0.25rem;
+  }
+  article {
+    border-top: 1px solid var(--line);
+    padding-block: 2rem 3.5rem;
+    scroll-margin-top: 7rem;
+  }
+  article:first-child {
+    padding-block: 1.5rem 2.5rem;
+  }
+  h3 {
+    font-size: clamp(1.55rem, 2.5vw, 2.9rem);
+    font-weight: 650;
+    line-height: 1.12;
+    margin: 0.35rem 0 0.4rem;
+    letter-spacing: -0.03em;
+  }
+  article > p {
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  article > p:first-child {
+    color: var(--blue);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  article strong {
+    font-weight: 650;
+    font-size: 1.02rem;
+  }
+  .context {
+    margin-top: 0.15rem;
+  }
+  h4 {
+    font-weight: 650;
+    font-size: 1.2rem;
+    line-height: 1.3;
+    margin: 1.3rem 0 0.6rem;
+  }
+  ul {
+    padding-left: 1em;
+    list-style: square;
+    margin-block: 0.5rem 1rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  li + li {
+    margin-top: 0.4rem;
+  }
+  li::marker {
+    color: var(--red);
+  }
+  small {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .confidentiality {
+    color: var(--muted);
+    line-height: 1.6;
+    margin-top: 0.5rem;
+  }
+  @media (max-width: 900px) {
+    .journey {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.4rem;
+    }
+    nav {
+      max-width: 25rem;
+    }
+  }
+  @media (max-width: 30rem) {
+    nav a {
+      font-size: 0.84rem;
+      padding: 0.25rem 0.35rem;
+    }
+  }
+  @container (max-width:16.5rem) {
+    nav {
+      display: grid;
+      gap: 0.2rem;
+    }
+    nav a {
+      position: static;
+      transform: none;
+      border-left: 4px solid var(--red);
+      max-width: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    nav a,
+    .station-arrow {
+      transition: none;
+    }
+  }
 </style>

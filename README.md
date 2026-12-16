@@ -6,6 +6,8 @@ Astro 5, Tailwind CSS 4, strict TypeScript, Node 24. Static pages at / and /en/.
 npm ci
 npm run dev
 npm run check
+npm run lint
+npm run format:check
 npm test
 npm run build
 npm run test:indexing
