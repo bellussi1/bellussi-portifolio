@@ -31,19 +31,14 @@ export interface Dictionary {
     contact: string;
   };
   hero: {
-    artworkLabel: string;
-    titleFirst: string;
-    titleSecond: string;
-    titleAccent: string;
-    description: string;
-    cta: string;
-    caseStudy: string;
+    call: string;
   };
   atlas: {
     fullImage: string;
-    closeAnswer: string;
     tourOpen: string;
     title: string;
+    chaptersTitle: string;
+    chaptersLead: string;
   };
   experience: {
     confidentiality: string;
@@ -79,5 +74,10 @@ export interface Dictionary {
   footer: {
     cvPt: string;
     cvEn: string;
+    top: string;
+    navLabel: string;
+    navigation: string;
+    social: string;
+    resumes: string;
   };
 }

@@ -41,7 +41,7 @@ const jsonLd = {
       url: canonicalUrl,
       name: t.meta.title,
       description: t.meta.description,
-      dateModified: "2026-12-02",
+      dateModified: "2026-12-16",
       primaryImageOfPage: { "@type": "ImageObject", url: openGraphImage, width: 1200, height: 630, caption: t.meta.ogAlt },
       inLanguage: t.meta.langTag,
       isPartOf: { "@id": `${profile.siteUrl}#website` },
@@ -66,7 +66,7 @@ const jsonLd = {
       },
       knowsLanguage: ["pt-BR", "en"],
       worksFor: { "@type": "Organization", name: "MarketData" },
-      alumniOf: { "@type": "CollegeOrUniversity", name: "Universidade FAM" },
+      alumniOf: { "@type": "CollegeOrUniversity", name: "Centro Universitário das Américas" },
       knowsAbout: [
         "Front-end engineering",
         "Angular",
@@ -123,7 +123,7 @@ const jsonLd = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#141311" data-theme-color />
+    <meta name="theme-color" content="#12181c" data-theme-color />
     <script is:inline>
       (() => {
         let theme = "dark";
@@ -138,7 +138,7 @@ const jsonLd = {
         document.documentElement.dataset.theme = theme;
         const meta = document.querySelector("[data-theme-color]");
         if (meta) {
-          meta.setAttribute("content", theme === "light" ? "#f4efe3" : "#141311");
+          meta.setAttribute("content", theme === "light" ? "#f2f1eb" : "#12181c");
         }
         try {
           const savedScroll = sessionStorage.getItem("portfolio-scroll-y");
@@ -190,9 +190,6 @@ const jsonLd = {
     >
       {t.a11y.skipToContent}
     </a>
-
-    <!-- Atmospheric layers -->
-    <div class="bg-arch-grid" aria-hidden="true"></div>
 
     <div class="relative z-10">
       <slot />

@@ -2,68 +2,144 @@
 import NumericText from "./NumericText.astro";
 import { getDict, type Locale } from "../i18n";
 import { experiences, profile } from "../data/portfolio";
-import sectionCopan from "../assets/svg/section-02-copan.svg?raw";
 
-interface Props {
-  locale: Locale;
-}
-
+interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = getDict(locale);
+const stops = [
+  { id: "americas", name: "Centro Universitário das Américas", x: 54, y: 44 },
+  ...[...experiences].reverse().map(({ id, name }, i) => ({ id, name, x: i ? 90 : 154, y: i ? 324 : 194 })),
+];
+const route = "M54 44V75Q54 85 62 93L146 177Q154 185 154 194V225Q154 235 146 243L98 291Q90 299 90 309V324";
 ---
-
-<section id="experience" aria-labelledby="experience-title" class="sp-section [overflow-wrap:anywhere]">
-  <div class="sp-section__backdrop sp-section__backdrop--drift" aria-hidden="true" set:html={sectionCopan} />
-  <div class="sp-section__content section-spacing mx-auto max-w-6xl px-5 sm:px-8">
-    <div class="mb-6" data-reveal>
-      <h2 id="experience-title" class="text-[clamp(1.85rem,3.6vw,3rem)] leading-[1.12] font-medium tracking-[-0.025em]">
-        {t.experience.title}
-      </h2>
-    </div>
-
-    <ol class="grid gap-5" role="list">
-      {
-        experiences.map((exp, idx) => (
-          <li data-reveal style={`--reveal-delay: ${idx * 80}ms`}>
-            <article
-              aria-labelledby={`experience-${exp.id}-name`}
-              class="spotlight-card grid gap-5 rounded-3xl p-[20px] sm:p-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2.2fr)] md:gap-8 lg:px-10"
-            >
-              <header class="min-w-0 space-y-2">
-                <h3 id={`experience-${exp.id}-name`} class="text-2xl leading-tight font-semibold tracking-tight lg:text-3xl">
-                  {exp.name}
-                </h3>
-                <p class="font-medium leading-snug text-[var(--text-primary)]">{exp.role[locale]}</p>
-                <p class="font-mono-tech text-xs tabular-nums text-[var(--text-primary)]"><NumericText text={exp.period[locale]} /></p>
-                <p class="text-sm text-[var(--text-secondary)]">{exp.context[locale]}</p>
-              </header>
-
-              <div class="min-w-0 space-y-3 border-t border-[var(--border-hairline)] pt-5 md:border-0 md:pt-0">
-                <h4 class="text-lg leading-snug font-semibold sm:text-xl">{exp.title[locale]}</h4>
-                <p class="max-w-[66ch] text-sm leading-relaxed text-[var(--text-secondary)]"><NumericText text={exp.description[locale]} /></p>
-                <ul class="max-w-[66ch] list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[var(--text-secondary)]">
-                  {exp.bullets[locale].map((bullet) => <li><NumericText text={bullet} /></li>)}
-                </ul>
-                <p class="border-t border-[var(--border-hairline)] pt-3 text-xs leading-relaxed text-[var(--text-primary)]">
-                  {exp.technologies.join(" · ")}
-                </p>
-              </div>
-            </article>
-          </li>
-        ))
-      }
-    </ol>
-
-    <div class="mt-4 flex flex-wrap items-center justify-between gap-x-5 gap-y-1" data-reveal>
-      <p class="text-xs text-[var(--text-primary)]">{t.experience.confidentiality}</p>
-      <a
-        href={profile.resumes[locale]}
-        download
-        class="link-editorial inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent)]"
-      >
+<section id="experience" data-scene aria-labelledby="experience-title">
+  <div class="journey">
+    <div class="directory">
+      <h2 id="experience-title">{t.experience.title}</h2>
+      <nav aria-label={t.experience.title}>
+        <svg viewBox="0 0 420 370" aria-hidden="true" fill="none">
+          <g stroke="var(--line)" stroke-width="1.4">
+            {Array.from({length: 10},(_,i) => <path d={`M${i*16} 155l80 80v40l-83 83 M${i*17+100} 16v72l45 45h140`} />)}
+            <path d="M16 15v160l48 48v123M26 15v173l46 46h336M26 57h359M20 250h376M40 270h335" />
+          </g>
+          <path d="M8 194H250q9 0 18-9l84-84q9-9 18-9h38" stroke="var(--blue)" stroke-width="5"/>
+          <path d="M54 44V18M90 324v28" stroke="var(--muted)" stroke-width="8"/>
+          <path d={route} stroke="var(--face)" stroke-width="13"/>
+          <path d={route} class="trace" stroke="var(--red)" stroke-width="9" pathLength="1"/>
+          {stops.map(({x,y})=><circle cx={x} cy={y} r="11" fill="var(--paper)" stroke="var(--ink)" stroke-width="4"/>)}
+          <circle class="train" r="8" fill="var(--red)" stroke="var(--paper)" stroke-width="3" />
+        </svg>
+        {stops.map(({id,name,x,y},i) => (
+          <a href={`#${id}`} style={`left:${(x+16)/4.2}%;top:${y/3.7}%`} data-station={i}>
+            <span>{name}</span>
+            <span class="station-arrow" aria-hidden="true">↘</span>
+          </a>
+        ))}
+      </nav>
+      <a class="ui-btn ui-btn--ghost ui-btn--small cv" href={profile.resumes[locale]} download>
         <span>{t.contact.resume}</span>
         <span data-arrow="down" aria-hidden="true">↓</span>
       </a>
     </div>
+    <div>
+      <article id="americas" aria-labelledby="education-name">
+        <p>{t.about.educationDetails}</p>
+        <h3 id="education-name">{t.about.educationTitle}</h3>
+      </article>
+      {[...experiences].reverse().map(exp => (
+        <article id={exp.id} aria-labelledby={`experience-${exp.id}-name`}>
+          <p>{exp.period[locale]}</p>
+          <h3 id={`experience-${exp.id}-name`}>{exp.name}</h3>
+          <strong>{exp.role[locale]}</strong>
+          <p class="context">{exp.context[locale]}</p>
+          <h4>{exp.title[locale]}</h4>
+          <p>{exp.description[locale]}</p>
+          <ul>{exp.bullets[locale].map(bullet => <li><NumericText text={bullet} /></li>)}</ul>
+          <small>{exp.technologies.join(" · ")}</small>
+        </article>
+      ))}
+      <p class="confidentiality">{t.experience.confidentiality}</p>
+    </div>
   </div>
 </section>
+<script>
+  const journey = document.querySelector("#experience");
+  const stops = journey?.querySelectorAll<HTMLAnchorElement>("[data-station]");
+  if (journey && stops) {
+    let current = -1;
+    journey.addEventListener("sceneprogress", event => {
+      const p = (event as CustomEvent<number>).detail;
+      const next = p < .50 ? 0 : p < .68 ? 1 : 2;
+      if (current === next) return;
+      stops[current]?.removeAttribute("aria-current");
+      stops[next]?.setAttribute("aria-current", "step");
+      current = next;
+    });
+    stops.forEach((stop, index) => {
+      stop.addEventListener("keydown", event => {
+        const step = ["ArrowDown", "ArrowRight"].includes(event.key) ? 1
+          : ["ArrowUp", "ArrowLeft"].includes(event.key) ? -1 : 0;
+        if (!step) return;
+        event.preventDefault();
+        stops[(index + step + stops.length) % stops.length]?.focus();
+      });
+    });
+  }
+</script>
+<style>
+  .journey {
+    --trip: clamp(0, (var(--p,1) - .38) * 2.56, 1);
+    margin:auto; width:min(88%,88rem); display:grid; grid-template-columns:minmax(0,4fr) minmax(0,5fr);
+    gap:8%; align-items:start; padding-block:clamp(4rem,9vw,10rem); overflow-wrap:anywhere;
+  }
+  @media (min-width: 901px) and (min-height:740px) and (prefers-reduced-motion:no-preference) {
+    .directory {position:sticky;top:13vh}
+  }
+  .directory {container-type:inline-size}
+  h2 {font:800 min(14cqw,clamp(2.1rem,4.25vw,4.75rem))/1 var(--font-display);letter-spacing:-.045em}
+  nav {position:relative;max-width:min(28rem,52vh);margin-block:2rem 1.25rem}
+  svg {display:block;width:100%;overflow:visible}
+  .trace {stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--trip))}
+  .train {offset-path:path("M54 44V75Q54 85 62 93L146 177Q154 185 154 194V225Q154 235 146 243L98 291Q90 299 90 309V324"); offset-distance:calc(100% * var(--trip))}
+  nav a {
+    position:absolute;
+    transform:translateY(-50%);
+    display:inline-flex;
+    align-items:center;
+    gap:.35em;
+    min-height:44px;
+    max-width:72%;
+    padding:.35em .55em;
+    border-radius:.55rem;
+    background:var(--paper);
+    color:var(--ink);
+    font-weight:650;
+    font-size:clamp(.86rem,1.32vw,1.2rem);
+    line-height:1.12;
+    text-decoration:none;
+    transition:background-color 160ms var(--ease-out-expo),color 160ms var(--ease-out-expo);
+  }
+  nav a span:first-child {min-width:0;overflow-wrap:anywhere}
+  .station-arrow {color:var(--red);flex-shrink:0;transition:transform 160ms var(--ease-out-expo)}
+  nav a[aria-current] {color:var(--red);background:color-mix(in srgb,var(--accent) 12%,var(--paper))}
+  nav a:is(:hover,:focus-visible) {color:var(--red);background:color-mix(in srgb,var(--accent) 10%,var(--paper))}
+  nav a:is(:hover,:focus-visible) .station-arrow {transform:translate3d(2px,2px,0)}
+  .cv {margin-top:.25rem}
+  article {border-top:1px solid var(--line);padding-block:2rem 3.5rem;scroll-margin-top:7rem}
+  article:first-child {padding-block:1.5rem 2.5rem}
+  h3 {font-size:clamp(1.55rem,2.5vw,2.9rem);font-weight:650;line-height:1.12;margin:.35rem 0 .4rem;letter-spacing:-.03em}
+  article > p {color:var(--muted);line-height:1.6}
+  article > p:first-child {color:var(--blue);font-weight:600;font-variant-numeric:tabular-nums}
+  article strong {font-weight:650;font-size:1.02rem}
+  .context {margin-top:.15rem}
+  h4 {font-weight:650;font-size:1.2rem;line-height:1.3;margin:1.3rem 0 .6rem}
+  ul {padding-left:1em;list-style:square;margin-block:.5rem 1rem;color:var(--muted);line-height:1.6}
+  li + li {margin-top:.4rem}
+  li::marker {color:var(--red)}
+  small {font-size:.88rem;color:var(--muted)}
+  .confidentiality {color:var(--muted);line-height:1.6;margin-top:.5rem}
+  @media(max-width:900px){.journey{grid-template-columns:minmax(0,1fr);gap:1.4rem}nav{max-width:25rem}}
+  @media(max-width:30rem){nav a {font-size:.84rem;padding:.25rem .35rem}}
+  @container(max-width:16.5rem){nav {display:grid;gap:.2rem}nav a {position:static;transform:none;border-left:4px solid var(--red);max-width:none}}
+  @media(prefers-reduced-motion:reduce){nav a,.station-arrow{transition:none}}
+</style>

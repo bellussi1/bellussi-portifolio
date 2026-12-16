@@ -1,0 +1,129 @@
+---
+import {flagship} from "../data/portfolio";
+import type {Locale} from "../i18n";
+interface Props {locale:Locale}
+const {locale}=Astro.props;
+const pt=locale==="pt";
+const labels=pt?["Fontes","Registros","Relações","Leituras","Mapas"]:["Sources","Records","Relations","Readings","Maps"];
+const explanations=pt?[
+ "Uma afirmação remete às fontes usadas para sustentá-la.",
+ "Cada pessoa, obra ou acontecimento tem um identificador que pode ser usado em mais de uma leitura.",
+ "Uma relação liga dois registros e identifica o tipo de vínculo entre eles.",
+ "O texto reúne registros em uma sequência de capítulos com referências.",
+ "O mapa situa os registros no espaço e permite voltar ao contexto da leitura."
+]:[
+ "Claims link back to their supporting sources.",
+ "Each person, work or event has an identifier that can be reused across readings.",
+ "A typed relation connects two records and describes their link.",
+ "A reading brings records together in a sequence of chapters with references.",
+ "The map places records in space and links back to the reading."
+];
+const tour=[0,2,3,1,4].map(i=>flagship.tour[i]!);
+const destinations=[2,0,3,1].map(i=>flagship.metrics[i]!.href);
+
+const points=[[18,35],[51,35],[82,35],[51,78],[82,78]] as const;
+const ends=[[17,51],[44,17],[80,28],[47,62],[77,86]] as const;
+const edges=[[0,1],[1,2],[2,4],[4,3],[3,1],[0,3],[3,2]] as const;
+---
+<div class="network">
+  <div class="diagram" role="group" aria-label={pt?"Estrutura do acervo":"Collection structure"}>
+    <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none">
+      <g class="grid" stroke="var(--line)" stroke-width=".16">
+        {Array.from({length:9},(_,i)=><path d={`M${i*12} 0v100M0 ${i*12}h100`}/>)}
+        <path d="M0 0L100 100M0 76L76 0M30 100L100 30" stroke-width=".7"/>
+      </g>
+      <g class="blocks" stroke="var(--line)" stroke-width=".22">
+        <path d="M0 35H100M0 78H100M18 0V100M51 0V100M82 0V100M0 57H100M0 12H100M35 0V100M67 0V100"/>
+      </g>
+      {edges.map(([a,b])=><line data-edge={a+','+b} x1={ends[a][0]} y1={ends[a][1]} x2={ends[b][0]} y2={ends[b][1]} stroke="var(--blue)" stroke-width=".45"/>)}
+    </svg>
+    {tour.map((_,i)=><button type="button" data-node data-start={points[i]?.join(",")} data-end={ends[i]?.join(",")} aria-pressed={i===0?"true":"false"} style={`left:${ends[i]?.[0]}%;top:${ends[i]?.[1]}%`}>{labels[i]}</button>)}
+  </div>
+  <div class="preview">
+    {tour.map((v,i)=><figure hidden={i!==0} data-view>
+      <div class="preview-frame">
+        <img alt={v.alt[locale]} width={v.width} height={v.height} loading="lazy" decoding="async" src={v.src.replace(/\.webp$/,'-640.webp')}/>
+      </div>
+      <figcaption>
+        <a href={destinations[i]??v.href}>
+          <span>{explanations[i]}</span>
+          <span class="preview-arrow" aria-hidden="true">↗</span>
+        </a>
+      </figcaption>
+    </figure>)}
+  </div>
+</div>
+<noscript><ul class="network-fallback">{explanations.map((copy,i)=><li><a href={destinations[i]??tour[i]!.href}>{labels[i]}</a> — {copy}</li>)}</ul></noscript>
+<script>
+ const chart=document.querySelector<HTMLElement>(".network");
+ if(chart){
+   const nodes=[...chart.querySelectorAll<HTMLButtonElement>("[data-node]")];
+   const views=chart.querySelectorAll<HTMLElement>("[data-view]");
+   const edges=[...chart.querySelectorAll<SVGLineElement>("[data-edge]")];
+   const coords=nodes.map(n=>({start:n.dataset.start!.split(",").map(Number),end:n.dataset.end!.split(",").map(Number)}));
+   const pairs=edges.map(e=>e.dataset.edge!.split(",").map(Number));
+   function pose(p:number){
+     const positions=coords.map(({start,end})=>end.map((v,i)=>v*p+start[i]!*(1-p)));
+     nodes.forEach((n,i)=>{
+       n.style.left=positions[i]![0]+"%";
+       n.style.top=positions[i]![1]+"%";
+     });
+     edges.forEach((edge,i)=>pairs[i]!.forEach((n,k)=>{
+       edge.setAttribute("x"+(k+1),String(positions[n]![0]));
+       edge.setAttribute("y"+(k+1),String(positions[n]![1]));
+     }));
+   }
+   function select(index:number){
+     nodes.forEach((b,j)=>b.setAttribute("aria-pressed",String(index===j)));
+     views.forEach((v,j)=>v.hidden=index!==j);
+     edges.forEach((e,j)=>{
+       const connected = pairs[j]!.includes(index);
+       e.style.stroke = connected ? "var(--red)" : "var(--blue)";
+       e.style.strokeWidth = connected ? ".7" : ".4";
+       e.style.opacity = connected ? "1" : ".28";
+     });
+   }
+   const scene=chart.closest<HTMLElement>("[data-scene]")!;
+   scene.addEventListener("sceneprogress",e=>pose((e as CustomEvent<number>).detail));
+   pose(Number(scene.style.getPropertyValue("--p")||1));
+   nodes.forEach((node,i)=>{
+     node.addEventListener("focus",()=>select(i));
+     node.addEventListener("click",()=>select(i));
+   });
+   select(0);
+ }
+</script>
+<style>
+ .network{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:center}
+ .diagram{position:relative;aspect-ratio:1.55;width:100%;max-height:42vh}
+ .diagram svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+ .blocks{opacity:calc(1 - var(--p,1));transition:opacity 200ms linear}
+ .grid{stroke:var(--line);opacity:.75}
+ .diagram button{position:absolute;transform:translate(-50%,-50%);display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.45rem .95rem;border:1.5px solid var(--blue);border-radius:999px;background:var(--paper);color:var(--ink);font-weight:650;font-size:.9rem;white-space:nowrap;box-shadow:var(--shadow-soft);transition:background-color 180ms var(--ease-out-expo),border-color 180ms var(--ease-out-expo),color 180ms var(--ease-out-expo),box-shadow 180ms var(--ease-out-expo),transform 180ms var(--ease-out-expo)}
+ .diagram button:hover{transform:translate(-50%,-50%) translateY(-2px);border-color:var(--red);color:var(--red)}
+ .diagram button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--paper);box-shadow:var(--shadow-card)}
+ .preview{width:100%;max-width:34rem;justify-self:end}
+ .preview-frame{border-radius:1.25rem;overflow:hidden;border:1px solid var(--line);background:var(--face);box-shadow:var(--shadow-card)}
+ .preview img{display:block;width:100%;height:auto}
+ .preview figcaption{padding-top:.85rem}
+ .preview figcaption a{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;color:var(--ink);font-size:.95rem;font-weight:500;line-height:1.45;text-decoration:none;padding-bottom:.55rem;border-bottom:1px solid var(--line);transition:color 180ms,border-color 180ms}
+ .preview figcaption a:hover{color:var(--red);border-color:var(--red)}
+ .preview-arrow{flex-shrink:0;color:var(--red);transition:transform 180ms var(--ease-out-expo)}
+ .preview figcaption a:hover .preview-arrow{transform:translate3d(2px,-2px,0)}
+ .preview figure{animation:show 280ms var(--ease-out-expo)}
+ @keyframes show{from{opacity:0;clip-path:inset(0 0 8% 0 round 1.25rem)}to{opacity:1;clip-path:inset(0 0 0 0 round 1.25rem)}}
+ .network-fallback{display:flex;flex-direction:column;gap:.4rem;margin-top:1.5rem;padding-left:1.1rem;list-style:disc;color:var(--muted)}
+ @media(prefers-reduced-motion:reduce){
+   .preview figure{animation:none}
+   .diagram button,.preview figcaption a,.preview-arrow{transition:none}
+ }
+ @media(max-width:56rem){
+   .network{grid-template-columns:minmax(0,1fr);gap:1.4rem}
+   .diagram{aspect-ratio:1.35;max-height:none}
+   .preview{max-width:none;justify-self:stretch}
+ }
+ @media(max-width:30rem){
+   .diagram{aspect-ratio:1.08}
+   .diagram button{font-size:.76rem;padding:.25rem .55rem;min-height:40px}
+ }
+</style>

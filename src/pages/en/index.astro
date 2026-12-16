@@ -6,6 +6,7 @@ import AtlasFlagship from "../../components/AtlasFlagship.astro";
 import Experience from "../../components/Experience.astro";
 import WorkGrid from "../../components/WorkGrid.astro";
 import SectionsFooter from "../../components/SectionsFooter.astro";
+import RiverThread from "../../components/RiverThread.astro";
 ---
 
 <Layout locale="en">
@@ -16,10 +17,11 @@ import SectionsFooter from "../../components/SectionsFooter.astro";
   </script>
   <FloatingHeader locale="en" />
   <main id="main" tabindex="-1">
+    <RiverThread />
     <Hero locale="en" />
     <AtlasFlagship locale="en" />
-    <Experience locale="en" />
     <WorkGrid locale="en" />
+    <Experience locale="en" />
     <SectionsFooter locale="en" />
   </main>
 </Layout>

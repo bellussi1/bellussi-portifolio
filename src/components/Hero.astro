@@ -1,83 +1,65 @@
 ---
+import City from "./City.astro";
 import { getDict, type Locale } from "../i18n";
-import { profile } from "../data/portfolio";
-import heroBgSkyline from "../assets/svg/hero-bg-skyline.svg?raw";
-import heroSpPlate from "../assets/svg/hero-sp-plate.svg?raw";
-
-interface Props {
-  locale: Locale;
-}
-
-const { locale } = Astro.props;
-const t = getDict(locale);
+import { profile, experiences } from "../data/portfolio";
+interface Props {locale: Locale}
+const {locale}=Astro.props;
+const t=getDict(locale);
 ---
-
-<section id="home" aria-labelledby="hero-title" class="sp-section sp-hero">
-  <div class="sp-section__backdrop sp-section__backdrop--drift sp-hero__backdrop" aria-hidden="true" set:html={heroBgSkyline} />
-
-  <div class="sp-section__content mx-auto w-full max-w-6xl px-5 pt-24 pb-12 sm:px-8">
-    <div class="sp-hero__body">
-      <div class="min-w-0">
-        <h1
-          id="hero-title"
-          class="sp-hero__title font-display leading-[1.02] tracking-[-0.035em] text-[var(--text-primary)]"
-        >
-          <span class="block font-normal">{t.hero.titleFirst}</span>
-          <span class="block">
-            <span class="font-normal">{t.hero.titleSecond.trim()}</span>{"\u00A0"}<span class="sp-hero__accent font-extrabold">{t.hero.titleAccent}</span>
-          </span>
-        </h1>
-
-        <p
-          class="sp-hero__description mt-5 max-w-[56ch] text-[clamp(1rem,1.25vw,1.15rem)] leading-relaxed"
-        >
-          {t.hero.description}
-        </p>
-
-        <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1 sm:mt-6">
-          <a
-            href="#contact"
-            class="btn-editorial link-editorial inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-2.5 text-sm font-semibold text-[var(--on-accent)] hover:bg-[var(--accent-hover)]"
-          >
-            <span>{t.hero.cta}</span>
-            <span data-arrow="se" aria-hidden="true">↘</span>
-          </a>
-          <div class="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 sm:gap-x-4">
-            <a
-              href="#atlas"
-              class="link-editorial inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent)]"
-            >
-              <span>{t.hero.caseStudy}</span>
-              <span data-arrow="se" aria-hidden="true">↘</span>
-            </a>
-            <a
-              href={profile.resumes[locale]}
-              download
-              class="link-editorial inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
-            >
-              <span>{t.contact.resume}</span>
-              <span data-arrow="down" aria-hidden="true">↓</span>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="sp-hero__artwork">
-        <div role="img" aria-label={t.hero.artworkLabel}>
-          <div aria-hidden="true" set:html={heroSpPlate} />
-        </div>
-        <button
-          type="button"
-          class="sp-hero__sun"
-          data-theme-toggle
-          data-theme-origin
-          data-label-dark={t.a11y.themeToggleDark}
-          data-label-light={t.a11y.themeToggleLight}
-          aria-label={t.a11y.themeToggleDark}
-          aria-pressed="false"
-          hidden
-        ></button>
-      </div>
-    </div>
-  </div>
+<section id="home" data-scene data-pin aria-labelledby="hero-title">
+ <div class="stage">
+   <div class="drawing">
+     <City />
+     <button class="solar" hidden data-theme-toggle data-label-dark={t.a11y.themeToggleDark} data-label-light={t.a11y.themeToggleLight} aria-label={t.a11y.themeToggleDark}></button>
+   </div>
+   <div class="caption">
+     <h1 id="hero-title">{profile.name}</h1>
+     <p class="role">{experiences[0]?.role[locale]}</p>
+     <p class="call">{t.hero.call}</p>
+     <p class="meta">
+       <span>{t.about.location}</span>
+       <span class="sep" aria-hidden="true">·</span>
+       <span class="skills">Angular · TypeScript · {locale === "pt" ? "Arquitetura de software" : "Software architecture"}</span>
+     </p>
+     <div class="actions">
+       <a class="ui-btn ui-btn--primary" href={profile.resumes[locale]} download>
+         <span>{t.contact.resume}</span>
+         <span data-arrow="down" aria-hidden="true">↓</span>
+       </a>
+       <a class="ui-btn ui-btn--ghost" href="#work">{t.nav.work}</a>
+       <a class="ui-btn ui-btn--ghost" href="#contact">{t.nav.contact}</a>
+     </div>
+   </div>
+ </div>
 </section>
+<style>
+ .stage{position:relative;isolation:isolate;overflow:clip;min-height:100svh}
+ .drawing{position:absolute;left:50%;bottom:0;width:min(100%,173svh);transform:translateX(-50%);z-index:0}
+ .caption{position:relative;z-index:1}
+ /* Exact overlay of the solar disc in City.astro (cx 1085, cy 239, r 148 of 1440x820). */
+ .solar{position:absolute;left:75.3472%;top:29.1463%;width:20.5556%;aspect-ratio:1;padding:0;border:0;border-radius:50%;background:transparent;transform:translate(-50%,-50%);outline:2px solid transparent;outline-offset:5px;transition:outline-color var(--dur-fast) var(--ease-out-expo),background-color var(--dur-fast) var(--ease-out-expo)}
+ .solar:hover{outline-color:var(--ink)}
+ .solar:focus-visible{outline:3px solid var(--ink);outline-offset:5px}
+ .caption{padding:clamp(6.5rem,17vh,14rem) 0 0 max(5vw,calc(50vw - 80svh));width:fit-content;font-size:clamp(1rem,1.22vw,1.25rem)}
+ h1{font:800 clamp(4rem,min(7.2vw,11.6vh),8.5rem)/1 var(--font-display);letter-spacing:-.035em}
+ .role{font-size:clamp(1.4rem,2vw,2.3rem);margin-top:1.1rem;font-weight:600;letter-spacing:-.03em}
+ .call{font-size:clamp(1.08rem,1.42vw,1.42rem);line-height:1.34;margin-top:.85rem;max-width:23ch;color:var(--ink);text-wrap:balance}
+ .meta{display:flex;flex-wrap:wrap;align-items:center;gap:.15rem .65rem;margin-top:1.35rem;color:var(--muted);font-size:.94rem}
+ .meta .sep{color:var(--red)}
+ .meta .skills{color:var(--ink);font-weight:500}
+ .actions{display:flex;flex-wrap:wrap;gap:.55rem .65rem;margin-top:1.9rem}
+ @media(max-width:63.99rem),(max-height:680px){
+   .stage{display:flex;flex-direction:column-reverse;justify-content:flex-end;min-height:0}
+   .caption{padding:6rem 5vw 1rem}
+   h1{font-size:clamp(2.6rem,11vw,6rem)}
+   .call{max-width:30ch}
+   .solar{display:none}.drawing{position:relative;width:127%;left:32%;margin-top:0}
+   .meta{flex-direction:column;align-items:flex-start;gap:.1rem}
+   .meta .sep{display:none}
+   .actions{margin-top:1.2rem}
+ }
+ @media(max-width:32rem){
+   .actions{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+   .actions .ui-btn--primary{grid-column:1/-1}
+ }
+</style>

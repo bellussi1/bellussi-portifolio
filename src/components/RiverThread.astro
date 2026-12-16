@@ -1,0 +1,50 @@
+---
+// Decorative continuation of the Hero river/route. The path is measured from
+// the real page sections in scenes.ts so it follows the layout as it changes.
+---
+<div class="river-thread" data-river aria-hidden="true">
+  <svg fill="none">
+    <path class="river-bed" data-river-bed />
+    <path class="river-current" data-river-current pathLength="1" />
+  </svg>
+</div>
+<style>
+  .river-thread {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .river-thread svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+  .river-bed {
+    stroke: var(--paper);
+    stroke-width: 10;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    opacity: 0.92;
+  }
+  .river-current {
+    stroke: var(--blue);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - var(--river, 1));
+    opacity: 0.88;
+  }
+  @media (max-width: 63.99rem) {
+    .river-bed {
+      stroke-width: 7;
+    }
+    .river-current {
+      stroke-width: 3;
+    }
+  }
+</style>

@@ -31,19 +31,14 @@ export const pt: Dictionary = {
     contact: "Contato",
   },
   hero: {
-    artworkLabel: "Gravura de São Paulo com o Copan, o Farol Santander e o MASP",
-    titleFirst: "Do detalhe visual",
-    titleSecond: "à ",
-    titleAccent: "arquitetura.",
-    description: "Sou Enzo Bellussi, engenheiro front-end. Trabalho com Angular e TypeScript e criei o ATLAS, uma enciclopédia aberta com fontes.",
-    cta: "Fale comigo",
-    caseStudy: "Caso ATLAS",
+    call: "Construo interfaces com Angular e TypeScript, da arquitetura à produção.",
   },
   atlas: {
     fullImage: "Ver em tamanho real",
-    closeAnswer: "Fechar resposta",
     tourOpen: "Abrir no ATLAS:",
     title: "Como construí o ATLAS",
+    chaptersTitle: "Perguntas técnicas",
+    chaptersLead: "Modelo de dados, arquitetura, uso de IA e limites do acervo.",
   },
   experience: {
     confidentiality: "O código e os sistemas citados são de uso interno.",
@@ -62,7 +57,7 @@ export const pt: Dictionary = {
     independentWork: "Fora do trabalho, mantenho projetos de código aberto. Costumo partir de um problema meu, como organizar uma ida à feira do livro ou conferir se uma aplicação está pronta para ir ao ar.",
     educationLabel: "Formação",
     educationTitle: "Bacharelado em Ciência da Computação",
-    educationDetails: "Universidade FAM · 2022–2025",
+    educationDetails: "Centro Universitário das Américas · 2022–2025",
     languagesLabel: "Idiomas",
     languagesTitle: "Português nativo",
     languagesDetails: "Inglês B2 em conversação e C1 em leitura, escrita e compreensão oral.",
@@ -71,7 +66,7 @@ export const pt: Dictionary = {
   },
   contact: {
     title: "Vamos conversar?",
-    description: "Tenho interesse em vagas de front-end pleno com Angular e TypeScript. Se você está montando ou ampliando uma equipe nessa área, me conte sobre a oportunidade.",
+    description: "Tenho interesse em vagas de front-end com Angular e TypeScript. Se você está montando ou ampliando uma equipe nessa área, me conte sobre a oportunidade.",
     emailCta: "Enviar e-mail",
     resume: "Baixar currículo",
     copyEmail: "Copiar e-mail",
@@ -79,5 +74,10 @@ export const pt: Dictionary = {
   footer: {
     cvPt: "CV em PT",
     cvEn: "CV em EN",
+    top: "Voltar ao topo",
+    navLabel: "Links do rodapé",
+    navigation: "Navegação",
+    social: "Redes",
+    resumes: "Currículos",
   },
 };

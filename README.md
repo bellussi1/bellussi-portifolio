@@ -9,6 +9,8 @@ npm run check
 npm test
 npm run build
 npm run test:indexing
+npx playwright install chromium firefox webkit
+npm run test:e2e
 npm run preview
 ```
 
