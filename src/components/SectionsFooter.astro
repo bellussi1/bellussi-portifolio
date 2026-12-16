@@ -3,6 +3,7 @@ import NumericText from "./NumericText.astro";
 import { getDict, type Locale } from "../i18n";
 import { profile } from "../data/portfolio";
 import BrandLogo from "./BrandLogo.astro";
+import AboutCity from "./AboutCity.astro";
 import SystemCutaway from "./SystemCutaway.astro";
 import Bridge from "./Bridge.astro";
 interface Props {
@@ -52,6 +53,9 @@ const footerNav = [
         <NumericText text={t.about.languagesDetails} />
       </dd>
     </dl>
+  </div>
+  <div class="about-city" aria-hidden="true">
+    <AboutCity />
   </div>
 </section>
 
@@ -215,7 +219,17 @@ const footerNav = [
     border-top: 1px solid var(--line);
   }
   #about {
-    margin-block: clamp(4rem, 8vw, 9rem);
+    margin-block: clamp(4rem, 8vw, 9rem) clamp(2rem, 4vw, 3.5rem);
+  }
+  .about-city {
+    grid-column: 1 / -1;
+    margin-top: clamp(1.5rem, 3.5vw, 3rem);
+    overflow: clip;
+  }
+  .about-city :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
   }
   h2 {
     font: 800 clamp(2.25rem, 4.3vw, 4.7rem)/1 var(--font-display);
@@ -426,6 +440,11 @@ const footerNav = [
     #contact .wrap {
       grid-template-columns: minmax(0, 1fr);
       gap: 1.2rem;
+    }
+    .about-city :global(svg) {
+      width: 150%;
+      max-width: none;
+      margin-left: -25%;
     }
     .bridge {
       overflow: clip;

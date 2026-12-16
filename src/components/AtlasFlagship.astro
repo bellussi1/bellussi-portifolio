@@ -2,6 +2,7 @@
 import NumericText from "./NumericText.astro";
 import { getDict, type Locale } from "../i18n";
 import { flagship } from "../data/portfolio";
+import AtlasBackdrop from "./AtlasBackdrop.astro";
 import AtlasGraph from "./AtlasGraph.astro";
 
 interface Props {
@@ -41,17 +42,20 @@ const previewSrcset = `${previewBase}-640.webp 640w, ${previewBase}-960.webp 960
       </div>
     </div>
     <figure class="preview">
-      <div class="preview-frame">
-        <img
-          src={preview.src}
-          srcset={previewSrcset}
-          sizes="(min-width: 64rem) 36rem, (min-width: 48rem) 70vw, calc(100vw - 3rem)"
-          alt={preview.alt[locale]}
-          width={preview.width}
-          height={preview.height}
-          loading="lazy"
-          decoding="async"
-        />
+      <div class="preview-stage">
+        <AtlasBackdrop />
+        <div class="preview-frame">
+          <img
+            src={preview.src}
+            srcset={previewSrcset}
+            sizes="(min-width: 64rem) 36rem, (min-width: 48rem) 70vw, calc(100vw - 3rem)"
+            alt={preview.alt[locale]}
+            width={preview.width}
+            height={preview.height}
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
       </div>
       <figcaption>{preview.caption[locale]}</figcaption>
     </figure>
@@ -175,7 +179,14 @@ const previewSrcset = `${previewBase}-640.webp 640w, ${previewBase}-960.webp 960
   .preview {
     margin: 0;
   }
+  .preview-stage {
+    position: relative;
+    padding-top: 1.15rem;
+    padding-bottom: 5.5rem;
+  }
   .preview-frame {
+    position: relative;
+    z-index: 1;
     border-radius: 1.5rem;
     overflow: hidden;
     border: 1px solid var(--line);

@@ -13,6 +13,9 @@ const stops = [
   ...[...experiences].reverse().map(({ id, name }, i) => ({ id, name, x: i ? 90 : 154, y: i ? 324 : 194 })),
 ];
 const route = "M54 44V75Q54 85 62 93L146 177Q154 185 154 194V225Q154 235 146 243L98 291Q90 299 90 309V324";
+const roads =
+  "M0 34L180 214L306 340V410M0 160H160L314 6M0 330L172 158L360 346H430M118 0V160M172 0V160M254 0V50L370 166H430M0 268H240M52 400L204 248M430 188H354L246 80V0M420 70H320L210 180V232M420 296H360L270 386V400";
+const river = "M-20 236C60 206 120 256 196 238S330 198 440 222";
 ---
 
 <section id="experience" data-scene aria-labelledby="experience-title">
@@ -20,24 +23,58 @@ const route = "M54 44V75Q54 85 62 93L146 177Q154 185 154 194V225Q154 235 146 243
     <div class="directory">
       <h2 id="experience-title">{t.experience.title}</h2>
       <nav aria-label={t.experience.title}>
-        <svg viewBox="0 0 420 370" aria-hidden="true" fill="none">
-          <g stroke="var(--line)" stroke-width="1.4">
-            {Array.from({ length: 10 }, (_, i) => (
-              <path d={`M${i * 16} 155l80 80v40l-83 83 M${i * 17 + 100} 16v72l45 45h140`} />
-            ))}
-            <path d="M16 15v160l48 48v123M26 15v173l46 46h336M26 57h359M20 250h376M40 270h335" />
+        <svg viewBox="0 0 420 400" aria-hidden="true" fill="none">
+          <defs>
+            <pattern id="exp-lots" width="68" height="52" patternUnits="userSpaceOnUse">
+              <path d="M0 0H68V52H0ZM0 26H68M30 0V52" stroke="var(--line)" stroke-width="1.1" />
+              <path
+                d="M5 4H21V18H5ZM26 4H40V11H26ZM47 5H63V20H47ZM5 31H26V47H5ZM33 31H47V45H33ZM52 31H63V45H52Z"
+                fill="var(--face)"
+              />
+            </pattern>
+            <pattern id="exp-east" href="#exp-lots" patternTransform="rotate(36) scale(.8)" />
+            <pattern id="exp-west" href="#exp-lots" patternTransform="rotate(-22) scale(.92)" />
+          </defs>
+          <g opacity=".5">
+            <path d="M0 0H155L180 160H0Z" fill="url(#exp-west)" />
+            <path d="M155 0H420V155L180 160Z" fill="url(#exp-east)" />
+            <path d="M0 160H180L310 400H0Z" fill="url(#exp-lots)" />
+            <path d="M180 160L420 155V400H310Z" fill="url(#exp-east)" />
           </g>
-          <path d="M8 194H250q9 0 18-9l84-84q9-9 18-9h38" stroke="var(--blue)" stroke-width="5" />
-          <path d="M54 44V18M90 324v28" stroke="var(--muted)" stroke-width="8" />
-          <path d={route} stroke="var(--face)" stroke-width="13" />
-          <path d={route} class="trace" stroke="var(--red)" stroke-width="9" pathLength="1" />
-          {stops.map(({ x, y }) => (
-            <circle cx={x} cy={y} r="11" fill="var(--paper)" stroke="var(--ink)" stroke-width="4" />
+          <path d={river} stroke="var(--paper)" stroke-width="21" />
+          <path d={river} stroke="var(--blue)" stroke-width="14" opacity=".65" />
+          <path d={roads} stroke="var(--paper)" stroke-width="8" />
+          <path d={roads} stroke="var(--muted)" stroke-width="1.6" />
+          <path d="M-10 372H70Q86 372 98 360L360 98Q372 86 388 86H430" stroke="var(--ink)" stroke-width="4" />
+          <path d={route} stroke="var(--paper)" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" />
+          <path d={route} stroke="var(--line)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+          <path
+            d={route}
+            class="trace"
+            stroke="var(--red)"
+            stroke-width="9"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            pathLength="1"
+          />
+          {stops.map(({ x, y }, i) => (
+            <>
+              <circle
+                class="station-ring"
+                data-station-ring={i}
+                cx={x}
+                cy={y}
+                r="21"
+                stroke="var(--line)"
+                stroke-width="2"
+              />
+              <circle cx={x} cy={y} r="10" fill="var(--paper)" stroke="var(--ink)" stroke-width="4" />
+            </>
           ))}
-          <circle class="train" r="8" fill="var(--red)" stroke="var(--paper)" stroke-width="3" />
+          <circle class="train" r="7" fill="var(--red)" stroke="var(--paper)" stroke-width="3" />
         </svg>
         {stops.map(({ id, name, x, y }, i) => (
-          <a href={`#${id}`} style={`left:${(x + 16) / 4.2}%;top:${y / 3.7}%`} data-station={i}>
+          <a href={`#${id}`} style={`left:${(x + 16) / 4.2}%;top:${y / 4}%`} data-station={i}>
             <span>{name}</span>
             <span class="station-arrow" aria-hidden="true">
               ↘
@@ -82,7 +119,8 @@ const route = "M54 44V75Q54 85 62 93L146 177Q154 185 154 194V225Q154 235 146 243
 <script>
   const journey = document.querySelector("#experience");
   const stops = journey?.querySelectorAll<HTMLAnchorElement>("[data-station]");
-  if (journey && stops) {
+  const rings = journey?.querySelectorAll<SVGCircleElement>("[data-station-ring]");
+  if (journey && stops && rings) {
     let current = -1;
     journey.addEventListener("sceneprogress", (event) => {
       const p = (event as CustomEvent<number>).detail;
@@ -90,6 +128,8 @@ const route = "M54 44V75Q54 85 62 93L146 177Q154 185 154 194V225Q154 235 146 243
       if (current === next) return;
       stops[current]?.removeAttribute("aria-current");
       stops[next]?.setAttribute("aria-current", "step");
+      rings[current]?.classList.remove("is-active");
+      rings[next]?.classList.add("is-active");
       current = next;
     });
     stops.forEach((stop, index) => {
@@ -128,18 +168,23 @@ const route = "M54 44V75Q54 85 62 93L146 177Q154 185 154 194V225Q154 235 146 243
     container-type: inline-size;
   }
   h2 {
-    font: 800 min(14cqw, clamp(2.1rem, 4.25vw, 4.75rem))/1 var(--font-display);
+    font: 800 min(14cqw, clamp(2.1rem, 4.25vw, 4.75rem)) / 1 var(--font-display);
     letter-spacing: -0.045em;
   }
   nav {
     position: relative;
-    max-width: min(28rem, 52vh);
+    max-width: min(31rem, 54vh);
     margin-block: 2rem 1.25rem;
+    overflow: hidden;
+    border-radius: 2rem 3rem 2.2rem 3rem / 2.2rem 2rem 3rem 2.2rem;
+    background: var(--paper);
+    box-shadow: var(--shadow-soft);
+    isolation: isolate;
   }
   svg {
     display: block;
     width: 100%;
-    overflow: visible;
+    height: auto;
   }
   .trace {
     stroke-dasharray: 1;
@@ -148,6 +193,16 @@ const route = "M54 44V75Q54 85 62 93L146 177Q154 185 154 194V225Q154 235 146 243
   .train {
     offset-path: path("M54 44V75Q54 85 62 93L146 177Q154 185 154 194V225Q154 235 146 243L98 291Q90 299 90 309V324");
     offset-distance: calc(100% * var(--trip));
+  }
+  .station-ring {
+    opacity: 0.35;
+    transition:
+      opacity 200ms ease,
+      stroke-width 200ms ease;
+  }
+  .station-ring.is-active {
+    stroke: var(--red);
+    opacity: 0.95;
   }
   nav a {
     position: absolute;
@@ -180,7 +235,7 @@ const route = "M54 44V75Q54 85 62 93L146 177Q154 185 154 194V225Q154 235 146 243
   }
   nav a[aria-current] {
     color: var(--red);
-    background: color-mix(in srgb, var(--accent) 12%, var(--paper));
+    background: color-mix(in srgb, var(--accent) 9%, var(--paper));
   }
   nav a:is(:hover, :focus-visible) {
     color: var(--red);
@@ -190,7 +245,7 @@ const route = "M54 44V75Q54 85 62 93L146 177Q154 185 154 194V225Q154 235 146 243
     transform: translate3d(2px, 2px, 0);
   }
   .cv {
-    margin-top: 0.25rem;
+    margin-top: 0.5rem;
   }
   article {
     border-top: 1px solid var(--line);
@@ -257,7 +312,7 @@ const route = "M54 44V75Q54 85 62 93L146 177Q154 185 154 194V225Q154 235 146 243
       gap: 1.4rem;
     }
     nav {
-      max-width: 25rem;
+      max-width: 28rem;
     }
   }
   @media (max-width: 30rem) {
@@ -266,7 +321,7 @@ const route = "M54 44V75Q54 85 62 93L146 177Q154 185 154 194V225Q154 235 146 243
       padding: 0.25rem 0.35rem;
     }
   }
-  @container (max-width:16.5rem) {
+  @container (max-width: 16.5rem) {
     nav {
       display: grid;
       gap: 0.2rem;
@@ -280,7 +335,8 @@ const route = "M54 44V75Q54 85 62 93L146 177Q154 185 154 194V225Q154 235 146 243
   }
   @media (prefers-reduced-motion: reduce) {
     nav a,
-    .station-arrow {
+    .station-arrow,
+    .station-ring {
       transition: none;
     }
   }

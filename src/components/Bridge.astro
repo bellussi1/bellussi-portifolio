@@ -1,11 +1,22 @@
 ---
-const range = (n: number) => Array.from({ length: n }, (_, i) => i);
-const skyline = range(36).map((i) => ({
-  x: i * 38 - 34,
-  y: 222 - 24 * Math.sin(i / 3) - ((i * 29) % 87),
-  w: 22 + ((i * 11) % 19),
-}));
+import { cityPrism, citySideLines, cityWindows, range } from "../lib/city";
+
+const skyline = range(24).map((i) => {
+  const x = i * 50 - 28 + ((i * 13) % 9);
+  const width = 26 + ((i * 17) % 22);
+  const baseY = 352;
+  const height = 58 + ((i * 29) % 100) + (i % 4 === 0 ? 34 : 0);
+  const d = 10 + (i % 4) * 3;
+  const prism = cityPrism(x, baseY, width, height, d);
+  return {
+    ...prism,
+    windows: cityWindows(x, baseY - height, width, height, 10),
+    sideLines: citySideLines(x, baseY - height, width, height, d, 10),
+  };
+});
+
 const road = "M-10 377C312 260 966 350 1260 220";
+
 // Both fans terminate on the same Bézier curves used to draw their decks.
 function anchor(t: number, rear: boolean) {
   const u = 1 - t;
@@ -18,17 +29,15 @@ function anchor(t: number, rear: boolean) {
 ---
 
 <svg viewBox="0 0 1200 480" aria-hidden="true" fill="none" stroke="var(--ink)" stroke-linejoin="round">
-  <defs>
-    <pattern id="pinheiros-windows" width="8" height="10" patternUnits="userSpaceOnUse">
-      <path stroke="var(--muted)" stroke-width="2" d="M2 5h4" />
-    </pattern>
-  </defs>
-  <g stroke="var(--line)">
-    {skyline.map(({ x, y, w }) => (
+  <circle cx="962" cy="118" r="62" fill="var(--red)" stroke="none" />
+  <g stroke="var(--muted)" stroke-width="1">
+    {skyline.map((tower) => (
       <g>
-        <rect x={x} y={y} width={w} height={350 - y} fill="var(--paper)" />
-        <rect x={x + 3} y={y + 5} width={w - 6} height={335 - y} fill="url(#pinheiros-windows)" opacity=".5" />
-        <path d={`M${x + 7} ${y}v-7h8v7`} />
+        <path d={tower.front} fill="var(--paper)" />
+        <path d={tower.side} fill="var(--face)" />
+        <path d={tower.top} fill="var(--paper)" />
+        <path d={tower.windows} stroke="var(--line)" stroke-width=".7" />
+        <path d={tower.sideLines} stroke="var(--line)" stroke-width=".7" />
       </g>
     ))}
   </g>

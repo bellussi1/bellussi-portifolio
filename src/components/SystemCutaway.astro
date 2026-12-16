@@ -70,8 +70,9 @@ const rows = (n: number) => Array.from({ length: n }, (_, i) => i);
       </div>
       <svg viewBox="0 68 620 715" aria-hidden="true" fill="none" stroke="var(--ink)" stroke-linejoin="round">
         <defs>
-          <pattern id="floor-grid" width="20" height="20" patternUnits="userSpaceOnUse">
-            <path d="M0 20V0H20" stroke="var(--muted)" stroke-width=".75" />
+          <pattern id="floor-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+            <path d="M0 0H24V24H0ZM0 12H24M12 0V24" stroke="var(--muted)" stroke-width=".55" opacity=".55" />
+            <path d="M2 2H9V7H2ZM14 2H21V9H14ZM3 14H10V21H3ZM15 14H20V20H15Z" fill="var(--line)" opacity=".55" />
           </pattern>
           <g id="server-block">
             <path fill="var(--paper)" d="M0 0v-34l28-12 54 23v34L54 23Z" />

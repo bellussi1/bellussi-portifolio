@@ -1,0 +1,132 @@
+---
+import { cityDepth, cityPrism, citySideLines, cityWindows, range, round1 } from "../lib/city";
+
+const towers = [
+  [16, 240, 46, 84, 15],
+  [70, 232, 34, 56, 12],
+  [112, 242, 50, 112, 17],
+  [176, 234, 38, 68, 13],
+  [228, 242, 44, 96, 15],
+  [640, 236, 42, 92, 15],
+  [692, 243, 34, 60, 12],
+  [736, 230, 48, 122, 17],
+  [796, 240, 38, 76, 13],
+  [842, 234, 44, 100, 15],
+  [1018, 242, 40, 84, 14],
+  [1068, 234, 48, 116, 17],
+  [1130, 243, 36, 64, 12],
+].map(([x, y, w, h, d]) => {
+  const prism = cityPrism(x!, y!, w!, h!, d!);
+  return {
+    ...prism,
+    windows: cityWindows(x!, y! - h!, w!, h!, 8),
+    sideLines: citySideLines(x!, y! - h!, w!, h!, d!, 8),
+  };
+});
+
+const copanWave = "M0 0 C94 64 149 -78 290 -20";
+const copanFoot = copanWave + "l42 -25 C191 -103 136 39 42 -25Z";
+const copanFront = copanWave + "v9 C149 -69 94 73 0 9Z";
+const copanSide = "M290 -20l42 -25v9l-42 25Z";
+const copanRoofs = [
+  [42, -6],
+  [112, -31],
+  [190, -35],
+  [242, -12],
+];
+
+const masp = { w: 142, top: -44, bottom: -16, dx: 38, dy: cityDepth(38) };
+const maspPlaza = `M-24 0H${masp.w}L${masp.w + masp.dx} ${-masp.dy}H${masp.dx}Z`;
+const maspFrame = `M-7 0V${masp.top - 14}H${masp.w + 7}V0`;
+const maspTop = `M0 ${masp.top}H${masp.w}L${masp.w + masp.dx} ${round1(masp.top - masp.dy)}H${masp.dx}Z`;
+const maspSide = `M${masp.w} ${masp.top}L${masp.w + masp.dx} ${round1(masp.top - masp.dy)}V${round1(masp.bottom - masp.dy)}L${masp.w} ${masp.bottom}Z`;
+const maspFront = `M0 ${masp.top}H${masp.w}V${masp.bottom}H0Z`;
+const maspMullions = range(11)
+  .map((i) => `M${8 + i * 12} ${masp.top + 2}v${masp.bottom - masp.top - 4}`)
+  .join("");
+
+const farolDx = 14;
+const farolDy = cityDepth(farolDx);
+const farol = "M0 128V17h5V9h5V3h4V0h12v3h4v6h5v8h5v111Z";
+const trees = range(10).map((i) => ({ x: 246 + i * 15.5, y: 244 + Math.sin(i * 1.2) * 1.5 }));
+---
+
+<svg class="about-city-svg" viewBox="0 0 1200 280" fill="none" stroke="var(--ink)" stroke-width="1" aria-hidden="true">
+  <defs>
+    <pattern
+      id="about-ground-grid"
+      width="84"
+      height="52"
+      patternUnits="userSpaceOnUse"
+      patternTransform="matrix(1 0 1 -0.5972 0 0)"
+    >
+      <path d="M2 2H82V50H2ZM28 2V50M2 26H82M56 26V50" stroke="var(--line)" stroke-width="1" fill="none" />
+    </pattern>
+  </defs>
+  <circle cx="978" cy="76" r="62" fill="var(--red)" stroke="none" />
+  <path d="M0 224L1200 190V280H0Z" fill="var(--face)" opacity=".34" />
+  <path d="M0 224L1200 190V280H0Z" fill="url(#about-ground-grid)" />
+  <path d="M-20 252H1220" stroke="var(--paper)" stroke-width="9" />
+  <path d="M-20 252H1220" stroke="var(--muted)" stroke-width="2" stroke-dasharray="8 6" />
+  <g stroke="var(--muted)" stroke-width="1">
+    {towers.map((tower) => (
+      <g>
+        <path d={tower.front} fill="var(--paper)" />
+        <path d={tower.side} fill="var(--face)" />
+        <path d={tower.top} fill="var(--paper)" />
+        <path d={tower.windows} stroke="var(--line)" stroke-width=".7" />
+        <path d={tower.sideLines} stroke="var(--line)" stroke-width=".7" />
+      </g>
+    ))}
+  </g>
+  <g transform="translate(140 240)" stroke-linejoin="miter">
+    <path d={maspPlaza} fill="var(--face)" stroke="var(--line)" stroke-width="1" />
+    <path d={maspFrame} stroke="var(--red)" stroke-width="6" transform={`translate(${masp.dx} ${-masp.dy})`} />
+    <path d={maspTop} fill="var(--face)" />
+    <path d={maspSide} fill="var(--line)" />
+    <path d={maspFront} fill="var(--glass)" />
+    <path d={maspMullions} stroke="var(--face)" stroke-width="1.4" />
+    <path d={maspFrame} stroke="var(--red)" stroke-width="6" />
+  </g>
+  <g transform="translate(356 236)">
+    {range(5)
+      .map((i) => (
+        <g transform={`translate(0 ${-9 * i})`}>
+          <path d={copanFoot} fill="var(--face)" />
+          <path d={copanFront} fill="var(--glass)" />
+          <path d={copanFront} stroke="var(--paper)" stroke-width="1.6" opacity=".75" />
+          <path d={copanSide} fill="var(--line)" />
+        </g>
+      ))
+      .reverse()}
+    <g transform="translate(0 -45)">
+      <path d={copanFoot} fill="var(--paper)" />
+      {copanRoofs.map(([x, y]) => (
+        <path d={`M${x} ${y}v-8l6 -4h12l6 4v8Z`} fill="var(--face)" stroke="var(--ink)" stroke-width="1" />
+      ))}
+    </g>
+  </g>
+  <g transform="translate(900 242)" stroke-width="1.2">
+    <path d="M21 0V-28M18 -4l3 -18 3 18" />
+    <path d={farol} transform={`translate(${farolDx} ${-farolDy})`} fill="var(--face)" stroke="var(--line)" />
+    <path d={farol} fill="var(--paper)" />
+    <path fill="var(--glass)" d="M7 122V38H35V122ZM13 33V14h16v19Z" />
+    <path d="M14 38v84M21 38v84M28 38v84" stroke="var(--line)" stroke-width="2" />
+  </g>
+  {trees.map(({ x, y }) => (
+    <g transform={`translate(${x} ${y})`}>
+      <ellipse cx="2" cy="1" rx="6" ry="2" fill="var(--line)" stroke="none" opacity=".5" />
+      <path d="M0 0v-10" stroke-width="1.4" />
+      <path d="M0 -4Q-6 -5 -4 -11Q0 -23 4 -11Q7 -5 0 -4" fill="var(--face)" />
+    </g>
+  ))}
+  <path d="M-10 264C150 246 264 274 430 258S760 236 1210 256" stroke="var(--paper)" stroke-width="9" />
+  <path d="M-10 264C150 246 264 274 430 258S760 236 1210 256" stroke="var(--blue)" stroke-width="4" />
+</svg>
+<style>
+  .about-city-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

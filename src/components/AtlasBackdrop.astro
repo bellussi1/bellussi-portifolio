@@ -1,0 +1,66 @@
+---
+import { cityPrism, citySideLines, cityWindows } from "../lib/city";
+
+const towers = [
+  [8, 438, 36, 64, 10],
+  [48, 442, 28, 46, 9],
+  [80, 438, 42, 80, 12],
+  [128, 444, 26, 44, 8],
+  [160, 438, 38, 68, 10],
+  [204, 442, 32, 54, 9],
+  [360, 438, 44, 86, 12],
+  [412, 444, 30, 56, 9],
+  [448, 438, 38, 74, 11],
+  [494, 442, 34, 58, 10],
+  [536, 438, 46, 88, 12],
+].map(([x, y, w, h, d]) => {
+  const prism = cityPrism(x!, y!, w!, h!, d!);
+  return {
+    ...prism,
+    windows: cityWindows(x!, y! - h!, w!, h!, 8),
+    sideLines: citySideLines(x!, y! - h!, w!, h!, d!, 8),
+  };
+});
+---
+
+<svg class="atlas-backdrop" viewBox="0 0 600 460" preserveAspectRatio="none" fill="none" aria-hidden="true">
+  <defs>
+    <pattern
+      id="atlas-ground-grid"
+      width="72"
+      height="46"
+      patternUnits="userSpaceOnUse"
+      patternTransform="matrix(1 0 1 -0.5972 0 0)"
+    >
+      <path d="M2 2H70V44H2ZM25 2V44M2 22H70M49 22V44" stroke="var(--line)" stroke-width="1" fill="none" />
+    </pattern>
+  </defs>
+  <circle cx="486" cy="48" r="78" fill="var(--red)" />
+  <path d="M0 374L600 342V460H0Z" fill="var(--face)" opacity=".38" />
+  <path d="M0 374L600 342V460H0Z" fill="url(#atlas-ground-grid)" />
+  <path d="M-20 418H620" stroke="var(--paper)" stroke-width="10" />
+  <path d="M-20 418H620" stroke="var(--muted)" stroke-width="2" stroke-dasharray="8 6" />
+  <g stroke="var(--muted)" stroke-width="1">
+    {towers.map((tower) => (
+      <g>
+        <path d={tower.front} fill="var(--paper)" />
+        <path d={tower.side} fill="var(--face)" />
+        <path d={tower.top} fill="var(--paper)" />
+        <path d={tower.windows} stroke="var(--line)" stroke-width=".7" />
+        <path d={tower.sideLines} stroke="var(--line)" stroke-width=".7" />
+      </g>
+    ))}
+  </g>
+  <path d="M-10 450C110 428 190 462 310 442S500 420 610 440" stroke="var(--paper)" stroke-width="9" />
+  <path d="M-10 450C110 428 190 462 310 442S500 420 610 440" stroke="var(--blue)" stroke-width="4" />
+</svg>
+<style>
+  .atlas-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+</style>
