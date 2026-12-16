@@ -95,10 +95,6 @@ export const flagship = {
   graph: {
     title: { pt: "Quem leu Keynes?", en: "Who read Keynes?" },
     credit: { pt: "Adaptação do grafo do ATLAS", en: "Adapted from the ATLAS graph" },
-    hint: {
-      pt: "Abra uma conexão para conferir como o ATLAS a classifica e qual fonte a sustenta.",
-      en: "Open a connection to see how ATLAS classifies it and check the source.",
-    },
     sourceLabel: { pt: "Consultar a fonte", en: "Check the source" },
     target: "John Maynard Keynes",
     edges: [

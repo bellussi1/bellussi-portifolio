@@ -92,6 +92,7 @@ html[data-archive][data-theme="light"] {
 }
 .actions { display: flex; gap: 0 2vw; flex-wrap: wrap; }
 .cover-strip a { display: inline-flex; align-items: center; min-height: 44px; }
+.actions a { gap: .4em; border-bottom: 1px solid var(--border-strong); }
 .cover-strip a:hover { text-decoration: underline; text-underline-offset: .25em; }
 [data-archive] .section-spacing {
   padding-block: clamp(4rem, 8vw, 9rem);
@@ -115,11 +116,6 @@ html[data-archive] :is(.spotlight-card, .atlas-chapters, .footer-bar, #work ul) 
   padding-inline: 0;
 }
 [data-archive] :is(#atlas,#work,#contact) :is(li,button,a) { border-radius: 0; }
-[data-archive] #atlas li.rounded-full {
-  border: 0;
-  padding-inline: 0 .75rem;
-  background: transparent;
-}
 [data-archive] #experience h3 {
   font: 400 clamp(2rem, 4vw, 4rem)/1.1 Anton, sans-serif;
 }

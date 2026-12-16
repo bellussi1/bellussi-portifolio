@@ -435,12 +435,6 @@ html:has(
   display: inline-block;
   transition: transform var(--dur-fast) var(--ease-out-expo);
 }
-.link-editorial:hover [data-arrow="ne"] {
-  transform: translate3d(2px, -2px, 0);
-}
-.link-editorial:hover [data-arrow="se"] {
-  transform: translate3d(2px, 2px, 0);
-}
 .link-editorial:hover [data-arrow="down"] {
   transform: translate3d(0, 2px, 0);
 }

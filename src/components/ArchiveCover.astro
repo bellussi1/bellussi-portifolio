@@ -25,10 +25,10 @@ const [first, last] = profile.name.split(" ");
       <a href="#experience">{experiences.map(job => job.name).join(" · ")}</a>
     </div>
     <div class="actions">
-      <a href="#atlas">ATLAS ↓</a>
-      <a href="#work">{t.nav.work} ↓</a>
-      <a href={profile.resumes[locale]} download>{t.contact.resume} ↓</a>
-      <a href="#contact">{t.nav.contact} ↓</a>
+      <a href="#atlas">ATLAS</a>
+      <a href="#work">{t.nav.work}</a>
+      <a href={profile.resumes[locale]} download>{t.contact.resume} <span aria-hidden="true">↓</span></a>
+      <a href="#contact">{t.nav.contact}</a>
     </div>
   </div>
 </section>

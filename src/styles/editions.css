@@ -25,26 +25,11 @@
   .island-header { width: min(97%, 64rem); }
   .nav-pill { padding-inline: .6rem; }
 }
-.imprint {
-  font: 500 clamp(.65rem, 2.8vw, .78rem)/1.5 var(--font-mono);
-  text-transform: uppercase;
-  letter-spacing: .12em;
-}
-.imprint {
-  display: flex;
-  align-items: center;
-  gap: .65em;
-  margin-bottom: 1.6rem;
-}
-.imprint span {
-  flex: 0 0 clamp(1rem, 5vw, 4rem);
-  height: 2px;
-  background: var(--accent);
-}
+.location { color: var(--text-secondary); }
 #hero-title {
   font-size: clamp(3.6rem, 9.5vw, 8.75rem);
   line-height: .88;
-  letter-spacing: -.065em;
+  letter-spacing: -.035em;
   font-weight: 400;
 }
 #hero-title em {

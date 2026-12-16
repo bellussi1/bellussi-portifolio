@@ -19,9 +19,9 @@ const [first, last] = profile.name.split(" ");
   <div class="sp-section__content mx-auto w-full max-w-6xl px-5 pt-24 pb-12 sm:px-8">
     <div class="sp-hero__body">
       <div class="min-w-0">
-        <p class="imprint">SP <span aria-hidden="true"></span> {t.about.location}</p>
         <h1 id="hero-title" class="sp-hero__title font-display">{first} <em>{last}</em></h1>
         <p class="profession">{experiences[0]?.role[locale]}</p>
+        <p class="location">{t.about.location}</p>
 
         <p
           class="sp-hero__description mt-5 max-w-[56ch] text-[clamp(1rem,1.25vw,1.15rem)] leading-relaxed"
@@ -37,7 +37,6 @@ const [first, last] = profile.name.split(" ");
             class="btn-editorial link-editorial inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-2.5 text-sm font-semibold text-[var(--on-accent)] hover:bg-[var(--accent-hover)]"
           >
             <span>{t.hero.cta}</span>
-            <span data-arrow="se" aria-hidden="true">↘</span>
           </a>
           <div class="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 sm:gap-x-4">
             <a
@@ -45,7 +44,6 @@ const [first, last] = profile.name.split(" ");
               class="link-editorial inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent)]"
             >
               <span>{t.nav.work}</span>
-              <span data-arrow="se" aria-hidden="true">↘</span>
             </a>
             <a
               href={profile.resumes[locale]}

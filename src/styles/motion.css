@@ -50,13 +50,14 @@
     }
     @keyframes track { from { scale: 1 0; } }
 
-    .sp-hero .imprint span {
-      transform-origin: left;
-      animation: leave-line linear both;
-      animation-timeline: --hero-view;
-      animation-range: exit 0% exit 40%;
+    @media (min-width: 64rem) {
+      .sp-hero #hero-title em {
+        animation: city-exit linear both;
+        animation-timeline: --hero-view;
+        animation-range: exit 0% exit 55%;
+      }
+      @keyframes city-exit { to { translate: 3vw 0; } }
     }
-    @keyframes leave-line { to { scale: 0 1; } }
 
     [data-archive] :is(#atlas,#work,#experience,#approach,#contact) h2 {
       animation: typeset linear both;

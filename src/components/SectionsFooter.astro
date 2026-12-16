@@ -59,7 +59,6 @@ const t = getDict(locale);
           class="link-editorial mt-2 inline-flex min-h-11 items-center gap-1.5 text-sm font-medium text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent)]"
         >
           <span>{t.about.linkedinCta}</span>
-          <span data-arrow="ne" aria-hidden="true">↗</span>
         </a>
       </div>
 
@@ -68,12 +67,12 @@ const t = getDict(locale);
 
         <dl class="grid grid-cols-1 gap-4 border-t border-[var(--border-hairline)] pt-4 sm:grid-cols-2">
           <div>
-            <dt class="font-mono-tech text-[11px] tracking-widest text-[var(--technical)] uppercase">{t.about.educationLabel}</dt>
+            <dt class="text-sm font-medium text-[var(--text-secondary)]">{t.about.educationLabel}</dt>
             <dd class="mt-1 text-base font-semibold">{t.about.educationTitle}</dd>
             <dd class="text-sm text-[var(--text-secondary)]"><NumericText text={t.about.educationDetails} /></dd>
           </div>
           <div>
-            <dt class="font-mono-tech text-[11px] tracking-widest text-[var(--technical)] uppercase">{t.about.languagesLabel}</dt>
+            <dt class="text-sm font-medium text-[var(--text-secondary)]">{t.about.languagesLabel}</dt>
             <dd class="mt-1 text-base font-semibold">{t.about.languagesTitle}</dd>
             <dd class="text-sm text-[var(--text-secondary)]"><NumericText text={t.about.languagesDetails} /></dd>
           </div>
@@ -96,12 +95,10 @@ const t = getDict(locale);
           class="btn-editorial link-editorial inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-2.5 text-sm font-semibold text-[var(--on-accent)] hover:bg-[var(--accent-hover)]"
         >
           <span>{t.contact.emailCta}</span>
-          <span data-arrow="ne" aria-hidden="true">↗</span>
         </a>
         <a href={profile.linkedin} target="_blank" rel="noopener noreferrer"
           class="link-editorial inline-flex min-h-11 items-center gap-1.5 text-sm font-medium underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent)]">
           <span>LinkedIn</span>
-          <span data-arrow="ne" aria-hidden="true">↗</span>
         </a>
         <a
           href={profile.resumes[locale]}
@@ -142,8 +139,8 @@ const t = getDict(locale);
           <p class="tabular-nums md:justify-self-center">© <span class="numeric-text">{profile.year}</span> {profile.name}</p>
         </div>
         <div class="flex flex-wrap items-center gap-x-5 gap-y-1 border-t border-[var(--border-hairline)] pt-2.5 md:justify-self-end md:border-0 md:pt-0">
-          <a href={profile.github} target="_blank" rel="noopener noreferrer" class="link-editorial inline-flex min-h-10 pointer-coarse:min-h-[44px] items-center gap-1 hover:underline"><span>GitHub</span><span data-arrow="ne" aria-hidden="true">↗</span></a>
-          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" class="link-editorial inline-flex min-h-10 pointer-coarse:min-h-[44px] items-center gap-1 hover:underline"><span>LinkedIn</span><span data-arrow="ne" aria-hidden="true">↗</span></a>
+          <a href={profile.github} target="_blank" rel="noopener noreferrer" class="link-editorial inline-flex min-h-10 pointer-coarse:min-h-[44px] items-center gap-1 hover:underline"><span>GitHub</span></a>
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" class="link-editorial inline-flex min-h-10 pointer-coarse:min-h-[44px] items-center gap-1 hover:underline"><span>LinkedIn</span></a>
           <a href={profile.resumes.pt} download class="link-editorial inline-flex min-h-10 pointer-coarse:min-h-[44px] items-center gap-1 hover:underline"><span>{t.footer.cvPt}</span><span data-arrow="down" aria-hidden="true">↓</span></a>
           <a href={profile.resumes.en} download class="link-editorial inline-flex min-h-10 pointer-coarse:min-h-[44px] items-center gap-1 hover:underline"><span>{t.footer.cvEn}</span><span data-arrow="down" aria-hidden="true">↓</span></a>
         </div>

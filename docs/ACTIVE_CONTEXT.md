@@ -5,7 +5,7 @@ Histórico completo até 22/11/2026 arquivado verbatim em [`archive/ACTIVE_CONTE
 
 ## Experience 3.0 · 2026-12-16
 
-- User prioritizes desktop art direction and motion. Keep mobile efficient. Wide compositions, layered entrances and the vertical ATLAS gallery start on desktop. Touch and narrow screens skip live path recalculation.
+- The unslop-ui review removed decorative numbering, repeated arrows and redundant graph prompts. Keep download indicators and project status. User prioritizes desktop art direction and motion. Keep mobile efficient. Wide compositions, layered entrances and the vertical ATLAS gallery start on desktop. Touch and narrow screens skip live path recalculation.
 
 - Branch `codex/portfolio-experience` from develop (7a733e3), no push or deployment. Production publishes from main. The original working tree had light-theme edits in Hero.astro and global.css. They remain unstaged.
 - São Paulo uses the supplied inline SVGs. The alternate cover at /archive/ and /en/archive/ uses an Anton wordmark and 46 procedural curves. No planets, fictional headings or ornamental numbering. User rejected the first literary cover, mouse glow and Black Market entry.
