@@ -48,6 +48,7 @@ export const en: Dictionary = {
   },
   work: {
     title: "Projects and open source",
+    lead: "Products and tools I have shipped or keep open source, from the USP Book Fair catalogue to Rachô.",
   },
   approach: {
     title: "How I work",

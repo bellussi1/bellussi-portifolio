@@ -47,6 +47,7 @@ export const pt: Dictionary = {
   },
   work: {
     title: "Projetos e código aberto",
+    lead: "Produtos e ferramentas que publiquei ou mantenho em aberto, do catálogo da Feira do Livro da USP ao Rachô.",
   },
   approach: {
     title: "Como trabalho",

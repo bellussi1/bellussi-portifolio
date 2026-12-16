@@ -14,7 +14,10 @@ const pt = locale === "pt";
 
 <section id="work" aria-labelledby="work-title" data-scene>
   <div class="portfolio">
-    <h2 id="work-title">{t.work.title}</h2>
+    <div class="section-head">
+      <h2 id="work-title">{t.work.title}</h2>
+      <p class="section-lead">{t.work.lead}</p>
+    </div>
     <div class="spread">
       <div class="map-column">
         <ProjectMap projects={projects} locale={locale} />
@@ -167,13 +170,18 @@ const pt = locale === "pt";
   if (work) {
     const stops = Array.from(work.querySelectorAll<HTMLAnchorElement>("[data-stop]"));
     const panels = Array.from(work.querySelectorAll<HTMLElement>("article"));
+    const rings = Array.from(work.querySelectorAll<SVGCircleElement>("[data-ring]"));
+    const railSteps = Array.from(work.querySelectorAll<SVGPathElement>("[data-rail-step]"));
     function show(id: string) {
       const panel = panels.find((p) => p.id === id) ?? panels[0]!;
+      const activeIndex = panels.indexOf(panel);
       for (const p of panels) p.inert = p !== panel;
       for (const stop of stops) {
         if (stop.dataset.stop === panel.id) stop.setAttribute("aria-current", "true");
         else stop.removeAttribute("aria-current");
       }
+      rings.forEach((ring, index) => ring.classList.toggle("is-active", index === activeIndex));
+      railSteps.forEach((step, index) => step.classList.toggle("is-active", index <= activeIndex));
       return panel;
     }
     function openHashTarget() {
@@ -199,6 +207,29 @@ const pt = locale === "pt";
         if (matchMedia("(max-width: 900px)").matches) panel.scrollIntoView({ block: "start" });
       });
     }
+    const groups = [work.querySelector(".map-frame"), work.querySelector(".project-list")].filter(
+      (group): group is HTMLElement => group !== null,
+    );
+    for (const group of groups) {
+      const links = Array.from(group.querySelectorAll<HTMLAnchorElement>("[data-stop]"));
+      links.forEach((link, index) => {
+        link.addEventListener("keydown", (event) => {
+          const next =
+            event.key === "ArrowDown" || event.key === "ArrowRight"
+              ? (index + 1) % links.length
+              : event.key === "ArrowUp" || event.key === "ArrowLeft"
+                ? (index - 1 + links.length) % links.length
+                : event.key === "Home"
+                  ? 0
+                  : event.key === "End"
+                    ? links.length - 1
+                    : -1;
+          if (next < 0 || next === index) return;
+          event.preventDefault();
+          links[next]?.focus();
+        });
+      });
+    }
   }
 </script>
 
@@ -209,14 +240,27 @@ const pt = locale === "pt";
     padding-block: clamp(4rem, 7vw, 8rem);
     overflow-wrap: anywhere;
   }
+  .section-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 0.75rem 2.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 2.2rem;
+  }
   h2 {
     font-family: var(--font-display);
     font-weight: 800;
     font-size: clamp(2.1rem, 4.25vw, 4.75rem);
     line-height: 1;
     letter-spacing: -0.045em;
-    margin-bottom: 2.2rem;
     text-wrap: balance;
+  }
+  .section-lead {
+    color: var(--muted);
+    max-width: 42ch;
+    line-height: 1.55;
+    font-size: clamp(0.95rem, 1.1vw, 1.06rem);
   }
   .spread {
     display: grid;
@@ -226,7 +270,7 @@ const pt = locale === "pt";
     align-items: start;
   }
   .map-column {
-    margin-left: clamp(-3.5rem, -3.2vw, -1rem);
+    margin-left: clamp(-3rem, -2.4vw, -0.75rem);
     min-width: 0;
   }
   .project-map {
@@ -283,7 +327,8 @@ const pt = locale === "pt";
       transform 180ms var(--ease-out-expo),
       color 180ms;
   }
-  .project-list a:hover .row-arrow {
+  .project-list a:hover .row-arrow,
+  .project-list a[aria-current] .row-arrow {
     transform: translate3d(2px, 2px, 0);
     color: var(--accent);
   }
@@ -299,6 +344,9 @@ const pt = locale === "pt";
   article {
     scroll-margin-top: 7rem;
     outline: none;
+    transition:
+      opacity 220ms ease,
+      transform 300ms var(--ease-out-expo);
   }
   article:focus-visible {
     outline: 3px solid var(--blue);
@@ -308,6 +356,8 @@ const pt = locale === "pt";
   article[inert] {
     visibility: hidden;
     opacity: 0;
+    transform: translate3d(0, 10px, 0);
+    pointer-events: none;
   }
   .panel-media {
     border-radius: 1.25rem;
@@ -553,6 +603,10 @@ const pt = locale === "pt";
     gap: 0.45rem;
   }
   @media (max-width: 900px) {
+    .section-head {
+      align-items: flex-start;
+      margin-bottom: 1.8rem;
+    }
     .spread {
       grid-template-columns: minmax(0, 1fr);
       gap: 1.8rem;
@@ -568,6 +622,7 @@ const pt = locale === "pt";
     }
   }
   @media (prefers-reduced-motion: reduce) {
+    article,
     .project-list a,
     .row-arrow,
     h3 a,
@@ -577,11 +632,6 @@ const pt = locale === "pt";
     .source-marker::before,
     .source-marker::after {
       transition: none;
-    }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    article:not([inert]) {
-      transition: opacity 0.24s ease-out;
     }
   }
 </style>

@@ -46,6 +46,7 @@ export interface Dictionary {
   };
   work: {
     title: string;
+    lead: string;
   };
   approach: {
     title: string;

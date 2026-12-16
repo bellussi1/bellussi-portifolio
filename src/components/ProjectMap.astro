@@ -14,6 +14,11 @@ const stops = [
 ] as const;
 const rail =
   "M65 -15V48Q65 65 77 77L135 135H214Q235 135 250 150L365 265H431Q452 265 467 280L574 387V412Q574 433 559 448L492 515";
+const railSegments = [
+  "M65 -15V48Q65 65 77 77L135 135",
+  "M135 135H214Q235 135 250 150L365 265",
+  "M365 265H431Q452 265 467 280L574 387",
+];
 const river = "M-12 348Q83 301 176 324T322 302T485 174T748 109";
 const roads =
   "M0 44L226 270L380 424V510M0 202H195L396 0M0 425L216 209L450 443H720M160 0V202M217 0V202M320 0V73L586 339H720M720 219H570L410 59V0M0 86H310M40 510L307 243M470 510L720 260M720 466H467L311 310M506 0V85L630 209V510M720 170H473L172 471V510";
@@ -48,9 +53,29 @@ const roads =
       <path d="M-10 452H95Q115 452 130 437L550 17Q567 0 587 0H730" stroke="var(--ink)" stroke-width="5" />
       <path d={rail} stroke="var(--paper)" stroke-width="17" />
       <path d={rail} stroke="var(--line)" stroke-width="8" />
-      <path d={rail} class="rail" pathLength="1" stroke="var(--red)" stroke-width="8" />
+      {railSegments.map((segment, i) => (
+        <path
+          d={segment}
+          class="rail-seg"
+          data-rail-step={i}
+          pathLength="1"
+          stroke="var(--red)"
+          stroke-width="8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      ))}
       {stops.map(([x, y], i) => (
-        <circle cx={x} cy={y} r="35" stroke="var(--red)" stroke-width="3" style={`--step:${i}`} />
+        <circle
+          class="stop-ring"
+          data-ring={i}
+          cx={x}
+          cy={y}
+          r="35"
+          stroke="var(--red)"
+          stroke-width="3"
+          style={`--step:${i}`}
+        />
       ))}
     </svg>
     {projects.map(({ id, name }, i) => (
@@ -89,13 +114,25 @@ const roads =
     display: block;
     aspect-ratio: 720/500;
   }
-  .rail {
+  .rail-seg {
     stroke-dasharray: 1;
-    stroke-dashoffset: clamp(0, 1 - var(--p, 1) * 1.55, 1);
+    stroke-dashoffset: 1;
+    transition: stroke-dashoffset 460ms var(--ease-out-expo);
   }
-  .project-map:is(:hover, :focus-within) .rail {
+  .rail-seg.is-active {
     stroke-dashoffset: 0;
-    stroke-width: 10;
+  }
+  .stop-ring {
+    opacity: 0.7;
+    transition:
+      opacity 220ms ease,
+      fill 220ms ease,
+      stroke-width 220ms ease;
+  }
+  .stop-ring.is-active {
+    opacity: 1;
+    stroke-width: 4.5;
+    fill: color-mix(in srgb, var(--red) 16%, transparent);
   }
   circle {
     transform-box: fill-box;
@@ -150,7 +187,7 @@ const roads =
   }
   a:is([aria-current], :hover, :focus-visible) b {
     background: var(--red);
-    transform: scale(1.06);
+    transform: scale(1.08);
   }
   a:is([aria-current], :hover, :focus-visible) span {
     background: var(--red);
@@ -178,22 +215,32 @@ const roads =
       clip-path: inset(50%);
       white-space: nowrap;
     }
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .rail {
-      transition: stroke-width 0.22s ease-out;
+    a[aria-current] span {
+      width: auto;
+      height: auto;
+      margin: 0;
+      padding: 0.28rem 0.62rem;
+      overflow: visible;
+      clip-path: none;
+      white-space: nowrap;
     }
   }
   @media (prefers-reduced-motion: reduce) {
     circle {
       transform: none;
     }
-    .rail {
-      stroke-dashoffset: 0;
-    }
+    .rail-seg,
+    .stop-ring,
     b,
     span {
       transition: none;
+    }
+    .rail-seg {
+      stroke-dashoffset: 0;
+      opacity: 0.45;
+    }
+    .rail-seg.is-active {
+      opacity: 1;
     }
   }
 </style>

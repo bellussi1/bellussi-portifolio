@@ -20,6 +20,8 @@ async function openProject(page, touch) {
   const image = panel.locator("img");
   await image.scrollIntoViewIfNeeded();
   await expect.poll(() => image.evaluate((el) => el.naturalWidth)).toBeGreaterThan(0);
+  await expect(page.locator('[data-ring="1"]')).toHaveClass(/is-active/);
+  await expect(page.locator('[data-rail-step="1"]')).toHaveClass(/is-active/);
 }
 
 for (const [locale, path] of [
