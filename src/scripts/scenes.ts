@@ -20,6 +20,7 @@ let chapters: { id: string; top: number }[] = [];
 let active: string | undefined;
 let chapterOffset = 0;
 let mastheadHeight = 0;
+let scrollEnd = 0;
 function measure() {
   const height = innerHeight;
   const currentMastheadHeight = masthead?.getBoundingClientRect().height ?? 0;
@@ -30,6 +31,7 @@ function measure() {
   // No extra scroll space at large text sizes or if the controls cannot fit.
   hero?.toggleAttribute("data-tour", desktop.matches && !!caption && caption.offsetHeight + 40 < height);
   const end = root.scrollHeight - height;
+  scrollEnd = end;
   ranges = scenes.map((el) => {
     const pinned = el.hasAttribute("data-pin");
     const top = el.getBoundingClientRect().top + scrollY;
@@ -92,7 +94,7 @@ function render() {
   frame = 0;
   if (invalid) measure();
   const y = scrollY;
-  const end = root.scrollHeight - innerHeight;
+  const end = scrollEnd;
   for (const range of ranges) {
     const p = desktop.matches ? Math.max(0, Math.min(1, (y - range.start) / range.span)) : 1;
     if (p === range.last) continue;

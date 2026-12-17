@@ -1,5 +1,9 @@
+import { bridgeModel } from "./bridge-model";
+
 const bridge = document.querySelector<HTMLElement>("[data-contact-bridge]");
 const motion = window.matchMedia("(min-width: 48em) and (prefers-reduced-motion: no-preference)");
+
+if (bridge && "IntersectionObserver" in window) bridgeModel(bridge);
 
 if (bridge && "IntersectionObserver" in window && motion.matches) {
   const arrival = bridge.querySelector("[data-bridge-completion]");

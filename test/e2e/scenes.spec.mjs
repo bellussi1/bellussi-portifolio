@@ -110,6 +110,7 @@ test("the newspaper opens to Acervo USP and turns the page without a map", async
   const area = page.locator("#work");
   await expect(area.locator('img[src^="/maps/"]')).toHaveCount(0);
   await expect(area.locator("#acervo-usp")).toBeVisible();
+  await area.locator("summary").click();
   const racho = area.locator('[data-stop="racho"]');
   await racho.click();
   await expect(racho).toHaveAttribute("aria-current", "true");

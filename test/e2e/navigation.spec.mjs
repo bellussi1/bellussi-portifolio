@@ -11,6 +11,7 @@ const sizes = [
 ];
 
 async function openProject(page, touch) {
+  await page.locator("#work summary").click();
   const link = page.locator('#work [data-stop="koreader"]');
   const panel = page.locator(await link.getAttribute("href"));
   if (touch) await link.tap();
