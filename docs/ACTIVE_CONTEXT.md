@@ -5,6 +5,9 @@ Branch de trabalho `redesign/sao-paulo-motion`. O Copan continua no hero. A Esta
 - `src/lib/projection.ts` concentra o giro e a elevação da câmera.
 - `src/scripts/station-model.ts` gira a Luz em até 50°, separa a fachada do galpão e eleva a cúpula e as folhas de vidro durante o percurso profissional. O trem continua associado às experiências.
 - `src/lib/bridge.ts` projeta tabuleiros e estais nas mesmas curvas, com giro de até 39° e abertura das pistas, treliças e vigas em etapas. `src/scripts/bridge-model.ts` acompanha a rolagem nos dois sentidos. A montagem inicial em `closing.ts` ocorre uma vez.
+- A ponte volta a fechar no rodapé, com mastro em X, duas pistas curvas e 144 estais. O copyright fica junto à assinatura.
+- Cada cargo permanece fixo por mais 38svh no desktop (14rem a 30rem) ou 16svh no layout compacto se couber na tela e houver movimento permitido.
+- Em títulos h2 e h3 de duas linhas, heading-spacing.ts calcula 8px entre os limites visíveis das letras. Com mais linhas, prevalece o maior entrelinhamento necessário.
 - As cenas são interpretações visuais esquemáticas. As dimensões e estruturas internas não são levantamentos técnicos.
 
-Testes das seções em `test/e2e/landmarks.spec.mjs`, `experience.spec.mjs` e `closing.spec.mjs`. Prévia local em `test-results/luz-estaiada-camadas.mp4`, fora do Git. Sem publicação desta alteração.
+Testes das seções em `test/e2e/landmarks.spec.mjs`, `experience.spec.mjs` e `closing.spec.mjs`. Prévia local em `test-results/experiencia-ponte.mp4`, fora do Git. Sem publicação desta alteração.
