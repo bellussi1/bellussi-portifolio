@@ -76,9 +76,9 @@ const skyline = [
     />
   </g>
 
+  <path class="concrete-shade" d={rear.side} />
   <g data-bridge-mast>
     <path class="concrete-face" d="M666 477 832 39l17-10-136 448Z" />
-    <path class="concrete-shade" d="M713 477 849 29l10 9-132 444Z" />
     <path class="mast-edge" d="M679 473 837 42" />
     <path d="M824 73 838 34M815 99l-16 46" class="mast-edge" />
     <circle cx="848" cy="29" r="2.7" fill="var(--accent)" />
@@ -95,6 +95,7 @@ const skyline = [
     <path d={rear.deck} class="deck-casing rear-casing" />
     <path d={rear.deck} class="deck-surface rear-surface" />
     <path class="deck-top" d={rear.surface} />
+    <path class="deck-parapet" d={rear.parapet} />
     <path d={rear.lane} class="deck-lane" />
     <path d={rear.shoes} class="shoes" />
   </g>
@@ -107,9 +108,9 @@ const skyline = [
     ))}
   </g>
 
+  <path class="concrete-shade" d={front.side} />
   <g data-bridge-mast>
     <path class="concrete-face" d="M730 29l18 10 166 438h-47Z" />
-    <path class="concrete-shade" d="M748 39l10-6 170 437-14 7Z" />
     <path class="mast-edge" d="M736 40 879 472" />
     <path class="mast-edge" d="M746 46 784 151M853 359l39 111" />
     <circle cx="731" cy="29" r="2.7" fill="var(--accent)" />
@@ -130,6 +131,7 @@ const skyline = [
     <path d={front.deck} class="deck-casing" />
     <path d={front.deck} class="deck-surface" />
     <path class="deck-top" d={front.surface} />
+    <path class="deck-parapet" d={front.parapet} />
     <path d={front.lane} class="deck-lane" />
     <path d={front.shoes} class="shoes" />
   </g>
@@ -230,6 +232,10 @@ const skyline = [
     fill: var(--face);
     stroke: var(--concrete-light);
     stroke-width: 1.5;
+  }
+  .deck-parapet {
+    stroke: var(--concrete-light);
+    stroke-width: 3;
   }
   .deck-lane {
     stroke: var(--ink);

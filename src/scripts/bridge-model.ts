@@ -9,6 +9,8 @@ export function bridgeModel(root: HTMLElement) {
   const masts = svg.querySelectorAll("[data-bridge-mast]");
   function bind(name: Span, index: number) {
     const deck = svg.querySelector('[data-bridge-deck="' + name + '"]')!;
+    const side = svg.querySelectorAll(".concrete-shade")[index]!;
+    const parapet = deck.querySelector(".deck-parapet")!;
     const frame = deck.querySelector(".deck-frame")!;
     const flange = deck.querySelector(".deck-flange")!;
     const guides = deck.querySelector(".deck-guides")!;
@@ -22,6 +24,8 @@ export function bridgeModel(root: HTMLElement) {
     const cables = svg.querySelectorAll("." + name + "-stays .bridge-cable");
     return (span: ReturnType<typeof bridgeView>[Span]) => {
       masts[index]!.setAttribute("transform", span.mast);
+      side.setAttribute("d", span.side);
+      parapet.setAttribute("d", span.parapet);
       frame.setAttribute("opacity", String(phase(span.separation, 10, 26)));
       flange.setAttribute("d", span.flange);
       flange.setAttribute("transform", "translate(0 " + span.separation + ")");

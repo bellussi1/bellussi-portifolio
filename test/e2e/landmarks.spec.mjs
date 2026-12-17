@@ -51,6 +51,14 @@ test("bridge spans move with the cables, reverse and recover the static view", a
     });
   await openLayers();
   await expect.poll(offset).toBeGreaterThan(55);
+  // The orbit peaks before the decks settle back into the final view.
+  await expect.poll(() => mast.evaluate((el) => el.transform.baseVal.getItem(0).matrix.a)).toBeLessThan(0.55);
+  const deckGap = () =>
+    plate.locator(".deck-lane").evaluateAll(([rear, front]) => {
+      const mid = (path) => path.getPointAtLength(path.getTotalLength() / 2);
+      return mid(front).y - mid(rear).y;
+    });
+  await expect.poll(deckGap).toBeGreaterThan(100);
   await plate.evaluate((el) =>
     window.scrollTo({ top: scrollY + el.getBoundingClientRect().top - innerHeight + 85, behavior: "instant" }),
   );
