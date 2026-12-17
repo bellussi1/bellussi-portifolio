@@ -1,4 +1,5 @@
 import "./scenes";
+import "./heading-spacing";
 
 // 0. Weighted wheel scroll (fine pointers, motion allowed). Native scroll stays
 // the source of truth for anchors, keyboard, touch and scene progress.

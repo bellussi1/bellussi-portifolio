@@ -160,7 +160,7 @@ const numbers = new Intl.NumberFormat(locale === "pt" ? "pt-BR" : "en-US");
     align-items: center;
   }
   h2 {
-    font: 800 clamp(4.1rem, 8.5vw, 8rem) / 0.82 var(--font-display);
+    font: 800 clamp(4.1rem, 8.5vw, 8rem) / var(--leading-section) var(--font-display);
     letter-spacing: -0.075em;
     margin-inline-start: -0.035em;
   }
@@ -189,6 +189,7 @@ const numbers = new Intl.NumberFormat(locale === "pt" ? "pt-BR" : "en-US");
     max-inline-size: 37rem;
   }
   .layer-map h3 {
+    line-height: var(--leading-section);
     color: var(--muted);
     font-size: 0.84rem;
     margin-block-end: 0.4rem;
@@ -382,7 +383,7 @@ const numbers = new Intl.NumberFormat(locale === "pt" ? "pt-BR" : "en-US");
     margin-block: 0.4rem;
   }
   .technical-body h3 {
-    font: 800 1.5rem/1.2 var(--font-display);
+    font: 800 1.5rem/var(--leading-section) var(--font-display);
     margin-block: 1.45rem 0.8rem;
   }
   .technical-grid {

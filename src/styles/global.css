@@ -70,7 +70,7 @@ html[data-fragment-entry] {
   --weight-regular: 400;
   --weight-strong: 800;
   --text-section: clamp(2.15rem, 1.5rem + 3.2vw, 4.85rem);
-  --leading-section: 1.03;
+  --leading-section: calc(1cap + 8px);
   --tracking-section: -0.045em;
   --text-body: clamp(1rem, 0.97rem + 0.12vw, 1.0625rem);
   --leading-body: 1.6;
