@@ -1,0 +1,42 @@
+import { expect, test } from "@playwright/test";
+
+test.use({ viewport: { width: 1440, height: 900 }, reducedMotion: "no-preference" });
+
+test("Luz opens with the route and closes on the return journey", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  const roof = page.locator("[data-luz-roofs]");
+  const stop = async (id) => page.locator(id).evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
+  await stop("#marketdata");
+  await expect(roof).toHaveAttribute("transform", /matrix/);
+  const lift = () => roof.evaluate((el) => el.transform.baseVal.consolidate().matrix.f);
+  const first = await lift();
+  await stop("#banco-do-brasil");
+  await expect.poll(lift).toBeLessThan(first - 5);
+  await expect(page.locator("[data-luz-pins]")).toHaveAttribute("visibility", "visible");
+  await stop("#marketdata");
+  await expect.poll(lift).toBeCloseTo(first, 0);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(roof).not.toHaveAttribute("transform", /matrix/);
+  await expect(page.locator("[data-luz-hall]")).toHaveAttribute("visibility", "hidden");
+});
+
+test("bridge spans move with the cables, reverse and recover the static view", async ({ page }) => {
+  await page.goto("/en/");
+  const plate = page.locator(".bridge-plate");
+  const beam = plate.locator(".deck-frame").last();
+  const cable = plate.locator(".front-stays .bridge-cable").first();
+  const initial = await cable.getAttribute("d");
+  await plate.scrollIntoViewIfNeeded();
+  await expect(beam).toHaveAttribute("opacity", "1");
+  await expect(cable).not.toHaveAttribute("d", initial);
+  await plate.evaluate((el) =>
+    window.scrollTo({ top: scrollY + el.getBoundingClientRect().top - innerHeight + 85, behavior: "instant" }),
+  );
+  await expect(beam).toHaveAttribute("opacity", "0");
+  await plate.scrollIntoViewIfNeeded();
+  await expect(beam).toHaveAttribute("opacity", "1");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(cable).toHaveAttribute("d", initial);
+  await expect(beam).toHaveAttribute("opacity", "0");
+});
