@@ -10,6 +10,9 @@ export function bridgeModel(root: HTMLElement) {
   function bind(name: Span, index: number) {
     const deck = svg.querySelector('[data-bridge-deck="' + name + '"]')!;
     const frame = deck.querySelector(".deck-frame")!;
+    const flange = deck.querySelector(".deck-flange")!;
+    const guides = deck.querySelector(".deck-guides")!;
+    const rail = deck.querySelector(".deck-rail")!;
     const girder = deck.querySelector(".deck-beam")!;
     const braces = deck.querySelector(".deck-braces")!;
     const beams = deck.querySelectorAll(".deck-casing, .deck-surface");
@@ -20,6 +23,11 @@ export function bridgeModel(root: HTMLElement) {
     return (span: ReturnType<typeof bridgeView>[Span]) => {
       masts[index]!.setAttribute("transform", span.mast);
       frame.setAttribute("opacity", String(phase(span.separation, 10, 26)));
+      flange.setAttribute("d", span.flange);
+      flange.setAttribute("transform", "translate(0 " + span.separation + ")");
+      guides.setAttribute("d", span.guides);
+      rail.setAttribute("d", span.deck);
+      rail.setAttribute("transform", "translate(0 " + span.offset + ")");
       girder.setAttribute("d", span.deck);
       girder.setAttribute("transform", "translate(0 " + span.separation + ")");
       braces.setAttribute("d", span.braces);
@@ -44,15 +52,15 @@ export function bridgeModel(root: HTMLElement) {
     frame = 0;
     if (!visible || document.hidden) return;
     const { top, height } = svg.getBoundingClientRect();
-    const progress = phase((innerHeight - top) / Math.min(height, innerHeight * 0.75), 0, 1);
-    const entrance = phase(now - entered, 0, 1550);
+    const progress = phase((innerHeight - top) / (innerHeight * 0.5 + height * 0.5), 0.18, 1);
+    const entrance = phase(now - entered, 0, 2050);
     const t = motion.matches ? Math.round(progress * entrance * 480) / 480 : 0;
     if (t !== previous) {
       const view = bridgeView(t);
       rear(view.rear);
       front(view.front);
       base.setAttribute("transform", view.base);
-      skyline.setAttribute("transform", "translate(" + -52 * t + " 0)");
+      skyline.setAttribute("transform", "translate(" + -115 * t + " 0)");
       completion.setAttribute("d", view.front.lane);
       previous = t;
     }

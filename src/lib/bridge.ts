@@ -27,19 +27,19 @@ function anchor([p, a, b, q]: Curve, t: number): Vertex {
 }
 
 export function bridgeView(progress: number) {
-  const turn = phase(progress);
-  const split = phase(progress, 0.12, 0.94);
-  const { project, plane } = camera(790, 474, 0.39 * turn, 0.19 * turn, 1 - 0.035 * turn, 0, -34 * turn);
+  const turn = phase(progress, 0, 0.93);
+  const split = phase(progress, 0.24, 1);
+  const { project, plane } = camera(790, 474, 0.68 * turn, 0.123 * turn, 1 - 0.134 * turn, 0, -54 * turn);
   function span(name: Span) {
     const rear = name === "rear";
     const direction = rear ? 1 : -1;
     const curve = spans[name];
-    const gap = direction * split * 92;
-    const mastZ = direction * 34;
+    const gap = direction * split * 144;
+    const mastZ = direction * 18;
     function road([x, y, z]: Vertex, edge = 0): Vertex {
       // Extend the approach roads beyond the frame as the camera turns.
       const approach = (x - 720) / 745;
-      return [x + approach * turn * (rear ? 228 : 68), y - direction * split * 24, z + gap + edge];
+      return [x + approach * turn * (rear ? 840 : 382), y - split * (rear ? 4 : 18), z + gap + edge];
     }
     function ribbon(edge: number, reverse = false) {
       const points = curve.map((v) => xy(project(road(v, edge))));
@@ -47,17 +47,29 @@ export function bridgeView(progress: number) {
       return points[0] + "C" + points.slice(1).join(" ");
     }
     const deck = "M" + ribbon(0);
-    const separation = split * (rear ? 32 : 48);
+    const lift = phase(progress, rear ? 0.28 : 0.42, rear ? 0.84 : 1);
+    const offset = lift * (rear ? 42 : 62);
+    const separation = offset + split * (rear ? 25 : 34);
+    // The lower flange recedes under the steel lattice, independent of the asphalt.
+    const flange = "M" + ribbon(54) + "L" + ribbon(0, true) + "Z";
+    const guides: string[] = [];
     const braces = range(36)
       .map((i) => {
         const a = anchor(curve, i / 36),
           b = anchor(curve, (i + 1) / 36);
         const [x, y] = project(road(a));
         const [u, v] = project(road(b));
+        if (i % 3 === 0)
+          guides.push(
+            line([
+              [x, y + 8],
+              [x, y + offset],
+            ]),
+          );
         return line([
-          [x, y + 8],
+          [x, y + offset],
           [x, y + separation],
-          [u, v + 8],
+          [u, v + offset],
         ]);
       })
       .join("");
@@ -81,6 +93,9 @@ export function bridgeView(progress: number) {
       mast: plane(mastZ),
       deck,
       separation,
+      offset,
+      flange,
+      guides: guides.join(""),
       braces,
       surface,
       lane: "M" + ribbon(37),

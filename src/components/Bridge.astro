@@ -68,6 +68,9 @@ const skyline = [
 
   <g data-bridge-deck="rear">
     <g class="deck-frame" opacity="0">
+      <path d={rear.flange} class="deck-flange" />
+      <path d={rear.guides} class="deck-guides" />
+      <path d={rear.deck} class="deck-rail" />
       <path d={rear.braces} class="deck-braces" />
       <path d={rear.deck} class="deck-beam" />
     </g>
@@ -98,6 +101,9 @@ const skyline = [
 
   <g data-bridge-deck="front">
     <g class="deck-frame" opacity="0">
+      <path d={front.flange} class="deck-flange" />
+      <path d={front.guides} class="deck-guides" />
+      <path d={front.deck} class="deck-rail" />
       <path d={front.braces} class="deck-braces" />
       <path d={front.deck} class="deck-beam" />
     </g>
@@ -172,6 +178,20 @@ const skyline = [
   }
   .rear-surface {
     stroke-width: 16;
+  }
+  .deck-flange {
+    fill: var(--concrete-dark);
+    stroke: var(--concrete-light);
+    stroke-width: 1.3;
+  }
+  .deck-guides {
+    stroke: var(--accent);
+    stroke-dasharray: 7 5;
+    stroke-width: 1.6;
+  }
+  .deck-rail {
+    stroke: var(--concrete-light);
+    stroke-width: 3;
   }
   .deck-braces {
     stroke: var(--muted);
