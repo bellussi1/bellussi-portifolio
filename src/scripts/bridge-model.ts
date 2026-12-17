@@ -84,7 +84,7 @@ export function bridgeModel(root: HTMLElement) {
     const travel = Math.min(approach + hold, visibleHeight + remaining);
     const progress = phase(visibleHeight / Math.max(1, travel), 0.12, 1);
     const entrance = phase(now - entered, 0, 2050);
-    const t = motion.matches ? Math.round(progress * entrance * 480) / 480 : 0;
+    const t = motion.matches ? Math.round(progress * entrance * 240) / 240 : 0;
     if (t !== previous) {
       const view = bridgeView(t);
       rear(view.rear);
@@ -114,4 +114,43 @@ export function bridgeModel(root: HTMLElement) {
   layout();
   document.addEventListener("visibilitychange", schedule);
   motion.addEventListener("change", layout);
+}
+
+const bridge = document.querySelector<HTMLElement>("[data-contact-bridge]");
+if (bridge && "IntersectionObserver" in window) {
+  bridgeModel(bridge);
+  const assembleMotion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+  if (assembleMotion.matches) {
+    const arrival = bridge.querySelector("[data-bridge-completion]");
+    let started = false;
+    const settle = () => {
+      observer.disconnect();
+      arrival?.removeEventListener("animationend", settle);
+      assembleMotion.removeEventListener("change", stopForPreference);
+      document.removeEventListener("visibilitychange", stopWhenHidden);
+      bridge.setAttribute("data-bridge-state", "settled");
+    };
+    const stopForPreference = () => {
+      if (!assembleMotion.matches) settle();
+    };
+    const stopWhenHidden = () => {
+      if (started && document.hidden) settle();
+    };
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry) return;
+        if (started) {
+          if (!entry.isIntersecting) settle();
+        } else if (!document.hidden && entry.intersectionRatio >= 0.18) {
+          started = true;
+          bridge.dataset.bridgeState = "assembling";
+        }
+      },
+      { threshold: [0, 0.18] },
+    );
+    observer.observe(bridge);
+    assembleMotion.addEventListener("change", stopForPreference);
+    document.addEventListener("visibilitychange", stopWhenHidden);
+    arrival?.addEventListener("animationend", settle, { once: true });
+  }
 }
