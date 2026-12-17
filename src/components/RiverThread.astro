@@ -8,7 +8,8 @@
     <path class="river-glow" data-river-path />
     <path class="river-bed" data-river-path />
     <path class="river-current" data-river-path pathLength="1" />
-    <path class="river-flow" data-river-path />
+    <path class="river-flow" data-river-path pathLength="1" />
+    <path class="river-marker" data-river-path pathLength="1" />
   </svg>
 </div>
 <style>
@@ -35,8 +36,8 @@
   }
   .river-glow {
     stroke: var(--blue);
-    stroke-width: clamp(14px, 1.6vw, 24px);
-    opacity: 0.12;
+    stroke-width: clamp(17px, 1.8vw, 32px);
+    opacity: 0.25;
   }
   .river-bed {
     stroke: var(--paper);
@@ -45,26 +46,31 @@
   }
   .river-current {
     stroke: var(--blue);
-    stroke-width: clamp(4.6px, 0.36vw, 6.5px);
+    stroke-width: clamp(7px, 0.7vw, 13px);
     stroke-dasharray: 1;
     stroke-dashoffset: calc(1 - var(--river, 1));
     opacity: 0.94;
   }
   .river-flow {
     stroke: var(--paper);
-    stroke-width: 1.7px;
-    stroke-dasharray: 2 26;
-    opacity: 0;
+    stroke-width: 2px;
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - var(--river, 1));
   }
-  @media (prefers-reduced-motion: no-preference) {
-    .river-flow {
-      opacity: 0.78;
-      animation: river-flow 3.2s linear infinite;
-    }
-    @keyframes river-flow {
-      to {
-        stroke-dashoffset: -28;
-      }
+  .river-marker {
+    stroke: var(--red);
+    stroke-linecap: round;
+    stroke-width: clamp(14px, 1.15vw, 22px);
+    stroke-dasharray: 0 2;
+    stroke-dashoffset: calc(-1 * var(--river, 1));
+    visibility: hidden;
+  }
+  [data-travel] .river-marker {
+    visibility: visible;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .river-marker {
+      display: none;
     }
   }
   @media (max-width: 63.99rem) {
@@ -75,7 +81,10 @@
       stroke-width: 4.8px;
     }
     .river-current {
-      stroke-width: 1.9px;
+      stroke-width: 3px;
+    }
+    .river-marker {
+      stroke-width: 8px;
     }
     .river-flow {
       display: none;

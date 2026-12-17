@@ -1,132 +1,96 @@
 ---
-import { cityDepth, cityPrism, citySideLines, cityWindows, range, round1 } from "../lib/city";
-
-const towers = [
-  [16, 240, 46, 84, 15],
-  [70, 232, 34, 56, 12],
-  [112, 242, 50, 112, 17],
-  [176, 234, 38, 68, 13],
-  [228, 242, 44, 96, 15],
-  [640, 236, 42, 92, 15],
-  [692, 243, 34, 60, 12],
-  [736, 230, 48, 122, 17],
-  [796, 240, 38, 76, 13],
-  [842, 234, 44, 100, 15],
-  [1018, 242, 40, 84, 14],
-  [1068, 234, 48, 116, 17],
-  [1130, 243, 36, 64, 12],
-].map(([x, y, w, h, d]) => {
-  const prism = cityPrism(x!, y!, w!, h!, d!);
-  return {
-    ...prism,
-    windows: cityWindows(x!, y! - h!, w!, h!, 8),
-    sideLines: citySideLines(x!, y! - h!, w!, h!, d!, 8),
-  };
-});
-
-const copanWave = "M0 0 C94 64 149 -78 290 -20";
-const copanFoot = copanWave + "l42 -25 C191 -103 136 39 42 -25Z";
-const copanFront = copanWave + "v9 C149 -69 94 73 0 9Z";
-const copanSide = "M290 -20l42 -25v9l-42 25Z";
-const copanRoofs = [
-  [42, -6],
-  [112, -31],
-  [190, -35],
-  [242, -12],
+const stacks = [
+  { x: 38, y: 249, width: 77 },
+  { x: 132, y: 259, width: 80 },
+  { x: 453, y: 236, width: 70 },
+  { x: 543, y: 227, width: 76 },
+  { x: 638, y: 217, width: 77 },
 ];
 
-const masp = { w: 142, top: -44, bottom: -16, dx: 38, dy: cityDepth(38) };
-const maspPlaza = `M-24 0H${masp.w}L${masp.w + masp.dx} ${-masp.dy}H${masp.dx}Z`;
-const maspFrame = `M-7 0V${masp.top - 14}H${masp.w + 7}V0`;
-const maspTop = `M0 ${masp.top}H${masp.w}L${masp.w + masp.dx} ${round1(masp.top - masp.dy)}H${masp.dx}Z`;
-const maspSide = `M${masp.w} ${masp.top}L${masp.w + masp.dx} ${round1(masp.top - masp.dy)}V${round1(masp.bottom - masp.dy)}L${masp.w} ${masp.bottom}Z`;
-const maspFront = `M0 ${masp.top}H${masp.w}V${masp.bottom}H0Z`;
-const maspMullions = range(11)
-  .map((i) => `M${8 + i * 12} ${masp.top + 2}v${masp.bottom - masp.top - 4}`)
-  .join("");
+const shelves = stacks.map(({ x, y, width }, i) => {
+  const books = Array.from({ length: Math.floor(width / 6) }, (_, j) => {
+    const height = 6 + ((j * 3 + i * 5) % 9);
+    return `M${x + 5 + j * 6} ${y + 43}v-${height}`;
+  }).join("");
+  return { x, y, width, books };
+});
 
-const farolDx = 14;
-const farolDy = cityDepth(farolDx);
-const farol = "M0 128V17h5V9h5V3h4V0h12v3h4v6h5v8h5v111Z";
-const trees = range(10).map((i) => ({ x: 246 + i * 15.5, y: 244 + Math.sin(i * 1.2) * 1.5 }));
+const railings = Array.from({ length: 12 }, (_, i) => {
+  const t = i / 11;
+  const x = 184 + 417 * t;
+  const y = 142 + 147 * t;
+  return `M${x.toFixed(1)} ${(y - 23).toFixed(1)}v23`;
+}).join("");
 ---
 
-<svg class="about-city-svg" viewBox="0 0 1200 280" fill="none" stroke="var(--ink)" stroke-width="1" aria-hidden="true">
-  <defs>
-    <pattern
-      id="about-ground-grid"
-      width="84"
-      height="52"
-      patternUnits="userSpaceOnUse"
-      patternTransform="matrix(1 0 1 -0.5972 0 0)"
-    >
-      <path d="M2 2H82V50H2ZM28 2V50M2 26H82M56 26V50" stroke="var(--line)" stroke-width="1" fill="none" />
-    </pattern>
-  </defs>
-  <circle cx="978" cy="76" r="62" fill="var(--red)" stroke="none" />
-  <path d="M0 224L1200 190V280H0Z" fill="var(--face)" opacity=".34" />
-  <path d="M0 224L1200 190V280H0Z" fill="url(#about-ground-grid)" />
-  <path d="M-20 252H1220" stroke="var(--paper)" stroke-width="9" />
-  <path d="M-20 252H1220" stroke="var(--muted)" stroke-width="2" stroke-dasharray="8 6" />
-  <g stroke="var(--muted)" stroke-width="1">
-    {towers.map((tower) => (
+<svg viewBox="0 0 780 380" fill="none" aria-hidden="true" focusable="false" stroke-linejoin="round">
+  <!-- Original cutaway after the CCSP library interior; an illustration, not a site plan. -->
+  <path class="shell" d="M8 213 523 153 773 239v53L264 363 8 276Z" />
+  <path class="floor" d="m8 213 515-60 250 86-509 71Z" />
+  <path class="structure" d="M9 213 264 310l509-71m-509 71v53M8 276l256 87 509-71M270 35l476 96M165 51l544 107" />
+
+  <path d="M0 116 482 48l293 52v14l-493 66L0 128Z" fill="var(--face)" />
+  <path class="structure" d="M0 116 482 48l293 52-493 68ZM0 128l282 52 493-66M282 168v12M283 168l-19 142" />
+
+  <g class="trusses">
+    <path d="m189 293 10-88m0 0-27-50m27 50 59-56M404 294l-7-101m0 0-64-41m64 41 58-57M687 258l-5-109m0 0-49-31m49 31 61-43" />
+    <path d="m199 205 27-50m171 38 26-54m259 10 30-42" />
+  </g>
+
+  <g stroke="var(--muted)" stroke-width="1.4">
+    {shelves.map(({ x, y, width, books }) => (
       <g>
-        <path d={tower.front} fill="var(--paper)" />
-        <path d={tower.side} fill="var(--face)" />
-        <path d={tower.top} fill="var(--paper)" />
-        <path d={tower.windows} stroke="var(--line)" stroke-width=".7" />
-        <path d={tower.sideLines} stroke="var(--line)" stroke-width=".7" />
+        <rect x={x} y={y} width={width} height="44" fill="var(--paper)" />
+        <path d={`M${x} ${y + 23}h${width}`} />
+        <path d={books} stroke="var(--blue)" stroke-width="2.6" />
+        <path d={books} transform="translate(0 -21)" stroke="var(--muted)" stroke-width="2.6" />
       </g>
     ))}
   </g>
-  <g transform="translate(140 240)" stroke-linejoin="miter">
-    <path d={maspPlaza} fill="var(--face)" stroke="var(--line)" stroke-width="1" />
-    <path d={maspFrame} stroke="var(--red)" stroke-width="6" transform={`translate(${masp.dx} ${-masp.dy})`} />
-    <path d={maspTop} fill="var(--face)" />
-    <path d={maspSide} fill="var(--line)" />
-    <path d={maspFront} fill="var(--glass)" />
-    <path d={maspMullions} stroke="var(--face)" stroke-width="1.4" />
-    <path d={maspFrame} stroke="var(--red)" stroke-width="6" />
-  </g>
-  <g transform="translate(356 236)">
-    {range(5)
-      .map((i) => (
-        <g transform={`translate(0 ${-9 * i})`}>
-          <path d={copanFoot} fill="var(--face)" />
-          <path d={copanFront} fill="var(--glass)" />
-          <path d={copanFront} stroke="var(--paper)" stroke-width="1.6" opacity=".75" />
-          <path d={copanSide} fill="var(--line)" />
-        </g>
-      ))
-      .reverse()}
-    <g transform="translate(0 -45)">
-      <path d={copanFoot} fill="var(--paper)" />
-      {copanRoofs.map(([x, y]) => (
-        <path d={`M${x} ${y}v-8l6 -4h12l6 4v8Z`} fill="var(--face)" stroke="var(--ink)" stroke-width="1" />
-      ))}
-    </g>
-  </g>
-  <g transform="translate(900 242)" stroke-width="1.2">
-    <path d="M21 0V-28M18 -4l3 -18 3 18" />
-    <path d={farol} transform={`translate(${farolDx} ${-farolDy})`} fill="var(--face)" stroke="var(--line)" />
-    <path d={farol} fill="var(--paper)" />
-    <path fill="var(--glass)" d="M7 122V38H35V122ZM13 33V14h16v19Z" />
-    <path d="M14 38v84M21 38v84M28 38v84" stroke="var(--line)" stroke-width="2" />
-  </g>
-  {trees.map(({ x, y }) => (
-    <g transform={`translate(${x} ${y})`}>
-      <ellipse cx="2" cy="1" rx="6" ry="2" fill="var(--line)" stroke="none" opacity=".5" />
-      <path d="M0 0v-10" stroke-width="1.4" />
-      <path d="M0 -4Q-6 -5 -4 -11Q0 -23 4 -11Q7 -5 0 -4" fill="var(--face)" />
-    </g>
-  ))}
-  <path d="M-10 264C150 246 264 274 430 258S760 236 1210 256" stroke="var(--paper)" stroke-width="9" />
-  <path d="M-10 264C150 246 264 274 430 258S760 236 1210 256" stroke="var(--blue)" stroke-width="4" />
+
+  <path class="ramp-floor" d="M148 148l36-6 417 147 148-20 23 18-172 24Z" />
+  <path class="structure" d="m148 148 452 163 172-24v8l-172 24-452-163Z" />
+  <path class="rail" d="M184 119l417 147 148-20M601 266v23M749 246v23M655 259v23M703 252v23" />
+  <path class="rail" d={railings} />
+
+  <path class="structure" d="M501 46V29m11 20V34M558 61V40m11 22V49M620 72V59" />
+  <path
+    fill="var(--blue)"
+    fill-opacity=".19"
+    d="M477 34c9-15 23-18 36-8 6 5 10 10 13 17Zm62 11c9-18 30-19 41 3l4 6Zm65 15c8-11 22-14 38 7Z"
+  />
 </svg>
+
 <style>
-  .about-city-svg {
+  svg {
     display: block;
     width: 100%;
     height: auto;
+  }
+  .shell {
+    fill: var(--face);
+    stroke: var(--line);
+  }
+  .floor {
+    fill: var(--paper);
+    stroke: var(--line);
+  }
+  .structure {
+    stroke: var(--muted);
+    stroke-width: 1.4;
+  }
+  .trusses {
+    stroke: var(--blue);
+    stroke-width: 6;
+    stroke-linecap: round;
+  }
+  .ramp-floor {
+    fill: var(--face);
+    stroke: var(--muted);
+    stroke-width: 1.4;
+  }
+  .rail {
+    stroke: var(--blue);
+    stroke-width: 2;
   }
 </style>
