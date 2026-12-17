@@ -8,7 +8,7 @@ function lineHeight(heading: HTMLElement, ctx: CanvasRenderingContext2D) {
   let top = -Infinity;
   for (let node = nodes.nextNode(); node; node = nodes.nextNode()) {
     const text = node.textContent ?? "";
-    for (const match of text.matchAll(/\S/gu)) {
+    for (const match of text.matchAll(/\S+/gu)) {
       const i = match.index;
       range.setStart(node, i);
       range.setEnd(node, i + match[0].length);
@@ -18,7 +18,7 @@ function lineHeight(heading: HTMLElement, ctx: CanvasRenderingContext2D) {
         lines.push("");
         top = rect.top;
       }
-      lines[lines.length - 1] += match[0];
+      lines[lines.length - 1] += (lines[lines.length - 1] ? " " : "") + match[0];
     }
   }
   if (lines.length < 2) return "";

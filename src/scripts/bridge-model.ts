@@ -50,11 +50,21 @@ export function bridgeModel(root: HTMLElement) {
   const motion = matchMedia("(prefers-reduced-motion: no-preference)");
   const track = root.parentElement!;
   let pinTop = 0;
+  let trackTop = 0;
+  let trackHeight = 0;
+  let rootHeight = 0;
+  let svgHeight = 0;
+  let scrollMax = 0;
   function layout() {
-    const space = innerHeight - root.offsetHeight;
+    rootHeight = root.offsetHeight;
+    const space = innerHeight - rootHeight;
     pinTop = Math.round(Math.min(innerHeight * 0.38, space - 72));
     track.style.setProperty("--bridge-top", pinTop + "px");
     track.toggleAttribute("data-tour", motion.matches && pinTop >= 72);
+    trackTop = track.getBoundingClientRect().top + scrollY;
+    trackHeight = track.offsetHeight;
+    svgHeight = svg.getBoundingClientRect().height;
+    scrollMax = document.documentElement.scrollHeight - innerHeight;
     schedule();
   }
   let frame = 0,
@@ -65,11 +75,12 @@ export function bridgeModel(root: HTMLElement) {
     frame = 0;
     if (!visible || document.hidden) return;
     // Measure the moving track, since the figure stops moving during the orbit.
-    const { top, height } = track.getBoundingClientRect();
-    const hold = height - root.offsetHeight;
+    const y = scrollY;
+    const top = trackTop - y;
+    const hold = trackHeight - rootHeight;
     const visibleHeight = innerHeight - top;
-    const remaining = document.documentElement.scrollHeight - innerHeight - window.scrollY;
-    const approach = hold > 1 ? innerHeight - pinTop : (innerHeight + svg.getBoundingClientRect().height) / 2;
+    const remaining = scrollMax - y;
+    const approach = hold > 1 ? innerHeight - pinTop : (innerHeight + svgHeight) / 2;
     const travel = Math.min(approach + hold, visibleHeight + remaining);
     const progress = phase(visibleHeight / Math.max(1, travel), 0.12, 1);
     const entrance = phase(now - entered, 0, 2050);
@@ -95,7 +106,11 @@ export function bridgeModel(root: HTMLElement) {
   }).observe(svg);
   window.addEventListener("scroll", schedule, { passive: true });
   window.addEventListener("resize", layout);
-  if ("ResizeObserver" in window) new ResizeObserver(layout).observe(root);
+  if ("ResizeObserver" in window) {
+    const ro = new ResizeObserver(layout);
+    ro.observe(root);
+    ro.observe(document.body);
+  }
   layout();
   document.addEventListener("visibilitychange", schedule);
   motion.addEventListener("change", layout);

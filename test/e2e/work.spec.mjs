@@ -38,7 +38,7 @@ test("turning a page updates the URL, focus, and the selected issue entry", asyn
   await list.getByRole("link", { name: /KOReader Ecosystem/ }).focus();
   await expect(page.locator("#racho")).toBeVisible();
   await page
-    .locator("#racho")
+    .locator("#work .pager")
     .getByRole("link", { name: /Next\s+KOReader Ecosystem/ })
     .click();
   await expect(page).toHaveURL(/#koreader$/);
@@ -120,13 +120,15 @@ test.describe("paper fold", () => {
     await expect(work.locator("[data-turn]")).toHaveCount(0);
     const racho = work.locator("#racho");
     const front = work.locator("#acervo-usp");
-    await front.getByRole("link", { name: /Next\s+Rachô/ }).click();
+    const pager = work.locator(".pager");
+    await pager.getByRole("link", { name: /Next\s+Rachô/ }).click();
     await expect(racho).toHaveAttribute("data-turn", "forward");
     await expect(racho.locator("h3")).toBeFocused();
     await expect(front).toHaveAttribute("inert", "");
     await expect(front).toHaveCSS("animation-name", "turn-sheet");
+    await expect(pager).toHaveCSS("transform", "none");
     await expect(front).toBeHidden();
-    await racho.getByRole("link", { name: /Previous\s+Acervo USP/ }).click();
+    await pager.getByRole("link", { name: /Previous\s+Acervo USP/ }).click();
     await expect(front).toHaveAttribute("data-turn", "backward");
     await page.goBack();
     await expect(racho).toBeVisible();
@@ -144,7 +146,7 @@ test.describe("paper fold", () => {
       await page.setViewportSize({ width, height: 900 });
       await page.emulateMedia({ reducedMotion: motion });
       await page.goto("/#work");
-      await page.locator('#acervo-usp [data-page="racho"]').click();
+      await page.locator("#work [data-page-next]").click();
       const racho = page.locator("#racho");
       await expect(racho.locator("h3")).toBeFocused();
       await expect(page.locator("[data-leaving]")).toHaveCount(motion === "reduce" ? 0 : 1);
@@ -155,14 +157,13 @@ test.describe("paper fold", () => {
 test("the issue uses the portfolio type and foregrounds full-size page controls", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto("/#work");
-  const front = page.locator("#acervo-usp");
-  const families = await front
-    .locator("h3, .description, [data-project-cta], [data-page]")
+  const pager = page.locator("#work .pager");
+  const families = await page
+    .locator("#acervo-usp h3, #acervo-usp .description, #acervo-usp [data-project-cta], #work [data-page-next]")
     .evaluateAll((items) => items.map((item) => getComputedStyle(item).fontFamily));
   expect(families).toHaveLength(4);
   for (const family of families) expect(family).toMatch(/^"?Bricolage Grotesque/);
 
-  const pager = front.getByRole("navigation", { name: "Folhear projetos" });
   await expect(pager.getByText("Página 1 de 3", { exact: true })).toBeInViewport();
   const next = pager.getByRole("link", { name: /Próxima.*Rachô/ });
   await expect(next).toHaveAttribute("href", "#racho");
@@ -171,5 +172,19 @@ test("the issue uses the portfolio type and foregrounds full-size page controls"
   expect(control.width).toBeGreaterThanOrEqual(140);
   await next.click();
   await expect(page.locator("#racho h3")).toHaveText("Divida sem perder nenhum centavo");
-  await expect(page.locator("#racho").getByText("Página 2 de 3", { exact: true })).toBeVisible();
+  await expect(pager.getByText("Página 2 de 3", { exact: true })).toBeVisible();
+
+  const foot = page.locator("#work .edition-foot");
+  await expect(foot.locator('[aria-current="page"]')).toHaveText(/Rachô/);
+  await foot
+    .getByRole("link", { name: /KOReader Ecosystem/ })
+    .first()
+    .click();
+  await expect(page).toHaveURL(/#koreader$/);
+  await expect(foot.locator('[aria-current="page"]')).toHaveText(/KOReader Ecosystem/);
+
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.evaluate(() => (document.documentElement.style.fontSize = "200%"));
+  const overflow = await page.locator("#work").evaluate((el) => el.scrollWidth - el.clientWidth);
+  expect(overflow).toBeLessThanOrEqual(1);
 });

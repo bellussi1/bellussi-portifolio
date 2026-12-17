@@ -48,7 +48,7 @@ test("bridge spans move with the cables, reverse and recover the static view", a
       const figure = el.querySelector("figure");
       const hold = el.offsetHeight - figure.offsetHeight;
       const start = y - parseFloat(getComputedStyle(figure).top);
-      window.scrollTo({ top: start + hold * 0.39, behavior: "instant" });
+      window.scrollTo({ top: start + hold * 0.54, behavior: "instant" });
     });
   await openLayers();
   await expect.poll(offset).toBeGreaterThan(55);

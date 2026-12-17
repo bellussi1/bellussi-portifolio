@@ -3,7 +3,15 @@ const work = document.querySelector<HTMLElement>("#work");
 if (work) {
   const index = Array.from(work.querySelectorAll<HTMLAnchorElement>("[data-stop]"));
   const panels = Array.from(work.querySelectorAll<HTMLElement>("[data-project-panel]"));
-  const controls = work.querySelectorAll<HTMLAnchorElement>("[data-stop], [data-page]");
+  const controls = work.querySelectorAll<HTMLAnchorElement>(
+    "[data-stop], [data-page-prev], [data-page-next], [data-page-step], [data-foot-prev], [data-foot-next]",
+  );
+  const pagerPrev = work.querySelector<HTMLAnchorElement>("[data-page-prev]");
+  const pagerNext = work.querySelector<HTMLAnchorElement>("[data-page-next]");
+  const pageNumber = work.querySelector<HTMLElement>("[data-page-number]");
+  const stepLinks = Array.from(work.querySelectorAll<HTMLAnchorElement>("[data-page-step]"));
+  const footPrev = work.querySelector<HTMLAnchorElement>("[data-foot-prev]");
+  const footNext = work.querySelector<HTMLAnchorElement>("[data-foot-next]");
 
   const contents = work.querySelector("details")!;
   const edition = work.querySelector<HTMLElement>(".edition")!;
@@ -14,8 +22,10 @@ if (work) {
     if (!leaving) return;
     leaving.hidden = true;
     leaving.inert = false;
+    leaving.style.height = "";
     delete leaving.dataset.leaving;
     leaving = undefined;
+    edition.style.height = "";
   }
   edition.addEventListener("animationend", (event) => {
     if (event.target === leaving && !event.pseudoElement) finishTurn();
@@ -35,6 +45,12 @@ if (work) {
     }
     if (previous && previous !== panel) {
       if (turn && motion.matches) {
+        const fromHeight = previous.offsetHeight;
+        const toHeight = panel.offsetHeight;
+        previous.style.height = `${fromHeight}px`;
+        edition.style.height = `${fromHeight}px`;
+        void edition.offsetHeight;
+        edition.style.height = `${toHeight}px`;
         leaving = previous;
         previous.inert = true;
         previous.dataset.leaving = panel.dataset.turn =
@@ -44,6 +60,52 @@ if (work) {
     for (const link of index) {
       if (link.hash === `#${id}`) link.setAttribute("aria-current", "true");
       else link.removeAttribute("aria-current");
+    }
+    for (const link of stepLinks) {
+      if (link.hash === `#${id}`) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
+    const currentIndex = panels.indexOf(panel);
+    if (pageNumber) {
+      const format = pageNumber.dataset.pageFormat ?? "{n} / {total}";
+      pageNumber.textContent = format
+        .replace("{n}", String(currentIndex + 1))
+        .replace("{total}", String(panels.length));
+    }
+    const prevPanel = panels[currentIndex - 1];
+    const nextPanel = panels[currentIndex + 1];
+    const nameOf = (item: HTMLElement) => item.querySelector(".byline strong")?.textContent?.trim() ?? "";
+    if (pagerPrev) {
+      pagerPrev.hidden = !prevPanel;
+      if (prevPanel) {
+        pagerPrev.href = `#${prevPanel.id}`;
+        const label = pagerPrev.querySelector("[data-pager-name]");
+        if (label) label.textContent = nameOf(prevPanel);
+      }
+    }
+    if (pagerNext) {
+      pagerNext.hidden = !nextPanel;
+      if (nextPanel) {
+        pagerNext.href = `#${nextPanel.id}`;
+        const label = pagerNext.querySelector("[data-pager-name]");
+        if (label) label.textContent = nameOf(nextPanel);
+      }
+    }
+    if (footPrev) {
+      footPrev.hidden = !prevPanel;
+      if (prevPanel) {
+        footPrev.href = `#${prevPanel.id}`;
+        const label = footPrev.querySelector("[data-foot-label]");
+        if (label) label.textContent = nameOf(prevPanel);
+      }
+    }
+    if (footNext) {
+      footNext.hidden = !nextPanel;
+      if (nextPanel) {
+        footNext.href = `#${nextPanel.id}`;
+        const label = footNext.querySelector("[data-foot-label]");
+        if (label) label.textContent = nameOf(nextPanel);
+      }
     }
     return panel;
   }

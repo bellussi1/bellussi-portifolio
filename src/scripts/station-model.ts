@@ -9,6 +9,7 @@ export function stationModel(svg: SVGSVGElement) {
   const hall = svg.querySelector<SVGGElement>("[data-luz-hall]")!;
   const light = svg.querySelector("#luz-skylight")!;
   const surfaces = [...hall.querySelectorAll("path")];
+  const posts = range(18).map((i) => 46 + (i * 618) / 17);
   let previous = -1;
   return (progress: number) => {
     const t = Math.round(progress * 500) / 500;
@@ -42,7 +43,6 @@ export function stationModel(svg: SVGSVGElement) {
     light.setAttribute("gradientTransform", "translate(" + -280 * turn + " 0)");
     const draw = (...vertices: Vertex[]) => line(vertices.map(project));
     const row = (y: number, z: number) => draw([46, y, z], [664, y, z]);
-    const posts = range(18).map((i) => 46 + (i * 618) / 17);
     const side = (x: number): Vertex[] => [
       [x, 151, 0],
       [x, 112, depth / 2],
