@@ -2,7 +2,6 @@
 interface Props {
   text: string;
 }
-
 const { text } = Astro.props;
 const parts = text.split(/((?:[~≈])?\d+(?:[.,]\d+)*(?:[ªº%]|\s(?:mil|million|milhões)\b)?)/g);
 ---

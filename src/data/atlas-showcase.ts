@@ -1,7 +1,5 @@
 import type { Locale } from "../i18n";
-
 type Text = Record<Locale, string>;
-
 interface Layer {
   name: Text;
   subject: Text;
@@ -9,7 +7,6 @@ interface Layer {
   href: string;
   link: Text;
 }
-
 export const atlasShowcase = {
   headline: {
     pt: "Uma enciclopédia visual para entender como ideias, pessoas e acontecimentos se conectam.",

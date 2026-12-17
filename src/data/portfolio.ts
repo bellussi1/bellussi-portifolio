@@ -1,93 +1,36 @@
 import type { Locale } from "../i18n";
-
 export type LocalizedText = Record<Locale, string>;
-
 export interface LinkItem {
   href: string;
   label: LocalizedText;
 }
-
 export interface MetricItem {
-  href?: string;
   value: LocalizedText;
   label: LocalizedText;
 }
-
-export interface PreviewImage {
-  src: string;
-  width: number;
-  height: number;
-  caption: LocalizedText;
-  alt: LocalizedText;
-}
-
-export interface ChapterItem {
-  label: LocalizedText;
-  title: LocalizedText;
-  body: LocalizedText;
-  points?: Record<Locale, string[]>;
-}
-
-export interface ExperienceItem {
-  id: string;
-  name: string;
-  technologies: string[];
-  period: LocalizedText;
-  context: LocalizedText;
-  role: LocalizedText;
-  title: LocalizedText;
-  description: LocalizedText;
-  bullets: Record<Locale, string[]>;
-}
-
-export interface WorkSubItem {
-  name: string;
-  href: string;
-  summary: LocalizedText;
-}
-
 export interface WorkItem {
   id: string;
   name: string;
-  preview?: { src: LocalizedText; alt: LocalizedText; width: number; height: number };
   technologies: string[];
   primaryHref: string;
-  primaryAriaLabel: LocalizedText;
   links: LinkItem[];
   status?: LocalizedText;
-  headline: LocalizedText;
-  description: LocalizedText;
-  metrics?: MetricItem[];
-  items?: WorkSubItem[];
+  preview?: { src: LocalizedText; alt: LocalizedText; width: number; height: number };
+  items?: { name: string; href: string; summary: LocalizedText }[];
 }
-
-export interface ApproachItem {
-  title: LocalizedText;
-  description: LocalizedText;
-  stack: string;
-}
-
 export const profile = {
   name: "Enzo Bellussi",
-  monogram: "eb·",
   email: "enzobellussi3@gmail.com",
   siteUrl: "https://bellussi.dev/",
   github: "https://github.com/bellussi1",
   linkedin: "https://www.linkedin.com/in/enzo-bellussi/",
-  resumes: {
-    pt: "/curriculo-pt.pdf",
-    en: "/curriculo-en.pdf",
-  } satisfies Record<Locale, string>,
+  resumes: { pt: "/curriculo-pt.pdf", en: "/curriculo-en.pdf" } satisfies Record<Locale, string>,
   year: 2026,
 };
-
 const atlasVersion = "0.28.0";
-
 export const flagship = {
-  id: "atlas",
   name: "ATLAS",
   version: atlasVersion,
-  category: "OPEN KNOWLEDGE · KNOWLEDGE GRAPH",
   technologies: ["Angular 21", "TypeScript", "Zod", "Cloudflare R2", "Playwright", "axe"],
   links: [
     { href: "https://atlas.bellussi.dev", label: { pt: "Abrir o ATLAS", en: "Open ATLAS" } },
@@ -105,45 +48,13 @@ export const flagship = {
     src: "/atlas-home.webp",
     width: 1440,
     height: 900,
-    caption: {
-      pt: "Busque no acervo ou comece pelas leituras, pelos itinerários, pelo grafo ou pelo mapa.",
-      en: "Search the collection or start with a reading, an itinerary, the graph or the map.",
-    },
     alt: {
       pt: "Página inicial do ATLAS com busca e atalhos para explorar o acervo.",
       en: "ATLAS home page with search and shortcuts to explore the collection.",
     },
-  } satisfies PreviewImage,
-  metricsLabel: { pt: "ATLAS em números", en: "ATLAS in numbers" },
-  metricsNote: {
-    pt: `Acervo compilado do ATLAS v${atlasVersion} em 15 de dezembro de 2026.`,
-    en: `Compiled collection for ATLAS v${atlasVersion}, Dec 15, 2026.`,
   },
-  metrics: [
-    {
-      href: "https://atlas.bellussi.dev/acervo/entidades",
-      value: { en: "1,510", pt: "1.510" },
-      label: { en: "catalogue records", pt: "registros no acervo" },
-    },
-    {
-      href: "https://atlas.bellussi.dev/leituras",
-      value: { en: "235", pt: "235" },
-      label: { en: "reading packages", pt: "pacotes de leitura" },
-    },
-    {
-      href: "https://atlas.bellussi.dev/acervo/fontes",
-      value: { en: "2,024", pt: "2.024" },
-      label: { en: "sources", pt: "fontes" },
-    },
-    {
-      href: "https://atlas.bellussi.dev/grafos",
-      value: { en: "5,677", pt: "5.677" },
-      label: { en: "typed relations", pt: "relações tipadas" },
-    },
-  ] satisfies MetricItem[],
   chapters: [
     {
-      label: { pt: "PROBLEMA", en: "PROBLEM" },
       title: { pt: "Que problema o ATLAS resolve?", en: "What problem does ATLAS solve?" },
       body: {
         pt: "No ATLAS, estudantes e leitores curiosos podem consultar a fonte de uma afirmação enquanto leem. O grafo registra quais relações têm evidência documentada, quais são propostas por um autor e quais dependem de interpretação. Quem desenvolve também pode auditar esses dados.",
@@ -151,7 +62,6 @@ export const flagship = {
       },
     },
     {
-      label: { pt: "MODELO EPISTÊMICO", en: "EPISTEMIC MODEL" },
       title: { pt: "Como o ATLAS classifica afirmações?", en: "How does ATLAS classify claims?" },
       body: {
         pt: "Cada afirmação tem um tipo e uma citação própria. Valido esses registros com Zod e sinalizo no capítulo o que as fontes ainda não esclarecem.",
@@ -159,7 +69,6 @@ export const flagship = {
       },
     },
     {
-      label: { pt: "ARQUITETURA", en: "ARCHITECTURE" },
       title: { pt: "Como o conteúdo chega ao navegador?", en: "How does content reach the browser?" },
       body: {
         pt: "A partir do JSON versionado, gero o manifesto, o índice de busca, as estruturas do grafo e os pacotes de leitura. Publico esses arquivos no Cloudflare R2 com nomes baseados no hash SHA-256. No build, o Angular 21 baixa a versão fixada, confere tamanho e hash e pré-renderiza as rotas. Uma CDN entrega o pacote de cada leitura sob demanda.",
@@ -179,7 +88,6 @@ export const flagship = {
       },
     },
     {
-      label: { pt: "USO DE IA", en: "USE OF AI" },
       title: { pt: "Onde a IA entra no projeto?", en: "Where does AI fit in?" },
       body: {
         pt: "A extração com IA só aceita citações que aparecem literalmente na fonte. Um pipeline RAG local sugere relações como rascunho. Identifico revisões feitas por IA, e a decisão de publicar cabe a uma pessoa.",
@@ -187,7 +95,6 @@ export const flagship = {
       },
     },
     {
-      label: { pt: "QUALIDADE", en: "QUALITY" },
       title: { pt: "O que passa pelos testes?", en: "What do the tests cover?" },
       body: {
         pt: "Uso Vitest nos componentes, Playwright nos fluxos de navegação e axe nas checagens de acessibilidade. Os scripts de conteúdo e ingestão têm testes com node --test. O CI roda essas verificações junto com lint, checagem de tipos, build e validação dos links.",
@@ -195,78 +102,28 @@ export const flagship = {
       },
     },
     {
-      label: { pt: "LIMITES", en: "LIMITS" },
       title: { pt: "Onde a cobertura ainda é desigual?", en: "Where is coverage still uneven?" },
       body: {
         pt: "Algumas tradições têm mais material no acervo do que outras. A interface está disponível em português e inglês, e o texto das leituras em inglês carrega sob demanda.",
         en: "Some traditions have more material in the collection than others. The interface is available in Portuguese and English, and English reading texts load on demand.",
       },
     },
-  ] satisfies ChapterItem[],
+  ],
 };
-
-export const experiences: ExperienceItem[] = [
+export const experiences: { id: string; name: string; period: LocalizedText; role: LocalizedText }[] = [
   {
     id: "marketdata",
     name: "MarketData",
-    technologies: ["Angular", "React", "TypeScript", "Tailwind CSS", "Sass", "AWS S3", "GitLab CI/CD"],
     period: { pt: "Ago. 2024 – atual", en: "Aug. 2024 – present" },
-    context: {
-      pt: "Consultoria · varejo, cosméticos e setor automotivo",
-      en: "Consulting · retail, cosmetics and automotive",
-    },
     role: { pt: "Engenheiro front-end", en: "Front-end engineer" },
-    title: {
-      pt: "Responsabilidade técnica em projetos de indústria e meios de pagamento",
-      en: "Technical ownership of manufacturing and digital payments projects",
-    },
-    description: {
-      pt: "Cuido da arquitetura front-end, da manutenção das aplicações e das entregas em produção.",
-      en: "I work across front-end architecture, ongoing maintenance and production releases.",
-    },
-    bullets: {
-      pt: [
-        "Integro interfaces em Angular, React e TypeScript a APIs REST e sistemas em ASP.NET MVC.",
-        "Desenvolvo interfaces responsivas e acessíveis com atenção a SEO técnico.",
-        "Modernizo sistemas legados, migro código jQuery por etapas e acompanho os deploys no GitLab.",
-      ],
-      en: [
-        "I integrate Angular, React and TypeScript interfaces with REST APIs and ASP.NET MVC systems.",
-        "I build responsive, accessible interfaces and work on technical SEO.",
-        "I modernize legacy systems, migrate jQuery code in stages and monitor deployments in GitLab.",
-      ],
-    },
   },
   {
     id: "banco-do-brasil",
     name: "Banco do Brasil",
-    technologies: ["Vue.js", "Node.js", "Design System", "Code Review", "Scrum"],
     period: { pt: "Out. 2022 – ago. 2024", en: "Oct. 2022 – Aug. 2024" },
-    context: { pt: "Unidade de Negócios Internacionais", en: "International Business Unit" },
     role: { pt: "Estagiário em engenharia front-end", en: "Front-end engineering intern" },
-    title: {
-      pt: "Refatoração do portal de operações internacionais",
-      en: "Refactoring the international operations portal",
-    },
-    description: {
-      pt: "Ajudei a reorganizar o portal interno em Vue.js para facilitar a manutenção e o reaproveitamento dos componentes.",
-      en: "I helped refactor the internal Vue.js portal so the team could maintain it and reuse its components more easily.",
-    },
-    bullets: {
-      pt: [
-        "Criei componentes reutilizáveis e ajudei a manter o design system interno.",
-        "Integrei a interface a microsserviços em Node.js.",
-        "Trabalhei em melhorias de carregamento, compatibilidade entre navegadores e revisões de código.",
-      ],
-      en: [
-        "I built reusable components and helped maintain the internal design system.",
-        "I integrated the interface with Node.js microservices.",
-        "I worked on loading performance, cross-browser compatibility and code reviews.",
-      ],
-    },
   },
 ];
-
 export const otherWork: WorkItem[] = [
   {
     id: "acervo-usp",
@@ -283,34 +140,18 @@ export const otherWork: WorkItem[] = [
     },
     technologies: ["React 19", "TypeScript", "Vite", "jsPDF", "Cloudflare Pages"],
     primaryHref: "https://acervousp.bellussi.dev",
-    primaryAriaLabel: { pt: "Acervo USP: Abrir o catálogo", en: "Acervo USP: Open the catalogue" },
     links: [
       {
         href: "https://github.com/bellussi1/acervo-usp#readme",
         label: { pt: "Código e balanço", en: "Code and report" },
       },
     ],
-    metrics: [
-      { value: { en: "~65,000", pt: "~65 mil" }, label: { en: "visits in 5 days", pt: "visitas em 5 dias" } },
-      { value: { en: "822,000", pt: "822 mil" }, label: { en: "page views", pt: "visualizações de página" } },
-      { value: { en: "37,197", pt: "37.197" }, label: { en: "books · 187 publishers", pt: "livros · 187 editoras" } },
-      { value: { en: "2,309", pt: "2.309" }, label: { en: "PDF lists exported", pt: "listas em PDF" } },
-    ],
-    headline: {
-      pt: "Catálogo pesquisável da 28ª Festa do Livro da USP.",
-      en: "A searchable catalogue for the 28th USP Book Fair.",
-    },
-    description: {
-      pt: "Reuni os PDFs das editoras em uma busca por título, autor e ISBN. Na feira, os leitores compararam edições no celular e compartilharam listas por link ou PDF.",
-      en: "I combined publishers’ PDFs into one catalogue searchable by title, author and ISBN. Visitors compared editions on their phones and shared lists by link or PDF.",
-    },
   },
   {
     id: "koreader",
     name: "KOReader Ecosystem",
     technologies: ["Python", "TypeScript", "Calibre", "Hardcover"],
     primaryHref: "https://github.com/bellussi1/koreader-ecosystem",
-    primaryAriaLabel: { pt: "KOReader Ecosystem no GitHub", en: "KOReader Ecosystem on GitHub" },
     links: [
       {
         href: "https://github.com/bellussi1/koreader-ecosystem/releases/latest",
@@ -324,21 +165,12 @@ export const otherWork: WorkItem[] = [
       width: 1200,
       height: 1179,
     },
-    headline: {
-      pt: "Da biblioteca no Calibre ao Kindle.",
-      en: "From the Calibre library to Kindle.",
-    },
-    description: {
-      pt: "Criei um aplicativo para editar metadados e verificar transferências por USB. Um plugin envia o progresso da leitura ao Hardcover por Wi-Fi. Ainda falta validar o ciclo completo no Kindle.",
-      en: "I built a local-first app to edit metadata and verify USB transfers. A plugin sends reading progress to Hardcover over Wi-Fi. The full sync cycle still needs testing on Kindle.",
-    },
   },
   {
     id: "racho",
     name: "Rachô",
     technologies: ["Angular", "TypeScript", "IndexedDB", "PWA"],
     primaryHref: "https://racho.bellussi.dev",
-    primaryAriaLabel: { pt: "Abrir o Rachô", en: "Open Rachô" },
     links: [{ href: "https://github.com/bellussi1/Racho", label: { pt: "Código", en: "Code" } }],
     status: { pt: "Publicado", en: "Published" },
     preview: {
@@ -347,27 +179,13 @@ export const otherWork: WorkItem[] = [
       width: 1280,
       height: 800,
     },
-    headline: { pt: "Divisão de despesas em grupo, mesmo sem conexão.", en: "Shared expenses, even offline." },
-    description: {
-      pt: "Calculo saldos em centavos inteiros para evitar erros de arredondamento. O histórico fica no navegador, e o grupo pode exportar uma cópia para levar a outro dispositivo.",
-      en: "I calculate balances in whole cents to avoid rounding errors. History stays in the browser, and groups can export a backup to move it to another device.",
-    },
   },
   {
     id: "developer-clis",
     name: "Developer CLIs",
     technologies: ["TypeScript", "Node.js", "Docker Compose", "SQLite", "GitHub Actions"],
     primaryHref: "https://github.com/bellussi1/deploy-preflight",
-    primaryAriaLabel: { pt: "Developer CLIs: Deploy Preflight", en: "Developer CLIs: Deploy Preflight" },
     links: [],
-    headline: {
-      pt: "Três ferramentas de linha de comando para deploy, Docker e webhooks.",
-      en: "Three command-line tools for deployment, Docker and webhooks.",
-    },
-    description: {
-      pt: "Cada ferramenta oferece saída em texto ou JSON e tem testes no GitHub Actions.",
-      en: "Each tool supports text or JSON output and has tests that run in GitHub Actions.",
-    },
     items: [
       {
         name: "Deploy Preflight",
@@ -400,7 +218,6 @@ export const otherWork: WorkItem[] = [
     name: "Dalibre & Plugins",
     technologies: ["Go", "JavaScript", "SQLite", "GraphQL", "ICU MessageFormat"],
     primaryHref: "https://github.com/bellussi1/dalibre",
-    primaryAriaLabel: { pt: "Dalibre & Plugins: Ver o fork", en: "Dalibre & Plugins: View the fork" },
     links: [
       { href: "https://github.com/bellussi1/dalibre-hardcover", label: { pt: "Hardcover", en: "Hardcover" } },
       { href: "https://github.com/bellussi1/dalibre-isbn-brasil", label: { pt: "ISBN Brasil", en: "ISBN Brasil" } },
@@ -410,40 +227,5 @@ export const otherWork: WorkItem[] = [
         label: { pt: "Template SDK", en: "Plugin template" },
       },
     ],
-    headline: {
-      pt: "Contribuições ao núcleo em Go e três plugins de metadados sem dependências.",
-      en: "Core Go contributions and three zero-dependency metadata plugins.",
-    },
-    description: {
-      pt: "Traduzi 1.072 chaves ICU para português, implementei a ordenação de colunas e sincronizei os tipos do SDK. Os plugins conectam o Dalibre a Hardcover, CBL/BrasilAPI e Open Library.",
-      en: "I translated 1,072 ICU keys into Brazilian Portuguese, added column sorting and synced SDK types. The plugins connect Dalibre to Hardcover, CBL/BrasilAPI and Open Library.",
-    },
-  },
-];
-
-export const approaches: ApproachItem[] = [
-  {
-    title: { pt: "Organizo o código para evoluir", en: "I structure code for change" },
-    description: {
-      pt: "Separo componentes, estado e acesso aos dados para limitar o impacto de uma mudança na interface. Uso o design system para reaproveitar padrões de interação.",
-      en: "I separate components, state and data access to limit the impact of an interface change. I use the design system to reuse interaction patterns.",
-    },
-    stack: "React · Angular · Vue · TypeScript",
-  },
-  {
-    title: { pt: "Testo a interface em uso", en: "I test the interface in use" },
-    description: {
-      pt: "Percorro os fluxos com teclado, em telas estreitas e com conexão lenta. Uso Playwright, axe e Lighthouse para detectar regressões de navegação, acessibilidade e desempenho.",
-      en: "I run through key flows with a keyboard, on narrow screens and on slow connections. I use Playwright, axe and Lighthouse to catch navigation, accessibility and performance regressions.",
-    },
-    stack: "WCAG · Web Vitals · Responsive UI",
-  },
-  {
-    title: { pt: "Acompanho o caminho dos dados", en: "I follow the data through the system" },
-    description: {
-      pt: "Investigo de onde vem cada dado e como ele chega à interface. No ATLAS, a importação reproduzível permite rastrear os dados até versões específicas da Wikipédia, do Wikidata e do Commons.",
-      en: "I trace where data comes from and how it reaches the interface. In ATLAS, reproducible imports let me trace data back to specific snapshots of Wikipedia, Wikidata and Commons.",
-    },
-    stack: "Node.js · REST · AWS · CI/CD",
   },
 ];

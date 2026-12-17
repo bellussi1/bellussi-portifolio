@@ -7,47 +7,53 @@ export function bridgeModel(root: HTMLElement) {
   const skyline = svg.querySelector(".skyline")!;
   const base = svg.querySelector("[data-bridge-base]")!;
   const masts = svg.querySelectorAll("[data-bridge-mast]");
-  function bind(name: Span, index: number) {
-    const deck = svg.querySelector('[data-bridge-deck="' + name + '"]')!;
-    const side = svg.querySelectorAll(".concrete-shade")[index]!;
-    const parapet = deck.querySelector(".deck-parapet")!;
-    const frame = deck.querySelector(".deck-frame")!;
-    const flange = deck.querySelector(".deck-flange")!;
-    const guides = deck.querySelector(".deck-guides")!;
-    const rail = deck.querySelector(".deck-rail")!;
-    const girder = deck.querySelector(".deck-beam")!;
-    const braces = deck.querySelector(".deck-braces")!;
-    const beams = deck.querySelectorAll(".deck-casing, .deck-surface");
-    const top = deck.querySelector(".deck-top")!;
-    const shoes = deck.querySelector(".shoes")!;
-    const lane = deck.querySelector(".deck-lane")!;
-    const cables = svg.querySelectorAll("." + name + "-stays .bridge-cable");
-    return (span: ReturnType<typeof bridgeView>[Span]) => {
-      masts[index]!.setAttribute("transform", span.mast);
-      side.setAttribute("d", span.side);
-      parapet.setAttribute("d", span.parapet);
-      frame.setAttribute("opacity", String(phase(span.separation, 10, 26)));
-      flange.setAttribute("d", span.flange);
-      flange.setAttribute("transform", "translate(0 " + span.separation + ")");
-      guides.setAttribute("d", span.guides);
-      rail.setAttribute("d", span.deck);
-      rail.setAttribute("transform", "translate(0 " + span.offset + ")");
-      girder.setAttribute("d", span.deck);
-      girder.setAttribute("transform", "translate(0 " + span.separation + ")");
-      braces.setAttribute("d", span.braces);
-      beams.forEach((el) => el.setAttribute("d", span.deck));
-      top.setAttribute("d", span.surface);
-      shoes.setAttribute("d", span.shoes);
-      lane.setAttribute("d", span.lane);
-      span.stays.forEach(({ low, high }, i) => {
-        cables[i * 2]!.setAttribute("d", low);
-        cables[i * 2 + 1]!.setAttribute("d", high);
-      });
-    };
-  }
-  const rear = bind("rear", 0),
-    front = bind("front", 1);
-  const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+  const shades = svg.querySelectorAll(".concrete-shade");
+  const decks = (["rear", "front"] as Span[]).map((name, i) => {
+    const deck = svg.querySelector<SVGGElement>(`[data-bridge-deck="${name}"]`)!;
+    const frame = deck.children[0]!;
+    return [
+      masts[i]!,
+      shades[i]!,
+      frame,
+      frame.children[0]!,
+      frame.children[1]!,
+      frame.children[2]!,
+      frame.children[4]!,
+      frame.children[3]!,
+      [deck.children[1]!, deck.children[2]!],
+      deck.children[3]!,
+      deck.children[4]!,
+      deck.children[5]!,
+      deck.children[6]!,
+      [...svg.querySelectorAll(`.${name}-stays .bridge-cable`)],
+    ] as const;
+  });
+  const set = (el: Element, attr: string, value: string | number) => el.setAttribute(attr, String(value));
+  const apply = (index: number, v: ReturnType<typeof bridgeView>[Span]) => {
+    const d = decks[index]!;
+    set(d[0], "transform", v.mast);
+    set(d[1], "d", v.side);
+    set(d[10], "d", v.parapet);
+    set(d[2], "opacity", phase(v.separation, 10, 26));
+    set(d[3], "d", v.flange);
+    set(d[3], "transform", `translate(0 ${v.separation})`);
+    set(d[4], "d", v.guides);
+    set(d[5], "d", v.deck);
+    set(d[5], "transform", `translate(0 ${v.offset})`);
+    set(d[6], "d", v.deck);
+    set(d[6], "transform", `translate(0 ${v.separation})`);
+    set(d[7], "d", v.braces);
+    for (const c of d[8]) set(c, "d", v.deck);
+    set(d[9], "d", v.surface);
+    set(d[12], "d", v.shoes);
+    set(d[11], "d", v.lane);
+    v.stays.forEach(({ low, high }, i) => {
+      set(d[13][i * 2]!, "d", low);
+      set(d[13][i * 2 + 1]!, "d", high);
+    });
+  };
+  const rm = "(prefers-reduced-motion: no-preference)";
+  const motion = matchMedia(rm);
   const track = root.parentElement!;
   let pinTop = 0;
   let trackTop = 0;
@@ -55,10 +61,16 @@ export function bridgeModel(root: HTMLElement) {
   let rootHeight = 0;
   let svgHeight = 0;
   let scrollMax = 0;
+  let frame = 0;
+  let previous = 0;
+  let entered = 0;
+  let visible = false;
+  const schedule = () => {
+    if (visible && !frame) frame = requestAnimationFrame(render);
+  };
   function layout() {
     rootHeight = root.offsetHeight;
-    const space = innerHeight - rootHeight;
-    pinTop = Math.round(Math.min(innerHeight * 0.38, space - 72));
+    pinTop = Math.round(Math.min(innerHeight * 0.38, innerHeight - rootHeight - 72));
     track.style.setProperty("--bridge-top", pinTop + "px");
     track.toggleAttribute("data-tour", motion.matches && pinTop >= 72);
     trackTop = track.getBoundingClientRect().top + scrollY;
@@ -67,49 +79,39 @@ export function bridgeModel(root: HTMLElement) {
     scrollMax = document.documentElement.scrollHeight - innerHeight;
     schedule();
   }
-  let frame = 0,
-    previous = 0,
-    entered = 0,
-    visible = false;
   function render(now: number) {
     frame = 0;
     if (!visible || document.hidden) return;
-    // Measure the moving track, since the figure stops moving during the orbit.
     const y = scrollY;
-    const top = trackTop - y;
+    const height = innerHeight - (trackTop - y);
     const hold = trackHeight - rootHeight;
-    const visibleHeight = innerHeight - top;
-    const remaining = scrollMax - y;
     const approach = hold > 1 ? innerHeight - pinTop : (innerHeight + svgHeight) / 2;
-    const travel = Math.min(approach + hold, visibleHeight + remaining);
-    const progress = phase(visibleHeight / Math.max(1, travel), 0.12, 1);
+    const travel = Math.min(approach + hold, height + scrollMax - y);
+    const progress = phase(height / Math.max(1, travel), 0.12, 1);
     const entrance = phase(now - entered, 0, 2050);
     const t = motion.matches ? Math.round(progress * entrance * 240) / 240 : 0;
     if (t !== previous) {
       const view = bridgeView(t);
-      rear(view.rear);
-      front(view.front);
-      base.setAttribute("transform", view.base);
-      skyline.setAttribute("transform", "translate(" + -115 * t + " 0)");
-      completion.setAttribute("d", view.front.lane);
+      apply(0, view.rear);
+      apply(1, view.front);
+      set(base, "transform", view.base);
+      set(skyline, "transform", `translate(${-115 * t} 0)`);
+      set(completion, "d", view.front.lane);
       previous = t;
     }
     if (motion.matches && entrance < 1) schedule();
-  }
-  function schedule() {
-    if (visible && !frame) frame = requestAnimationFrame(render);
   }
   new IntersectionObserver(([entry]) => {
     visible = !!entry?.isIntersecting;
     if (visible && !entered) entered = performance.now();
     schedule();
   }).observe(svg);
-  window.addEventListener("scroll", schedule, { passive: true });
-  window.addEventListener("resize", layout);
+  addEventListener("scroll", schedule, { passive: true });
+  addEventListener("resize", layout);
   if ("ResizeObserver" in window) {
-    const ro = new ResizeObserver(layout);
-    ro.observe(root);
-    ro.observe(document.body);
+    const observer = new ResizeObserver(layout);
+    observer.observe(root);
+    observer.observe(document.body);
   }
   layout();
   document.addEventListener("visibilitychange", schedule);
@@ -119,22 +121,13 @@ export function bridgeModel(root: HTMLElement) {
 const bridge = document.querySelector<HTMLElement>("[data-contact-bridge]");
 if (bridge && "IntersectionObserver" in window) {
   bridgeModel(bridge);
-  const assembleMotion = window.matchMedia("(prefers-reduced-motion: no-preference)");
-  if (assembleMotion.matches) {
-    const arrival = bridge.querySelector("[data-bridge-completion]");
+  const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+  const completion = bridge.querySelector("[data-bridge-completion]");
+  if (motion.matches) {
     let started = false;
     const settle = () => {
       observer.disconnect();
-      arrival?.removeEventListener("animationend", settle);
-      assembleMotion.removeEventListener("change", stopForPreference);
-      document.removeEventListener("visibilitychange", stopWhenHidden);
-      bridge.setAttribute("data-bridge-state", "settled");
-    };
-    const stopForPreference = () => {
-      if (!assembleMotion.matches) settle();
-    };
-    const stopWhenHidden = () => {
-      if (started && document.hidden) settle();
+      bridge.dataset.bridgeState = "settled";
     };
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -149,8 +142,8 @@ if (bridge && "IntersectionObserver" in window) {
       { threshold: [0, 0.18] },
     );
     observer.observe(bridge);
-    assembleMotion.addEventListener("change", stopForPreference);
-    document.addEventListener("visibilitychange", stopWhenHidden);
-    arrival?.addEventListener("animationend", settle, { once: true });
+    motion.addEventListener("change", () => motion.matches || settle());
+    document.addEventListener("visibilitychange", () => started && document.hidden && settle());
+    completion?.addEventListener("animationend", settle, { once: true });
   }
 }

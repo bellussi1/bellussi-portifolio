@@ -2,16 +2,13 @@
 import { getDict, type Locale } from "../i18n";
 import { profile } from "../data/portfolio";
 import BrandLogo from "./BrandLogo.astro";
-
 interface Props {
   locale: Locale;
 }
-
 const { locale } = Astro.props;
 const t = getDict(locale);
 const nextLocale: Locale = locale === "pt" ? "en" : "pt";
 const toggleHref = nextLocale === "pt" ? "/" : "/en/";
-
 const navItems = [
   { id: "atlas", label: t.nav.atlas },
   { id: "work", label: t.nav.work },
@@ -19,44 +16,74 @@ const navItems = [
   { id: "approach", label: t.nav.approach },
   { id: "contact", label: t.nav.contact },
 ];
+const sunIcon =
+  '<svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>';
+const moonIcon =
+  '<svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M19.5 15.5A8.05 8.05 0 0 1 8.5 4.5a8.25 8.25 0 1 0 11 11Z"/><path d="M16 3v4m-2-2h4"/></svg>';
+const closeIcon =
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg>';
+const menuIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h11"/></svg>`;
+const c = {
+  masthead: "fixed inset-x-0 top-0 z-50 bg-[color:var(--paper)]",
+  grid: "masthead-grid relative mx-[var(--hero-gutter)] me-[max(var(--hero-gutter),var(--reading-rail-gutter))] [container:masthead/inline-size]",
+  row: "masthead-row flex min-h-[var(--masthead-min-height)] items-stretch justify-between gap-x-[clamp(0.4rem,1.5vw,1.6rem)] border-b border-[color:var(--line)]",
+  brand:
+    "masthead-brand relative inline-flex min-h-11 min-w-11 shrink-0 items-center justify-start text-[color:var(--ink)] [--wordmark-width:clamp(84px,28vw,114px)] [margin-inline-start:calc(-4/314*var(--wordmark-width))] hover:[--color-light:var(--red)]",
+  nav: "masthead-nav hidden flex-1",
+  navList: "flex flex-1 items-stretch justify-center gap-x-[clamp(0.5rem,1.45cqi,1.55rem)]",
+  navLink:
+    "relative flex min-h-11 items-center whitespace-nowrap px-[0.2em] text-[0.94rem] font-normal text-[color:var(--ink)] hover:text-[color:var(--red)]",
+  tools: "masthead-tools flex shrink-0 items-center",
+  lang: "language inline-flex min-h-11 min-w-11 items-center justify-center gap-[0.4em] px-[0.2em] text-[0.75rem] font-extrabold text-[color:var(--ink)] hover:text-[color:var(--red)]",
+  toolBtn:
+    "tool-button inline-flex min-h-11 min-w-11 items-center justify-center text-[color:var(--ink)] hover:text-[color:var(--red)] [&_svg]:size-[19px]",
+  divider: "language-divider inline-block h-[0.72em] w-px -skew-x-[16deg] bg-[color:var(--muted)]",
+  drawer:
+    "route-drawer fixed inset-y-0 right-0 m-0 h-dvh max-h-none w-[min(100%,30rem)] max-w-none overflow-auto overscroll-contain border-0 border-s border-[color:var(--line)] bg-[color:var(--paper)] px-[clamp(16px,5vw,32px)] pt-[0.6rem] pb-6 text-[color:var(--ink)]",
+  drawerHead: "flex items-center justify-between border-b border-[color:var(--muted)] pb-2",
+  drawerLink:
+    "flex min-h-[50px] items-center justify-between gap-[0.5em] border-b border-[color:var(--line)] py-[0.4em] text-[1.16rem] font-normal hover:text-[color:var(--red)]",
+  staticPanel:
+    "static-panel absolute inset-x-0 top-full max-h-[calc(100dvh-60px)] overflow-auto border border-[color:var(--line)] bg-[color:var(--paper)] px-[0.85rem] py-2",
+  staticLink: "flex min-h-[50px] items-center justify-between border-b border-[color:var(--line)] text-[1.16rem]",
+  drawerResume:
+    "mt-6 flex min-h-[50px] items-center justify-between gap-[0.5em] border-b border-[color:var(--line)] py-[0.4em] text-[0.95rem] font-normal hover:text-[color:var(--red)]",
+};
 ---
 
-<header class="masthead">
-  <div class="masthead-grid" data-header-grid>
-    <div class="masthead-row">
-      <a href="#home" aria-label={t.a11y.brandHome} data-nav-target="home" class="masthead-brand">
+<header class:list={["masthead", c.masthead]}>
+  <div class:list={[c.grid]}>
+    <div class:list={[c.row]}>
+      <a href="#home" aria-label={t.a11y.brandHome} data-nav-target="home" class:list={["masthead-brand", c.brand]}>
         <BrandLogo />
       </a>
-
-      <nav aria-label={t.a11y.mainNav} class="masthead-nav">
-        <ul>
+      <nav aria-label={t.a11y.mainNav} class:list={[c.nav]}>
+        <ul class:list={[c.navList]}>
           {navItems.map(({ id, label }) => (
-            <li>
-              <a href={`#${id}`} data-nav-target={id}>
+            <li class="flex">
+              <a href={`#${id}`} data-nav-target={id} class:list={[c.navLink]}>
                 {label}
               </a>
             </li>
           ))}
         </ul>
       </nav>
-
-      <div class="masthead-tools">
+      <div class:list={[c.tools]}>
         <a
           href={toggleHref}
           hreflang={nextLocale === "pt" ? "pt-BR" : "en"}
           data-lang-switch={nextLocale}
-          aria-label={["PT EN", nextLocale === "en" ? t.a11y.switchToEn : t.a11y.switchToPt].join(" · ")}
-          class="language"
+          aria-label={`PT EN · ${nextLocale === "en" ? t.a11y.switchToEn : t.a11y.switchToPt}`}
+          class:list={["language", c.lang]}
         >
-          <span aria-hidden="true" class:list={[{ "chosen-language": locale === "pt" }]}>
+          <span aria-hidden="true" class:list={[{ "underline underline-offset-[0.23em]": locale === "pt" }]}>
             PT
           </span>
-          <span aria-hidden="true" class="language-divider"></span>
-          <span aria-hidden="true" class:list={[{ "chosen-language": locale === "en" }]}>
+          <span aria-hidden="true" class:list={[c.divider]}></span>
+          <span aria-hidden="true" class:list={[{ "underline underline-offset-[0.23em]": locale === "en" }]}>
             EN
           </span>
         </a>
-
         <button
           type="button"
           data-theme-toggle
@@ -64,61 +91,35 @@ const navItems = [
           data-label-light={t.a11y.themeToggleLight}
           aria-label={t.a11y.themeToggleDark}
           aria-pressed="false"
-          class="tool-button"
+          class:list={[c.toolBtn]}
           hidden
         >
-          <svg
-            class="sun-icon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            aria-hidden="true"
-          >
-            <circle cx="12" cy="12" r="3.5" />
-            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
-          </svg>
-          <svg
-            class="moon-icon"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            aria-hidden="true"
-          >
-            <path d="M19.5 15.5A8.05 8.05 0 0 1 8.5 4.5a8.25 8.25 0 1 0 11 11Z" />
-            <path d="M16 3v4m-2-2h4" />
-          </svg>
+          <Fragment set:html={sunIcon} />
+          <Fragment set:html={moonIcon} />
         </button>
-
         <button
           type="button"
           data-menu-open
+          popovertarget="mobile-drawer"
           hidden
-          aria-controls="mobile-drawer"
           aria-expanded="false"
           aria-label={t.a11y.openMenu}
-          class="tool-button menu-button"
+          class:list={[c.toolBtn, "menu-button"]}
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <path d="M3 6h18M3 12h18M3 18h11" />
-          </svg>
+          <Fragment set:html={menuIcon} />
         </button>
-
         <noscript>
           <details class="static-menu">
-            <summary class="tool-button" aria-label={t.a11y.openMenu}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-                <path d="M3 6h18M3 12h18M3 18h11" />
-              </svg>
+            <summary class:list={[c.toolBtn]} aria-label={t.a11y.openMenu}>
+              <Fragment set:html={menuIcon} />
             </summary>
-            <nav aria-label={t.a11y.mainNav} class="static-panel">
+            <nav aria-label={t.a11y.mainNav} class={c.staticPanel}>
               <ul>
                 {navItems.map(({ id, label }) => (
                   <li>
-                    <a href={`#${id}`}>{label}</a>
+                    <a class={c.staticLink} href={`#${id}`}>
+                      {label}
+                    </a>
                   </li>
                 ))}
               </ul>
@@ -129,23 +130,26 @@ const navItems = [
     </div>
   </div>
 </header>
-
-<dialog id="mobile-drawer" data-mobile-drawer aria-label={t.a11y.mobileNav} class="route-drawer">
-  <div class="drawer-heading">
+<div id="mobile-drawer" data-mobile-drawer popover aria-label={t.a11y.mobileNav} class:list={[c.drawer]}>
+  <div class:list={[c.drawerHead]}>
     <BrandLogo />
-    <form method="dialog">
-      <button type="submit" data-menu-close aria-label={t.a11y.closeMenu} class="tool-button">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <path d="m5 5 14 14M19 5 5 19" />
-        </svg>
-      </button>
-    </form>
+    <button
+      type="button"
+      data-menu-close
+      popovertarget="mobile-drawer"
+      popovertargetaction="hide"
+      aria-label={t.a11y.closeMenu}
+      class:list={[c.toolBtn]}
+      autofocus
+    >
+      <Fragment set:html={closeIcon} />
+    </button>
   </div>
   <nav aria-label={t.a11y.mainNav} class="drawer-nav">
     <ul>
       {navItems.map(({ id, label }) => (
         <li>
-          <a href={`#${id}`} data-nav-target={id} data-drawer-link>
+          <a href={`#${id}`} data-nav-target={id} data-drawer-link class:list={[c.drawerLink]}>
             <span>{label}</span>
             <span aria-hidden="true">↘</span>
           </a>
@@ -153,104 +157,17 @@ const navItems = [
       ))}
     </ul>
   </nav>
-  <a href={profile.resumes[locale]} download class="drawer-resume">
+  <a href={profile.resumes[locale]} download class:list={[c.drawerResume]}>
     <span>{t.contact.resume}</span>
     <span aria-hidden="true">↓</span>
   </a>
-</dialog>
-
+</div>
 <style>
-  .masthead {
-    position: fixed;
-    z-index: 50;
-    inset-block-start: 0;
-    inset-inline: 0;
-    background: var(--paper);
-  }
-
-  /* Name on the hero axis, utilities on the reading rail used below it. */
-  .masthead-grid {
-    position: relative;
-    container: masthead / inline-size;
-    margin-inline: var(--hero-gutter) max(var(--hero-gutter), var(--reading-rail-gutter));
-  }
-
-  .masthead-row {
-    min-block-size: var(--masthead-min-height);
-    display: flex;
-    align-items: stretch;
-    justify-content: space-between;
-    gap: clamp(0.4rem, 1.5vw, 1.6rem);
-    border-block-end: 1px solid var(--line);
-  }
-
-  .masthead-brand,
-  .language,
-  .tool-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-block-size: 44px;
-    min-inline-size: 44px;
-    color: var(--ink);
-  }
-
-  .masthead-brand {
-    --wordmark-width: clamp(84px, 28vw, 114px);
-    position: relative;
-    justify-content: flex-start;
-    flex-shrink: 0;
-    /* The first outline starts at x=4 in the unmodified 314-unit wordmark. */
-    margin-inline-start: calc(-4 / 314 * var(--wordmark-width));
-  }
-
   .masthead-brand :global(.brand-svg) {
     inline-size: var(--wordmark-width);
     block-size: auto;
   }
-
-  .masthead-brand:hover {
-    --color-light: var(--red);
-  }
-
-  .masthead-nav {
-    display: none;
-    flex: 1;
-  }
-
-  .masthead-nav ul {
-    display: flex;
-    justify-content: center;
-    align-items: stretch;
-    gap: clamp(0.5rem, 1.45cqi, 1.55rem);
-    flex: 1;
-  }
-
-  .masthead-nav li {
-    display: flex;
-  }
-
-  .masthead-nav a {
-    display: flex;
-    position: relative;
-    align-items: center;
-    min-block-size: 44px;
-    padding-inline: 0.2em;
-    color: var(--ink);
-    font-size: 0.94rem;
-    font-weight: var(--weight-regular);
-    white-space: nowrap;
-  }
-
-  .masthead-nav a:hover,
-  .language:hover,
-  .tool-button:hover {
-    color: var(--red);
-  }
-
-  /* One punched mark in the edge of the canopy. Not a page progress bar. */
-  .masthead-brand::after,
-  .masthead-nav a::after {
+  :is(.masthead-brand, .masthead-nav a)::after {
     content: "";
     position: absolute;
     inset-block-end: -5px;
@@ -264,155 +181,46 @@ const navItems = [
     opacity: 0;
     pointer-events: none;
   }
-
-  .masthead-nav a[aria-current]::after,
-  .masthead-brand[aria-current]::after {
+  :is(.masthead-brand, .masthead-nav a)[aria-current]::after {
     opacity: 1;
   }
-
-  .masthead-tools {
-    display: flex;
-    align-items: center;
-    flex-shrink: 0;
-  }
-
-  .language {
-    gap: 0.4em;
-    font-size: 0.75rem;
-    font-weight: var(--weight-strong);
-    padding-inline: 0.2em;
-  }
-
-  .language-divider {
-    inline-size: 1px;
-    block-size: 0.72em;
-    background: var(--muted);
-    transform: skewX(-16deg);
-  }
-
   .language span:not(.chosen-language, .language-divider) {
     color: var(--muted);
   }
-
-  .language .chosen-language {
-    text-decoration: underline;
-    text-underline-offset: 0.23em;
-  }
-
-  .tool-button svg {
-    inline-size: 19px;
-    block-size: 19px;
-  }
-
   .moon-icon,
   :global(html[data-theme="light"]) .sun-icon {
     display: none;
   }
-
   :global(html[data-theme="light"]) .moon-icon {
     display: block;
   }
-
   @container masthead (min-width: 52em) {
     .masthead-row {
       display: grid;
       grid-template-columns: minmax(7.2rem, 1fr) minmax(max-content, 2fr) max-content;
     }
-
-    .masthead-brand {
-      justify-self: start;
-    }
-
     .masthead-nav {
       display: flex;
     }
-
     .masthead-nav ul {
       justify-content: space-between;
     }
-
     .masthead-tools {
-      padding-inline-start: 0.8em;
       border-inline-start: 1px solid var(--line);
+      padding-inline-start: 0.8em;
     }
-
-    .masthead-tools .menu-button,
-    .static-menu {
+    :is(.masthead-tools .menu-button, .static-menu) {
       display: none;
     }
   }
-
-  .route-drawer {
-    position: fixed;
-    inset: 0 0 0 auto;
-    margin: 0;
-    inline-size: min(100%, 30rem);
-    max-inline-size: none;
-    block-size: 100dvh;
-    max-block-size: none;
-    overflow: auto;
-    overscroll-behavior: contain;
-    padding-block: 0.6rem 1.5rem;
-    padding-inline: clamp(16px, 5vw, 32px);
-    border-inline-start: 1px solid var(--line);
-    background: var(--paper);
-    color: var(--ink);
-  }
-
   .route-drawer::backdrop {
     background: rgb(0 0 0 / 0.58);
   }
-
-  .drawer-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-block-end: 0.5rem;
-    border-block-end: 1px solid var(--muted);
-  }
-
-  :is(.drawer-nav, .static-panel) a,
-  .drawer-resume {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5em;
-    min-block-size: 50px;
-    padding-block: 0.4em;
-    border-block-end: 1px solid var(--line);
-    font-size: 1.16rem;
-    font-weight: var(--weight-regular);
-  }
-
   .drawer-nav a[aria-current] {
     border-inline-start: 3px solid var(--red);
     padding-inline-start: 0.5em;
   }
-
-  :is(.drawer-nav, .static-panel) a:hover,
-  .drawer-resume:hover {
-    color: var(--red);
-  }
-
-  .drawer-resume {
-    margin-block-start: 1.5em;
-    font-size: 0.95rem;
-  }
-
-  /* With scripting off, let the open disclosure travel away with the page
-     so it does not cover the section reached by its native link. */
   .masthead:has(.static-menu[open]) {
     position: absolute;
-  }
-
-  .static-panel {
-    position: absolute;
-    inset-inline: 0;
-    inset-block-start: 100%;
-    padding: 0.5rem 0.85rem;
-    border: 1px solid var(--line);
-    max-block-size: calc(100dvh - 60px);
-    overflow: auto;
-    background: var(--paper);
   }
 </style>

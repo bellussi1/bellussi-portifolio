@@ -2,19 +2,15 @@
 import "../styles/global.css";
 import { getDict, type Locale } from "../i18n";
 import { flagship, profile } from "../data/portfolio";
-
 interface Props {
   locale: Locale;
 }
-
 const { locale } = Astro.props;
 const t = getDict(locale);
 const canonicalUrl = locale === "pt" ? profile.siteUrl : `${profile.siteUrl}en/`;
-
 const imageSuffix = locale === "en" ? "-en" : "";
 const openGraphImage = new URL(`og-image${imageSuffix}.png`, profile.siteUrl).href;
 const twitterImage = new URL(`twitter-image${imageSuffix}.png`, profile.siteUrl).href;
-
 const faqEntities = flagship.chapters.map((chapter) => ({
   "@type": "Question",
   name: chapter.title[locale],
@@ -23,7 +19,6 @@ const faqEntities = flagship.chapters.map((chapter) => ({
     text: [chapter.body[locale], ...(chapter.points?.[locale] ?? [])].join("\n"),
   },
 }));
-
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -204,11 +199,9 @@ const jsonLd = {
     >
       {t.a11y.skipToContent}
     </a>
-
     <div class="relative z-10">
       <slot />
     </div>
-
     <script src="../scripts/client.ts"></script>
   </body>
 </html>
