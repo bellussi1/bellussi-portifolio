@@ -1,8 +1,12 @@
+import { stationModel } from "./station-model";
+
 const experience = document.querySelector<HTMLElement>("#experience");
 const wayfinding = experience?.querySelector<HTMLElement>("[data-experience-wayfinding]");
 const illustration = wayfinding?.querySelector<SVGSVGElement>(".luz");
 
 if (experience && wayfinding && illustration) {
+  const pose = stationModel(illustration);
+  const animate = matchMedia("(prefers-reduced-motion: no-preference)");
   const links = [...wayfinding.querySelectorAll<HTMLAnchorElement>("[data-station]")];
   const stops = [...experience.querySelectorAll<HTMLElement>("[data-experience-stop]")];
   const motion = matchMedia("(min-width: 62em) and (min-height: 46em) and (prefers-reduced-motion: no-preference)");
@@ -45,7 +49,14 @@ if (experience && wayfinding && illustration) {
       current = next;
     }
 
-    if (near && motion.matches && wayfinding?.hasAttribute("data-sticky") && bounds.length > 1) {
+    const pinned = motion.matches && wayfinding?.hasAttribute("data-sticky") && bounds.length > 1;
+    if (near && animate.matches) {
+      const rect = illustration.getBoundingClientRect();
+      const entry = (innerHeight - rect.top) / (innerHeight * 0.8);
+      const journey = (readingLine - bounds[0]!.top) / Math.max(1, bounds.at(-1)!.top - bounds[0]!.top);
+      pose(Math.max(0, Math.min(1, pinned ? Math.max(entry * 0.38, 0.38 + journey * 0.62) : entry)));
+    } else pose(0);
+    if (near && pinned) {
       const start = bounds[0]!.top;
       const end = bounds.at(-1)!.top;
       const journey = Math.max(1, end - start);
@@ -82,6 +93,7 @@ if (experience && wayfinding && illustration) {
     { passive: true },
   );
   motion.addEventListener("change", setup);
+  animate.addEventListener("change", schedule);
   setup();
 
   for (const [index, link] of links.entries()) {
