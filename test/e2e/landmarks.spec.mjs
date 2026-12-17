@@ -8,16 +8,20 @@ test("Luz opens with the route and closes on the return journey", async ({ page 
   const roof = page.locator("[data-luz-roofs]");
   const stop = async (id) => page.locator(id).evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
   await stop("#marketdata");
-  await expect(roof).toHaveAttribute("transform", /matrix/);
-  const lift = () => roof.evaluate((el) => el.transform.baseVal.consolidate().matrix.f);
+  await expect(roof).toHaveAttribute("transform", /translate/);
+  const lift = () => roof.evaluate((el) => el.transform.baseVal.getItem(0).matrix.f);
   const first = await lift();
   await stop("#banco-do-brasil");
   await expect.poll(lift).toBeLessThan(first - 5);
   await expect(page.locator("[data-luz-pins]")).toHaveAttribute("visibility", "visible");
+  const facade = page.locator("[data-luz-front]");
+  const projectedWidth = () => facade.evaluate((el) => el.transform.baseVal.getItem(0).matrix.a);
+  await expect.poll(projectedWidth).toBeLessThan(0.5);
+  await expect.poll(lift).toBeLessThan(-50);
   await stop("#marketdata");
   await expect.poll(lift).toBeCloseTo(first, 0);
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await expect(roof).not.toHaveAttribute("transform", /matrix/);
+  await expect(roof).not.toHaveAttribute("transform", /translate/);
   await expect(page.locator("[data-luz-hall]")).toHaveAttribute("visibility", "hidden");
 });
 
@@ -30,6 +34,10 @@ test("bridge spans move with the cables, reverse and recover the static view", a
   await plate.scrollIntoViewIfNeeded();
   await expect(beam).toHaveAttribute("opacity", "1");
   await expect(cable).not.toHaveAttribute("d", initial);
+  const offset = () => beam.locator(".deck-rail").evaluate((el) => el.transform.baseVal.getItem(0).matrix.f);
+  await expect.poll(offset).toBeGreaterThan(55);
+  const mast = plate.locator("[data-bridge-mast]").first();
+  await expect.poll(() => mast.evaluate((el) => el.transform.baseVal.getItem(0).matrix.a)).toBeLessThan(0.72);
   await plate.evaluate((el) =>
     window.scrollTo({ top: scrollY + el.getBoundingClientRect().top - innerHeight + 85, behavior: "instant" }),
   );
@@ -38,5 +46,6 @@ test("bridge spans move with the cables, reverse and recover the static view", a
   await expect(beam).toHaveAttribute("opacity", "1");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(cable).toHaveAttribute("d", initial);
+  await expect.poll(offset).toBe(0);
   await expect(beam).toHaveAttribute("opacity", "0");
 });
