@@ -2,10 +2,11 @@
 import type { Locale } from "../i18n";
 interface Props {
   locale: Locale;
-  place: "centro-republica-copan" | "paulista-masp" | "tiete-pinheiros";
+  place: "portfolio" | "centro-republica-copan" | "paulista-masp" | "tiete-pinheiros";
 }
 const { locale, place } = Astro.props;
 const captions = {
+  portfolio: "República · Av. Paulista · Tietê + Pinheiros",
   "centro-republica-copan": "República · Av. Ipiranga",
   "paulista-masp": "Av. Paulista",
   "tiete-pinheiros": "Tietê + Pinheiros",
@@ -13,7 +14,15 @@ const captions = {
 ---
 
 <small class="credit">
-  <strong>{captions[place]}</strong> · {locale === "pt" ? "Recorte simplificado" : "Simplified extract"} ·
+  <strong>{captions[place]}</strong> ·{" "}
+  {place === "portfolio"
+    ? locale === "pt"
+      ? "Mapas simplificados"
+      : "Simplified maps"
+    : locale === "pt"
+      ? "Recorte simplificado"
+      : "Simplified extract"}{" "}
+  ·
   <a href="https://geosampa.prefeitura.sp.gov.br/" rel="noopener noreferrer" target="_blank">
     GeoSampa / Prefeitura de São Paulo
   </a>{" "}

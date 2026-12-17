@@ -67,6 +67,36 @@ const route = experiences.flatMap((experience) => {
 ---
 
 <section id="experience" aria-labelledby="experience-title">
+  <svg
+    class="rail-plan"
+    viewBox="0 0 1000 1200"
+    preserveAspectRatio="xMinYMid slice"
+    aria-hidden="true"
+    focusable="false"
+    fill="none"
+  >
+    <g stroke="currentColor" stroke-width="1.4">
+      {Array.from({ length: 6 }, (_, i) => (
+        <path
+          transform={`translate(${i * 10} ${i * 3})`}
+          d="M-40 995 187 768 Q224 731 224 670 V460 Q224 396 269 351 L680 -60"
+        />
+      ))}
+      <path d="M-40 1034 270 724 Q320 674 320 610 V406 Q320 351 371 300 L770 -99 M-40 1060 294 726 Q345 675 345 610 V410 Q345 350 398 297 L795 -100" />
+      <path
+        stroke-width="9"
+        stroke-dasharray="2 10"
+        d="M-40 1047 282 725 Q332 675 332 610 V410 Q332 350 385 297 L782 -100"
+      />
+      <path d="M-40 780 146 594 Q224 516 224 445 M320 540 Q320 475 372 423 L830 -35" />
+    </g>
+    <path
+      stroke="var(--accent)"
+      stroke-width="4"
+      transform="translate(20 6)"
+      d="M-40 995 187 768 Q224 731 224 670 V460 Q224 396 269 351 L680 -60"
+    />
+  </svg>
   <div class="journey">
     <header class="chapter-heading">
       <h2 id="experience-title">{t.experience.title}</h2>
@@ -153,8 +183,29 @@ const route = experiences.flatMap((experience) => {
 
 <style>
   #experience {
+    position: relative;
+    isolation: isolate;
     --experience-sticky-top: calc(var(--masthead-height) + 1.5rem);
     background: linear-gradient(90deg, color-mix(in srgb, var(--face) 17%, transparent), transparent 66%);
+  }
+
+  .rail-plan {
+    position: absolute;
+    pointer-events: none;
+    z-index: -1;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    color: var(--ink);
+    opacity: 0.105;
+    mask-image: radial-gradient(ellipse 53% 50% at 12% 50%, black 32%, transparent);
+  }
+  @media (max-width: 48rem) {
+    .rail-plan {
+      height: min(100%, 50rem);
+      opacity: 0.075;
+      mask-image: linear-gradient(transparent, black 38%, black 52%, transparent 80%);
+    }
   }
   .journey {
     padding: clamp(3.25rem, 7vw, 7rem) var(--reading-rail-gutter) clamp(3.25rem, 7vw, 7rem);

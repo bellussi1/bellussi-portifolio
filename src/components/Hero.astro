@@ -88,6 +88,39 @@ const family = names.join(" ");
     overflow: clip;
     min-height: 100svh;
   }
+
+  .stage::before {
+    content: "";
+    position: absolute;
+    inset: -6%;
+    z-index: -1;
+    pointer-events: none;
+    background: url("/maps/centro-republica-copan.svg") 57% 45% / cover no-repeat;
+    mask-image: radial-gradient(ellipse 64% 55% at 73% 39%, black 12%, transparent 100%);
+    opacity: 0.155;
+  }
+  @media (max-width: 48rem) {
+    .stage::before {
+      mask-image: radial-gradient(ellipse 80% 48% at 74% 68%, black, transparent);
+    }
+  }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      #home[data-tour] {
+        view-timeline-name: --copan-tour;
+      }
+      #home[data-tour] .stage::before {
+        animation: district-drift linear both;
+        animation-timeline: --copan-tour;
+        animation-range: contain;
+      }
+      @keyframes district-drift {
+        to {
+          transform: translate(-4%, 3%) scale(1.06);
+        }
+      }
+    }
+  }
   .drawing {
     position: absolute;
     left: 50%;

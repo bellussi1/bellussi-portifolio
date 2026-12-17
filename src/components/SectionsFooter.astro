@@ -256,6 +256,27 @@ const footerNav = [
       display: none;
     }
   }
+  .bridge-track {
+    isolation: isolate;
+    position: relative;
+  }
+  .bridge-track::before {
+    content: "";
+    position: absolute;
+    inset: -3rem 0 0;
+    z-index: -1;
+    pointer-events: none;
+    --survey-line: color-mix(in srgb, var(--ink) 22%, transparent);
+    background:
+      url("/maps/tiete-pinheiros.svg") left 12% / cover no-repeat,
+      linear-gradient(90deg, var(--survey-line) 1px, transparent 1px) center / 5rem 5rem,
+      linear-gradient(var(--survey-line) 1px, transparent 1px) center / 5rem 5rem;
+    mask-image: linear-gradient(transparent, black 16%, black 66%, transparent 98%);
+    opacity: 0.18;
+  }
+  :global(html[data-theme="dark"]) .bridge-track::before {
+    filter: brightness(2.2) saturate(0.65);
+  }
   .bridge {
     width: min(100%, 112rem);
     margin: 0 auto;
