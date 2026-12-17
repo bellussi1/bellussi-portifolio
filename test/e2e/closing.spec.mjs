@@ -62,7 +62,12 @@ test("contact ends on the crossing roads and a compact set of footer jumps", asy
   await expect(page.locator("[data-bridge-deck]")).toHaveCount(2);
   await expect(page.locator("[data-bridge-mast]")).toHaveCount(2);
   await expect(page.locator(".site-footer nav a")).toHaveCount(2);
+  await expect(page.locator(".site-footer .footer-copyright")).toHaveCount(1);
   const art = await page.locator(".bridge-plate").boundingBox();
   expect(art.width).toBeGreaterThan(1250);
   expect(art.height).toBeGreaterThan(440);
+  const cable = page.locator(".bridge-plate .bridge-cable").first();
+  await expect(cable).toHaveCSS("stroke-width", "1px");
+  await expect(cable).toHaveCSS("vector-effect", "non-scaling-stroke");
+  await expect(cable).toHaveCSS("stroke-dasharray", "none");
 });

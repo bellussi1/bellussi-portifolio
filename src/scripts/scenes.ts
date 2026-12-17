@@ -1,5 +1,6 @@
 const scenes = [...document.querySelectorAll<HTMLElement>("[data-scene]")];
 const desktop = matchMedia("(min-width:64rem) and (min-height:681px) and (prefers-reduced-motion:no-preference)");
+const tablet = matchMedia("(min-width:48rem) and (min-height:600px) and (prefers-reduced-motion:no-preference)");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const nav = [...document.querySelectorAll<HTMLAnchorElement>("[data-nav-target]")];
 const root = document.documentElement;
@@ -20,6 +21,7 @@ let chapters: { id: string; top: number }[] = [];
 let active: string | undefined;
 let chapterOffset = 0;
 let mastheadHeight = 0;
+let scrollEnd = 0;
 function measure() {
   const height = innerHeight;
   const currentMastheadHeight = masthead?.getBoundingClientRect().height ?? 0;
@@ -30,6 +32,7 @@ function measure() {
   // No extra scroll space at large text sizes or if the controls cannot fit.
   hero?.toggleAttribute("data-tour", desktop.matches && !!caption && caption.offsetHeight + 40 < height);
   const end = root.scrollHeight - height;
+  scrollEnd = end;
   ranges = scenes.map((el) => {
     const pinned = el.hasAttribute("data-pin");
     const top = el.getBoundingClientRect().top + scrollY;
@@ -92,13 +95,27 @@ function render() {
   frame = 0;
   if (invalid) measure();
   const y = scrollY;
-  const end = root.scrollHeight - innerHeight;
+  const end = scrollEnd;
   for (const range of ranges) {
-    const p = desktop.matches ? Math.max(0, Math.min(1, (y - range.start) / range.span)) : 1;
+    const p = reducedMotion.matches ? 1 : Math.max(0, Math.min(1, (y - range.start) / range.span));
     if (p === range.last) continue;
     range.last = p;
     if (range.el === hero) {
-      renderHero(hero, p * range.span);
+      if (desktop.matches) {
+        renderHero(hero, p * range.span);
+      } else if (!reducedMotion.matches) {
+        hero?.removeAttribute("data-show-rooms");
+        hero?.removeAttribute("data-unclad");
+        hero?.removeAttribute("data-annotated");
+        const isTablet = tablet.matches;
+        hero?.toggleAttribute("data-show-roof", p > 0.08);
+        write(city, "--turn", (isTablet ? p * 0.85 : 0).toFixed(3));
+        write(roofLayer, "--unseal", (p * (isTablet ? 0.72 : 0.52)).toFixed(3));
+        write(guides, "--unseal", (p * (isTablet ? 0.72 : 0.52)).toFixed(3));
+        write(upperLayer, "--section", (p * (isTablet ? 0.65 : 0.42)).toFixed(3));
+      } else {
+        renderHero(hero, 0);
+      }
       continue;
     }
     range.el.style.setProperty("--p", p.toFixed(4));
@@ -130,6 +147,7 @@ observer.observe(document.body);
 if (masthead) observer.observe(masthead, { box: "border-box" });
 if (caption) observer.observe(caption);
 desktop.addEventListener("change", configure);
+tablet.addEventListener("change", refresh);
 reducedMotion.addEventListener("change", refresh);
 window.addEventListener("resize", refresh);
 window.addEventListener("pageshow", refresh);

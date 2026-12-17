@@ -133,3 +133,22 @@ test("Luz includes an explicitly schematic station plan and source links", async
   await expect(references.getByRole("link", { name: /Plantas.*FAU/ })).toHaveAttribute("href", /fau\.usp\.br/);
   await expect(references.getByRole("link", { name: /Mapa oficial/ })).toHaveAttribute("href", /metro\.sp\.gov\.br/);
 });
+
+test("each role holds during the station tour and flows normally with reduced motion", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/#marketdata");
+  const article = page.locator("#marketdata");
+  await expect(article).toHaveAttribute("data-hold", "");
+  const content = article.locator(".career-content");
+  const slack = () => article.evaluate((el) => el.offsetHeight - el.firstElementChild.offsetHeight);
+  await expect.poll(slack).toBeGreaterThan(300);
+  await article.evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
+  // Move past the anchor scroll margin before measuring the sticky interval.
+  await page.evaluate(() => scrollBy({ top: 72, behavior: "instant" }));
+  const start = (await content.boundingBox()).y;
+  await page.evaluate(() => scrollBy({ top: 180, behavior: "instant" }));
+  await expect.poll(async () => (await content.boundingBox()).y).toBeCloseTo(start, 0);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect.poll(slack).toBe(0);
+});
