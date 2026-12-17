@@ -147,7 +147,7 @@ const skyline = [
 </svg>
 
 <script>
-  import "../scripts/closing";
+  import "../scripts/bridge-model";
 </script>
 
 <style>
@@ -262,17 +262,19 @@ const skyline = [
     stroke-dashoffset: -0.92;
     opacity: 0;
   }
-  @media (min-width: 48em) and (prefers-reduced-motion: no-preference) {
+  @media (prefers-reduced-motion: no-preference) {
     :global([data-bridge-state="assembling"]) [data-bridge-mast] {
       animation: lift 620ms var(--ease-out-expo) both;
     }
+    :global([data-bridge-state="assembling"]) .flow {
+      animation: crossing 930ms ease-in-out 1040ms both;
+    }
+  }
+  @media (min-width: 48em) and (prefers-reduced-motion: no-preference) {
     :global([data-bridge-state="assembling"]) .bridge-cable {
       vector-effect: none;
       stroke-dasharray: 1;
       animation: tension 610ms cubic-bezier(0.24, 0.7, 0.38, 1) var(--stay-delay) both;
-    }
-    :global([data-bridge-state="assembling"]) .flow {
-      animation: crossing 930ms ease-in-out 1040ms both;
     }
   }
   @keyframes lift {

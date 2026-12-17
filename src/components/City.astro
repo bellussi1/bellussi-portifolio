@@ -303,7 +303,7 @@ const stairs = range(9)
   /* Undo the orthographic foreshortening, turn the plan about the arcade
      and project it again. Elevations live outside this transform, so the
      roof, section and foundation turn on the same vertical axis. */
-  @media (min-width: 64rem) and (min-height: 681px) and (prefers-reduced-motion: no-preference) {
+  @media (min-width: 48rem) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
     .plan {
       transform-origin: 1000px 654px;
       transform: scaleY(0.475) rotate(calc(3.6deg * var(--turn, 0))) scaleY(2.105263);

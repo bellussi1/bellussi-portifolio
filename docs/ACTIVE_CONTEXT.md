@@ -4,7 +4,7 @@ Branch de trabalho `redesign/sao-paulo-motion`. O Copan continua no hero. A Esta
 
 - `src/lib/projection.ts` concentra o giro e a elevação da câmera.
 - `src/scripts/station-model.ts` gira a Luz em até 50°, separa a fachada do galpão e eleva a cúpula e as folhas de vidro durante o percurso profissional. O trem continua associado às experiências.
-- `src/lib/bridge.ts` projeta tabuleiros e estais nas mesmas curvas, com giro de até 56° e abertura das pistas, treliças e vigas em etapas. `src/scripts/bridge-model.ts` acompanha a rolagem nos dois sentidos. A montagem inicial em `closing.ts` ocorre uma vez.
+- `src/scripts/bridge-model.ts` acompanha a rolagem nos dois sentidos e coordena a montagem inicial (antes em `closing.ts`). Scroll nativo sem `lenis`; animações leves ativas também no iPad (`>= 48rem`) e no mobile (`< 48rem`) quando `prefers-reduced-motion: no-preference`.
 - A ponte fica fixa por 200svh a partir de 48em e 125svh em telas menores, se houver espaço e movimento permitido. O progresso usa a posição de .bridge-track.
 - As pistas abrem em tempos diferentes, com guarda-corpos e faces laterais do mastro projetados em 3D. A ponte permanece aberta no rodapé e fecha ao subir, com mastro em X, duas pistas curvas e 144 estais de 1px (`vector-effect: non-scaling-stroke`). O copyright fica junto à assinatura.
 - Em #work, WorkGrid.astro e work.ts usam sumário recolhível, barra de paginação fixa (superior e inferior) fora de `.edition` com passos numerados (1–3), páginas com giro 3D, gesto horizontal e setas. Sem JS, os três artigos ficam em sequência.

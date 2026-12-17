@@ -18,11 +18,15 @@ if (experience && wayfinding && illustration) {
   let current = -1;
   let mastheadHeight = 56;
   let stopTops: number[] = [];
+  let illustrationTop = 0;
+  let stickyTop = 0;
 
   function setup() {
-    if (!wayfinding || !stops[0]) return;
+    if (!wayfinding || !stops[0] || !illustration) return;
     mastheadHeight = masthead?.offsetHeight ?? 56;
     stopTops = stops.map((stop) => stop.getBoundingClientRect().top + scrollY);
+    illustrationTop = illustration.getBoundingClientRect().top + scrollY;
+    stickyTop = parseFloat(getComputedStyle(wayfinding).top) || 0;
     const inset = parseFloat(getComputedStyle(stops[0]).scrollMarginTop) || 0;
     const fits = wayfinding.offsetHeight + inset + 24 < innerHeight;
     const canHold = articles.map((article) => article.offsetHeight + inset + 24 < innerHeight);
@@ -59,8 +63,10 @@ if (experience && wayfinding && illustration) {
 
     const pinned = motion.matches && wayfinding?.hasAttribute("data-sticky") && tops.length > 1;
     if (near && animate.matches) {
-      const rect = illustration.getBoundingClientRect();
-      const entry = (innerHeight - rect.top) / (innerHeight * 0.8);
+      const rectTop = wayfinding?.hasAttribute("data-sticky")
+        ? Math.max(stickyTop, illustrationTop - y)
+        : illustrationTop - y;
+      const entry = (innerHeight - rectTop) / (innerHeight * 0.8);
       const journey = (readingLine - tops[0]!) / Math.max(1, tops.at(-1)! - tops[0]!);
       pose(Math.max(0, Math.min(1, pinned ? Math.max(entry * 0.38, 0.38 + journey * 0.62) : entry)));
     } else pose(0);
