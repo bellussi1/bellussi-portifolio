@@ -46,72 +46,59 @@ const edges = [
   [0, 3],
   [3, 2],
 ] as const;
-const river = "M-15 350Q80 310 170 332T340 320T520 200T735 150";
-const roads =
-  "M0 58L196 254L380 438V480M0 190H170L390 0M0 400L204 196L430 422H720M150 0V190M210 0V190M320 0V110L570 360H720M720 230H560L400 70V0M0 110H290M58 480L294 244M458 480L720 218M720 444H460L300 284M510 0V118L640 248V480M720 160H470L150 480";
-const avenue = "M-10 70H90Q106 70 120 84L540 420Q554 434 574 434H730";
+import MapCredit from "./MapCredit.astro";
 const method = (value: number, size: number) => `${((value / size) * 100).toFixed(2)}%`;
 ---
 
-<div class="atlas-graph" data-atlas-graph>
-  <div class="graph-stage" aria-hidden="true">
-    <svg viewBox="0 0 720 480" preserveAspectRatio="none" fill="none">
-      <defs>
-        <pattern id="atlas-lots" width="84" height="60" patternUnits="userSpaceOnUse">
-          <path d="M0 0H84V60H0ZM0 30H84M36 0V60" stroke="var(--line)" stroke-width="1.2" />
-          <path
-            d="M6 5H26V22H6ZM32 5H50V13H32ZM58 6H77V24H58ZM6 36H32V54H6ZM40 36H58V52H40ZM64 36H77V53H64Z"
-            fill="var(--face)"
-          />
-        </pattern>
-        <pattern id="atlas-east" href="#atlas-lots" patternTransform="rotate(38) scale(.78)" />
-        <pattern id="atlas-west" href="#atlas-lots" patternTransform="rotate(-22) scale(.9)" />
-        <pattern id="atlas-south" href="#atlas-lots" patternTransform="rotate(14) scale(1.18)" />
-      </defs>
-      <g class="districts">
-        <path d="M0 0H360L250 210H0Z" fill="url(#atlas-west)" />
-        <path d="M360 0H720V280L540 480L250 210Z" fill="url(#atlas-east)" />
-        <path d="M0 210H250L540 480H0Z" fill="url(#atlas-lots)" />
-        <path d="M540 480L720 280V480Z" fill="url(#atlas-south)" />
-      </g>
-      <path d={river} stroke="var(--paper)" stroke-width="32" />
-      <path d={river} stroke="var(--blue)" stroke-width="24" opacity=".62" />
-      <path d={river} stroke="var(--paper)" stroke-width="6" />
-      <path d={roads} stroke="var(--paper)" stroke-width="9" />
-      <path d={roads} stroke="var(--muted)" stroke-width="1.8" />
-      <path d={avenue} stroke="var(--ink)" stroke-width="4.5" />
-      <g class="edges">
-        {edges.map(([a, b]) => (
-          <line
-            data-edge={a + "," + b}
-            x1={nodes[a]!.end[0]}
-            y1={nodes[a]!.end[1]}
-            x2={nodes[b]!.end[0]}
-            y2={nodes[b]!.end[1]}
-            stroke="var(--blue)"
-            stroke-width="2.4"
-            stroke-linecap="round"
-          />
-        ))}
-      </g>
-    </svg>
-    {labels.map((label, i) => (
-      <span
-        class="graph-node"
-        data-node
-        data-start={nodes[i]!.start.join(",")}
-        data-end={nodes[i]!.end.join(",")}
-        style={`left:${method(nodes[i]!.end[0], 720)};top:${method(nodes[i]!.end[1], 480)}`}
-      >
-        {label}
-      </span>
-    ))}
+<div class="atlas-graph" data-atlas-graph data-scene>
+  <div>
+    <div class="graph-stage">
+      <img class="districts" src="/maps/centro-republica-copan.svg" width="535" height="480" loading="lazy" alt="" />
+      <svg aria-hidden="true" viewBox="0 0 720 480" preserveAspectRatio="none" fill="none">
+        <polyline
+          class="rail"
+          points={[0, 1, 3, 4, 2].map((i) => nodes[i]!.start.join(",")).join(" ")}
+          stroke="var(--red)"
+          stroke-width="7"
+          pathLength="1"
+        />
+        <g class="edges">
+          {edges.map(([a, b]) => (
+            <line
+              data-edge={a + "," + b}
+              x1={nodes[a]!.end[0]}
+              y1={nodes[a]!.end[1]}
+              x2={nodes[b]!.end[0]}
+              y2={nodes[b]!.end[1]}
+              stroke="var(--blue)"
+              stroke-width="2.4"
+              stroke-linecap="round"
+            />
+          ))}
+        </g>
+      </svg>
+      {labels.map((label, i) => (
+        <button
+          type="button"
+          disabled
+          aria-describedby={`atlas-note-${i}`}
+          class="graph-node"
+          data-node
+          data-start={nodes[i]!.start.join(",")}
+          data-end={nodes[i]!.end.join(",")}
+          style={`left:${method(nodes[i]!.end[0], 720)};top:${method(nodes[i]!.end[1], 480)}`}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+    <MapCredit locale={locale} place="centro-republica-copan" />
   </div>
   <ol class="graph-legend">
-    {entries.map(({ label, explanation }) => (
+    {entries.map(({ label, explanation }, i) => (
       <li>
         <strong>{label}</strong>
-        <span>{explanation}</span>
+        <span id={`atlas-note-${i}`}>{explanation}</span>
       </li>
     ))}
   </ol>
@@ -120,13 +107,28 @@ const method = (value: number, size: number) => `${((value / size) * 100).toFixe
 <script>
   const graph = document.querySelector<HTMLElement>("[data-atlas-graph]");
   if (graph) {
-    const nodes = [...graph.querySelectorAll<HTMLElement>("[data-node]")];
+    const nodes = [...graph.querySelectorAll<HTMLButtonElement>("[data-node]")];
     const edges = [...graph.querySelectorAll<SVGLineElement>("[data-edge]")];
     const coords = nodes.map((node) => ({
       start: node.dataset.start!.split(",").map(Number),
       end: node.dataset.end!.split(",").map(Number),
     }));
     const pairs = edges.map((edge) => edge.dataset.edge!.split(",").map(Number));
+
+    const notes = [...graph.querySelectorAll(".graph-legend li")];
+    let selected = -1;
+    nodes.forEach((node, i) => {
+      node.disabled = false;
+      node.setAttribute("aria-pressed", "false");
+      node.addEventListener("click", () => {
+        selected = selected === i ? -1 : i;
+        nodes.forEach((button, index) => {
+          button.setAttribute("aria-pressed", String(index === selected));
+          notes[index]?.classList.toggle("selected", index === selected);
+        });
+        edges.forEach((edge, index) => edge.classList.toggle("connected", pairs[index]!.includes(selected)));
+      });
+    });
 
     function pose(progress: number) {
       const positions = coords.map(({ start, end }) =>
@@ -154,6 +156,7 @@ const method = (value: number, size: number) => `${((value / size) * 100).toFixe
 
 <style>
   .atlas-graph {
+    container-type: inline-size;
     display: grid;
     grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
     gap: clamp(1.5rem, 4vw, 4rem);
@@ -165,9 +168,8 @@ const method = (value: number, size: number) => `${((value / size) * 100).toFixe
     width: 100%;
     max-height: 42vh;
     overflow: hidden;
-    border-radius: 2rem 3.5rem 2rem 3rem / 2.4rem 2rem 3.2rem 2.4rem;
+    border-block: 1px solid var(--line);
     background: var(--paper);
-    box-shadow: var(--shadow-soft);
   }
   .graph-stage svg {
     position: absolute;
@@ -176,7 +178,17 @@ const method = (value: number, size: number) => `${((value / size) * 100).toFixe
     height: 100%;
   }
   .districts {
-    opacity: calc(0.8 - 0.3 * var(--p, 1));
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: calc(0.52 - 0.31 * var(--p, 1));
+    transform: scale(calc(1.2 - 0.2 * var(--p, 1)));
+  }
+  .rail {
+    stroke-dasharray: 1;
+    stroke-dashoffset: clamp(0, var(--p, 1) * 1.7, 1);
   }
   .edges {
     stroke-dasharray: 4 3;
@@ -189,7 +201,7 @@ const method = (value: number, size: number) => `${((value / size) * 100).toFixe
     gap: 0.42rem;
     padding: 0.42rem 0.92rem;
     border: 1.5px solid var(--blue);
-    border-radius: 999px;
+    border-radius: 0.25rem;
     background: var(--paper);
     color: var(--ink);
     font-weight: 650;
@@ -197,6 +209,26 @@ const method = (value: number, size: number) => `${((value / size) * 100).toFixe
     line-height: 1.2;
     white-space: nowrap;
     box-shadow: var(--shadow-soft);
+  }
+  .graph-node:not(:disabled):is(:hover, :focus-visible, [aria-pressed="true"]) {
+    color: var(--paper);
+    background: var(--blue);
+  }
+  .graph-node[aria-pressed="true"]::before {
+    background: var(--paper);
+  }
+  .connected {
+    stroke: var(--red);
+    stroke-width: 5;
+    stroke-dasharray: none;
+  }
+  .graph-legend li.selected {
+    background: color-mix(in srgb, var(--blue) 10%, transparent);
+    box-shadow: inset 4px 0 var(--blue);
+  }
+  .graph-legend li.selected strong {
+    color: var(--blue);
+    padding-left: 0.65rem;
   }
   .graph-node::before {
     content: "";
@@ -245,12 +277,31 @@ const method = (value: number, size: number) => `${((value / size) * 100).toFixe
       padding: 0.8rem 0;
     }
   }
+  @container (max-width:17rem) {
+    .graph-stage {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-content: center;
+      justify-content: center;
+      aspect-ratio: auto !important;
+      padding: 1rem 0.5rem;
+    }
+    .graph-node {
+      position: relative;
+      transform: none;
+      inset: auto !important;
+      white-space: normal;
+      overflow-wrap: anywhere;
+      max-width: 100%;
+    }
+  }
   @media (max-width: 30rem) {
     .graph-stage {
       aspect-ratio: 1.08;
     }
     .graph-node {
-      padding: 0.28rem 0.6rem;
+      padding: 0.42rem 0.35rem;
       gap: 0.3rem;
       font-size: 0.76rem;
     }
