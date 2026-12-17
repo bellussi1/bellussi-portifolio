@@ -16,6 +16,21 @@ const marks = Array.from({ length: 12 }, (_, i) => i * 30);
 
 <svg class="luz" viewBox="0 0 720 306" fill="none" stroke-linejoin="round" aria-hidden="true">
   <defs>
+    <linearGradient
+      id="luz-skylight"
+      gradientUnits="userSpaceOnUse"
+      x1="0"
+      y1="0"
+      x2="450"
+      y2="100"
+      spreadMethod="reflect"
+    >
+      <stop stop-color="var(--luz-slate)" />
+      <stop offset=".4" stop-color="var(--luz-glazing)" />
+      <stop offset=".53" stop-color="var(--luz-trim)" />
+      <stop offset=".56" stop-color="var(--luz-slate-light)" />
+      <stop offset="1" stop-color="var(--luz-slate)" />
+    </linearGradient>
     <pattern id="luz-bricks" width="9" height="6" patternUnits="userSpaceOnUse">
       <path d="M0 0h9M0 3h9M4.5 0v3M0 3v3" stroke="var(--luz-stone)" stroke-width=".55" opacity=".29" />
     </pattern>
@@ -116,14 +131,16 @@ const marks = Array.from({ length: 12 }, (_, i) => i * 30);
     <path fill="var(--luz-bed)" stroke="var(--luz-stone)" />
     <path stroke="var(--luz-trim)" stroke-width="2" />
     <path fill="var(--luz-side)" stroke="var(--luz-iron)" />
-    <path stroke="var(--luz-iron)" stroke-width="3" />
+    <path fill="var(--luz-glazing)" fill-opacity=".45" stroke="var(--luz-iron)" stroke-width="1.2" />
+    <path stroke="var(--luz-iron)" stroke-width="2.6" />
     <path stroke="var(--luz-trim)" stroke-width="1.7" />
     <path stroke="var(--luz-iron)" stroke-width="1.6" />
     <path fill="var(--luz-glazing)" fill-opacity=".72" stroke="var(--luz-iron)" stroke-width="2" />
     <path stroke="var(--luz-clock)" stroke-opacity=".72" stroke-width="1.4" />
-    <path fill="var(--luz-slate)" fill-opacity=".84" stroke="var(--luz-iron)" stroke-width="2" />
+    <path fill="url(#luz-skylight)" fill-opacity=".92" stroke="var(--luz-iron)" stroke-width="2" />
     <path stroke="var(--luz-trim)" stroke-width="1.7" />
     <path stroke="var(--accent)" stroke-dasharray="4 4" stroke-width="1.4" />
+    <path stroke="var(--accent)" stroke-width="1.6" stroke-dasharray="6 5" opacity=".88" />
   </g>
   <g data-luz-front>
     <!-- The plaza-facing façade dominates this street-level view. Its parallel
@@ -185,7 +202,7 @@ const marks = Array.from({ length: 12 }, (_, i) => i * 30);
         <path
           data-luz-pins
           visibility="hidden"
-          d="M384 41v-20m36 20v-20"
+          d="M384 41v-34m36 34v-34"
           stroke="var(--accent)"
           stroke-dasharray="3 2"
           stroke-width="1.4"
