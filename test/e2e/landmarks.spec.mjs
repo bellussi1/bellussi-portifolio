@@ -41,7 +41,7 @@ test("bridge spans move with the cables, reverse and recover the static view", a
 
   const mast = plate.locator("[data-bridge-mast]").first();
   await expect.poll(() => mast.evaluate((el) => el.transform.baseVal.getItem(0).matrix.a)).toBeLessThan(0.72);
-  await expect.poll(offset).toBe(0);
+  await expect.poll(offset).toBe(64);
   const openLayers = () =>
     track.evaluate((el) => {
       const y = scrollY + el.getBoundingClientRect().top;
@@ -56,7 +56,7 @@ test("bridge spans move with the cables, reverse and recover the static view", a
   await page.evaluate(() => scrollBy({ top: 100, behavior: "instant" }));
   expect((await plate.boundingBox()).y).toBeCloseTo(pinned, 0);
   await expect.poll(offset).toBeGreaterThan(55);
-  // The orbit peaks before the decks settle back into the final view.
+  // Both decks stay open through the end of the orbit.
   await expect.poll(() => mast.evaluate((el) => el.transform.baseVal.getItem(0).matrix.a)).toBeLessThan(0.55);
   const deckGap = () =>
     plate.locator(".deck-lane").evaluateAll(([rear, front]) => {

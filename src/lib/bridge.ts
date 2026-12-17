@@ -27,14 +27,12 @@ function anchor([p, a, b, q]: Curve, t: number): Vertex {
 }
 
 export function bridgeView(progress: number) {
-  const turn = phase(progress, 0.04, 0.76);
-  // Expose the structure during the turn, then land on the assembled silhouette.
-  const join = phase(progress, 0.75, 1);
-  const split = phase(progress, 0.08, 0.51) * (1 - join);
+  const turn = phase(progress, 0.04, 0.87);
+  const split = phase(progress, 0.08, 0.51);
   const { project, plane } = camera(
     790,
     474,
-    0.98 * turn - 0.29 * join,
+    0.98 * turn,
     0.05 * turn + 0.1 * split,
     1 - 0.135 * turn - 0.04 * split,
     0,
@@ -44,9 +42,9 @@ export function bridgeView(progress: number) {
     const rear = name === "rear";
     const direction = rear ? 1 : -1;
     const curve = spans[name];
-    const open = phase(progress, rear ? 0.08 : 0.19, rear ? 0.46 : 0.56) * (1 - join);
+    const open = phase(progress, rear ? 0.08 : 0.19, rear ? 0.46 : 0.56);
     const gap = direction * open * 155;
-    const mastZ = direction * (18 - 12 * join);
+    const mastZ = direction * 18;
     function road([x, y, z]: Vertex, edge = 0): Vertex {
       // Extend the approach roads beyond the frame as the camera turns.
       const approach = (x - 720) / 745;
@@ -62,7 +60,7 @@ export function bridgeView(progress: number) {
       return points[0] + "C" + points.slice(1).join(" ");
     }
     const deck = "M" + ribbon(0);
-    const lift = phase(progress, rear ? 0.16 : 0.28, rear ? 0.52 : 0.62) * (1 - join);
+    const lift = phase(progress, rear ? 0.16 : 0.28, rear ? 0.52 : 0.62);
     const offset = lift * (rear ? 38 : 64);
     const separation = offset + split * (rear ? 25 : 34);
     // The lower flange recedes under the steel lattice, independent of the asphalt.
