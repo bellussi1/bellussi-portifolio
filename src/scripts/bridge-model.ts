@@ -52,7 +52,11 @@ export function bridgeModel(root: HTMLElement) {
     frame = 0;
     if (!visible || document.hidden) return;
     const { top, height } = svg.getBoundingClientRect();
-    const progress = phase((innerHeight - top) / (innerHeight * 0.5 + height * 0.5), 0.18, 1);
+    // A short footer can stop the bridge below the viewport centre.
+    const visibleHeight = innerHeight - top;
+    const remaining = document.documentElement.scrollHeight - innerHeight - window.scrollY;
+    const travel = Math.min((innerHeight + height) / 2, visibleHeight + remaining);
+    const progress = phase(visibleHeight / Math.max(1, travel), 0.12, 1);
     const entrance = phase(now - entered, 0, 2050);
     const t = motion.matches ? Math.round(progress * entrance * 480) / 480 : 0;
     if (t !== previous) {

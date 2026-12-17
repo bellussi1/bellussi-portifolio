@@ -7,16 +7,16 @@ type Curve = readonly [Vertex, Vertex, Vertex, Vertex];
 // Crossing alignments, expressed in the same coordinates as the X-shaped mast.
 const spans: Record<Span, Curve> = {
   rear: [
-    [-25, 293, 225],
-    [364, 262, 170],
-    [963, 395, -45],
-    [1465, 435, -220],
+    [-25, 366, 225],
+    [364, 323, 170],
+    [963, 398, -45],
+    [1465, 455, -220],
   ],
   front: [
     [-25, 465, -210],
-    [402, 513, -120],
-    [986, 426, 95],
-    [1465, 208, 310],
+    [402, 478, -120],
+    [986, 440, 95],
+    [1465, 310, 310],
   ],
 };
 
@@ -28,18 +28,28 @@ function anchor([p, a, b, q]: Curve, t: number): Vertex {
 
 export function bridgeView(progress: number) {
   const turn = phase(progress, 0, 0.93);
-  const split = phase(progress, 0.24, 1);
-  const { project, plane } = camera(790, 474, 0.68 * turn, 0.123 * turn, 1 - 0.134 * turn, 0, -54 * turn);
+  // Expose the structure during the turn, then land on the assembled silhouette.
+  const join = phase(progress, 0.72, 0.99);
+  const split = phase(progress, 0.14, 0.6) * (1 - join);
+  const { project, plane } = camera(
+    790,
+    474,
+    0.68 * turn,
+    (0.105 - 0.063 * join) * turn,
+    1 - 0.134 * turn,
+    0,
+    -54 * turn,
+  );
   function span(name: Span) {
     const rear = name === "rear";
     const direction = rear ? 1 : -1;
     const curve = spans[name];
-    const gap = direction * split * 144;
-    const mastZ = direction * 18;
+    const gap = direction * split * 102;
+    const mastZ = direction * (18 - 12 * join);
     function road([x, y, z]: Vertex, edge = 0): Vertex {
       // Extend the approach roads beyond the frame as the camera turns.
       const approach = (x - 720) / 745;
-      return [x + approach * turn * (rear ? 840 : 382), y - split * (rear ? 4 : 18), z + gap + edge];
+      return [x + approach * turn * (rear ? 802 : 356), y - split * (rear ? 4 : 18), z + gap + edge];
     }
     function ribbon(edge: number, reverse = false) {
       const points = curve.map((v) => xy(project(road(v, edge))));
@@ -47,7 +57,7 @@ export function bridgeView(progress: number) {
       return points[0] + "C" + points.slice(1).join(" ");
     }
     const deck = "M" + ribbon(0);
-    const lift = phase(progress, rear ? 0.28 : 0.42, rear ? 0.84 : 1);
+    const lift = phase(progress, rear ? 0.16 : 0.28, rear ? 0.52 : 0.62) * (1 - join);
     const offset = lift * (rear ? 42 : 62);
     const separation = offset + split * (rear ? 25 : 34);
     // The lower flange recedes under the steel lattice, independent of the asphalt.
@@ -76,17 +86,24 @@ export function bridgeView(progress: number) {
 
     const surface = "M" + ribbon(74) + "L" + ribbon(0, true) + "Z";
     const shoes: string[] = [];
-    const stays = range(rear ? 15 : 16).map((i) => {
-      const top = project(rear ? [911 - i * 3.1, 55 + i * 6.8, mastZ] : [697 + i * 3, 63 + i * 7.1, mastZ]);
+    // Two edges per deck, with 18 anchor levels and two fans per edge.
+    // https://prefeitura.sp.gov.br/web/comunicacao/w/noticias/125744
+    const stays = range(36).map((index) => {
+      const level = Math.floor(index / 2);
+      const far = index % 2 === 0;
+      const y = 54 + level * 5.65;
+      const axis = rear ? 841 - (y - 32) * 0.338 : 739 + (y - 32) * 0.338;
+      const top = project([axis + (far ? 4 : -4), y, mastZ]);
       const cable = (t: number) => {
-        const foot = project(road(anchor(curve, t)));
-        shoes.push("M" + xy(foot) + "l-3 4h7l-2-6Z");
+        const foot = project(road(anchor(curve, t), far ? 74 : 0));
+        if (!far) shoes.push("M" + xy(foot) + "l-2 3h5l-1-5Z");
         return line([top, foot]);
       };
+      const inset = level * 0.019 + (far ? 0.006 : 0);
       return {
-        low: cable(rear ? 0.045 + i * 0.028 : 0.04 + i * 0.023),
-        high: cable(rear ? 0.99 - i * 0.022 : 0.96 - i * 0.021),
-        delay: (rear ? 370 + i * 23 : 515 + i * 24) + "ms",
+        low: cable((rear ? 0.12 : 0.105) + inset),
+        high: cable((rear ? 0.923 : 0.932) - inset),
+        delay: (rear ? 350 : 490) + level * 21 + (far ? 0 : 30) + "ms",
       };
     });
     return {

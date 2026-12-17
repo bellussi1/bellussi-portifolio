@@ -5,7 +5,7 @@ import { bridgeView } from "../lib/bridge";
 
 // The X-shaped mast and crossing decks reference São Paulo's municipal description:
 // https://prefeitura.sp.gov.br/web/habitacao/w/noticias/3804
-// Original perspective, simplified stays and skyline; this is not an engineering drawing.
+// Original perspective and simplified skyline; this is not an engineering drawing.
 const { rear, front } = bridgeView(0);
 
 const skyline = [
@@ -59,11 +59,29 @@ const skyline = [
     ))}
   </g>
   <path d="M0 371H1440M0 386H1440" class="banks" />
+  <g class="river">
+    <path d="M0 390H1440V536H0Z" fill="var(--blue)" opacity=".055" />
+    {Array.from({ length: 26 }, (_, i) => (
+      <path
+        d={`M${1030 - ((i * 23) % 72)} ${394 + i * 5}h${45 + ((i * 41) % 98)}m13 0h${(i % 5) + 5}`}
+        stroke="var(--red)"
+        stroke-width="2"
+        opacity={0.37 - 0.009 * i}
+      />
+    ))}
+    <path
+      d="M0 413h276m32 0h121m830 36h181M0 484h91m82 18h280m40 0h99m316 20h215m91-14h226M0 527h320"
+      stroke="var(--muted)"
+      opacity=".33"
+    />
+  </g>
 
   <g data-bridge-mast>
-    <path class="concrete-face" d="M676 476 891 34h23L725 478Z" />
-    <path class="concrete-shade" d="M725 478 914 34l16 12-190 438Z" />
-    <path class="mast-edge" d="m692 474 208-436" />
+    <path class="concrete-face" d="M666 477 832 39l17-10-136 448Z" />
+    <path class="concrete-shade" d="M713 477 849 29l10 9-132 444Z" />
+    <path class="mast-edge" d="M679 473 837 42" />
+    <path d="M824 73 838 34M815 99l-16 46" class="mast-edge" />
+    <circle cx="848" cy="29" r="2.7" fill="var(--accent)" />
   </g>
 
   <g data-bridge-deck="rear">
@@ -90,9 +108,11 @@ const skyline = [
   </g>
 
   <g data-bridge-mast>
-    <path class="concrete-face" d="M678 32h27l198 446h-49Z" />
-    <path class="concrete-shade" d="M705 32l15 12 200 429-17 5Z" />
-    <path class="mast-edge" d="m688 37 181 437" />
+    <path class="concrete-face" d="M730 29l18 10 166 438h-47Z" />
+    <path class="concrete-shade" d="M748 39l10-6 170 437-14 7Z" />
+    <path class="mast-edge" d="M736 40 879 472" />
+    <path class="mast-edge" d="M746 46 784 151M853 359l39 111" />
+    <circle cx="731" cy="29" r="2.7" fill="var(--accent)" />
   </g>
   <g data-bridge-base>
     <path d="M661 477h256l17 22H643Z" fill="var(--face)" stroke="var(--muted)" />
@@ -132,8 +152,8 @@ const skyline = [
   .bridge-plate {
     --concrete-light: color-mix(in srgb, var(--ink) 64%, var(--face));
     --concrete-dark: color-mix(in srgb, var(--ink) 26%, var(--face));
-    --stay-light: color-mix(in srgb, var(--window) 68%, var(--ink));
-    --stay-shadow: color-mix(in srgb, var(--window) 42%, var(--muted));
+    --stay-light: color-mix(in srgb, #edbd39 72%, var(--ink));
+    --stay-shadow: color-mix(in srgb, #d99d1a 62%, var(--muted));
     display: block;
     width: 100%;
     height: auto;
@@ -219,11 +239,11 @@ const skyline = [
   }
   .front-stays {
     stroke: url(#closing-front-stay);
-    stroke-width: 1.65;
+    stroke-width: 1.08;
   }
   .rear-stays {
     stroke: var(--stay-shadow);
-    stroke-width: 1.25;
+    stroke-width: 0.95;
   }
   .bridge-cable {
     stroke-dasharray: 1;

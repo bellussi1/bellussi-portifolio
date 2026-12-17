@@ -31,18 +31,31 @@ test("bridge spans move with the cables, reverse and recover the static view", a
   const beam = plate.locator(".deck-frame").last();
   const cable = plate.locator(".front-stays .bridge-cable").first();
   const initial = await cable.getAttribute("d");
+  await expect(plate.locator(".bridge-cable")).toHaveCount(144);
   await plate.scrollIntoViewIfNeeded();
   await expect(beam).toHaveAttribute("opacity", "1");
   await expect(cable).not.toHaveAttribute("d", initial);
   const offset = () => beam.locator(".deck-rail").evaluate((el) => el.transform.baseVal.getItem(0).matrix.f);
-  await expect.poll(offset).toBeGreaterThan(55);
+
   const mast = plate.locator("[data-bridge-mast]").first();
   await expect.poll(() => mast.evaluate((el) => el.transform.baseVal.getItem(0).matrix.a)).toBeLessThan(0.72);
+  await expect.poll(offset).toBe(0);
+  const openLayers = () =>
+    plate.evaluate((el) => {
+      const y = scrollY + el.getBoundingClientRect().top;
+      const travel = Math.min(
+        (innerHeight + el.getBoundingClientRect().height) / 2,
+        document.documentElement.scrollHeight - y,
+      );
+      window.scrollTo({ top: y - innerHeight + travel * 0.64, behavior: "instant" });
+    });
+  await openLayers();
+  await expect.poll(offset).toBeGreaterThan(55);
   await plate.evaluate((el) =>
     window.scrollTo({ top: scrollY + el.getBoundingClientRect().top - innerHeight + 85, behavior: "instant" }),
   );
   await expect(beam).toHaveAttribute("opacity", "0");
-  await plate.scrollIntoViewIfNeeded();
+  await openLayers();
   await expect(beam).toHaveAttribute("opacity", "1");
   await page.emulateMedia({ reducedMotion: "reduce" });
   await expect(cable).toHaveAttribute("d", initial);
