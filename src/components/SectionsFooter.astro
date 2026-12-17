@@ -98,10 +98,12 @@ const footerNav = [
       </div>
     </div>
   </div>
-  <figure class="bridge" data-contact-bridge data-bridge-state="still">
-    <Bridge />
-    <figcaption class="wrap">{pt ? "Ponte Estaiada" : "Octávio Frias de Oliveira Bridge"}</figcaption>
-  </figure>
+  <div class="bridge-track">
+    <figure class="bridge" data-contact-bridge data-bridge-state="still">
+      <Bridge />
+      <figcaption class="wrap">{pt ? "Ponte Estaiada" : "Octávio Frias de Oliveira Bridge"}</figcaption>
+    </figure>
+  </div>
 </section>
 
 <footer class="site-footer wrap">
@@ -258,6 +260,22 @@ const footerNav = [
     width: min(100%, 112rem);
     margin: 0 auto;
     padding-block-end: clamp(1.5rem, 3vw, 2.7rem);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .bridge-track[data-tour]::after {
+      content: "";
+      display: block;
+      height: 70svh;
+    }
+    .bridge-track[data-tour] .bridge {
+      position: sticky;
+      top: var(--bridge-top);
+    }
+    @media (min-width: 48em) {
+      .bridge-track[data-tour]::after {
+        height: 110svh;
+      }
+    }
   }
   .bridge figcaption {
     margin-block-start: 0.35rem;

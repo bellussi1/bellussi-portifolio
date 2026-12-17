@@ -32,7 +32,9 @@ test("bridge spans move with the cables, reverse and recover the static view", a
   const cable = plate.locator(".front-stays .bridge-cable").first();
   const initial = await cable.getAttribute("d");
   await expect(plate.locator(".bridge-cable")).toHaveCount(144);
-  await plate.scrollIntoViewIfNeeded();
+  const track = page.locator(".bridge-track");
+  await expect(track).toHaveAttribute("data-tour", "");
+  await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
   await expect(beam).toHaveAttribute("opacity", "1");
   await expect(cable).not.toHaveAttribute("d", initial);
   const offset = () => beam.locator(".deck-rail").evaluate((el) => el.transform.baseVal.getItem(0).matrix.f);
@@ -41,15 +43,18 @@ test("bridge spans move with the cables, reverse and recover the static view", a
   await expect.poll(() => mast.evaluate((el) => el.transform.baseVal.getItem(0).matrix.a)).toBeLessThan(0.72);
   await expect.poll(offset).toBe(0);
   const openLayers = () =>
-    plate.evaluate((el) => {
+    track.evaluate((el) => {
       const y = scrollY + el.getBoundingClientRect().top;
-      const travel = Math.min(
-        (innerHeight + el.getBoundingClientRect().height) / 2,
-        document.documentElement.scrollHeight - y,
-      );
-      window.scrollTo({ top: y - innerHeight + travel * 0.64, behavior: "instant" });
+      const figure = el.querySelector("figure");
+      const hold = el.offsetHeight - figure.offsetHeight;
+      const start = y - parseFloat(getComputedStyle(figure).top);
+      window.scrollTo({ top: start + hold * 0.39, behavior: "instant" });
     });
   await openLayers();
+  await expect.poll(offset).toBeGreaterThan(55);
+  const pinned = (await plate.boundingBox()).y;
+  await page.evaluate(() => scrollBy({ top: 100, behavior: "instant" }));
+  expect((await plate.boundingBox()).y).toBeCloseTo(pinned, 0);
   await expect.poll(offset).toBeGreaterThan(55);
   // The orbit peaks before the decks settle back into the final view.
   await expect.poll(() => mast.evaluate((el) => el.transform.baseVal.getItem(0).matrix.a)).toBeLessThan(0.55);
@@ -59,13 +64,14 @@ test("bridge spans move with the cables, reverse and recover the static view", a
       return mid(front).y - mid(rear).y;
     });
   await expect.poll(deckGap).toBeGreaterThan(100);
-  await plate.evaluate((el) =>
+  await track.evaluate((el) =>
     window.scrollTo({ top: scrollY + el.getBoundingClientRect().top - innerHeight + 85, behavior: "instant" }),
   );
   await expect(beam).toHaveAttribute("opacity", "0");
   await openLayers();
   await expect(beam).toHaveAttribute("opacity", "1");
   await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(track).not.toHaveAttribute("data-tour", "");
   await expect(cable).toHaveAttribute("d", initial);
   await expect.poll(offset).toBe(0);
   await expect(beam).toHaveAttribute("opacity", "0");

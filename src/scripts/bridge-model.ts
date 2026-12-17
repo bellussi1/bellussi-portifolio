@@ -48,6 +48,15 @@ export function bridgeModel(root: HTMLElement) {
   const rear = bind("rear", 0),
     front = bind("front", 1);
   const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+  const track = root.parentElement!;
+  let pinTop = 0;
+  function layout() {
+    const space = innerHeight - root.offsetHeight;
+    pinTop = Math.round(Math.min(innerHeight * 0.38, space - 72));
+    track.style.setProperty("--bridge-top", pinTop + "px");
+    track.toggleAttribute("data-tour", motion.matches && pinTop >= 72);
+    schedule();
+  }
   let frame = 0,
     previous = 0,
     entered = 0,
@@ -55,11 +64,13 @@ export function bridgeModel(root: HTMLElement) {
   function render(now: number) {
     frame = 0;
     if (!visible || document.hidden) return;
-    const { top, height } = svg.getBoundingClientRect();
-    // A short footer can stop the bridge below the viewport centre.
+    // Measure the moving track, since the figure stops moving during the orbit.
+    const { top, height } = track.getBoundingClientRect();
+    const hold = height - root.offsetHeight;
     const visibleHeight = innerHeight - top;
     const remaining = document.documentElement.scrollHeight - innerHeight - window.scrollY;
-    const travel = Math.min((innerHeight + height) / 2, visibleHeight + remaining);
+    const approach = hold > 1 ? innerHeight - pinTop : (innerHeight + svg.getBoundingClientRect().height) / 2;
+    const travel = Math.min(approach + hold, visibleHeight + remaining);
     const progress = phase(visibleHeight / Math.max(1, travel), 0.12, 1);
     const entrance = phase(now - entered, 0, 2050);
     const t = motion.matches ? Math.round(progress * entrance * 480) / 480 : 0;
@@ -83,7 +94,9 @@ export function bridgeModel(root: HTMLElement) {
     schedule();
   }).observe(svg);
   window.addEventListener("scroll", schedule, { passive: true });
-  window.addEventListener("resize", schedule);
+  window.addEventListener("resize", layout);
+  if ("ResizeObserver" in window) new ResizeObserver(layout).observe(root);
+  layout();
   document.addEventListener("visibilitychange", schedule);
-  motion.addEventListener("change", schedule);
+  motion.addEventListener("change", layout);
 }
