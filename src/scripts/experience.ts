@@ -9,6 +9,7 @@ if (experience && wayfinding && illustration) {
   const animate = matchMedia("(prefers-reduced-motion: no-preference)");
   const links = [...wayfinding.querySelectorAll<HTMLAnchorElement>("[data-station]")];
   const stops = [...experience.querySelectorAll<HTMLElement>("[data-experience-stop]")];
+  const articles = [...experience.querySelectorAll<HTMLElement>(".career-content")];
   const motion = matchMedia("(min-width: 62em) and (min-height: 46em) and (prefers-reduced-motion: no-preference)");
   const sticky = matchMedia("(min-width: 62em) and (min-height: 46em)");
   const masthead = document.querySelector<HTMLElement>(".masthead");
@@ -20,7 +21,9 @@ if (experience && wayfinding && illustration) {
     if (!wayfinding || !stops[0]) return;
     const inset = parseFloat(getComputedStyle(stops[0]).scrollMarginTop) || 0;
     const fits = wayfinding.offsetHeight + inset + 24 < innerHeight;
+    const canHold = articles.map((article) => article.offsetHeight + inset + 24 < innerHeight);
     wayfinding.toggleAttribute("data-sticky", sticky.matches && fits);
+    stops.forEach((stop, i) => stop.toggleAttribute("data-hold", animate.matches && canHold[i]));
     schedule();
   }
 
@@ -81,6 +84,7 @@ if (experience && wayfinding && illustration) {
 
   const sizing = new ResizeObserver(setup);
   sizing.observe(wayfinding);
+  articles.forEach((article) => sizing.observe(article));
   if (masthead) sizing.observe(masthead);
   window.addEventListener("resize", setup);
   window.addEventListener("pageshow", setup);
@@ -93,7 +97,7 @@ if (experience && wayfinding && illustration) {
     { passive: true },
   );
   motion.addEventListener("change", setup);
-  animate.addEventListener("change", schedule);
+  animate.addEventListener("change", setup);
   setup();
 
   for (const [index, link] of links.entries()) {

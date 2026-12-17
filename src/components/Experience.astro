@@ -110,20 +110,22 @@ const route = experiences.flatMap((experience) => {
             data-experience-stop
             tabindex="-1"
           >
-            <header>
-              <h3 id={"experience-" + experience.id + "-name"}>{experience.name}</h3>
-              <div class="role-line">
-                <p class="role">{experience.role[locale]}</p>
-                <p class="period">{experience.period[locale]}</p>
-              </div>
-            </header>
-            <h4>{experience.headline[locale]}</h4>
-            <p class="case-lead">{experience.lead[locale]}</p>
-            <ul class="case-proof">
-              {experience.proof[locale].map((item) => (
-                <li>{item}</li>
-              ))}
-            </ul>
+            <div class="career-content">
+              <header>
+                <h3 id={"experience-" + experience.id + "-name"}>{experience.name}</h3>
+                <div class="role-line">
+                  <p class="role">{experience.role[locale]}</p>
+                  <p class="period">{experience.period[locale]}</p>
+                </div>
+              </header>
+              <h4>{experience.headline[locale]}</h4>
+              <p class="case-lead">{experience.lead[locale]}</p>
+              <ul class="case-proof">
+                {experience.proof[locale].map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
           </article>
         ))}
         <article class="education" id="americas" aria-labelledby="education-name">
@@ -295,14 +297,29 @@ const route = experiences.flatMap((experience) => {
     scroll-margin-top: var(--experience-sticky-top);
     overflow-wrap: anywhere;
   }
-  .career {
+  .career-content {
     padding-top: 1rem;
     padding-bottom: clamp(1.7rem, 3vw, 3.35rem);
     border-top: 1px solid var(--line);
   }
-  .career:target,
-  .career[data-active] {
+  .career:target .career-content,
+  .career[data-active] .career-content {
     border-color: var(--accent);
+  }
+  /* The outer article stays the scroll anchor and the train's measuring point. */
+  @media (prefers-reduced-motion: no-preference) {
+    .career[data-hold]::after {
+      content: "";
+      display: block;
+      height: 16svh;
+    }
+    .wayfinding[data-sticky] + .cases .career[data-hold]::after {
+      height: clamp(14rem, 38svh, 30rem);
+    }
+    .career[data-hold] .career-content {
+      position: sticky;
+      top: var(--experience-sticky-top);
+    }
   }
   .period {
     font-size: var(--text-caption, 0.8rem);
@@ -314,7 +331,7 @@ const route = experiences.flatMap((experience) => {
   .career h3 {
     margin-top: 0.32rem;
     color: var(--ink);
-    font: 800 clamp(1.65rem, 1.22rem + 1.8vw, 3.15rem) / 1.04 var(--font-display);
+    font: 800 clamp(1.65rem, 1.22rem + 1.8vw, 3.15rem) / var(--leading-section) var(--font-display);
     letter-spacing: -0.04em;
   }
   .role-line {
@@ -369,6 +386,7 @@ const route = experiences.flatMap((experience) => {
     line-height: var(--leading-ui, 1.45);
   }
   .education h3 {
+    line-height: var(--leading-section);
     color: var(--ink);
     font-size: var(--text-ui, 1rem);
     font-weight: 700;
