@@ -9,13 +9,39 @@ const { locale } = Astro.props;
 const t = getDict(locale);
 const [given, ...names] = profile.name.split(" ");
 const family = names.join(" ");
+const c = {
+  stage: "stage isolate min-h-svh overflow-clip",
+  caption:
+    "caption relative z-[1] w-fit max-w-[44vw] pt-[clamp(6.3rem,14.5vh,13rem)] pl-[var(--hero-gutter)] text-[length:clamp(1rem,1.22vw,1.25rem)]",
+  h1: "text-[length:clamp(4.6rem,min(11.7vw,19svh),11.75rem)] leading-[0.82] font-extrabold tracking-[-0.067em] [overflow-wrap:anywhere] [font-family:var(--font-display)] max-[63.99rem]:text-[length:clamp(2.6rem,11.4vw,6.4rem)] max-[63.99rem]:leading-[0.96]",
+  given:
+    "given block text-[0.73em] leading-[calc(0.66em-3.5px)] tracking-[-0.061em] max-[63.99rem]:inline max-[63.99rem]:text-[length:inherit] max-[63.99rem]:leading-[inherit] max-[63.99rem]:tracking-[inherit]",
+  family:
+    "family block max-[63.99rem]:inline max-[63.99rem]:text-[length:inherit] max-[63.99rem]:leading-[inherit] max-[63.99rem]:tracking-[inherit]",
+  kern: "surname-kern mr-[0.035em]",
+  role: "role mt-[1.42rem] text-[length:clamp(1.4rem,2vw,2.3rem)] font-semibold tracking-[-0.03em]",
+  call: "call mt-[0.85rem] max-w-[31ch] text-[length:clamp(1.08rem,1.42vw,1.42rem)] leading-[1.34] text-[color:var(--muted)] [text-wrap:pretty] max-[63.99rem]:max-w-[30ch]",
+  meta: "meta mt-[1.12rem] text-[0.94rem] text-[color:var(--muted)]",
+  actions: "actions mt-6 flex flex-wrap gap-x-[0.65rem] gap-y-[0.55rem] max-[63.99rem]:mt-[1.2rem]",
+  primary:
+    "ui-btn ui-btn--primary max-[32rem]:grow max-[32rem]:basis-full max-[32rem]:whitespace-normal max-[32rem]:text-center",
+  ghost: "ui-btn ui-btn--ghost max-[32rem]:grow max-[32rem]:whitespace-normal max-[32rem]:text-center",
+  quiet:
+    "ui-btn ui-btn--quiet contact-link px-[0.55rem] max-[32rem]:grow max-[32rem]:whitespace-normal max-[32rem]:text-center",
+  solar:
+    "solar absolute left-[75%] top-[19.9%] block aspect-square w-[12%] -translate-x-1/2 -translate-y-1/2 cursor-pointer rounded-full border border-[color:light-dark(#a1352c,#ffa38b)] bg-[color:light-dark(#b74a37,#ef785f)] hover:brightness-110 max-[63.99rem]:hidden max-h-[680px]:hidden",
+  legend:
+    "legend invisible absolute bottom-[7%] left-[5.25%] flex items-center gap-[0.8em] bg-[color:var(--paper)] py-[0.2rem] pr-2 pl-0 font-bold text-[color:var(--ink)] max-[63.99rem]:hidden max-h-[680px]:hidden [&_span]:border-s [&_span]:border-[color:var(--muted)] [&_span]:ps-[0.8em] [&_span]:text-[0.86em] [&_span]:font-normal [&_span]:text-[color:var(--muted)]",
+  drawing:
+    "drawing absolute bottom-0 left-1/2 z-0 w-[min(100%,173svh)] [transform:translate(-50%,0)] max-[63.99rem]:relative max-[63.99rem]:left-[16%] max-[63.99rem]:-mt-[7%] max-[63.99rem]:w-[172%]",
+};
 ---
 
-<section id="home" data-scene data-pin aria-labelledby="hero-title">
-  <div class="stage">
-    <div class="drawing">
+<section id="home" data-scene data-pin tabindex="-1" aria-labelledby="hero-title">
+  <div class:list={[c.stage]}>
+    <div class:list={[c.drawing]}>
       <button
-        class="solar"
+        class:list={[c.solar]}
         type="button"
         data-theme-toggle
         data-label-dark={t.a11y.themeToggleDark}
@@ -24,41 +50,40 @@ const family = names.join(" ");
         hidden
       ></button>
       <City locale={locale} />
-      <span class="legend" aria-hidden="true">
-        Copan
-        <span>{locale === "pt" ? "Corte axonométrico" : "Axonometric section"}</span>
+      <span class:list={[c.legend]} aria-hidden="true">
+        Copan <span>{locale === "pt" ? "Corte axonométrico" : "Axonometric section"}</span>
       </span>
     </div>
-    <div class="caption">
-      <h1 id="hero-title">
-        <span class="given">{given}</span>
-        <span class="family">
+    <div class:list={[c.caption]}>
+      <h1 id="hero-title" class={c.h1}>
+        <span class={c.given}>{given}</span>
+        <span class={c.family}>
           {family === "Bellussi" ? (
             <>
-              <span class="surname-kern">Bel</span>lussi
+              <span class={c.kern}>Bel</span>lussi
             </>
           ) : (
             family
           )}
         </span>
       </h1>
-      <p class="role">{t.hero.role}</p>
-      <p class="call">{t.hero.call}</p>
-      <p class="meta">{t.about.location}</p>
-      <div class="actions">
-        <a class="ui-btn ui-btn--primary" href="#work">
+      <p class={c.role}>{t.hero.role}</p>
+      <p class={c.call}>{t.hero.call}</p>
+      <p class={c.meta}>{t.about.location}</p>
+      <div class={c.actions}>
+        <a class={c.primary} href="#work">
           <span>{t.hero.projects}</span>
-          <span data-arrow="down" aria-hidden="true">
+          <span class="max-[32rem]:shrink-0" data-arrow="down" aria-hidden="true">
             ↓
           </span>
         </a>
-        <a class="ui-btn ui-btn--ghost" href={profile.resumes[locale]} target="_blank" rel="noopener noreferrer">
+        <a class={c.ghost} href={profile.resumes[locale]} target="_blank" rel="noopener noreferrer">
           <span>{t.hero.resume}</span>
-          <span data-arrow="ne" aria-hidden="true">
+          <span class="max-[32rem]:shrink-0" data-arrow="ne" aria-hidden="true">
             ↗
           </span>
         </a>
-        <a class="ui-btn ui-btn--quiet contact-link" href="#contact">
+        <a class={c.quiet} href="#contact">
           {t.nav.contact}
         </a>
       </div>
@@ -66,136 +91,69 @@ const family = names.join(" ");
   </div>
 </section>
 <style>
-  :global(html.scroll-scenes) #home[data-tour]::after {
-    height: 219svh;
+  #home {
+    --p: 0;
+    --turn: calc(var(--p) * 0);
+    --unseal: calc(var(--p) * 0.52);
+    --section: calc(var(--p) * 0.42);
   }
-  :global(html.scroll-scenes) #home:not([data-tour])::after {
-    display: none;
+  @media (min-width: 48rem) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+    #home {
+      --turn: calc(var(--p) * 0.85);
+      --unseal: calc(var(--p) * 0.72);
+      --section: calc(var(--p) * 0.65);
+    }
   }
-  :global(html.scroll-scenes) #home:not([data-tour]) > .stage {
-    position: relative;
+  @media (max-width: 63.999rem) and (prefers-reduced-motion: no-preference),
+    (max-height: 680px) and (prefers-reduced-motion: no-preference) {
+    #home {
+      animation: scene-progress linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0 100svh;
+    }
   }
-  #home:not([data-annotated]) .legend {
-    display: none;
+  @media (min-width: 64rem) and (min-height: 681px) and (prefers-reduced-motion: no-preference) {
+    #home::after {
+      height: 219svh;
+    }
+    #home {
+      view-timeline: --hero block;
+    }
+    #home .drawing {
+      will-change: transform;
+      animation: hero-handoff linear both;
+      animation-timeline: --hero;
+      animation-range: contain 86.76% contain 100%;
+      animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    @keyframes hero-handoff {
+      from {
+        transform: translate(-50%, 0);
+      }
+      to {
+        transform: translate(-50%, -12px);
+      }
+    }
+    #home .legend {
+      animation: hero-label linear both;
+      animation-timeline: --hero;
+      animation-range: contain 0% contain 100%;
+    }
   }
-  #home[data-tour] .drawing {
-    will-change: transform;
-  }
-
-  .stage {
-    position: relative;
-    isolation: isolate;
-    overflow: clip;
-    min-height: 100svh;
-  }
-  .drawing {
-    position: absolute;
-    left: 50%;
-    bottom: 0;
-    width: min(100%, 173svh);
-    transform: translate(-50%, calc(-12px * var(--handoff, 0)));
-    z-index: 0;
-  }
-  .caption {
-    position: relative;
-    z-index: 1;
-  }
-  .drawing > :global(svg) {
-    position: relative;
-    pointer-events: none;
-  }
-  .solar:not([hidden]) {
-    position: absolute;
-    left: 75%;
-    top: 19.9%;
-    display: block;
-    width: 12%;
-    aspect-ratio: 1;
-    border: 1px solid light-dark(#a1352c, #ffa38b);
-    border-radius: 50%;
-    background: light-dark(#b74a37, #ef785f);
-    transform: translate(-50%, -50%);
-    cursor: pointer;
-  }
-  .solar:hover {
-    filter: brightness(1.09);
-  }
-  .solar:focus-visible {
-    outline: 3px solid var(--ink);
-    outline-offset: 5px;
-  }
-  .legend {
-    position: absolute;
-    bottom: 7%;
-    left: 5.25%;
-    display: flex;
-    gap: 0.8em;
-    align-items: center;
-    font-weight: 700;
-    color: var(--ink);
-    background: var(--paper);
-    padding: 0.2rem 0.5rem 0.2rem 0;
-  }
-  .legend span {
-    font-size: 0.86em;
-    font-weight: 400;
-    color: var(--muted);
-    border-inline-start: 1px solid var(--muted);
-    padding-inline-start: 0.8em;
-  }
-  .caption {
-    padding: clamp(6.3rem, 14.5vh, 13rem) 0 0 var(--hero-gutter);
-    width: fit-content;
-    max-width: 44vw;
-    font-size: clamp(1rem, 1.22vw, 1.25rem);
-  }
-  h1 {
-    font: 800 clamp(4.6rem, min(11.7vw, 19svh), 11.75rem) / 0.82 var(--font-display);
-    letter-spacing: -0.067em;
-    overflow-wrap: anywhere;
-  }
-  .given,
-  .family {
-    display: block;
-  }
-  .surname-kern {
-    margin-inline-end: 0.035em;
-  }
-  .given {
-    font-size: 0.73em;
-    line-height: calc(0.66em - 3.5px);
-    letter-spacing: -0.061em;
-  }
-  .role {
-    font-size: clamp(1.4rem, 2vw, 2.3rem);
-    margin-top: 1.42rem;
-    font-weight: 600;
-    letter-spacing: -0.03em;
-  }
-  .call {
-    font-size: clamp(1.08rem, 1.42vw, 1.42rem);
-    line-height: 1.34;
-    margin-top: 0.85rem;
-    max-width: 31ch;
-    color: var(--muted);
-    text-wrap: pretty;
-  }
-  .meta {
-    margin-top: 1.12rem;
-    color: var(--muted);
-    font-size: 0.94rem;
-  }
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.55rem 0.65rem;
-    margin-top: 1.5rem;
-  }
-  .actions .ui-btn {
-    border-radius: 0.3rem;
-  }
-  .contact-link {
-    padding-inline: 0.55rem;
+  @keyframes hero-label {
+    0%,
+    43.84% {
+      opacity: 0;
+      visibility: hidden;
+    }
+    43.85%,
+    100% {
+      visibility: visible;
+    }
+    56.62%,
+    100% {
+      opacity: 1;
+    }
   }
   @media (max-width: 63.99rem), (max-height: 680px) {
     .stage {
@@ -208,52 +166,13 @@ const family = names.join(" ");
       padding: 6rem var(--hero-gutter) 1rem;
       max-width: 100%;
     }
-    h1 {
-      line-height: 0.96;
-      font-size: clamp(2.6rem, 11.4vw, 6.4rem);
-    }
-    .given,
-    .family {
-      display: inline;
-      font-size: inherit;
-      line-height: inherit;
-      letter-spacing: inherit;
-    }
-    .call {
-      max-width: 30ch;
-    }
-    .solar:not([hidden]),
-    .legend {
-      display: none;
-    }
-    .drawing {
-      position: relative;
-      width: 172%;
-      left: 16%;
-      margin-top: -7%;
-    }
-    .actions {
-      margin-top: 1.2rem;
-    }
   }
-  @media (max-width: 32rem) {
-    .actions {
-      gap: 0.55rem;
-    }
-    .actions .ui-btn {
-      flex: 1 1 auto;
-      min-inline-size: 0;
-      max-inline-size: 100%;
-      white-space: normal;
-      overflow-wrap: anywhere;
-      line-height: 1.2;
-      text-align: center;
-    }
-    .actions .ui-btn--primary {
-      flex-basis: 100%;
-    }
-    .actions [data-arrow] {
-      flex: none;
+  .solar {
+    animation: solar-pulse 4s ease-in-out infinite alternate;
+  }
+  @keyframes solar-pulse {
+    to {
+      filter: brightness(1.14);
     }
   }
 </style>

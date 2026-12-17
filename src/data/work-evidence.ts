@@ -1,27 +1,14 @@
 import type { LinkItem, LocalizedText, MetricItem } from "./portfolio";
-
 export const fairReport =
   "https://github.com/bellussi1/acervo-usp/blob/main/assets/pos-feira-2026/acervo-usp-metricas.pdf";
-
 export const fairImpact = [
   { value: { pt: "≈65 mil", en: "≈65,000" }, label: { pt: "visitas estimadas", en: "estimated visits" } },
   { value: { pt: "≈130 mil", en: "≈130,000" }, label: { pt: "buscas de texto", en: "text searches" } },
   { value: { pt: "2.309", en: "2,309" }, label: { pt: "listas exportadas em PDF", en: "PDF list exports" } },
 ] satisfies MetricItem[];
-
-type FeatureNote = {
-  short: LocalizedText;
-  headline: LocalizedText;
-  action: LocalizedText;
-  detail: LocalizedText;
-};
-
+type FeatureNote = { headline: LocalizedText; action: LocalizedText; detail: LocalizedText };
 export const featureNotes: Record<string, FeatureNote> = {
   "acervo-usp": {
-    short: {
-      pt: "37.197 livros de 187 editoras em uma busca.",
-      en: "One search across 37,197 books from 187 publishers.",
-    },
     headline: { pt: "37.197 livros em uma busca", en: "37,197 books in one search" },
     action: { pt: "Abrir catálogo", en: "Open catalogue" },
     detail: {
@@ -30,10 +17,6 @@ export const featureNotes: Record<string, FeatureNote> = {
     },
   },
   koreader: {
-    short: {
-      pt: "Biblioteca do Calibre e transferências USB para Kindle.",
-      en: "Calibre library and USB transfers to Kindle.",
-    },
     headline: { pt: "Backups para a biblioteca do Calibre", en: "Local backups for a Calibre library" },
     action: { pt: "Ver no GitHub", en: "View on GitHub" },
     detail: {
@@ -42,7 +25,6 @@ export const featureNotes: Record<string, FeatureNote> = {
     },
   },
   racho: {
-    short: { pt: "Divisão de gastos em grupo, mesmo offline.", en: "Split group expenses, even offline." },
     headline: { pt: "Divida sem perder nenhum centavo", en: "A fair split, down to the cent" },
     action: { pt: "Abrir Rachô", en: "Open Rachô" },
     detail: {
@@ -51,13 +33,11 @@ export const featureNotes: Record<string, FeatureNote> = {
     },
   },
 };
-
 export const rachoExample = [
   { value: { pt: "R$ 180", en: "R$180" }, label: { pt: "da conta", en: "total bill" } },
   { value: { pt: "4", en: "4" }, label: { pt: "pessoas", en: "people" } },
   { value: { pt: "R$ 45", en: "R$45" }, label: { pt: "por pessoa", en: "per person" } },
 ] satisfies MetricItem[];
-
 export const mergedDalibre = [
   {
     href: "https://github.com/djyde/dalibre/pull/28",

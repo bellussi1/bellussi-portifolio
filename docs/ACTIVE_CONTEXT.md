@@ -1,16 +1,31 @@
 # Portfólio · 17/12/2026
 
-Branch de trabalho `redesign/sao-paulo-motion`. O Copan continua no hero. A Estação da Luz e a Ponte Estaiada usam projeção ortográfica de coordenadas 3D em SVG, com desenhos estáticos para navegação sem JavaScript ou com movimento reduzido.
+Branch de trabalho `perf/css-scroll-js-reduction`, a partir da `main` (`a6e05d7`). Sem push.
 
-- `src/lib/projection.ts` concentra o giro e a elevação da câmera.
-- `src/scripts/station-model.ts` gira a Luz em até 50°, separa a fachada do galpão e eleva a cúpula e as folhas de vidro durante o percurso profissional. O trem continua associado às experiências.
-- `src/scripts/bridge-model.ts` acompanha a rolagem nos dois sentidos e coordena a montagem inicial (antes em `closing.ts`). Scroll nativo sem `lenis`; animações leves ativas também no iPad (`>= 48rem`) e no mobile (`< 48rem`) quando `prefers-reduced-motion: no-preference`.
-- A ponte fica fixa por 200svh a partir de 48em e 125svh em telas menores, se houver espaço e movimento permitido. O progresso usa a posição de .bridge-track.
-- As pistas abrem em tempos diferentes, com guarda-corpos e faces laterais do mastro projetados em 3D. A ponte permanece aberta no rodapé e fecha ao subir, com mastro em X, duas pistas curvas e 144 estais de 1px (`vector-effect: non-scaling-stroke`). O copyright fica junto à assinatura.
-- Em #work, WorkGrid.astro e work.ts usam sumário recolhível, barra de paginação fixa (superior e inferior) fora de `.edition` com passos numerados (1–3), páginas com giro 3D, gesto horizontal e setas. Sem JS, os três artigos ficam em sequência.
-- Cada cargo permanece fixo por mais 38svh no desktop (14rem a 30rem) ou 16svh no layout compacto se couber na tela e houver movimento permitido. O fundo de `#experience` e `.rail-plan` usa máscara vertical suave nas extremidades.
-- Em títulos h2 e h3 de duas linhas, heading-spacing.ts calcula 8px entre os limites visíveis das letras. Com mais linhas, prevalece o maior entrelinhamento necessário.
-- Os fundos usam mapas do GeoSampa no ATLAS e na ponte. Créditos em MapCredit.astro. A malha ferroviária da Luz é esquemática. O hero mantém o Copan sem mapa de fundo.
-- As cenas são interpretações visuais esquemáticas. As dimensões e estruturas internas não são levantamentos técnicos.
+## Estado atual
 
-Testes das seções em `test/e2e/landmarks.spec.mjs`, `experience.spec.mjs` e `closing.spec.mjs`. Prévia local em `test-results/jornal.mp4`, fora do Git. Sem publicação desta alteração.
+- Cenas do Copan, Estação da Luz e Ponte Estaiada preservadas (3D em SVG, montagem da ponte, folheação 3D do WorkGrid, trem da Luz, cutaway da abordagem e fallback sem JS/`prefers-reduced-motion`).
+- Progresso das cenas no herói e na abordagem migrado para CSS scroll-driven (`view()`, `scroll(root)`, timelines nomeadas e `@property --p`); o JS de scroll cuida apenas do modelo 3D da Luz, da ponte e do pós-processamento de páginas.
+- `lenis` continua fora. `scenes.ts` usa `IntersectionObserver` (sem leitura de layout por frame), `client.ts` usa `<div popover>` nativo para o menu móvel e `heading-spacing.ts` foi simplificado.
+- SVG grande do Copan, Luz, MASP, ponte e cutaway é gerado no build em `src/lib/*` e `src/data/atlas-masp.ts`. CSS estático dos componentes foi consolidado em utilitários Tailwind + `src/styles/global.css` em `@layer base`; tokens de tema usam `light-dark()`.
+- Animações adicionais: parallax/zoom no ATLAS, deriva do plano ferroviário e traço do capítulo na Experiência, deriva do sol e brilho do rio na Ponte, pulso solar no herói e folheação 3D com sombra em 5 quadros.
+- `public/curriculo-pt.pdf` e `public/curriculo-en.pdf` intactos. PT/EN e SEO/FAQ pré-renderizados preservados.
+
+## Medições desta rodada
+
+- `src/`: **4.891 linhas** (baseline do pedido 7.570; **-35,39%**; início do checkout 7.864).
+- `dist/_astro/*.js`: **13.613 B brutos / 6.487 B gzip** (início do checkout 23.687 B / 10.053 B; baseline do pedido 43.700 B / 16.200 B — **-68,85% bruto / -59,96% gzip** contra o baseline com `lenis`).
+- Scripts inline no HTML (Layout 3.584 B + abordagem 920 B + troca de idioma 147 B + bootstrap 1.414 B) estão fora de `dist/_astro`; somados aos chunks externos dão ~19,7 kB de JS de cliente.
+- Perf de rolagem (1440×900, 360 quadros, 3 execuções, mediana): **0,255 ms/frame de ScriptDuration**, 3,56 ms/frame de TaskDuration total (estilo 1,00 ms + layout 0,15 ms + pintura/composição), **0 forced reflows** no tracing CDP.
+- O piso de JS está nos modelos 3D e no estado de página: ponte 4.775 B + Luz 4.068 B + WorkGrid 4.251 B + projeção compartilhada 519 B + inline. Reduzir abaixo disso exigiria remover a projeção 3D, a folheação ou estado testado.
+
+## Verificação
+
+- `npm run format:check && npm run lint && npm run check && npm run build && npm run test:indexing` — verdes.
+- Playwright: 73 testes (211 execuções em Chromium, Firefox e WebKit) — verdes.
+- `node test/scroll-perf.mjs` mede rolagem e forced reflows via CDP.
+
+## Notas
+
+- As cenas seguem interpretações visuais esquemáticas, sem valor de levantamento técnico.
+- Créditos dos mapas GeoSampa em `MapCredit.astro` e `CARTOGRAFIA.md`.

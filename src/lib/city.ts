@@ -1,11 +1,7 @@
 export const CITY_DEPTH = 43 / 72;
-
 export const cityDepth = (dx: number) => +(dx * CITY_DEPTH).toFixed(2);
-
 export const round1 = (value: number) => +value.toFixed(1);
-
 export const range = (n: number) => Array.from({ length: n }, (_, i) => i);
-
 export interface CityPrism {
   front: string;
   side: string;
@@ -17,7 +13,6 @@ export interface CityPrism {
   d: number;
   dd: number;
 }
-
 export function cityPrism(x: number, y: number, width: number, height: number, d: number): CityPrism {
   const dd = cityDepth(d);
   const x0 = round1(x);
@@ -40,14 +35,12 @@ export function cityPrism(x: number, y: number, width: number, height: number, d
     top: `M${x0} ${yt}H${x1}L${bx1} ${byt}H${bx0}Z`,
   };
 }
-
 export function cityWindows(x: number, top: number, width: number, height: number, step = 9) {
   const rows = Math.floor(height / step);
   return range(rows)
     .map((i) => `M${round1(x)} ${round1(top + (i + 1) * step)}H${round1(x + width)}`)
     .join("");
 }
-
 export function citySideLines(x: number, top: number, width: number, height: number, d: number, step = 9) {
   const dd = cityDepth(d);
   const rows = Math.floor(height / step);

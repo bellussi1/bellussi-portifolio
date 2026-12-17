@@ -1,136 +1,97 @@
 import "./scenes";
 import "./heading-spacing";
 
-const isPrimaryClick = (event: MouseEvent) =>
-  !event.defaultPrevented && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
-
-// Section anchors own the URL, history and scrolling. Supply focus without
-// moving the viewport before the anchor's native action.
-const drawer = document.querySelector<HTMLDialogElement>("[data-mobile-drawer]");
-const openBtn = document.querySelector<HTMLButtonElement>("[data-menu-open]");
-document.querySelectorAll<HTMLAnchorElement>("[data-nav-target]").forEach((link) => {
-  link.addEventListener("click", (event) => {
-    if (!isPrimaryClick(event)) return;
+const primary = (e: MouseEvent) =>
+  !e.defaultPrevented && e.button === 0 && !e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey;
+const drawer = document.querySelector<HTMLElement>("[data-mobile-drawer]");
+const open = document.querySelector<HTMLButtonElement>("[data-menu-open]");
+if (drawer && open) {
+  open.hidden = false;
+  drawer.addEventListener("toggle", (e) =>
+    open.setAttribute("aria-expanded", String((e as ToggleEvent).newState === "open")),
+  );
+  drawer.addEventListener("click", (e) => {
+    const link = (e.target as Element).closest<HTMLAnchorElement>("a[href]");
+    if (!link || !primary(e) || !link.hash) return;
+    e.preventDefault();
+    drawer.hidePopover();
     const target = document.getElementById(link.hash.slice(1));
     if (!target) return;
-    if (link.hasAttribute("data-drawer-link")) drawer?.close();
+    if (location.hash !== link.hash) {
+      history.pushState(null, "", link.hash);
+      dispatchEvent(new Event("hashchange"));
+      dispatchEvent(new Event("portfolio:fragmentchange"));
+    }
     if (!target.hasAttribute("tabindex")) target.tabIndex = -1;
     target.focus({ preventScroll: true });
-  });
-});
-
-if (drawer && openBtn && typeof drawer.showModal === "function") {
-  openBtn.hidden = false;
-  openBtn.addEventListener("click", () => {
-    if (drawer.open) return;
-    drawer.toggleAttribute("data-reserve-scrollbar", window.innerWidth > document.documentElement.clientWidth);
-    drawer.showModal();
-    openBtn.setAttribute("aria-expanded", "true");
-  });
-  drawer.addEventListener("close", () => {
-    if (!drawer.open) openBtn.setAttribute("aria-expanded", "false");
-  });
-  window.addEventListener("resize", () => {
-    if (drawer.open && openBtn.getClientRects().length === 0) drawer.close();
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
   });
 }
-
-// 3. Theme toggle with a radial reveal from the triggering control.
 const themeButtons = document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]");
 const themeMeta = document.querySelector<HTMLMetaElement>("[data-theme-color]");
-let theme = document.documentElement.dataset.theme === "light" ? "light" : "dark";
-let themeTransition: ViewTransition | undefined;
-
+let theme: "light" | "dark" = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+let transition: ViewTransition | undefined;
 const applyTheme = () => {
   document.documentElement.dataset.theme = theme;
   try {
     localStorage.setItem("portfolio-theme", theme);
   } catch {}
   themeMeta?.setAttribute("content", theme === "light" ? "#f2f1eb" : "#12181c");
-  themeButtons.forEach((button) => {
+  for (const button of themeButtons) {
     button.setAttribute("aria-pressed", String(theme === "light"));
-    const label = theme === "dark" ? button.dataset.labelDark : button.dataset.labelLight;
-    if (label) button.setAttribute("aria-label", label);
-  });
+    button.setAttribute("aria-label", (theme === "dark" ? button.dataset.labelDark : button.dataset.labelLight) ?? "");
+  }
 };
 applyTheme();
-
-themeButtons.forEach((button) => {
+for (const button of themeButtons) {
   button.hidden = false;
   button.addEventListener("click", () => {
     theme = theme === "light" ? "dark" : "light";
     if (
-      !window.matchMedia("(prefers-reduced-motion: no-preference)").matches ||
+      !matchMedia("(prefers-reduced-motion: no-preference)").matches ||
       typeof document.startViewTransition !== "function"
     ) {
-      applyTheme();
-      return;
+      return applyTheme();
     }
-
-    const trigger = button.getBoundingClientRect();
-    const x = trigger.left + trigger.width / 2;
-    const y = trigger.top + trigger.height / 2;
-    document.documentElement.style.setProperty("--vt-x", `${x}px`);
-    document.documentElement.style.setProperty("--vt-y", `${y}px`);
-    document.documentElement.style.setProperty(
-      "--vt-r",
-      `${Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y))}px`,
-    );
-    themeTransition?.skipTransition();
-    themeTransition = document.startViewTransition(applyTheme);
+    const r = button.getBoundingClientRect();
+    const x = r.left + r.width / 2;
+    const y = r.top + r.height / 2;
+    const s = document.documentElement.style;
+    s.setProperty("--vt-x", `${x}px`);
+    s.setProperty("--vt-y", `${y}px`);
+    s.setProperty("--vt-r", `${Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))}px`);
+    transition?.skipTransition();
+    transition = document.startViewTransition(applyTheme);
   });
-});
-
-// 4. Language switcher scrollY persistence + prefetch
-const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
-const languageLinks = document.querySelectorAll<HTMLAnchorElement>("[data-lang-switch]");
-const currentFragment = () => (document.getElementById(location.hash.slice(1)) ? location.hash : "");
-const setLanguageHash = (link: HTMLAnchorElement, hash: string) => {
-  link.setAttribute("href", link.pathname + link.search + hash);
-};
-const syncLanguageHref = () => {
-  const hash = currentFragment();
-  languageLinks.forEach((link) => setLanguageHash(link, hash));
-};
-syncLanguageHref();
-for (const event of ["hashchange", "popstate", "pageshow", "portfolio:fragmentchange"]) {
-  window.addEventListener(event, syncLanguageHref);
 }
-
-for (const link of languageLinks) {
-  let prefetchTimer = 0;
-  let prefetched = false;
-  link.addEventListener("pointerenter", (event) => {
-    if (event.pointerType !== "mouse" || connection?.saveData || prefetched) return;
-    prefetchTimer = window.setTimeout(() => {
-      const hint = document.createElement("link");
-      hint.rel = "prefetch";
-      hint.href = link.href;
-      document.head.append(hint);
-      prefetched = true;
-    }, 80);
-  });
-  link.addEventListener("pointerleave", () => clearTimeout(prefetchTimer));
-  link.addEventListener("click", (event) => {
-    if (!isPrimaryClick(event)) return;
-    const hash = currentFragment();
-    setLanguageHash(link, hash);
+const langLinks = document.querySelectorAll<HTMLAnchorElement>("[data-lang-switch]");
+const fragment = () => (document.getElementById(location.hash.slice(1)) ? location.hash : "");
+const syncLang = () => {
+  const hash = fragment();
+  for (const link of langLinks) link.setAttribute("href", link.pathname + link.search + hash);
+};
+syncLang();
+for (const event of ["hashchange", "popstate", "pageshow", "portfolio:fragmentchange"])
+  addEventListener(event, syncLang);
+for (const link of langLinks) {
+  link.addEventListener("click", (e) => {
+    if (!primary(e)) return;
+    const hash = fragment();
+    link.setAttribute("href", link.pathname + link.search + hash);
     try {
       if (hash) sessionStorage.removeItem("portfolio-scroll-y");
-      else sessionStorage.setItem("portfolio-scroll-y", String(window.scrollY));
+      else sessionStorage.setItem("portfolio-scroll-y", String(scrollY));
     } catch {}
   });
 }
-
-// 5. Copy e-mail with status feedback
-const copyBtn = document.querySelector<HTMLButtonElement>("[data-copy-email]");
-const copyStatus = document.querySelector<HTMLElement>("[data-copy-status]");
-copyBtn?.addEventListener("click", async () => {
-  if (!copyBtn.dataset.copyEmail) return;
+const copy = document.querySelector<HTMLButtonElement>("[data-copy-email]");
+const status = document.querySelector<HTMLElement>("[data-copy-status]");
+copy?.addEventListener("click", async () => {
+  if (!copy.dataset.copyEmail) return;
   try {
-    await navigator.clipboard.writeText(copyBtn.dataset.copyEmail);
-    copyBtn.dataset.copied = "true";
-    if (copyStatus && copyBtn.dataset.copiedMsg) copyStatus.textContent = copyBtn.dataset.copiedMsg;
-    window.setTimeout(() => delete copyBtn.dataset.copied, 1800);
+    await navigator.clipboard.writeText(copy.dataset.copyEmail);
+    copy.dataset.copied = "true";
+    if (status && copy.dataset.copiedMsg) status.textContent = copy.dataset.copiedMsg;
+    setTimeout(() => delete copy.dataset.copied, 1800);
   } catch {}
 });

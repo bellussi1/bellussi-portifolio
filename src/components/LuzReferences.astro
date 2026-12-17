@@ -1,6 +1,5 @@
 ---
 import type { Locale } from "../i18n";
-
 interface Props {
   locale: Locale;
 }
@@ -28,12 +27,23 @@ const sources = [
     text: pt ? "Mapa oficial da rede · Metrô de São Paulo" : "Official network map · São Paulo Metro",
   },
 ];
+const c = {
+  details:
+    "mt-[0.55rem] text-[length:var(--text-caption)] leading-[var(--leading-caption)] text-[color:var(--muted)] [overflow-wrap:anywhere]",
+  summary:
+    "flex min-h-11 w-fit cursor-pointer items-center gap-[0.55rem] py-[0.65rem] font-bold [&::-webkit-details-marker]:hidden",
+  scheme:
+    "m-0 border-t border-[color:var(--line)] py-[0.45rem] [&_svg]:block [&_svg]:h-auto [&_svg]:w-full [&_strong]:text-[color:var(--ink)]",
+  list: "border-b border-[color:var(--line)] pb-[0.55rem] pt-[0.3rem] [&_a]:inline-flex [&_a]:min-h-6 [&_a]:items-center [&_a]:py-[0.15rem] [&_a]:text-[color:var(--blue)] [&_a]:underline [&_a]:underline-offset-[0.16em] hover:[&_a]:text-[color:var(--accent)]",
+};
 ---
 
-<details class="luz-references">
-  <summary>{pt ? "Plantas, fotos e mapa da rede" : "Plans, photos and network map"}</summary>
-  <figure class="scheme">
-    <svg viewBox="0 0 560 96" width="560" height="96" fill="none" aria-hidden="true">
+<details class:list={["luz-references", c.details]}>
+  <summary class:list={["luz-summary", c.summary]}>
+    {pt ? "Plantas, fotos e mapa da rede" : "Plans, photos and network map"}
+  </summary>
+  <figure class:list={["scheme", c.scheme]} style="display:grid;gap:.15rem">
+    <svg viewBox="0 0 560 96" width="560" height="96" fill="none" stroke-linejoin="round" aria-hidden="true">
       <path d="M4 14h552" stroke="var(--line)" stroke-dasharray="4 4" />
       <path d="M48 23h430v29H48Z" fill="var(--face)" stroke="var(--muted)" />
       <path d="M58 18h23v38H58Z" fill="var(--paper)" stroke="var(--muted)" />
@@ -43,7 +53,7 @@ const sources = [
       <path d="M4 63h552m0 5H4m0 15h552m0 5H4" stroke="var(--muted)" />
       <path d="M34 73h223m15 0h242m0 4H272m-15 0H34" stroke="var(--blue)" />
     </svg>
-    <figcaption>
+    <figcaption class="grid gap-[0.15rem]">
       <strong>{pt ? "Esquema de implantação, sem escala" : "Site diagram, not to scale"}</strong>
       <span>
         {pt
@@ -52,7 +62,7 @@ const sources = [
       </span>
     </figcaption>
   </figure>
-  <ul>
+  <ul class:list={["m-0 list-none p-0", c.list]}>
     {sources.map(({ href, text }) => (
       <li>
         <a href={href}>{text}</a>
@@ -60,30 +70,8 @@ const sources = [
     ))}
   </ul>
 </details>
-
 <style>
-  .luz-references {
-    margin-top: 0.55rem;
-    color: var(--muted);
-    font-size: var(--text-caption, 0.81rem);
-    line-height: var(--leading-caption, 1.45);
-    overflow-wrap: anywhere;
-  }
-  summary {
-    display: flex;
-    gap: 0.55rem;
-    align-items: center;
-    list-style: none;
-    padding-block: 0.65rem;
-    min-block-size: 44px;
-    width: fit-content;
-    cursor: pointer;
-    font-weight: 700;
-  }
-  summary::-webkit-details-marker {
-    display: none;
-  }
-  summary::before {
+  .luz-summary::before {
     content: "";
     flex: none;
     inline-size: 0.42rem;
@@ -93,40 +81,7 @@ const sources = [
     transform: rotate(45deg);
     color: var(--accent);
   }
-  .luz-references[open] summary::before {
+  .luz-references[open] .luz-summary::before {
     transform: rotate(225deg);
-  }
-  .scheme {
-    margin: 0;
-    padding-block: 0.45rem;
-    border-top: 1px solid var(--line);
-  }
-  .scheme svg {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-  .scheme figcaption {
-    display: grid;
-    gap: 0.15rem;
-  }
-  .scheme strong {
-    color: var(--ink);
-  }
-  ul {
-    padding: 0.3rem 0 0.55rem;
-    border-bottom: 1px solid var(--line);
-  }
-  li a {
-    display: inline-flex;
-    align-items: center;
-    min-block-size: 1.5rem;
-    padding-block: 0.15rem;
-    color: var(--blue);
-    text-decoration: underline;
-    text-underline-offset: 0.16em;
-  }
-  li a:hover {
-    color: var(--accent);
   }
 </style>

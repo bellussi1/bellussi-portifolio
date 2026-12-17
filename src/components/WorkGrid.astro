@@ -2,11 +2,9 @@
 import { getDict, type Locale } from "../i18n";
 import { otherWork } from "../data/portfolio";
 import { fairImpact, fairReport, featureNotes, mergedDalibre, rachoExample } from "../data/work-evidence";
-
 interface Props {
   locale: Locale;
 }
-
 const { locale } = Astro.props;
 const t = getDict(locale);
 const pt = locale === "pt";
@@ -14,67 +12,138 @@ const order = ["acervo-usp", "racho", "koreader"];
 const projects = order.map((id) => ({ ...otherWork.find((item) => item.id === id)!, note: featureNotes[id]! }));
 const clis = otherWork.find((item) => item.id === "developer-clis")!;
 const dalibre = otherWork.find((item) => item.id === "dalibre-ecosystem")!;
+const c = {
+  portfolio:
+    "mx-auto w-[min(88%,88rem)] pt-[clamp(1.5rem,3.2vw,2.75rem)] pb-[clamp(3rem,6vw,6rem)] [overflow-wrap:anywhere] [font-family:var(--font-display)]",
+  head: "grid grid-cols-[minmax(0,1fr)_minmax(0,20rem)] items-end gap-x-8 gap-y-[0.8rem] border-b-2 border-[color:var(--ink)] pb-4 max-[55rem]:grid-cols-1",
+  h2: "text-[length:clamp(2.1rem,4.6vw,5.25rem)]",
+  imprint: "text-[0.95rem] leading-[1.48] text-[color:var(--muted)]",
+  imprintStrong: "mt-1 font-extrabold text-[color:var(--ink)]",
+  summary: "min-h-11 py-[0.65rem] font-extrabold",
+  index: "flex flex-wrap justify-between gap-x-5 border-b border-[color:var(--line)]",
+  reset: "m-0 list-none p-0",
+  sources: "m-0 flex list-none flex-wrap gap-x-6 p-0 max-[38rem]:border-t max-[38rem]:border-[color:var(--line)]",
+  indexLink:
+    "inline-flex min-h-11 items-baseline gap-[0.48em] border-b-2 border-transparent py-[0.62rem] text-[length:var(--text-ui)] leading-[1.35] font-extrabold no-underline",
+  stopLink:
+    "text-[color:var(--ink)] hover:border-current hover:text-[color:var(--accent)] [&[aria-current]]:border-current [&[aria-current]]:text-[color:var(--accent)]",
+  sourceLink: "text-[color:var(--muted)] hover:border-current hover:text-[color:var(--accent)]",
+  folio: "text-[length:var(--text-caption)] tabular-nums text-[color:var(--muted)]",
+  pager:
+    "grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-x-3 gap-y-[0.45rem] border-b border-t-[3px] border-[color:var(--line)] border-t-[color:var(--ink)] py-[0.55rem] max-[38rem]:grid-cols-1",
+  status:
+    "col-start-2 row-start-1 flex flex-col items-center gap-[0.28rem] max-[38rem]:col-start-1 max-[38rem]:justify-self-center",
+  pageNum: "text-[0.96rem] font-extrabold tabular-nums text-[color:var(--ink)]",
+  steps: "m-0 flex list-none flex-wrap items-center gap-[0.32rem] p-0",
+  step: "inline-flex min-h-[1.85rem] min-w-[1.85rem] items-center justify-center rounded border border-[color:var(--line)] text-[0.8rem] font-extrabold tabular-nums text-[color:var(--muted)] no-underline [&[aria-current=page]]:border-[color:var(--accent)] [&[aria-current=page]]:bg-[color:var(--accent)] [&[aria-current=page]]:text-[color:var(--on-accent)]",
+  pagerLink:
+    "inline-flex min-h-14 min-w-[min(100%,12rem)] max-w-full items-center justify-between gap-[0.55em] rounded-[0.35rem] border border-[color:var(--line)] bg-[color-mix(in_srgb,var(--face)_42%,var(--paper))] px-3 py-[0.38rem] text-[length:max(1rem,var(--text-ui))] leading-[1.2] text-[color:var(--ink)] no-underline hover:border-[color:var(--accent)] hover:text-[color:var(--accent)]",
+  prev: "col-start-1 row-start-1 justify-self-start max-[38rem]:col-start-1 max-[38rem]:row-auto max-[38rem]:justify-self-stretch",
+  next: "col-start-3 row-start-1 justify-self-end text-end max-[38rem]:col-start-1 max-[38rem]:row-auto max-[38rem]:text-start",
+  arrow: "text-[1.35em] text-[color:var(--accent)] max-[24rem]:hidden",
+  direction: "block text-[0.8rem] text-[color:var(--muted)]",
+  foot: "flex flex-wrap items-center justify-between gap-x-4 gap-y-[0.55rem] pt-[0.65rem] pb-[0.2rem]",
+  tab: "inline-flex min-h-11 items-center gap-[0.42em] rounded-[0.35rem] border border-[color:var(--line)] px-[0.7rem] py-[0.35rem] text-[0.92rem] font-extrabold text-[color:var(--ink)] no-underline hover:border-[color:var(--accent)] hover:text-[color:var(--accent)] [&[aria-current=page]]:border-[color:var(--accent)] [&[aria-current=page]]:text-[color:var(--accent)]",
+  edition:
+    "relative border-y-[3px] border-double border-[color:var(--ink)] [touch-action:pan-y_pinch-zoom] overflow-x-clip [perspective:2200px] [perspective-origin:50%_42%]",
+  article:
+    "relative scroll-mt-[calc(var(--masthead-height)+var(--section-anchor-gap))] bg-[color:var(--paper)] py-[clamp(0.85rem,2vw,1.5rem)]",
+  story:
+    "grid grid-cols-[minmax(0,0.84fr)_minmax(0,1.16fr)] items-start gap-x-[clamp(1.2rem,4vw,4.3rem)] gap-y-4 max-[55rem]:grid-cols-1",
+  copy: "min-w-0",
+  h3: "mb-[0.85rem] text-[length:clamp(2.15rem,4.8vw,4.95rem)] leading-[var(--leading-section)] font-extrabold tracking-[-0.042em]",
+  byline: "mb-[0.65rem] flex flex-wrap gap-x-[0.68rem] gap-y-1 text-[0.88rem] text-[color:var(--muted)]",
+  strong: "text-[color:var(--ink)]",
+  muted: "text-[color:var(--muted)] leading-[1.55]",
+  desc: "max-w-[58ch]",
+  action: "mt-[0.85rem] min-h-11 max-w-full whitespace-normal font-extrabold",
+  proof: "mt-5",
+  proofLabel: "mb-[0.35rem] text-[0.87rem] font-extrabold text-[color:var(--ink)]",
+  dl: "mb-[0.45rem] grid grid-cols-[repeat(auto-fit,minmax(min(100%,7rem),1fr))] gap-x-[0.85rem] gap-y-[0.45rem] border-t border-[color:var(--line)] pt-2",
+  dlItem: "flex min-w-0 flex-col-reverse",
+  dt: "text-[0.84rem] text-[color:var(--muted)]",
+  dd: "m-0 text-[length:clamp(1.45rem,3vw,2.55rem)] leading-[1.04] font-extrabold tracking-[-0.037em] tabular-nums text-[color:var(--accent)] [font-family:var(--font-display)]",
+  fine: "text-[length:var(--text-caption)] leading-[1.55] text-[color:var(--muted)]",
+  media: "m-0 min-w-0 border-y border-[color:var(--line)] py-[0.45rem]",
+  img: "block aspect-[16/10] h-auto w-full object-cover object-top",
+  figcap: "mt-[0.4rem] text-[length:var(--text-caption)] leading-[1.55] text-[color:var(--muted)]",
+  meta: "mt-4 flex flex-wrap items-center justify-between gap-x-4 border-t border-[color:var(--line)] pt-[0.35rem]",
+  links: "m-0 flex list-none flex-wrap gap-x-[0.8rem] p-0",
+  link: "inline-flex min-h-11 items-center gap-[0.28em] text-[0.87rem] text-[color:var(--ink)] underline underline-offset-[0.18em] hover:text-[color:var(--accent)]",
+  category: "text-[0.86rem] font-extrabold text-[color:var(--muted)]",
+  repos:
+    "mt-[clamp(2rem,4vw,3.5rem)] grid grid-cols-2 gap-[clamp(1.5rem,4vw,4rem)] border-t border-[color:var(--accent)] pt-[0.95rem] max-[38rem]:grid-cols-1",
+  repoSection: "min-w-0 scroll-mt-28",
+  repoH3:
+    "mt-1 mb-[0.55rem] text-[length:clamp(1.5rem,2vw,2.1rem)] leading-[var(--leading-section)] font-extrabold tracking-[-0.04em] [font-family:var(--font-display)]",
+  repoLink: "text-[color:var(--ink)] underline underline-offset-[0.14em] hover:text-[color:var(--accent)]",
+  toolList: "m-0 grid list-none gap-[0.35rem] p-0",
+  toolItem: "border-t border-[color:var(--line)] py-[0.3rem]",
+  toolP: "-mt-[0.1rem] text-[0.87rem] leading-[1.55] text-[color:var(--muted)]",
+  proofBox: "mt-4 border-t border-[color:var(--line)] pt-[0.65rem]",
+  proofDl: "border-0 py-[0.12rem]",
+  proofDd: "text-[length:clamp(1.56rem,2.55vw,2.7rem)]",
+};
+const stopLinks = projects
+  .map(
+    ({ id: stopId, name: stopName }, i) =>
+      `<li><a href="#${stopId}" data-stop="${stopId}" class="${c.indexLink} ${c.stopLink}"><span class="folio-number ${c.folio}" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><span>${stopName}</span></a></li>`,
+  )
+  .join("");
+const indexHtml = `<nav class="issue-index ${c.index}" aria-label="${pt ? "Nesta edição" : "In this issue"}"><details><summary class="${c.summary}">${pt ? "Sumário" : "Contents"}</summary><ol class="${c.reset}">${stopLinks}</ol></details><ul class="issue-sources ${c.sources}" aria-label="${pt ? "Código aberto" : "Open source"}"><li><a href="#developer-clis" class="${c.indexLink} ${c.sourceLink}">Developer CLIs</a></li><li><a href="#dalibre-ecosystem" class="${c.indexLink} ${c.sourceLink}">Dalibre</a></li></ul></nav>`;
+const arrow = '<span aria-hidden="true">↗</span>';
+const clisHtml =
+  clis.items
+    ?.map(
+      ({ name, href, summary }) =>
+        `<li class="${c.toolItem}"><a class="${c.link}" href="${href}">${name} ${arrow}</a><p class="${c.toolP}">${summary[locale]}</p></li>`,
+    )
+    .join("") ?? "";
+const dalibreLinks = dalibre.links
+  .filter((link) => !link.href.endsWith("-template"))
+  .map(({ href, label }) => `<li><a class="${c.link}" href="${href}">${label[locale]} ${arrow}</a></li>`)
+  .join("");
+const mergedLinks = mergedDalibre
+  .map(({ href, label }) => `<li><a class="${c.link}" href="${href}">${label[locale]} ${arrow}</a></li>`)
+  .join("");
+const reposHtml = `<div class="repositories ${c.repos}"><section id="${clis.id}" aria-labelledby="work-clis-title" class="${c.repoSection}"><p class="category ${c.category}">${pt ? "Ferramentas autorais" : "Tools I built"}</p><h3 id="work-clis-title" class="${c.repoH3}">Developer CLIs</h3><ul class="tool-list ${c.toolList}">${clisHtml}</ul></section><section id="${dalibre.id}" aria-labelledby="work-dalibre-title" class="${c.repoSection}"><p class="category ${c.category}">${pt ? "Contribuições a um projeto externo" : "Contributions to an upstream project"}</p><h3 id="work-dalibre-title" class="${c.repoH3}"><a class="${c.repoLink}" href="https://github.com/djyde/dalibre">Dalibre ${arrow}</a></h3><p class="upstream-copy ${c.muted}">${pt ? "Contribuí com a tradução para português, a inclusão da versão do Dalibre no schema de plugins e três plugins de metadados que entraram no marketplace." : "I contributed a Brazilian Portuguese translation, SDK schema support for Dalibre versions and three metadata plugins that were added to the marketplace."}</p><ul class="text-links ${c.links}" aria-label="${pt ? "Plugins que criei" : "Plugins I built"}">${dalibreLinks}</ul><p class="category ${c.category}">${pt ? "Pull requests incorporados" : "Merged pull requests"}</p><ul class="text-links ${c.links}" aria-label="${pt ? "Pull requests incorporados" : "Merged pull requests"}">${mergedLinks}</ul></section></div>`;
 ---
 
-<section id="work" aria-labelledby="work-title" data-scene>
-  <div class="portfolio">
-    <div class="section-head">
-      <h2 id="work-title">{t.work.title}</h2>
-      <div class="imprint">
+<section id="work" tabindex="-1" aria-labelledby="work-title" data-scene>
+  <div class:list={["portfolio", c.portfolio]}>
+    <div class:list={["section-head", c.head]}>
+      <h2 id="work-title" class={c.h2}>
+        {t.work.title}
+      </h2>
+      <div class:list={["imprint", c.imprint]}>
         <p>
           {pt
             ? "Catálogos, apps e ferramentas que construí fora do trabalho."
             : "Catalogues, apps and tools I built outside work."}
         </p>
-        <p>{pt ? "São Paulo · Brasil" : "São Paulo · Brazil"}</p>
+        <p class={c.imprintStrong}>{pt ? "São Paulo · Brasil" : "São Paulo · Brazil"}</p>
       </div>
     </div>
-
-    <nav class="issue-index" aria-label={pt ? "Nesta edição" : "In this issue"}>
-      <details>
-        <summary>{pt ? "Sumário" : "Contents"}</summary>
-        <ol>
-          {projects.map(({ id, name }, i) => (
-            <li>
-              <a href={`#${id}`} data-stop={id}>
-                <span class="folio-number" aria-hidden="true">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span>{name}</span>
-              </a>
-            </li>
-          ))}
-        </ol>
-      </details>
-      <ul class="issue-sources" aria-label={pt ? "Código aberto" : "Open source"}>
-        <li>
-          <a href="#developer-clis">Developer CLIs</a>
-        </li>
-        <li>
-          <a href="#dalibre-ecosystem">Dalibre</a>
-        </li>
-      </ul>
-    </nav>
-
-    <nav class="pager" aria-label={pt ? "Folhear projetos" : "Turn project pages"}>
-      <a class="previous" href={`#${projects[0]!.id}`} data-page-prev hidden>
-        <span class="page-arrow" aria-hidden="true">
+    <Fragment set:html={indexHtml} />
+    <nav class:list={["pager", c.pager]} aria-label={pt ? "Folhear projetos" : "Turn project pages"}>
+      <a class:list={["previous", c.pagerLink, c.prev]} href={`#${projects[0]!.id}`} data-page-prev hidden>
+        <span class:list={["page-arrow", c.arrow]} aria-hidden="true">
           ←
         </span>
         <span>
-          <span class="page-direction">{pt ? "Anterior" : "Previous"}</span>
+          <span class:list={["page-direction", c.direction]}>{pt ? "Anterior" : "Previous"}</span>
           <strong data-pager-name />
         </span>
       </a>
-      <div class="page-status">
+      <div class:list={["page-status", c.status]}>
         <span
-          class="page-number"
+          class:list={["page-number", c.pageNum]}
           data-page-number
           data-page-format={pt ? "Página {n} de {total}" : "Page {n} of {total}"}
         >
           {pt ? `Página 1 de ${projects.length}` : `Page 1 of ${projects.length}`}
         </span>
-        <ol class="page-steps" aria-label={pt ? "Ir para página" : "Jump to page"}>
+        <ol class:list={["page-steps", c.steps]} aria-label={pt ? "Ir para página" : "Jump to page"}>
           {projects.map((item, idx) => (
             <li>
               <a
@@ -82,6 +151,7 @@ const dalibre = otherWork.find((item) => item.id === "dalibre-ecosystem")!;
                 data-page-step={item.id}
                 aria-current={idx === 0 ? "page" : undefined}
                 aria-label={pt ? `Página ${idx + 1}: ${item.name}` : `Page ${idx + 1}: ${item.name}`}
+                class:list={[c.step]}
               >
                 {idx + 1}
               </a>
@@ -89,79 +159,70 @@ const dalibre = otherWork.find((item) => item.id === "dalibre-ecosystem")!;
           ))}
         </ol>
       </div>
-      <a class="next" href={`#${projects[1]!.id}`} data-page-next>
+      <a class:list={["next", c.pagerLink, c.next]} href={`#${projects[1]!.id}`} data-page-next>
         <span>
-          <span class="page-direction">{pt ? "Próxima" : "Next"}</span>
+          <span class:list={["page-direction", c.direction]}>{pt ? "Próxima" : "Next"}</span>
           <strong data-pager-name>{projects[1]!.name}</strong>
         </span>
-        <span class="page-arrow" aria-hidden="true">
+        <span class:list={["page-arrow", c.arrow]} aria-hidden="true">
           →
         </span>
       </a>
     </nav>
-
-    <div class="edition">
+    <div class:list={["edition", c.edition]}>
       {projects.map(({ id, name, preview, status, primaryHref, links, technologies, note }) => {
+        const proof =
+          id === "acervo-usp"
+            ? { label: pt ? "Balanço da feira · 25–29 nov. 2026" : "Fair results · Nov 25–29, 2026", stats: fairImpact }
+            : id === "racho"
+              ? { label: pt ? "Exemplo: dividir igualmente" : "Example: split evenly", stats: rachoExample }
+              : null;
         return (
-          <article id={id} data-project-panel aria-labelledby={`work-name-${id}`}>
-            <div class="story">
-              <div class="story-copy">
-                <h3 id={`work-name-${id}`} tabindex="-1">
+          <article id={id} data-project-panel aria-labelledby={`work-name-${id}`} class={c.article}>
+            <div class:list={["story", c.story]}>
+              <div class:list={["story-copy", c.copy]}>
+                <h3 id={`work-name-${id}`} tabindex="-1" class={c.h3}>
                   {note.headline[locale]}
                 </h3>
-                <p class="byline">
-                  <strong>{name}</strong>
+                <p class:list={["byline", c.byline]}>
+                  <strong class={c.strong}>{name}</strong>
                   {status && <span>{status[locale]}</span>}
                 </p>
-                <p class="description">{note.detail[locale]}</p>
-                <a class="ui-btn ui-btn--primary story-action" href={primaryHref} data-project-cta>
+                <p class:list={["description", c.muted, c.desc]}>{note.detail[locale]}</p>
+                <a class:list={["ui-btn ui-btn--primary story-action", c.action]} href={primaryHref} data-project-cta>
                   <span>{note.action[locale]}</span>
                   <span data-arrow="ne" aria-hidden="true">
                     ↗
                   </span>
                 </a>
-
-                {id === "acervo-usp" && (
-                  <div class="case-proof front-page-results">
-                    <p class="proof-label">
-                      {pt ? "Balanço da feira · 25–29 nov. 2026" : "Fair results · Nov 25–29, 2026"}
-                    </p>
-                    <dl>
-                      {fairImpact.map((stat) => (
-                        <div>
-                          <dt>{stat.label[locale]}</dt>
-                          <dd>{stat.value[locale]}</dd>
+                {proof && (
+                  <div class:list={["case-proof", c.proof, id === "acervo-usp" && ["front-page-results", c.proofBox]]}>
+                    <p class:list={["proof-label", c.proofLabel]}>{proof.label}</p>
+                    <dl class:list={[c.dl, id === "acervo-usp" && c.proofDl]}>
+                      {proof.stats.map((stat) => (
+                        <div class={c.dlItem}>
+                          <dt class={c.dt}>{stat.label[locale]}</dt>
+                          <dd class:list={[c.dd, id === "acervo-usp" && c.proofDd]}>{stat.value[locale]}</dd>
                         </div>
                       ))}
                     </dl>
-                    <p class="method">
-                      {pt
-                        ? "Dados do projeto. Visitas não equivalem a pessoas únicas. Buscas e exportações registradas desde a noite do primeiro dia."
-                        : "Project-reported data. Visits are not unique people. Searches and exports were tracked from the first evening."}{" "}
-                      <a href={fairReport}>
-                        {pt ? "Relatório em PDF" : "PDF report"} <span aria-hidden="true">↗</span>
-                      </a>
-                    </p>
-                  </div>
-                )}
-                {id === "racho" && (
-                  <div class="case-proof">
-                    <p class="proof-label">{pt ? "Exemplo: dividir igualmente" : "Example: split evenly"}</p>
-                    <dl>
-                      {rachoExample.map((stat) => (
-                        <div>
-                          <dt>{stat.label[locale]}</dt>
-                          <dd>{stat.value[locale]}</dd>
-                        </div>
-                      ))}
-                    </dl>
+                    {id === "acervo-usp" && (
+                      <p class:list={["method", c.fine, c.desc]}>
+                        {pt
+                          ? "Dados do projeto. Visitas não equivalem a pessoas únicas. Buscas e exportações registradas desde a noite do primeiro dia."
+                          : "Project-reported data. Visits are not unique people. Searches and exports were tracked from the first evening."}{" "}
+                        <a class:list={[c.link]} href={fairReport}>
+                          {pt ? "Relatório em PDF" : "PDF report"} <span aria-hidden="true">↗</span>
+                        </a>
+                      </p>
+                    )}
                   </div>
                 )}
               </div>
               {preview && (
-                <figure class="story-media">
-                  {" "}
+                <figure class:list={["story-media", c.media]}>
                   <img
+                    class={c.img}
                     src={preview.src[locale]}
                     alt=""
                     width={preview.width}
@@ -169,16 +230,16 @@ const dalibre = otherWork.find((item) => item.id === "dalibre-ecosystem")!;
                     loading="lazy"
                     decoding="async"
                   />
-                  <figcaption>{preview.alt[locale]}</figcaption>
+                  <figcaption class={c.figcap}>{preview.alt[locale]}</figcaption>
                 </figure>
               )}
             </div>
-            <div class="story-meta">
-              <p class="tech">{technologies.join(" · ")}</p>
-              <ul class="text-links">
+            <div class:list={["story-meta", c.meta]}>
+              <p class:list={["tech", c.fine, c.desc]}>{technologies.join(" · ")}</p>
+              <ul class:list={["text-links", c.links]}>
                 {links.map(({ href, label }) => (
                   <li>
-                    <a href={href}>
+                    <a class={c.link} href={href}>
                       {label[locale]} <span aria-hidden="true">↗</span>
                     </a>
                   </li>
@@ -189,17 +250,21 @@ const dalibre = otherWork.find((item) => item.id === "dalibre-ecosystem")!;
         );
       })}
     </div>
-
-    <nav class="edition-foot" aria-label={pt ? "Páginas de projetos" : "Project pages"}>
-      <a class="edition-turn" href={`#${projects[0]!.id}`} data-foot-prev hidden>
+    <nav class:list={["edition-foot", c.foot]} aria-label={pt ? "Páginas de projetos" : "Project pages"}>
+      <a class:list={["edition-turn", c.tab]} href={`#${projects[0]!.id}`} data-foot-prev hidden>
         <span aria-hidden="true">←</span>
         <span data-foot-label />
       </a>
-      <ol class="edition-tabs">
+      <ol class:list={["edition-tabs", c.steps]}>
         {projects.map(({ id, name }, idx) => (
           <li>
-            <a href={`#${id}`} data-page-step={id} aria-current={idx === 0 ? "page" : undefined}>
-              <span class="folio-number" aria-hidden="true">
+            <a
+              href={`#${id}`}
+              data-page-step={id}
+              aria-current={idx === 0 ? "page" : undefined}
+              class:list={["edition-tab", c.tab]}
+            >
+              <span class:list={["folio-number", c.folio]} aria-hidden="true">
                 {String(idx + 1).padStart(2, "0")}
               </span>
               <span>{name}</span>
@@ -207,648 +272,45 @@ const dalibre = otherWork.find((item) => item.id === "dalibre-ecosystem")!;
           </li>
         ))}
       </ol>
-      <a class="edition-turn" href={`#${projects[1]!.id}`} data-foot-next>
+      <a class:list={["edition-turn", c.tab]} href={`#${projects[1]!.id}`} data-foot-next>
         <span data-foot-label>{projects[1]!.name}</span>
         <span aria-hidden="true">→</span>
       </a>
     </nav>
-
-    <div class="repositories">
-      <section id={clis.id} aria-labelledby="work-clis-title">
-        <p class="category">{pt ? "Ferramentas autorais" : "Tools I built"}</p>
-        <h3 id="work-clis-title">Developer CLIs</h3>
-        <ul class="tool-list">
-          {clis.items?.map(({ name, href, summary }) => (
-            <li>
-              <a href={href}>
-                {name} <span aria-hidden="true">↗</span>
-              </a>
-              <p>{summary[locale]}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-      <section id={dalibre.id} aria-labelledby="work-dalibre-title">
-        <p class="category">{pt ? "Contribuições a um projeto externo" : "Contributions to an upstream project"}</p>
-        <h3 id="work-dalibre-title">
-          <a href="https://github.com/djyde/dalibre">
-            Dalibre <span aria-hidden="true">↗</span>
-          </a>
-        </h3>
-        <p class="upstream-copy">
-          {pt
-            ? "Contribuí com a tradução para português, a inclusão da versão do Dalibre no schema de plugins e três plugins de metadados que entraram no marketplace."
-            : "I contributed a Brazilian Portuguese translation, SDK schema support for Dalibre versions and three metadata plugins that were added to the marketplace."}
-        </p>
-        <ul class="text-links" aria-label={pt ? "Plugins que criei" : "Plugins I built"}>
-          {dalibre.links
-            .filter((link) => !link.href.endsWith("-template"))
-            .map(({ href, label }) => (
-              <li>
-                <a href={href}>
-                  {label[locale]} <span aria-hidden="true">↗</span>
-                </a>
-              </li>
-            ))}
-        </ul>
-        <p class="category pr-label">{pt ? "Pull requests incorporados" : "Merged pull requests"}</p>
-        <ul class="text-links" aria-label={pt ? "Pull requests incorporados" : "Merged pull requests"}>
-          {mergedDalibre.map(({ href, label }) => (
-            <li>
-              <a href={href}>
-                {label[locale]} <span aria-hidden="true">↗</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-    </div>
+    <Fragment set:html={reposHtml} />
   </div>
 </section>
-
 <script>
   import "../scripts/work";
 </script>
-
 <style>
-  .portfolio {
-    margin-inline: auto;
-    width: min(88%, 88rem);
-    padding-block: clamp(1.5rem, 3.2vw, 2.75rem) clamp(3rem, 6vw, 6rem);
-    overflow-wrap: anywhere;
-    font-family: var(--font-display);
-    font-weight: 400;
-  }
-  .section-head {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
-    align-items: end;
-    gap: 0.8rem 2rem;
-    padding-bottom: clamp(0.75rem, 2.1vw, 1.35rem);
-    border-bottom: 2px solid var(--ink);
-  }
-  h2,
-  .repositories h3 {
-    font-family: var(--font-display);
-    font-weight: 800;
-    line-height: var(--leading-section);
-    letter-spacing: -0.04em;
-  }
-  h2 {
-    font-size: clamp(2.1rem, 4.6vw, 5.25rem);
-  }
-  .imprint {
-    color: var(--muted);
-    font-size: 0.95rem;
-    line-height: 1.48;
-  }
-  .imprint p + p {
-    margin-top: 0.25rem;
-    color: var(--ink);
-    font-weight: 800;
-  }
-
-  summary {
-    padding-block: 0.65rem;
-    cursor: pointer;
-    font-weight: 800;
-    min-height: 44px;
-  }
-  .issue-index {
-    align-items: flex-start;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    border-bottom: 1px solid var(--line);
-    gap: 0 1.25rem;
-  }
-  .issue-index ol,
-  .issue-sources,
-  .text-links,
-  .tool-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .issue-sources {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.1rem clamp(0.85rem, 3vw, 2.55rem);
-  }
-  .issue-index a {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 0.48em;
-    min-height: 44px;
-    padding-block: 0.62rem;
-    color: var(--ink);
-    font-size: var(--text-ui, 0.94rem);
-    line-height: var(--leading-ui, 1.35);
-    text-decoration: none;
-    font-weight: 800;
-    border-bottom: 2px solid transparent;
-  }
-  .issue-index a:hover,
-  .issue-index a[aria-current] {
-    color: var(--accent);
-    border-bottom-color: currentColor;
-  }
-  .issue-sources a {
-    color: var(--muted);
-    font-weight: 800;
-  }
-  .folio-number {
-    color: var(--muted);
-    font-size: var(--text-caption, 0.76rem);
-    font-variant-numeric: tabular-nums;
-  }
-  .edition {
-    position: relative;
-    touch-action: pan-y pinch-zoom;
-    overflow-x: clip;
-    perspective: 2200px;
-    perspective-origin: 50% 42%;
-    border-block: 3px double var(--ink);
-  }
   #work[data-issue-ready] .edition {
-    border-top: 0;
     margin-bottom: 0.75rem;
+    border-top: 0;
     box-shadow:
       0 5px 0 -2px var(--paper),
-      0 6px 0 -2px var(--line),
-      0 10px 0 -4px var(--paper),
-      0 11px 0 -4px var(--line);
+      0 6px 0 -2px var(--line);
   }
-  #work:not([data-issue-ready]) .pager,
-  #work:not([data-issue-ready]) .edition-foot {
+  #work:not([data-issue-ready]) :is(.pager, .edition-foot) {
     display: none;
   }
-  .edition article {
-    position: relative;
-    padding-block: clamp(0.85rem, 2vw, 1.5rem) clamp(1rem, 2vw, 1.5rem);
-    background: var(--paper);
-  }
-
   :global(html[data-fragment-entry])
     #work:not([data-issue-ready])
     .edition:has(> article:target)
-    > article:not(:target),
-  .edition article[hidden] {
+    > article:not(:target) {
     display: none;
   }
-  .edition article,
-  .edition h3,
-  .repositories section {
-    scroll-margin-top: calc(var(--masthead-height) + var(--section-anchor-gap));
-  }
-  .story {
-    display: grid;
-    position: relative;
-    isolation: isolate;
-    grid-template-columns: minmax(0, 0.84fr) minmax(0, 1.16fr);
-    align-items: start;
-    gap: clamp(0.75rem, 1.7vw, 1.45rem) clamp(1.2rem, 4vw, 4.3rem);
-  }
-  .story-copy,
-  .story-media {
-    min-width: 0;
-  }
-  .story h3 {
-    font-family: var(--font-display);
-    font-size: clamp(2.15rem, 4.8vw, 4.95rem);
-    font-weight: 800;
-    line-height: var(--leading-section);
-    letter-spacing: -0.042em;
-    margin-bottom: 0.85rem;
-    text-wrap: balance;
-  }
-  .story h3:focus-visible {
-    outline: 2px solid var(--blue);
-    outline-offset: 5px;
-  }
-  .byline {
-    display: flex;
-    align-items: baseline;
-    flex-wrap: wrap;
-    gap: 0.2rem 0.68rem;
-    font-size: 0.88rem;
-    color: var(--muted);
-    margin-bottom: 0.65rem;
-  }
-  .byline strong {
-    color: var(--ink);
-    font-weight: 800;
-  }
-  .description,
-  .method,
-  .tech,
-  figcaption,
-  .tool-list p,
-  .upstream-copy {
-    color: var(--muted);
-    line-height: var(--leading-body, 1.55);
-  }
-  .description {
-    font-size: var(--text-body, 1rem);
-    max-width: 58ch;
-  }
-  .story-action {
-    font-family: inherit;
-    font-weight: 800;
-    margin-top: 0.85rem;
-    min-height: 44px;
-    max-width: 100%;
-    white-space: normal;
-  }
-  .case-proof {
-    margin-top: clamp(1rem, 2vw, 1.5rem);
-  }
-  .proof-label {
-    font-size: 0.87rem;
-    color: var(--ink);
-    font-weight: 800;
-    margin-bottom: 0.35rem;
-  }
-  dl {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
-    gap: 0.45rem 0.85rem;
-    margin: 0 0 0.45rem;
-    border-top: 1px solid var(--line);
-    padding-top: 0.5rem;
-  }
-  dl > div {
-    display: flex;
-    flex-direction: column-reverse;
-    justify-content: start;
-    min-width: 0;
-  }
-  dt {
-    font-size: 0.84rem;
-    color: var(--muted);
-  }
-  dd {
-    margin: 0;
-    color: var(--accent);
-    font: 800 clamp(1.45rem, 3vw, 2.55rem)/1.04 var(--font-display);
-    letter-spacing: -0.037em;
-    font-variant-numeric: lining-nums tabular-nums;
-  }
-  .method,
-  .tech,
-  figcaption {
-    font-size: var(--text-caption, 0.84rem);
-    line-height: var(--leading-caption, 1.48);
-  }
-  .story-media {
-    margin: 0;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    padding-block: 0.45rem;
-  }
-  .story-media img {
-    display: block;
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 10;
-    object-fit: cover;
-    object-position: top;
-  }
-  figcaption {
-    margin-top: 0.4rem;
-  }
-  .story-meta {
-    padding-block: 0.35rem 0;
-    margin-top: clamp(0.75rem, 2vw, 1.3rem);
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0 1rem;
-    border-top: 1px solid var(--line);
-  }
-  .text-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 0.8rem;
-  }
-  .method a,
-  .text-links a,
-  .tool-list a {
-    color: var(--ink);
-    text-decoration: underline;
-    text-underline-offset: 0.18em;
-  }
-  .method a:hover,
-  .text-links a:hover,
-  .tool-list a:hover {
-    color: var(--accent);
-  }
-  .pager {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-    align-items: center;
-    gap: 0.45rem 0.75rem;
-    padding-block: 0.55rem;
-    border-top: 3px double var(--ink);
-    border-bottom: 1px solid var(--line);
-  }
-  .pager [hidden] {
-    display: none;
-  }
-  .page-status {
-    grid-column: 2;
-    grid-row: 1;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.28rem;
-  }
-  .page-number {
-    color: var(--ink);
-    font-weight: 800;
-    font-size: var(--text-ui, 0.96rem);
-    font-variant-numeric: tabular-nums;
-  }
-  .page-steps {
-    display: flex;
-    align-items: center;
-    gap: 0.32rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .page-steps a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 1.85rem;
-    min-height: 1.85rem;
-    padding-inline: 0.35rem;
-    border: 1px solid var(--line);
-    border-radius: 0.25rem;
-    color: var(--muted);
-    font-size: var(--text-caption, 0.8rem);
-    font-weight: 800;
-    font-variant-numeric: tabular-nums;
-    text-decoration: none;
-  }
-  .page-steps a[aria-current="page"] {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--on-accent);
-  }
-  .page-steps a:not([aria-current="page"]):hover,
-  .page-steps a:not([aria-current="page"]):focus-visible {
-    color: var(--ink);
-    border-color: var(--accent);
-  }
-  .pager a.previous,
-  .pager a.next {
-    grid-row: 1;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55em;
-    justify-content: space-between;
-    min-width: min(100%, 12rem);
-    min-height: 56px;
-    max-width: 100%;
-    padding: 0.38rem clamp(0.55rem, 1.1vw, 0.9rem);
-    border: 1px solid var(--line);
-    border-radius: 0.35rem;
-    background: color-mix(in srgb, var(--face) 42%, var(--paper));
-    color: var(--ink);
-    font-size: max(1rem, var(--text-ui, 1rem));
-    line-height: 1.2;
-    text-decoration: none;
-  }
-  .pager a.previous {
-    grid-column: 1;
-    justify-self: start;
-  }
-  .pager a.next {
-    grid-column: 3;
-    justify-self: end;
-    text-align: end;
-    border-color: color-mix(in srgb, var(--accent) 48%, var(--line));
-  }
-  .pager a.previous:hover,
-  .pager a.previous:focus-visible,
-  .pager a.next:hover,
-  .pager a.next:focus-visible {
-    color: var(--accent);
-    border-color: var(--accent);
-    background: color-mix(in srgb, var(--accent) 10%, var(--paper));
-  }
-  .edition-foot {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.55rem 1rem;
-    padding-block: 0.65rem 0.2rem;
-  }
-  .edition-tabs {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.35rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-  .edition-tabs a,
-  .edition-turn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.42em;
-    min-height: 44px;
-    padding: 0.35rem 0.7rem;
-    border: 1px solid var(--line);
-    border-radius: 0.35rem;
-    color: var(--ink);
-    font-size: var(--text-ui, 0.92rem);
-    font-weight: 800;
-    text-decoration: none;
-  }
-  .edition-tabs a[aria-current="page"] {
-    border-color: var(--accent);
-    background: color-mix(in srgb, var(--accent) 12%, var(--paper));
-    color: var(--accent);
-  }
-  .edition-tabs a:hover,
-  .edition-tabs a:focus-visible,
-  .edition-turn:hover,
-  .edition-turn:focus-visible {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-  .edition-turn[hidden] {
-    display: none;
-  }
-  .page-direction {
-    display: block;
-    font-size: var(--text-caption, 0.8rem);
-    line-height: var(--leading-caption, 1.35);
-    color: var(--muted);
-  }
-  .page-arrow {
-    color: var(--accent);
-    font-size: 1.35em;
-  }
-  .portfolio strong {
-    font-weight: 800;
-  }
-  .category {
-    color: var(--muted);
-    font-size: 0.86rem;
-    font-weight: 800;
-  }
-  .repositories h3 a {
-    color: var(--ink);
-    text-decoration: underline;
-    text-underline-offset: 0.14em;
-  }
-  .repositories h3 a:hover {
-    color: var(--accent);
-  }
-  .repositories {
-    margin-top: clamp(2rem, 4vw, 3.5rem);
-    border-top: 1px solid var(--accent);
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(1.5rem, 4vw, 4rem);
-    padding-top: 0.95rem;
-  }
-  .repositories section {
-    scroll-margin-top: 7rem;
-    min-width: 0;
-  }
-  .repositories h3 {
-    margin-block: 0.2rem 0.55rem;
-    font-size: clamp(1.5rem, 2vw, 2.1rem);
-  }
-  .tool-list {
-    display: grid;
-    gap: 0.35rem;
-  }
-  .tool-list li {
-    border-top: 1px solid var(--line);
-    padding-block: 0.3rem;
-  }
-  .tool-list a {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.28em;
-    min-height: 2.75rem;
-  }
-  .tool-list p {
-    font-size: 0.87rem;
-    margin-top: -0.1rem;
-  }
-  .upstream-copy {
-    font-size: 0.91rem;
-  }
-  .text-links a {
-    min-height: 2.75rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.28em;
-    font-size: 0.87rem;
-  }
-  .pr-label {
-    margin-top: 0.15rem;
-  }
-
-  .front-page-results {
-    border-top: 1px solid var(--line);
-    padding-top: 0.65rem;
-    margin-top: 1rem;
-  }
-  .front-page-results dl {
-    border: 0;
-    padding: 0.12rem 0;
-  }
-  .front-page-results dd {
-    font-size: clamp(1.56rem, 2.55vw, 2.7rem);
-  }
-
-  @media (max-width: 55rem) {
-    .section-head,
-    .story {
-      grid-template-columns: minmax(0, 1fr);
-    }
-  }
-  @media (max-width: 38rem) {
-    .repositories {
-      grid-template-columns: minmax(0, 1fr);
-    }
-    .issue-index ol {
-      width: 100%;
-    }
-    .issue-sources {
-      border-top: 1px solid var(--line);
-    }
-    .pager {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .page-status {
-      grid-column: 1 / -1;
-      grid-row: 1;
-      justify-self: center;
-    }
-    .pager a.previous,
-    .pager a.next {
-      grid-row: 2;
-    }
-    .pager a.next {
-      grid-column: 2;
-    }
-  }
-  @media (max-width: 24rem) {
-    .pager .page-arrow {
-      display: none;
-    }
-    .pager a.next {
-      text-align: start;
-    }
-  }
-
   @media (prefers-reduced-motion: no-preference) {
-    .edition {
-      transition: height 480ms cubic-bezier(0.38, 0.04, 0.22, 1);
-    }
-    article[data-turn] {
-      position: relative;
-      z-index: 1;
-      animation: reveal-under 880ms ease-out both;
-    }
-    article[data-turn]::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      z-index: 3;
-      transform-origin: left center;
-      background: linear-gradient(90deg, rgb(0 0 0 / 0.44), transparent 62%);
-      animation: cast-shadow 880ms cubic-bezier(0.38, 0.04, 0.22, 1) both;
-    }
-    article[data-turn="backward"]::before {
-      transform-origin: right center;
-      background: linear-gradient(270deg, rgb(0 0 0 / 0.44), transparent 62%);
-    }
     article[data-leaving] {
       position: absolute;
       inset: 0;
-      pointer-events: none;
       z-index: 2;
+      pointer-events: none;
       background: var(--paper);
       transform-origin: left center;
       transform-style: preserve-3d;
       --angle: -92deg;
       --curl: -1.35deg;
-      --light: 90deg;
-      border-inline-end: 1px solid var(--line);
       animation: turn-sheet 880ms cubic-bezier(0.38, 0.04, 0.22, 1) both;
       backface-visibility: hidden;
       will-change: transform, opacity;
@@ -857,40 +319,30 @@ const dalibre = otherWork.find((item) => item.id === "dalibre-ecosystem")!;
       transform-origin: right center;
       --angle: 92deg;
       --curl: 1.35deg;
-      --light: 270deg;
-      border-inline-end: 0;
-      border-inline-start: 1px solid var(--line);
     }
     article[data-leaving]::after {
       content: "";
       position: absolute;
       inset: 0;
       background: linear-gradient(
-        var(--light),
+        90deg,
         transparent 8%,
         rgb(0 0 0 / 0.14) 48%,
         rgb(255 255 255 / 0.08) 76%,
         rgb(0 0 0 / 0.24)
       );
-      animation: fold-shadow 880ms cubic-bezier(0.38, 0.04, 0.22, 1) both;
     }
-    @keyframes reveal-under {
-      from {
-        transform: scale(0.996);
-      }
-      to {
-        transform: scale(1);
-      }
+    article[data-leaving="backward"]::after {
+      background: linear-gradient(
+        270deg,
+        transparent 8%,
+        rgb(0 0 0 / 0.14) 48%,
+        rgb(255 255 255 / 0.08) 76%,
+        rgb(0 0 0 / 0.24)
+      );
     }
-    @keyframes cast-shadow {
-      from {
-        opacity: 1;
-        transform: scaleX(1);
-      }
-      to {
-        opacity: 0;
-        transform: scaleX(0.06);
-      }
+    article[data-turn] {
+      animation: turn-in 880ms ease-out both;
     }
     @keyframes turn-sheet {
       0% {
@@ -900,12 +352,10 @@ const dalibre = otherWork.find((item) => item.id === "dalibre-ecosystem")!;
       }
       18% {
         transform: rotateY(calc(var(--angle) * 0.14)) skewY(var(--curl));
-        opacity: 1;
         box-shadow: 0 8px 22px -10px rgb(0 0 0 / 0.26);
       }
       52% {
         transform: rotateY(calc(var(--angle) * 0.56)) skewY(calc(var(--curl) * 1.15));
-        opacity: 1;
         box-shadow: 0 18px 42px -14px rgb(0 0 0 / 0.42);
       }
       82% {
@@ -918,15 +368,14 @@ const dalibre = otherWork.find((item) => item.id === "dalibre-ecosystem")!;
         box-shadow: 0 24px 52px -16px rgb(0 0 0 / 0.5);
       }
     }
-    @keyframes fold-shadow {
-      0% {
-        opacity: 0;
+    @keyframes turn-in {
+      from {
+        transform: scale(0.996);
+        opacity: 0.72;
       }
-      45% {
+      to {
+        transform: scale(1);
         opacity: 1;
-      }
-      100% {
-        opacity: 0.2;
       }
     }
   }

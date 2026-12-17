@@ -48,6 +48,10 @@ export default defineConfig(
     },
   },
   {
+    files: ["src/components/FloatingHeader.astro"],
+    rules: { "astro/jsx-a11y/no-autofocus": "off" },
+  },
+  {
     files: ["test/**/*.mjs", "**/*.config.mjs", "eslint.config.mjs"],
     languageOptions: {
       ecmaVersion: "latest",
