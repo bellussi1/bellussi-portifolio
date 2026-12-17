@@ -31,18 +31,21 @@ const dalibre = otherWork.find((item) => item.id === "dalibre-ecosystem")!;
     </div>
 
     <nav class="issue-index" aria-label={pt ? "Nesta edição" : "In this issue"}>
-      <ol>
-        {projects.map(({ id, name }, i) => (
-          <li>
-            <a href={`#${id}`} data-stop={id}>
-              <span class="folio-number" aria-hidden="true">
-                {String(i + 1).padStart(2, "0")}
-              </span>
-              <span>{name}</span>
-            </a>
-          </li>
-        ))}
-      </ol>
+      <details>
+        <summary>{pt ? "Sumário" : "Contents"}</summary>
+        <ol>
+          {projects.map(({ id, name }, i) => (
+            <li>
+              <a href={`#${id}`} data-stop={id}>
+                <span class="folio-number" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span>{name}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </details>
       <ul class="issue-sources" aria-label={pt ? "Código aberto" : "Open source"}>
         <li>
           <a href="#developer-clis">Developer CLIs</a>
@@ -154,8 +157,6 @@ const dalibre = otherWork.find((item) => item.id === "dalibre-ecosystem")!;
                   <figcaption>{preview.alt[locale]}</figcaption>
                 </figure>
               )}
-
-              <div class="issue-fold" aria-hidden="true"></div>
             </div>
             <div class="story-meta">
               <p class="tech">{technologies.join(" · ")}</p>
@@ -269,7 +270,14 @@ const dalibre = otherWork.find((item) => item.id === "dalibre-ecosystem")!;
     font-weight: 800;
   }
 
+  summary {
+    padding-block: 0.65rem;
+    cursor: pointer;
+    font-weight: 800;
+    min-height: 44px;
+  }
   .issue-index {
+    align-items: flex-start;
     display: flex;
     justify-content: space-between;
     flex-wrap: wrap;
@@ -284,7 +292,6 @@ const dalibre = otherWork.find((item) => item.id === "dalibre-ecosystem")!;
     padding: 0;
     list-style: none;
   }
-  .issue-index ol,
   .issue-sources {
     display: flex;
     flex-wrap: wrap;
@@ -317,12 +324,16 @@ const dalibre = otherWork.find((item) => item.id === "dalibre-ecosystem")!;
     font-size: var(--text-caption, 0.76rem);
     font-variant-numeric: tabular-nums;
   }
+  .edition {
+    position: relative;
+    touch-action: pan-y pinch-zoom;
+    overflow: clip;
+    border-block: 3px double var(--ink);
+  }
   .edition article {
     padding-block: 0;
   }
-  .edition article + article:not([hidden]) {
-    border-top: 1px solid var(--line);
-  }
+
   :global(html[data-fragment-entry])
     #work:not([data-issue-ready])
     .edition:has(> article:target)
@@ -505,7 +516,7 @@ const dalibre = otherWork.find((item) => item.id === "dalibre-ecosystem")!;
     min-height: 56px;
     max-width: 100%;
     padding: 0.32rem clamp(0.4rem, 1vw, 0.8rem);
-    border: 1px solid var(--line);
+    border-block: 1px solid transparent;
     color: var(--ink);
     font-size: max(1rem, var(--text-ui, 1rem));
     line-height: 1.2;
@@ -610,9 +621,7 @@ const dalibre = otherWork.find((item) => item.id === "dalibre-ecosystem")!;
   .front-page-results dd {
     font-size: clamp(1.56rem, 2.55vw, 2.7rem);
   }
-  .issue-fold {
-    display: none;
-  }
+
   @media (max-width: 55rem) {
     .section-head,
     .story {
@@ -652,61 +661,47 @@ const dalibre = otherWork.find((item) => item.id === "dalibre-ecosystem")!;
       text-align: start;
     }
   }
-  @media (min-width: 55.01rem) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    article[data-turn] .issue-fold {
-      display: block;
+
+  @media (prefers-reduced-motion: no-preference) {
+    article[data-leaving] {
       position: absolute;
-      z-index: 1;
       inset: 0;
-      overflow: clip;
       pointer-events: none;
+      z-index: 2;
+      background: var(--paper);
+      transform-origin: left center;
+      --angle: 93deg;
+      --light: 90deg;
+      animation: turn-sheet 700ms cubic-bezier(0.42, 0, 0.24, 1) both;
+      backface-visibility: hidden;
     }
-    article[data-turn] .issue-fold::before {
-      --fold-from: 61%;
-      --fold-to: -61%;
-      --fold-skew: -11deg;
-      --fold-skew-end: 7deg;
-      --fold-ink: color-mix(in srgb, var(--ink) 26%, transparent);
-      --fold-light: color-mix(in srgb, var(--paper) 92%, var(--ink));
+    article[data-leaving="backward"] {
+      transform-origin: right center;
+      --angle: -93deg;
+      --light: 270deg;
+    }
+    article[data-leaving]::after {
       content: "";
       position: absolute;
       inset: 0;
-      opacity: 0;
-      background: linear-gradient(
-        90deg,
-        transparent 43%,
-        var(--fold-ink) 48%,
-        var(--fold-light) 49%,
-        var(--paper) 54%,
-        transparent 58%
-      );
-      animation: paper-turn 340ms var(--ease-out-expo);
+      background: linear-gradient(var(--light), transparent 5%, #0002 40%, #fff2 78%, #0003);
+      animation: fold-shadow 700ms both;
     }
-    article[data-turn="backward"] .issue-fold::before {
-      --fold-from: -61%;
-      --fold-to: 61%;
-      --fold-skew: 11deg;
-      --fold-skew-end: -7deg;
-      background: linear-gradient(
-        270deg,
-        transparent 43%,
-        var(--fold-ink) 48%,
-        var(--fold-light) 49%,
-        var(--paper) 54%,
-        transparent 58%
-      );
-    }
-    @keyframes paper-turn {
+    @keyframes turn-sheet {
       from {
-        transform: translateX(var(--fold-from)) skewX(var(--fold-skew));
-        opacity: 0.92;
-      }
-      64% {
-        opacity: 0.78;
+        transform: perspective(2200px) rotateY(0deg);
       }
       to {
-        transform: translateX(var(--fold-to)) skewX(var(--fold-skew-end));
+        transform: perspective(2200px) rotateY(var(--angle));
+        box-shadow: 0 0 38px #0005;
+      }
+    }
+    @keyframes fold-shadow {
+      from {
         opacity: 0;
+      }
+      to {
+        opacity: 1;
       }
     }
   }

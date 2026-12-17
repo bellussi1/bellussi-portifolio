@@ -5,19 +5,41 @@ if (work) {
   const panels = Array.from(work.querySelectorAll<HTMLElement>("[data-project-panel]"));
   const controls = work.querySelectorAll<HTMLAnchorElement>("[data-stop], [data-page]");
 
+  const contents = work.querySelector("details")!;
+  const edition = work.querySelector<HTMLElement>(".edition")!;
+  const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+  let active: HTMLElement | undefined;
+  let leaving: HTMLElement | undefined;
+  function finishTurn() {
+    if (!leaving) return;
+    leaving.hidden = true;
+    leaving.inert = false;
+    delete leaving.dataset.leaving;
+    leaving = undefined;
+  }
+  edition.addEventListener("animationend", (event) => {
+    if (event.target === leaving && !event.pseudoElement) finishTurn();
+  });
+  motion.addEventListener("change", finishTurn);
+
   function select(id: string, turn = false) {
     const panel = panels.find((item) => item.id === id);
     if (!panel) return;
 
-    const from = panels.findIndex((item) => !item.hidden);
-    const to = panels.indexOf(panel);
+    finishTurn();
+    const previous = active;
+    active = panel;
     for (const item of panels) {
-      item.hidden = item !== panel;
-      if (turn && item === panel && from >= 0 && from !== to) {
-        item.dataset.turn = to > from ? "forward" : "backward";
-      } else {
-        delete item.dataset.turn;
-      }
+      item.hidden = item !== panel && item !== previous;
+      delete item.dataset.turn;
+    }
+    if (previous && previous !== panel) {
+      if (turn && motion.matches) {
+        leaving = previous;
+        previous.inert = true;
+        previous.dataset.leaving = panel.dataset.turn =
+          panels.indexOf(panel) > panels.indexOf(previous) ? "forward" : "backward";
+      } else previous.hidden = true;
     }
     for (const link of index) {
       if (link.hash === `#${id}`) link.setAttribute("aria-current", "true");
@@ -106,29 +128,58 @@ if (work) {
   window.addEventListener("hashchange", syncHash);
   window.addEventListener("popstate", syncHash);
 
+  function navigate(hash: string) {
+    const panel = select(hash.slice(1), true);
+    if (!panel) return;
+    contents.open = false;
+    if (location.hash !== hash) {
+      history.pushState(null, "", hash);
+      window.dispatchEvent(new Event("portfolio:fragmentchange"));
+    }
+    panel.querySelector("h3")?.focus({ preventScroll: true });
+    const top = document.querySelector(".masthead")?.getBoundingClientRect().bottom ?? 0;
+    if (edition.getBoundingClientRect().top < top) panel.scrollIntoView({ behavior: "instant" });
+  }
+
   for (const control of controls) {
-    let pointerActivation = false;
-    control.addEventListener("pointerdown", (event) => {
-      pointerActivation = event.isPrimary && event.button === 0;
-    });
-    control.addEventListener("pointercancel", () => {
-      pointerActivation = false;
-    });
-    control.addEventListener("keydown", () => {
-      pointerActivation = false;
-    });
     control.addEventListener("click", (event) => {
-      const fromPointer = pointerActivation;
-      pointerActivation = false;
       if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      const panel = select(control.hash.slice(1), fromPointer && location.hash !== control.hash);
-      if (!panel) return;
       event.preventDefault();
-      if (location.hash !== control.hash) {
-        history.pushState(null, "", control.hash);
-        window.dispatchEvent(new Event("portfolio:fragmentchange"));
-      }
-      panel.querySelector("h3")?.focus({ preventScroll: fromPointer });
+      navigate(control.hash);
     });
   }
+
+  function flip(direction: number) {
+    if (!active) return;
+    const next = panels[panels.indexOf(active) + direction];
+    if (next) navigate("#" + next.id);
+  }
+  edition.addEventListener("keydown", (event) => {
+    if (event.altKey || event.metaKey || event.ctrlKey || event.shiftKey || event.repeat) return;
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    flip(event.key === "ArrowRight" ? 1 : -1);
+  });
+
+  let start: Touch | undefined;
+  edition.addEventListener(
+    "touchstart",
+    (event) => {
+      start = event.touches.length === 1 ? event.touches[0] : undefined;
+    },
+    { passive: true },
+  );
+  edition.addEventListener(
+    "touchend",
+    (event) => {
+      const end = event.changedTouches[0];
+      const origin = start;
+      start = undefined;
+      if (!origin || !end || origin.identifier !== end.identifier || window.getSelection()?.type === "Range") return;
+      const dx = end.clientX - origin.clientX;
+      const dy = end.clientY - origin.clientY;
+      if (Math.abs(dx) > Math.max(56, Math.abs(dy) * 2)) flip(dx < 0 ? 1 : -1);
+    },
+    { passive: true },
+  );
 }

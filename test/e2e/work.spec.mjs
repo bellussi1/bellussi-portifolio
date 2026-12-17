@@ -16,6 +16,7 @@ test("the front page presents dated evidence, a direct project link and no minim
     await expect(frontPage.getByText(value, { exact: false }).first()).toBeVisible();
   await expect(frontPage.locator(`a[href="${report}"]`)).toBeVisible();
   await expect(frontPage.locator(`a[href="${projects[0][1]}"]`)).toBeVisible();
+  await work.locator("summary").click();
   await expect(
     work.getByRole("navigation", { name: "Nesta edição" }).getByRole("link", { name: /Rachô/ }),
   ).toHaveAttribute("href", "#racho");
@@ -25,13 +26,15 @@ test("the front page presents dated evidence, a direct project link and no minim
 test("turning a page updates the URL, focus, and the selected issue entry", async ({ page }) => {
   await page.goto("/en/#work");
   const list = page.getByRole("navigation", { name: "In this issue" });
+  await list.locator("summary").press("Enter");
   const racho = list.getByRole("link", { name: /Rachô/ });
   await racho.press("Enter");
   await expect(page).toHaveURL(/#racho$/);
   await expect(page.locator("#racho h3")).toBeFocused();
-  await expect(racho).toHaveAttribute("aria-current", "true");
   await expect(page.locator("#racho")).toContainText("R$45");
   await expect(page.locator("#acervo-usp")).toBeHidden();
+  await list.locator("summary").press("Enter");
+  await expect(racho).toHaveAttribute("aria-current", "true");
   await list.getByRole("link", { name: /KOReader Ecosystem/ }).focus();
   await expect(page.locator("#racho")).toBeVisible();
   await page
@@ -96,6 +99,7 @@ test.describe("static issue on a narrow screen", () => {
       await expect(article).toBeVisible();
       await expect(article.locator(`a[href="${href}"]`)).toBeVisible();
     }
+    await work.locator("summary").tap();
     await work.getByRole("navigation", { name: "Nesta edição" }).getByRole("link", { name: /Rachô/ }).tap();
     await expect(page).toHaveURL(/#racho$/);
     expect(
@@ -110,7 +114,7 @@ test.describe("static issue on a narrow screen", () => {
 test.describe("paper fold", () => {
   test.use({ reducedMotion: "no-preference", viewport: { width: 1440, height: 900 } });
 
-  test("the page edge follows forward and backward turns, but not history or keyboard", async ({ page }) => {
+  test("the page edge follows forward and backward turns, including keyboard, but not history", async ({ page }) => {
     await page.goto("/en/#acervo-usp");
     const work = page.locator("#work");
     await expect(work.locator("[data-turn]")).toHaveCount(0);
@@ -119,21 +123,20 @@ test.describe("paper fold", () => {
     await front.getByRole("link", { name: /Next\s+Rachô/ }).click();
     await expect(racho).toHaveAttribute("data-turn", "forward");
     await expect(racho.locator("h3")).toBeFocused();
-    const fold = racho.locator(".issue-fold");
-    await expect(fold).toHaveAttribute("aria-hidden", "true");
-    await expect(fold).toHaveCSS("pointer-events", "none");
-    await expect.poll(() => fold.evaluate((el) => getComputedStyle(el, "::before").animationName)).toBe("paper-turn");
+    await expect(front).toHaveAttribute("inert", "");
+    await expect(front).toHaveCSS("animation-name", "turn-sheet");
+    await expect(front).toBeHidden();
     await racho.getByRole("link", { name: /Previous\s+Acervo USP/ }).click();
     await expect(front).toHaveAttribute("data-turn", "backward");
     await page.goBack();
     await expect(racho).toBeVisible();
     await expect(work.locator("[data-turn]")).toHaveCount(0);
-    await work.locator('[data-stop="koreader"]').press("Enter");
+    await racho.locator("h3").press("ArrowRight");
     await expect(work.locator("#koreader h3")).toBeFocused();
-    await expect(work.locator("[data-turn]")).toHaveCount(0);
+    await expect(work.locator("#koreader")).toHaveAttribute("data-turn", "forward");
   });
 
-  test("the visual fold is disabled for reduced motion and on narrow screens", async ({ page }) => {
+  test("the visual fold is respects reduced motion and works on narrow screens", async ({ page }) => {
     for (const [width, motion] of [
       [1440, "reduce"],
       [390, "no-preference"],
@@ -141,10 +144,10 @@ test.describe("paper fold", () => {
       await page.setViewportSize({ width, height: 900 });
       await page.emulateMedia({ reducedMotion: motion });
       await page.goto("/#work");
-      await page.locator('#work [data-stop="racho"]').click();
+      await page.locator('#acervo-usp [data-page="racho"]').click();
       const racho = page.locator("#racho");
       await expect(racho.locator("h3")).toBeFocused();
-      await expect(racho.locator(".issue-fold")).toHaveCSS("display", "none");
+      await expect(page.locator("[data-leaving]")).toHaveCount(motion === "reduce" ? 0 : 1);
     }
   });
 });

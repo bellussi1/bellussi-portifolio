@@ -106,6 +106,7 @@ for (const [path, alternate] of [
     await page.goto(path + "#work");
     const language = page.locator("[data-lang-switch]");
     await expect(language).toHaveAttribute("href", alternate + "#work");
+    await page.locator("#work summary").press("Enter");
     await page.locator("#work [data-stop='racho']").press("Enter");
     await expect(language).toHaveAttribute("href", alternate + "#racho");
     await page.goBack();
